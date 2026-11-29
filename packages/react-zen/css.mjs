@@ -79,7 +79,7 @@ async function buildMinimalCSS() {
 
 async function buildFullCSS() {
   // Run Tailwind CLI to generate full CSS with all utilities
-  execSync('npx @tailwindcss/cli -i ./src/styles/tailwind.css -o ./styles.full.css --minify', {
+  execSync('tailwindcss -i ./src/styles/tailwind.css -o ./styles.full.css --minify', {
     stdio: 'inherit',
   });
   console.log('CSS build complete: styles.full.css (full - for non-Tailwind users)');
