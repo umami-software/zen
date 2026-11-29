@@ -1,0 +1,128 @@
+---
+title: Search Select
+description: A select with a search field inside its popup.
+---
+
+import { Example, SearchSelect, SearchSelectExample, SearchSelectServerExample } from "../../../mdx-components";
+
+A select with a search field inside its popup. Use it instead of [Select](/docs/components/select)
+when the list is long enough to need searching, or when the options come from a server-side search.
+For free-text input with suggestions, use [Autocomplete](/docs/components/autocomplete).
+
+## Filtering
+
+By default, the search matches item names, case-insensitively.
+
+<Example>
+  <SearchSelectExample />
+
+```jsx
+const [value, setValue] = useState('japan');
+
+<SearchSelect
+  label="Country"
+  items={countries}
+  value={value}
+  onValueChange={setValue}
+  className="w-64"
+  triggerProps={{ className: 'w-full' }}
+/>
+```
+</Example>
+
+Pass a `filter` function to match on something other than the name:
+
+```jsx
+<SearchSelect
+  items={languages}
+  filter={(item, search) => `${item.id} ${item.name}`.toLowerCase().includes(search.toLowerCase())}
+/>
+```
+
+## Server-side search
+
+Pass `filter={null}` to show `items` as they are, and fetch them in `onSearch`. `isLoading` shows a
+loading indicator in place of the list. The trigger keeps the label of the selected item when it is
+missing from later search results.
+
+<Example>
+  <SearchSelectServerExample />
+
+```jsx
+const [search, setSearch] = useState('');
+const { data, isLoading } = useRepositoriesQuery({ search });
+
+<SearchSelect
+  items={data ?? []}
+  value={value}
+  filter={null}
+  isLoading={isLoading}
+  placeholder="Select a repository"
+  searchPlaceholder="Search repositories"
+  onSearch={setSearch}
+  onValueChange={setValue}
+/>
+```
+</Example>
+
+## Custom trigger
+
+`renderValue` replaces the trigger content. Pass a function to receive the selected item.
+
+<Example>
+  <SearchSelect
+    items={[{ id: 'light', name: 'Light' }, { id: 'dark', name: 'Dark' }, { id: 'system', name: 'System' }]}
+    defaultValue="system"
+    renderValue={item => `Theme: ${item?.name ?? 'None'}`}
+    triggerProps={{ variant: 'ghost' }}
+  />
+
+```jsx
+<SearchSelect
+  items={[{ id: 'light', name: 'Light' }, { id: 'dark', name: 'Dark' }, { id: 'system', name: 'System' }]}
+  defaultValue="system"
+  renderValue={item => `Theme: ${item?.name ?? 'None'}`}
+  triggerProps={{ variant: 'ghost' }}
+/>
+```
+</Example>
+
+## Disabled
+
+<Example>
+  <SearchSelect items={[{ id: 'a', name: 'Alpha' }]} defaultValue="a" disabled />
+
+```jsx
+<SearchSelect items={[{ id: 'a', name: 'Alpha' }]} defaultValue="a" disabled />
+```
+</Example>
+
+## Component props
+
+Items are `{ id: string; name: string; disabled?: boolean }`. The value is the `id` of the selected item.
+
+| Prop | Type | Purpose |
+| --- | --- | --- |
+| `items` | `readonly SearchSelectItem[]` | Options to display |
+| `value` / `defaultValue` | `string \| null` | Controlled or initial selected id |
+| `onValueChange` | `(id: string) => void` | Called with the id of the chosen item |
+| `onSearch` | `(search: string) => void` | Called on every keystroke, and with `''` when the search is cleared |
+| `filter` | `((item, search) => boolean) \| null` | Matches items to the search text (default: name contains the search text). `null` disables filtering |
+| `label` | `ReactNode` | Label shown above the trigger |
+| `placeholder` | `ReactNode` | Trigger content when nothing is selected |
+| `searchPlaceholder` | `string` | Search input placeholder (default: `"Search"`) |
+| `emptyMessage` | `ReactNode` | Content shown when no items match (default: `"No results found."`) |
+| `renderValue` | `ReactNode \| (item?) => ReactNode` | Replaces the trigger content |
+| `renderItem` | `(item) => ReactNode` | Replaces the content of each option |
+| `isLoading` | `boolean` | Shows a loading indicator in place of the list |
+| `disabled` | `boolean` | Disables the trigger |
+| `open` / `defaultOpen` / `onOpenChange` | | Controls the popup |
+| `name` | `string` | Form field name for the selected id |
+| `className` | `string` | Applied to the field wrapper when `label` is set, otherwise to the trigger |
+| `maxHeight` | `CSSProperties['maxHeight']` | Maximum height of the option list |
+| `triggerProps` | `Button` props | Trigger button props, such as `variant`, `size`, and `className` |
+| `contentProps` | `ComboboxContent` props | Popup props, such as `side`, `align`, `className`, and `style` |
+
+`SearchSelect` is built on [Combobox](/docs/components/combobox). Its outer element has the
+`search-select` data slot (the field wrapper when `label` is set, otherwise the trigger), and the
+popup uses the Combobox content, list, item, and empty slots.

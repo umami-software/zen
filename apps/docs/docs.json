@@ -125,6 +125,7 @@
 				"components/password-field",
 				"components/radio-group",
 				"components/search-field",
+				"components/search-select",
 				"components/select",
 				"components/slider",
 				"components/switch",

@@ -46,6 +46,7 @@ export * from './PasswordField';
 export * from './ProgressCircle';
 export * from './Row';
 export * from './SearchField';
+export * from './SearchSelect';
 export * from './Spinner';
 export * from './StatusLight';
 export * from './TagGroup';
