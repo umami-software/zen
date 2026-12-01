@@ -194,7 +194,7 @@ export function SearchSelect({
         <ComboboxPrimitive.Input
           render={
             <SearchField
-              className="rounded-none border-0 border-b bg-transparent shadow-none dark:bg-transparent"
+              className="rounded-none border-0 border-b border-b-input! bg-transparent shadow-none has-[[data-slot=input-group-control]:focus-visible]:ring-0 dark:bg-transparent"
               placeholder={searchPlaceholder}
               onValueChange={nextSearch => nextSearch === '' && handleSearch('')}
             />
