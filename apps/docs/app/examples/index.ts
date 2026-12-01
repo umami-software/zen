@@ -40,7 +40,11 @@ export { PaginationExample } from './PaginationExample';
 export { PaletteSwatchesExample } from './PaletteSwatchesExample';
 export { PlaygroundExample } from './PlaygroundExample';
 export { SearchDelayExample } from './SearchDelayExample';
-export { SearchSelectExample, SearchSelectServerExample } from './SearchSelectExample';
+export {
+  SearchSelectExample,
+  SearchSelectMultipleExample,
+  SearchSelectServerExample,
+} from './SearchSelectExample';
 export { SelectValueExample } from './SelectValueExample';
 export { SheetExample } from './SheetExample';
 export {

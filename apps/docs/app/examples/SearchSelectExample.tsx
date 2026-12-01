@@ -45,6 +45,23 @@ export function SearchSelectExample() {
   );
 }
 
+export function SearchSelectMultipleExample() {
+  const [value, setValue] = useState(['france', 'japan']);
+
+  return (
+    <SearchSelect
+      multiple
+      label="Countries"
+      items={countries}
+      value={value}
+      onValueChange={setValue}
+      placeholder="Select countries"
+      className="w-80"
+      triggerProps={{ className: 'w-full' }}
+    />
+  );
+}
+
 export function SearchSelectServerExample() {
   const [value, setValue] = useState<string | null>(null);
   const [search, setSearch] = useState('');

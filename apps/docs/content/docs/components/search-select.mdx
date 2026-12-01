@@ -3,7 +3,13 @@ title: Search Select
 description: A select with a search field inside its popup.
 ---
 
-import { Example, SearchSelect, SearchSelectExample, SearchSelectServerExample } from "../../../mdx-components";
+import {
+  Example,
+  SearchSelect,
+  SearchSelectExample,
+  SearchSelectMultipleExample,
+  SearchSelectServerExample,
+} from "../../../mdx-components";
 
 A select with a search field inside its popup. Use it instead of [Select](/docs/components/select)
 when the list is long enough to need searching, or when the options come from a server-side search.
@@ -39,10 +45,39 @@ Pass a `filter` function to match on something other than the name:
 />
 ```
 
+## Multiple
+
+Pass `multiple` to let several items be selected. The value is an array of ids, and the trigger shows
+each selected item as a badge with a button that removes it. The popup stays open while you pick,
+and a selected item is ticked in the list. Picking an item clears the search.
+
+<Example>
+  <SearchSelectMultipleExample />
+
+```jsx
+const [value, setValue] = useState(['france', 'japan']);
+
+<SearchSelect
+  multiple
+  label="Countries"
+  items={countries}
+  value={value}
+  onValueChange={setValue}
+  placeholder="Select countries"
+  className="w-80"
+  triggerProps={{ className: 'w-full' }}
+/>
+```
+</Example>
+
+With a server-side search, the badges keep the names of selected items that are missing from later
+results. An id that has never been listed shows the id itself, so include the selected items in
+`items` when you first render the select.
+
 ## Server-side search
 
 Pass `filter={null}` to show `items` as they are, and fetch them in `onSearch`. `isLoading` shows a
-loading indicator in place of the list. The trigger keeps the label of the selected item when it is
+skeleton in place of the list. The trigger keeps the label of the selected item when it is
 missing from later search results.
 
 <Example>
@@ -67,7 +102,8 @@ const { data, isLoading } = useRepositoriesQuery({ search });
 
 ## Custom trigger
 
-`renderValue` replaces the trigger content. Pass a function to receive the selected item.
+`renderValue` replaces the trigger content. Pass a function to receive the selected item, or with
+`multiple`, the selected items.
 
 <Example>
   <SearchSelect
@@ -99,30 +135,35 @@ const { data, isLoading } = useRepositoriesQuery({ search });
 
 ## Component props
 
-Items are `{ id: string; name: string; disabled?: boolean }`. The value is the `id` of the selected item.
+Items are `{ id: string; name: string; disabled?: boolean }`. The value is the `id` of the selected
+item, or with `multiple`, an array of ids.
 
 | Prop | Type | Purpose |
 | --- | --- | --- |
 | `items` | `readonly SearchSelectItem[]` | Options to display |
-| `value` / `defaultValue` | `string \| null` | Controlled or initial selected id |
-| `onValueChange` | `(id: string) => void` | Called with the id of the chosen item |
+| `multiple` | `boolean` | Lets several items be selected, shown as removable badges |
+| `value` / `defaultValue` | `string \| null`, or `string[]` with `multiple` | Controlled or initial selected id(s) |
+| `onValueChange` | `(id: string) => void`, or `(ids: string[]) => void` with `multiple` | Called with the chosen id, or all selected ids |
 | `onSearch` | `(search: string) => void` | Called on every keystroke, and with `''` when the search is cleared |
 | `filter` | `((item, search) => boolean) \| null` | Matches items to the search text (default: name contains the search text). `null` disables filtering |
 | `label` | `ReactNode` | Label shown above the trigger |
 | `placeholder` | `ReactNode` | Trigger content when nothing is selected |
 | `searchPlaceholder` | `string` | Search input placeholder (default: `"Search"`) |
 | `emptyMessage` | `ReactNode` | Content shown when no items match (default: `"No results found."`) |
-| `renderValue` | `ReactNode \| (item?) => ReactNode` | Replaces the trigger content |
+| `renderValue` | `ReactNode \| (item?) => ReactNode`, or `(items) => ReactNode` with `multiple` | Replaces the trigger content |
+| `removeLabel` | `(item) => string` | With `multiple`: accessible label of a badge's remove button (default: `Remove <name>`) |
 | `renderItem` | `(item) => ReactNode` | Replaces the content of each option |
-| `isLoading` | `boolean` | Shows a loading indicator in place of the list |
+| `isLoading` | `boolean` | Shows a loading skeleton in place of the list |
 | `disabled` | `boolean` | Disables the trigger |
 | `open` / `defaultOpen` / `onOpenChange` | | Controls the popup |
 | `name` | `string` | Form field name for the selected id |
 | `className` | `string` | Applied to the field wrapper when `label` is set, otherwise to the trigger |
 | `maxHeight` | `CSSProperties['maxHeight']` | Maximum height of the option list |
-| `triggerProps` | `Button` props | Trigger button props, such as `variant`, `size`, and `className` |
+| `triggerProps` | `Button` props | Trigger button props, such as `variant`, `size`, and `className`. With `multiple` the trigger renders as a `div`, since the badges hold their own buttons |
 | `contentProps` | `ComboboxContent` props | Popup props, such as `side`, `align`, `className`, and `style` |
 
 `SearchSelect` is built on [Combobox](/docs/components/combobox). Its outer element has the
 `search-select` data slot (the field wrapper when `label` is set, otherwise the trigger), and the
-popup uses the Combobox content, list, item, and empty slots.
+popup uses the Combobox content, list, item, and empty slots. With `multiple`, each badge has the
+`search-select-badge` slot and its remove button the `search-select-badge-remove` slot. The loading
+rows have the `search-select-loading` slot.
