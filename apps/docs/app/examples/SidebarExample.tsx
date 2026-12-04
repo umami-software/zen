@@ -245,9 +245,7 @@ function OptionGroup<T extends string>({
   return (
     <ToggleGroup
       aria-label={label}
-      variant="outline"
       size="sm"
-      spacing={0}
       value={[value]}
       onValueChange={values => {
         if (values[0]) {

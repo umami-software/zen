@@ -1480,6 +1480,8 @@
 @source inline("decoration-{foreground,muted-foreground,primary,primary-foreground,secondary-foreground,accent-foreground,background,card-foreground,popover-foreground,destructive,success,warning,info}");
 @source inline("decoration-{slate,gray,zinc,neutral,stone,red,orange,amber,yellow,lime,green,emerald,teal,cyan,sky,blue,indigo,violet,purple,fuchsia,pink,rose}-{50,100,200,300,400,500,600,700,800,900,950}");
 
+
+/* src\components\Dots.css */
 .zen-dot {
   border-radius: 100%;
   background: currentColor;
@@ -1511,6 +1513,8 @@
   }
 }
 
+
+/* src\components\Spinner.css */
 .zen-spinner {
   fill: none;
   stroke: currentColor;

@@ -3,53 +3,170 @@
 import * as React from "react"
 import { Toggle as TogglePrimitive } from "@base-ui/react/toggle"
 import { ToggleGroup as ToggleGroupPrimitive } from "@base-ui/react/toggle-group"
-import { type VariantProps } from "class-variance-authority"
+import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
-import { toggleVariants } from "@/components/ui/toggle"
+/*
+ * A segmented control: the items always sit together in one muted track, and a pressed item is
+ * raised onto the page background. Same look as the default TabsList.
+ *
+ * In single-select mode the raised pill is one indicator element that slides to the pressed item,
+ * like TabsList's. Base UI's ToggleGroup has no Indicator part, so it is measured here. With
+ * `multiple`, several items can be pressed at once, so each pressed item paints its own pill.
+ */
 
-const ToggleGroupContext = React.createContext<
-  VariantProps<typeof toggleVariants> & {
-    spacing?: number
-    orientation?: "horizontal" | "vertical"
+const toggleGroupClassName =
+  "group/toggle-group relative isolate inline-flex w-fit shrink-0 items-center rounded-lg bg-muted p-px text-muted-foreground data-vertical:flex-col data-vertical:items-stretch"
+
+// The track adds 1px on each side, so items are 2px shorter than the matching Button size.
+const toggleGroupItemVariants = cva(
+  "relative inline-flex shrink-0 items-center justify-center gap-1.5 rounded-md border border-transparent font-medium whitespace-nowrap text-muted-foreground transition-[color,background-color,box-shadow] outline-none hover:text-foreground focus-visible:z-10 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 aria-pressed:text-foreground motion-reduce:transition-none group-data-vertical/toggle-group:justify-start [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  {
+    variants: {
+      size: {
+        sm: "h-[calc(--spacing(8)-2px)] min-w-[calc(--spacing(8)-2px)] px-2 text-xs [&_svg:not([class*='size-'])]:size-3.5",
+        default:
+          "h-[calc(--spacing(9)-2px)] min-w-[calc(--spacing(9)-2px)] px-2.5 text-sm",
+        lg: "h-[calc(--spacing(10)-2px)] min-w-[calc(--spacing(10)-2px)] px-3 text-sm",
+      },
+    },
+    defaultVariants: {
+      size: "default",
+    },
   }
->({
+)
+
+// Pressed pill for multi-select groups, where there is no single indicator to slide.
+const pressedItemClassName =
+  "aria-pressed:bg-background aria-pressed:shadow-sm dark:aria-pressed:border-input"
+
+const indicatorClassName =
+  "pointer-events-none absolute top-0 left-0 rounded-md border border-transparent bg-background opacity-0 shadow-sm data-[active=true]:opacity-100 data-[animate=true]:transition-[translate,width,height] data-[animate=true]:duration-200 data-[animate=true]:ease-out motion-reduce:transition-none dark:border-input"
+
+type ToggleGroupSize = VariantProps<typeof toggleGroupItemVariants>["size"]
+
+const ToggleGroupContext = React.createContext<{
+  size?: ToggleGroupSize
+  hasIndicator?: boolean
+}>({
   size: "default",
-  variant: "default",
-  spacing: 2,
-  orientation: "horizontal",
+  hasIndicator: false,
 })
+
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? React.useEffect : React.useLayoutEffect
+
+function ToggleGroupIndicator() {
+  const ref = React.useRef<HTMLSpanElement>(null)
+
+  useIsomorphicLayoutEffect(() => {
+    const indicator = ref.current
+    const group = indicator?.parentElement
+    if (!indicator || !group) return
+
+    let frame = 0
+
+    const update = () => {
+      const pressed = group.querySelector<HTMLElement>(
+        ':scope > [data-slot="toggle-group-item"][aria-pressed="true"]'
+      )
+
+      if (!pressed) {
+        indicator.dataset.active = "false"
+        indicator.dataset.animate = "false"
+        return
+      }
+
+      // Appearing (first render, or nothing was pressed): jump into place, then slide from here on.
+      const appearing = indicator.dataset.active !== "true"
+      if (appearing) indicator.dataset.animate = "false"
+
+      indicator.style.width = `${pressed.offsetWidth}px`
+      indicator.style.height = `${pressed.offsetHeight}px`
+      indicator.style.translate = `${pressed.offsetLeft}px ${pressed.offsetTop}px`
+      indicator.dataset.active = "true"
+
+      if (appearing) {
+        cancelAnimationFrame(frame)
+        frame = requestAnimationFrame(() => {
+          indicator.dataset.animate = "true"
+        })
+      }
+    }
+
+    const resizeObserver = new ResizeObserver(update)
+    const observeItems = () => {
+      resizeObserver.disconnect()
+      resizeObserver.observe(group)
+      for (const item of group.querySelectorAll(
+        ':scope > [data-slot="toggle-group-item"]'
+      )) {
+        resizeObserver.observe(item)
+      }
+    }
+
+    const mutationObserver = new MutationObserver((records) => {
+      if (records.some((record) => record.type === "childList")) observeItems()
+      update()
+    })
+    mutationObserver.observe(group, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["aria-pressed"],
+    })
+
+    observeItems()
+    update()
+
+    return () => {
+      cancelAnimationFrame(frame)
+      mutationObserver.disconnect()
+      resizeObserver.disconnect()
+    }
+  }, [])
+
+  return (
+    <span
+      ref={ref}
+      aria-hidden
+      data-slot="toggle-group-indicator"
+      className={indicatorClassName}
+    />
+  )
+}
 
 function ToggleGroup({
   className,
-  variant,
-  size,
-  spacing = 2,
+  size = "default",
   orientation = "horizontal",
+  // Kept so existing call sites still type-check; the group is always connected now.
+  variant: _variant,
+  spacing: _spacing,
+  multiple = false,
   children,
   ...props
 }: ToggleGroupPrimitive.Props &
-  VariantProps<typeof toggleVariants> & {
-    spacing?: number
+  VariantProps<typeof toggleGroupItemVariants> & {
     orientation?: "horizontal" | "vertical"
+    /** @deprecated No effect: the group always renders as one segmented control. */
+    variant?: "default" | "outline" | null
+    /** @deprecated No effect: items are always joined. */
+    spacing?: number
   }) {
   return (
     <ToggleGroupPrimitive
       data-slot="toggle-group"
-      data-variant={variant}
       data-size={size}
-      data-spacing={spacing}
       data-orientation={orientation}
-      style={{ "--gap": spacing } as React.CSSProperties}
-      className={cn(
-        "group/toggle-group flex w-fit flex-row items-center gap-[--spacing(var(--gap))] rounded-md data-[spacing=0]:data-[variant=outline]:shadow-xs data-vertical:flex-col data-vertical:items-stretch",
-        className
-      )}
+      orientation={orientation}
+      multiple={multiple}
+      // Multi-select pills are separate, so a gap keeps neighbours from reading as one blob.
+      className={cn(toggleGroupClassName, multiple && "gap-1", className)}
       {...props}
     >
-      <ToggleGroupContext.Provider
-        value={{ variant, size, spacing, orientation }}
-      >
+      {multiple ? null : <ToggleGroupIndicator />}
+      <ToggleGroupContext.Provider value={{ size, hasIndicator: !multiple }}>
         {children}
       </ToggleGroupContext.Provider>
     </ToggleGroupPrimitive>
@@ -58,31 +175,23 @@ function ToggleGroup({
 
 function ToggleGroupItem({
   className,
-  children,
-  variant = "default",
-  size = "default",
+  size,
   ...props
-}: TogglePrimitive.Props & VariantProps<typeof toggleVariants>) {
+}: TogglePrimitive.Props & VariantProps<typeof toggleGroupItemVariants>) {
   const context = React.useContext(ToggleGroupContext)
+  const resolvedSize = size ?? context.size ?? "default"
 
   return (
     <TogglePrimitive
       data-slot="toggle-group-item"
-      data-variant={context.variant || variant}
-      data-size={context.size || size}
-      data-spacing={context.spacing}
+      data-size={resolvedSize}
       className={cn(
-        "shrink-0 group-data-[spacing=0]/toggle-group:rounded-none group-data-[spacing=0]/toggle-group:px-2 group-data-[spacing=0]/toggle-group:shadow-none focus:z-10 focus-visible:z-10 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-end]:pr-1.5 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-start]:pl-1.5 group-data-horizontal/toggle-group:data-[spacing=0]:first:rounded-l-md group-data-vertical/toggle-group:data-[spacing=0]:first:rounded-t-md group-data-horizontal/toggle-group:data-[spacing=0]:last:rounded-r-md group-data-vertical/toggle-group:data-[spacing=0]:last:rounded-b-md data-[state=on]:bg-muted group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:border-l-0 group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:border-t-0 group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-l group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-t",
-        toggleVariants({
-          variant: context.variant || variant,
-          size: context.size || size,
-        }),
+        toggleGroupItemVariants({ size: resolvedSize }),
+        !context.hasIndicator && pressedItemClassName,
         className
       )}
       {...props}
-    >
-      {children}
-    </TogglePrimitive>
+    />
   )
 }
 

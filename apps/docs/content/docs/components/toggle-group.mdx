@@ -5,11 +5,12 @@ description: "A set of two-state buttons that can be toggled on or off."
 
 import { Example, Lucide, ToggleGroup, ToggleGroupItem } from '../../../mdx-components';
 
-A set of two-state buttons that can be toggled on or off. By default one item can be pressed at a
-time; the group's value is always an array of the pressed items' `value`s.
+A set of two-state buttons that can be toggled on or off, shown as one connected segmented control.
+By default one item can be pressed at a time; the group's value is always an array of the pressed
+items' `value`s.
 
 <Example>
-  <ToggleGroup variant="outline" defaultValue={['center']}>
+  <ToggleGroup defaultValue={['center']}>
     <ToggleGroupItem value="left" aria-label="Align left">
       <Lucide.AlignLeft />
     </ToggleGroupItem>
@@ -22,7 +23,7 @@ time; the group's value is always an array of the pressed items' `value`s.
   </ToggleGroup>
 
   ```jsx
-  <ToggleGroup variant="outline" defaultValue={['center']}>
+  <ToggleGroup defaultValue={['center']}>
     <ToggleGroupItem value="left" aria-label="Align left">
       <Lucide.AlignLeft />
     </ToggleGroupItem>
@@ -41,7 +42,7 @@ time; the group's value is always an array of the pressed items' `value`s.
 Pass `multiple` to let several items be pressed at once.
 
 <Example>
-  <ToggleGroup multiple variant="outline" defaultValue={['bold']}>
+  <ToggleGroup multiple defaultValue={['bold']}>
     <ToggleGroupItem value="bold" aria-label="Toggle bold">
       <Lucide.Bold />
     </ToggleGroupItem>
@@ -54,7 +55,7 @@ Pass `multiple` to let several items be pressed at once.
   </ToggleGroup>
 
   ```jsx
-  <ToggleGroup multiple variant="outline" defaultValue={['bold']}>
+  <ToggleGroup multiple defaultValue={['bold']}>
     <ToggleGroupItem value="bold" aria-label="Toggle bold">
       <Lucide.Bold />
     </ToggleGroupItem>
@@ -68,12 +69,10 @@ Pass `multiple` to let several items be pressed at once.
   ```
 </Example>
 
-## Spacing
-
-`spacing` sets the gap between items. `spacing={0}` joins them into one segmented control.
+## Text
 
 <Example>
-  <ToggleGroup variant="outline" spacing={0} defaultValue={['week']}>
+  <ToggleGroup defaultValue={['week']}>
     <ToggleGroupItem value="day">Day</ToggleGroupItem>
     <ToggleGroupItem value="week">Week</ToggleGroupItem>
     <ToggleGroupItem value="month">Month</ToggleGroupItem>
@@ -81,7 +80,7 @@ Pass `multiple` to let several items be pressed at once.
   </ToggleGroup>
 
   ```jsx
-  <ToggleGroup variant="outline" spacing={0} defaultValue={['week']}>
+  <ToggleGroup defaultValue={['week']}>
     <ToggleGroupItem value="day">Day</ToggleGroupItem>
     <ToggleGroupItem value="week">Week</ToggleGroupItem>
     <ToggleGroupItem value="month">Month</ToggleGroupItem>
@@ -92,7 +91,7 @@ Pass `multiple` to let several items be pressed at once.
 
 ## Sizes
 
-`variant` and `size` on the group apply to every item.
+`size` on the group applies to every item.
 
 <Example>
   <ToggleGroup size="sm" defaultValue={['top']}>
@@ -143,9 +142,7 @@ const [value, setValue] = useState(['left']);
   <PropertiesTable.Row name="defaultValue" type="string[]">Initial pressed values when uncontrolled</PropertiesTable.Row>
   <PropertiesTable.Row name="onValueChange" type="(value: string[], details) => void">Called when the pressed items change</PropertiesTable.Row>
   <PropertiesTable.Row name="multiple" type="boolean">Allows several items to be pressed (default: false)</PropertiesTable.Row>
-  <PropertiesTable.Row name="variant" type="string">"default" | "outline", applied to every item</PropertiesTable.Row>
   <PropertiesTable.Row name="size" type="string">"sm" | "default" | "lg", applied to every item</PropertiesTable.Row>
-  <PropertiesTable.Row name="spacing" type="number">Gap between items in spacing units. `0` joins them (default: 2)</PropertiesTable.Row>
   <PropertiesTable.Row name="orientation" type="string">"horizontal" | "vertical" (default: "horizontal")</PropertiesTable.Row>
   <PropertiesTable.Row name="disabled" type="boolean">Disables every item</PropertiesTable.Row>
 </PropertiesTable>
