@@ -483,7 +483,7 @@ export function DataTable<TData extends RowData = any>({
       aria-busy={loading || props['aria-busy']}
       // Preflight sets `table { border-color: inherit }`, so the border color is set explicitly.
       className={cn(
-        'grid overflow-hidden rounded-lg border border-border bg-white dark:bg-black',
+        'grid overflow-hidden rounded-lg border border-border bg-card text-card-foreground',
         className,
       )}
     >

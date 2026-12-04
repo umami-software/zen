@@ -8,7 +8,7 @@ import { cn } from "cn"
 
 /*
  * A segmented control: the items always sit together in one muted track, and a pressed item is
- * raised onto the page background. Same look as the default TabsList.
+ * raised out of it, styled like an outline Button.
  *
  * In single-select mode the raised pill is one indicator element that slides to the pressed item,
  * like TabsList's. Base UI's ToggleGroup has no Indicator part, so it is measured here. With
@@ -20,7 +20,7 @@ const toggleGroupClassName =
 
 // The track adds 1px on each side, so items are 2px shorter than the matching Button size.
 const toggleGroupItemVariants = cva(
-  "relative inline-flex shrink-0 items-center justify-center gap-1.5 rounded-md border border-transparent font-medium whitespace-nowrap text-muted-foreground transition-[color,background-color,box-shadow] outline-none hover:text-foreground focus-visible:z-10 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 aria-pressed:text-foreground motion-reduce:transition-none group-data-vertical/toggle-group:justify-start [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "relative inline-flex shrink-0 items-center justify-center gap-1.5 rounded-md border border-transparent font-medium whitespace-nowrap text-foreground/60 dark:text-muted-foreground transition-[color,background-color,box-shadow] outline-none hover:text-foreground dark:hover:text-foreground focus-visible:z-10 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 aria-pressed:text-foreground dark:aria-pressed:text-foreground motion-reduce:transition-none group-data-vertical/toggle-group:justify-start [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       size: {
@@ -36,12 +36,13 @@ const toggleGroupItemVariants = cva(
   }
 )
 
-// Pressed pill for multi-select groups, where there is no single indicator to slide.
+// The pressed pill is styled like an outline Button. Used directly on items in multi-select
+// groups, where there is no single indicator to slide.
 const pressedItemClassName =
-  "aria-pressed:bg-background aria-pressed:shadow-sm dark:aria-pressed:border-input"
+  "aria-pressed:border-border aria-pressed:bg-background aria-pressed:bg-clip-padding aria-pressed:shadow-xs dark:aria-pressed:border-input dark:aria-pressed:bg-input/30"
 
 const indicatorClassName =
-  "pointer-events-none absolute top-0 left-0 rounded-md border border-transparent bg-background opacity-0 shadow-sm data-[active=true]:opacity-100 data-[animate=true]:transition-[translate,width,height] data-[animate=true]:duration-200 data-[animate=true]:ease-out motion-reduce:transition-none dark:border-input"
+  "pointer-events-none absolute top-0 left-0 rounded-md border border-border bg-background bg-clip-padding opacity-0 shadow-xs data-[active=true]:opacity-100 data-[animate=true]:transition-[translate,width,height] data-[animate=true]:duration-200 data-[animate=true]:ease-out motion-reduce:transition-none dark:border-input dark:bg-input/30"
 
 type ToggleGroupSize = VariantProps<typeof toggleGroupItemVariants>["size"]
 
