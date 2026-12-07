@@ -228,8 +228,9 @@ something else.
 
 Set `loading` while the data is being fetched. The headers stay in place and the body shows
 placeholder rows that follow the column widths and alignment, so the layout doesn't shift when the
-data arrives. It shows `pageSize` rows, or 5 without paging; `loadingRows` sets the number. Pagination
-is hidden while loading, and card mode shows placeholder cards.
+data arrives. When it loads again, it shows as many placeholder rows as it last showed, so its height
+holds. On the first load it shows `pageSize` rows, or 5 without paging; `loadingRows` sets that number.
+Pagination is hidden while loading, and card mode shows placeholder cards.
 
 <Example>
   <DataTable data={[]} loading loadingRows={3} selectionMode="multiple">
@@ -438,7 +439,7 @@ Other shadcn `Table` props are passed through.
   <PropertiesTable.Row name="onPageIndexChange" type="(pageIndex: number) => void">Called when the page changes</PropertiesTable.Row>
   <PropertiesTable.Row name="emptyState" type="ReactNode">Shown when there are no rows (default: "No results.")</PropertiesTable.Row>
   <PropertiesTable.Row name="loading" type="boolean">Shows placeholder rows in place of the data, keeping the headers and column layout</PropertiesTable.Row>
-  <PropertiesTable.Row name="loadingRows" type="number">Number of placeholder rows while `loading` (default: `pageSize`, or 5)</PropertiesTable.Row>
+  <PropertiesTable.Row name="loadingRows" type="number">Number of placeholder rows while `loading`, before the table has shown any rows (default: `pageSize`, or 5). After that it shows as many as it last showed</PropertiesTable.Row>
 </PropertiesTable>
 
 ### DataColumn

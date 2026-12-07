@@ -146,7 +146,10 @@ export interface DataTableProps<TData extends RowData = any> extends ComponentPr
   emptyState?: ReactNode;
   /** Shows placeholder rows in place of the data, keeping the headers and column layout. */
   loading?: boolean;
-  /** Number of placeholder rows while `loading` (default: `pageSize`, or 5). */
+  /**
+   * Number of placeholder rows while `loading`, before the table has shown any rows (default:
+   * `pageSize`, or 5). After that, it shows as many as it last showed, so its height holds.
+   */
   loadingRows?: number;
 }
 
@@ -302,8 +305,24 @@ export function DataTable<TData extends RowData = any>({
   const rows = (isPaginated ? table.getRowModel() : table.getPrePaginatedRowModel()).rows;
   const pageCount = isPaginated ? table.getPageCount() : 1;
 
+  // How many rows the table last showed; an empty result counts as one, about its message's height.
+  const shownRows = Math.max(rows.length, 1);
+  const [lastShownRows, setLastShownRows] = useState<number>();
+
+  if (!loading && lastShownRows !== shownRows) {
+    setLastShownRows(shownRows);
+  }
+
+  // As many placeholder rows as the table showed last, so it keeps its height while it loads.
   const skeletonRows = Array.from(
-    { length: Math.max(loadingRows ?? (isPaginated ? pageSize : DEFAULT_LOADING_ROWS), 0) },
+    {
+      length: Math.max(
+        rows.length ||
+          lastShownRows ||
+          (loadingRows ?? (isPaginated ? pageSize : DEFAULT_LOADING_ROWS)),
+        0,
+      ),
+    },
     (_, index) => index,
   );
 
