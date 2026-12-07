@@ -66,6 +66,10 @@ html[data-theme='dark'] .dark\:hidden {
 }
 
 /* Zen ships no font. The docs use shiso's --font-sans / --font-mono. */
+:root {
+  --font-serif: "Newsreader", Georgia, "Times New Roman", ui-serif, serif;
+}
+
 body {
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
 }
@@ -108,5 +112,113 @@ html[data-theme="dark"] [data-slot="code-block"]:not(.not-prose *) {
   .docs-markdown table.grid th,
   .docs-markdown table.grid td {
     border: 0;
+  }
+}
+
+/* Home page: centered hero and animated grayscale brush-stroke backdrop */
+.grow:has(> .zen-home) {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex:has(> .grow > .zen-home) > footer {
+  position: relative;
+  z-index: 1;
+  margin-top: 0;
+}
+
+.zen-home {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: calc(100dvh - var(--header-height, 3rem) - 6.5rem);
+}
+
+.zen-home-content {
+  position: relative;
+  z-index: 1;
+}
+
+.zen-home-title {
+  font-family: var(--font-serif);
+  font-size: clamp(3.5rem, 8vw, 5.5rem);
+  font-weight: 400;
+  font-optical-sizing: auto;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.zen-brush-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(65% 55% at 18% 24%, rgba(0, 0, 0, 0.045) 0%, transparent 72%),
+    radial-gradient(60% 50% at 84% 78%, rgba(0, 0, 0, 0.05) 0%, transparent 70%),
+    linear-gradient(125deg, rgba(0, 0, 0, 0.025) 0%, transparent 48%, rgba(0, 0, 0, 0.035) 100%);
+}
+
+html[data-theme="dark"] .zen-brush-backdrop {
+  background:
+    radial-gradient(65% 55% at 18% 24%, rgba(255, 255, 255, 0.045) 0%, transparent 72%),
+    radial-gradient(60% 50% at 84% 78%, rgba(255, 255, 255, 0.04) 0%, transparent 70%),
+    linear-gradient(
+      125deg,
+      rgba(255, 255, 255, 0.02) 0%,
+      transparent 48%,
+      rgba(255, 255, 255, 0.035) 100%
+    );
+}
+
+.zen-brush-wash {
+  position: absolute;
+  inset: -25%;
+  background: conic-gradient(
+    from 110deg at 50% 50%,
+    transparent 0deg,
+    rgba(0, 0, 0, 0.035) 65deg,
+    transparent 145deg,
+    rgba(0, 0, 0, 0.045) 235deg,
+    transparent 310deg,
+    transparent 360deg
+  );
+  filter: blur(60px);
+  animation: zen-wash-drift 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+html[data-theme="dark"] .zen-brush-wash {
+  background: conic-gradient(
+    from 110deg at 50% 50%,
+    transparent 0deg,
+    rgba(255, 255, 255, 0.04) 65deg,
+    transparent 145deg,
+    rgba(255, 255, 255, 0.05) 235deg,
+    transparent 310deg,
+    transparent 360deg
+  );
+}
+
+@keyframes zen-wash-drift {
+  0% {
+    transform: translate3d(-4%, -3%, 0) rotate(-6deg) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, 2%, 0) rotate(5deg) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-2%, 4%, 0) rotate(-3deg) scale(1.02);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zen-brush-wash {
+    animation: none;
   }
 }
