@@ -20,6 +20,9 @@ dist/
 /types
 /styles.css
 /styles.full.css
+/packages/react-zen/styles.css
+/packages/react-zen/styles.full.css
+/packages/react-zen/src/styles/safelist.css
 /apps/docs/.shiso/
 
 # misc

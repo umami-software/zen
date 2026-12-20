@@ -5,6 +5,10 @@
       "dependsOn": ["^build"],
       "outputs": ["dist/**", ".next/**"]
     },
+    "@umami/react-zen#build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**", "styles.css", "styles.full.css", "src/styles/safelist.css"]
+    },
     "dev": {
       "cache": false,
       "persistent": true,
