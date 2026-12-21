@@ -1,11 +1,10 @@
 import { CalendarIcon } from 'lucide-react';
-import type { ComponentProps, ReactNode } from 'react';
-import { useState } from 'react';
+import type { ComponentProps, FocusEvent, ReactNode } from 'react';
+import { useRef, useState } from 'react';
 import type { Matcher } from 'react-day-picker';
-import { useFieldId } from '@/components/hooks/useFieldId';
+import { assignRef, FieldAdapter } from '@/components/lib/field';
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
-import { Field, FieldLabel } from '@/components/ui/field';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
 
@@ -13,6 +12,7 @@ type CalendarProps = ComponentProps<typeof Calendar>;
 
 export interface DatePickerProps {
   id?: string;
+  name?: string;
   value?: Date;
   defaultValue?: Date;
   /** Earliest selectable date. */
@@ -20,6 +20,8 @@ export interface DatePickerProps {
   /** Latest selectable date. */
   max?: Date;
   label?: ReactNode;
+  description?: ReactNode;
+  error?: ReactNode;
   placeholder?: ReactNode;
   /** BCP 47 locale used to format the selected date. */
   locale?: string;
@@ -31,6 +33,10 @@ export interface DatePickerProps {
   formatOptions?: Intl.DateTimeFormatOptions;
   /** Receives `undefined` when the selected date is cleared. */
   onValueChange?: (date: Date | undefined) => void;
+  onBlur?: (event: FocusEvent<HTMLButtonElement>) => void;
+  'aria-invalid'?: boolean | 'true' | 'false' | 'grammar' | 'spelling';
+  'aria-describedby'?: string;
+  'aria-labelledby'?: string;
   triggerProps?: Omit<ComponentProps<typeof Button>, 'children'>;
   calendarProps?: Omit<CalendarProps, 'mode' | 'selected' | 'onSelect' | 'required'>;
   className?: string;
@@ -38,11 +44,14 @@ export interface DatePickerProps {
 
 export function DatePicker({
   id,
+  name,
   value,
   defaultValue,
   min,
   max,
   label,
+  description,
+  error,
   placeholder = 'Select date',
   locale,
   disabled,
@@ -52,22 +61,43 @@ export function DatePicker({
   onOpenChange,
   formatOptions = { dateStyle: 'medium' },
   onValueChange,
+  onBlur,
+  'aria-invalid': ariaInvalid,
+  'aria-describedby': ariaDescribedBy,
+  'aria-labelledby': ariaLabelledBy,
   triggerProps,
   calendarProps,
   className,
 }: DatePickerProps) {
-  const fieldId = useFieldId(id ?? triggerProps?.id);
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen ?? false);
   const [uncontrolledValue, setUncontrolledValue] = useState<Date | undefined>(defaultValue);
   const date = value ?? uncontrolledValue;
   const open = openProp ?? uncontrolledOpen;
   const isDisabled = disabled ?? triggerProps?.disabled;
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const contentRef = useRef<HTMLDivElement | null>(null);
+  const openRef = useRef(open);
+  openRef.current = open;
 
   const setOpen = (nextOpen: boolean) => {
+    const wasOpen = openRef.current;
+    openRef.current = nextOpen;
     if (openProp === undefined) {
       setUncontrolledOpen(nextOpen);
     }
     onOpenChange?.(nextOpen);
+    if (wasOpen && !nextOpen) {
+      // Defer blur notification until focus has settled outside the composite picker.
+      queueMicrotask(() => {
+        const active = typeof document !== 'undefined' ? document.activeElement : null;
+        if (active !== triggerRef.current && !contentRef.current?.contains(active)) {
+          onBlur?.({
+            target: triggerRef.current,
+            currentTarget: triggerRef.current,
+          } as unknown as FocusEvent<HTMLButtonElement>);
+        }
+      });
+    }
   };
 
   const handleSelect = (nextDate: Date | undefined) => {
@@ -98,52 +128,80 @@ export function DatePicker({
     );
   }
 
-  const picker = (
-    <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger
-        render={
-          <Button
-            variant="outline"
-            {...triggerProps}
-            id={fieldId}
-            data-slot="date-picker-trigger"
-            data-empty={!date || undefined}
-            disabled={isDisabled}
-            aria-readonly={readOnly || undefined}
-            className={cn(
-              'w-full justify-start text-left font-normal data-empty:text-muted-foreground',
-              triggerProps?.className as string | undefined,
-              className,
-            )}
-          />
-        }
-      >
-        <CalendarIcon />
-        {date ? new Intl.DateTimeFormat(locale, formatOptions).format(date) : placeholder}
-      </PopoverTrigger>
-      <PopoverContent data-slot="date-picker-content" className="w-auto p-0" align="start">
-        <Calendar
-          {...calendarProps}
-          mode="single"
-          selected={date}
-          defaultMonth={calendarProps?.defaultMonth ?? date}
-          startMonth={calendarProps?.startMonth ?? min}
-          endMonth={calendarProps?.endMonth ?? max}
-          disabled={disabledDays.length ? disabledDays : undefined}
-          onSelect={handleSelect}
-        />
-      </PopoverContent>
-    </Popover>
-  );
-
-  if (!label) {
-    return picker;
-  }
-
   return (
-    <Field data-slot="date-picker" data-disabled={isDisabled ? true : undefined}>
-      <FieldLabel htmlFor={fieldId}>{label}</FieldLabel>
-      {picker}
-    </Field>
+    <FieldAdapter
+      id={id ?? triggerProps?.id}
+      label={label}
+      description={description}
+      error={error}
+      disabled={isDisabled}
+      aria-invalid={ariaInvalid ?? triggerProps?.['aria-invalid']}
+      aria-describedby={ariaDescribedBy ?? triggerProps?.['aria-describedby']}
+      aria-labelledby={ariaLabelledBy ?? triggerProps?.['aria-labelledby']}
+      data-slot="date-picker"
+    >
+      {fieldControl => {
+        const handleRef = (element: HTMLButtonElement | null) => {
+          triggerRef.current = element;
+          assignRef(triggerProps?.ref, element);
+          fieldControl.registerControl(element);
+        };
+
+        return (
+          <Popover open={open} onOpenChange={setOpen}>
+            <PopoverTrigger
+              render={
+                <Button
+                  variant="outline"
+                  {...triggerProps}
+                  ref={handleRef}
+                  id={fieldControl.id}
+                  name={name ?? triggerProps?.name}
+                  data-slot="date-picker-trigger"
+                  data-empty={!date || undefined}
+                  disabled={fieldControl.disabled}
+                  aria-readonly={readOnly || undefined}
+                  aria-invalid={fieldControl['aria-invalid']}
+                  aria-describedby={fieldControl['aria-describedby']}
+                  aria-labelledby={fieldControl['aria-labelledby']}
+                  onBlur={event => {
+                    triggerProps?.onBlur?.(event);
+                    const nextTarget = event.relatedTarget as Node | null;
+                    if (!openRef.current && !contentRef.current?.contains(nextTarget)) {
+                      onBlur?.(event);
+                    }
+                  }}
+                  className={cn(
+                    'w-full justify-start text-left font-normal data-empty:text-muted-foreground',
+                    triggerProps?.className as string | undefined,
+                    className,
+                  )}
+                />
+              }
+            >
+              <CalendarIcon />
+              {date ? new Intl.DateTimeFormat(locale, formatOptions).format(date) : placeholder}
+            </PopoverTrigger>
+            <PopoverContent
+              ref={contentRef}
+              data-slot="date-picker-content"
+              className="w-auto p-0"
+              align="start"
+            >
+              <Calendar
+                {...calendarProps}
+                mode="single"
+                selected={date}
+                defaultMonth={calendarProps?.defaultMonth ?? date}
+                startMonth={calendarProps?.startMonth ?? min}
+                endMonth={calendarProps?.endMonth ?? max}
+                disabled={disabledDays.length ? disabledDays : undefined}
+                onSelect={handleSelect}
+              />
+            </PopoverContent>
+          </Popover>
+        );
+      }}
+    </FieldAdapter>
   );
 }

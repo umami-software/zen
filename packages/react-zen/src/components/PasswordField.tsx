@@ -1,8 +1,7 @@
 import { EyeIcon, EyeOffIcon } from 'lucide-react';
 import type { ChangeEvent, InputHTMLAttributes, ReactNode } from 'react';
 import { forwardRef, useState } from 'react';
-import { useFieldId } from '@/components/hooks/useFieldId';
-import { Field, FieldLabel } from '@/components/ui/field';
+import { assignRef, FieldAdapter, useFieldWiring } from '@/components/lib/field';
 import {
   InputGroup,
   InputGroupAddon,
@@ -13,6 +12,8 @@ import {
 export interface PasswordFieldProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'children'> {
   label?: ReactNode;
+  description?: ReactNode;
+  error?: ReactNode;
   /** Controls whether the value is visible. Leave undefined for uncontrolled behavior. */
   revealed?: boolean;
   defaultRevealed?: boolean;
@@ -25,6 +26,8 @@ export const PasswordField = forwardRef<HTMLInputElement, PasswordFieldProps>(
   function PasswordField(
     {
       label,
+      description,
+      error,
       className,
       revealed: revealedProp,
       defaultRevealed = false,
@@ -33,14 +36,20 @@ export const PasswordField = forwardRef<HTMLInputElement, PasswordFieldProps>(
       onValueChange,
       autoComplete = 'current-password',
       id,
+      disabled,
+      'aria-invalid': ariaInvalid,
+      'aria-describedby': ariaDescribedBy,
+      'aria-labelledby': ariaLabelledBy,
       ...props
     },
     ref,
   ) {
-    const fieldId = useFieldId(id);
+    const outerField = useFieldWiring();
     const [uncontrolledRevealed, setUncontrolledRevealed] = useState(defaultRevealed);
     const revealed = revealedProp ?? uncontrolledRevealed;
-    const isLabelled = Boolean(label || props['aria-label'] || props['aria-labelledby']);
+    const isLabelled = Boolean(
+      label || outerField?.hasLabel || props['aria-label'] || ariaLabelledBy,
+    );
 
     const toggleRevealed = () => {
       const next = !revealed;
@@ -57,44 +66,57 @@ export const PasswordField = forwardRef<HTMLInputElement, PasswordFieldProps>(
       onValueChange?.(event.target.value);
     };
 
-    const control = (
-      <InputGroup
-        data-slot="password-field"
-        data-disabled={props.disabled ? 'true' : undefined}
-        className={className}
-      >
-        <InputGroupInput
-          {...props}
-          ref={ref}
-          id={fieldId}
-          type={revealed ? 'text' : 'password'}
-          autoComplete={autoComplete}
-          aria-label={isLabelled ? props['aria-label'] : 'Password'}
-          onChange={handleChange}
-        />
-        <InputGroupAddon align="inline-end">
-          <InputGroupButton
-            size="icon-xs"
-            disabled={props.disabled}
-            aria-label={revealed ? 'Hide password' : 'Show password'}
-            aria-pressed={revealed}
-            onClick={toggleRevealed}
-          >
-            {revealed ? <EyeOffIcon /> : <EyeIcon />}
-          </InputGroupButton>
-        </InputGroupAddon>
-      </InputGroup>
-    );
-
-    if (!label) {
-      return control;
-    }
-
     return (
-      <Field data-disabled={props.disabled ? true : undefined}>
-        <FieldLabel htmlFor={fieldId}>{label}</FieldLabel>
-        {control}
-      </Field>
+      <FieldAdapter
+        id={id}
+        label={label}
+        description={description}
+        error={error}
+        disabled={disabled}
+        aria-invalid={ariaInvalid}
+        aria-describedby={ariaDescribedBy}
+        aria-labelledby={ariaLabelledBy}
+      >
+        {fieldControl => {
+          const handleRef = (element: HTMLInputElement | null) => {
+            assignRef(ref, element);
+            fieldControl.registerControl(element);
+          };
+
+          return (
+            <InputGroup
+              data-slot="password-field"
+              data-disabled={fieldControl.disabled ? 'true' : undefined}
+              className={className}
+            >
+              <InputGroupInput
+                {...props}
+                ref={handleRef}
+                id={fieldControl.id}
+                type={revealed ? 'text' : 'password'}
+                disabled={fieldControl.disabled}
+                autoComplete={autoComplete}
+                aria-invalid={fieldControl['aria-invalid']}
+                aria-describedby={fieldControl['aria-describedby']}
+                aria-labelledby={fieldControl['aria-labelledby']}
+                aria-label={isLabelled ? props['aria-label'] : 'Password'}
+                onChange={handleChange}
+              />
+              <InputGroupAddon align="inline-end">
+                <InputGroupButton
+                  size="icon-xs"
+                  disabled={fieldControl.disabled}
+                  aria-label={revealed ? 'Hide password' : 'Show password'}
+                  aria-pressed={revealed}
+                  onClick={toggleRevealed}
+                >
+                  {revealed ? <EyeOffIcon /> : <EyeIcon />}
+                </InputGroupButton>
+              </InputGroupAddon>
+            </InputGroup>
+          );
+        }}
+      </FieldAdapter>
     );
   },
 );

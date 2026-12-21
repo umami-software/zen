@@ -3,6 +3,7 @@ import { XIcon } from 'lucide-react';
 import {
   type ComponentProps,
   type CSSProperties,
+  type FocusEvent,
   type ReactNode,
   type SyntheticEvent,
   useCallback,
@@ -10,6 +11,7 @@ import {
   useRef,
   useState,
 } from 'react';
+import { assignRef, FieldAdapter, FieldWiringReset } from '@/components/lib/field';
 import { SearchField } from '@/components/SearchField';
 import { Button } from '@/components/ui/button';
 import {
@@ -19,7 +21,6 @@ import {
   ComboboxList,
   ComboboxTrigger,
 } from '@/components/ui/combobox';
-import { Field, FieldLabel } from '@/components/ui/field';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
 
@@ -39,6 +40,8 @@ interface SearchSelectBaseProps {
    */
   filter?: ((item: SearchSelectItem, search: string) => boolean) | null;
   label?: ReactNode;
+  description?: ReactNode;
+  error?: ReactNode;
   /** Trigger content shown when nothing is selected. */
   placeholder?: ReactNode;
   /** Placeholder of the search input. */
@@ -52,10 +55,14 @@ interface SearchSelectBaseProps {
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
+  onBlur?: (event: FocusEvent<HTMLElement>) => void;
+  'aria-invalid'?: boolean | 'true' | 'false' | 'grammar' | 'spelling';
+  'aria-describedby'?: string;
+  'aria-labelledby'?: string;
   /** Form field name for the hidden input that holds the selected id. */
   name?: string;
   id?: string;
-  /** Applied to the field wrapper when `label` is set, otherwise to the trigger. */
+  /** Applied to the field wrapper when `label`, `description`, or `error` is set, otherwise to the trigger. */
   className?: string;
   /** Maximum height of the option list. */
   maxHeight?: CSSProperties['maxHeight'];
@@ -112,6 +119,8 @@ export function SearchSelect(props: SearchSelectProps) {
     onSearch,
     filter = defaultFilter,
     label,
+    description,
+    error,
     placeholder,
     searchPlaceholder = 'Search',
     emptyMessage = 'No results found.',
@@ -121,6 +130,10 @@ export function SearchSelect(props: SearchSelectProps) {
     open,
     defaultOpen,
     onOpenChange,
+    onBlur,
+    'aria-invalid': ariaInvalid,
+    'aria-describedby': ariaDescribedBy,
+    'aria-labelledby': ariaLabelledBy,
     name,
     id,
     className,
@@ -137,6 +150,13 @@ export function SearchSelect(props: SearchSelectProps) {
   const [selectedIds, setSelectedIds] = useState<string[]>(
     props.multiple ? (props.defaultValue ?? []) : [],
   );
+
+  const triggerRef = useRef<HTMLElement | null>(null);
+  const contentRef = useRef<HTMLDivElement | null>(null);
+  const openRef = useRef(Boolean(open ?? defaultOpen));
+  if (open !== undefined) {
+    openRef.current = open;
+  }
 
   // Remember every item seen, so the trigger keeps the labels of selected items while a
   // server-side search returns a list that does not contain them.
@@ -159,6 +179,7 @@ export function SearchSelect(props: SearchSelectProps) {
     [itemsById, filter],
   );
 
+  const hasOwnShell = Boolean(label || description || error);
   const placeholderContent = <span className="truncate text-muted-foreground">{placeholder}</span>;
 
   let rootValue: string | string[] | null;
@@ -166,7 +187,8 @@ export function SearchSelect(props: SearchSelectProps) {
   let triggerContent: ReactNode;
 
   if (props.multiple) {
-    const currentIds = props.value === undefined ? selectedIds : props.value;
+    const currentIds =
+      props.value === undefined ? selectedIds : Array.isArray(props.value) ? props.value : [];
     // An id that was never listed has no known name, so show the id itself.
     const selected = currentIds.map(itemId => getItem(itemId) ?? { id: itemId, name: itemId });
     const removeLabel = props.removeLabel ?? defaultRemoveLabel;
@@ -237,115 +259,184 @@ export function SearchSelect(props: SearchSelectProps) {
           (selected ? <span className="truncate">{selected.name}</span> : placeholderContent));
   }
 
-  const trigger = props.multiple ? (
-    // The badges hold their own remove buttons, which cannot sit inside a <button>.
-    <ComboboxTrigger
-      nativeButton={false}
-      render={
-        <Button
-          variant="outline"
-          nativeButton={false}
-          render={<div />}
-          data-slot={label ? undefined : 'search-select'}
-          {...triggerProps}
-          className={cn(
-            'h-auto min-h-9 justify-between py-1 whitespace-normal has-data-[slot=search-select-badge]:pl-1 data-disabled:pointer-events-none data-disabled:opacity-50',
-            !label && className,
-            triggerProps?.className,
-          )}
-        />
-      }
-    >
-      {triggerContent}
-    </ComboboxTrigger>
-  ) : (
-    <ComboboxTrigger
-      render={
-        <Button
-          variant="outline"
-          data-slot={label ? undefined : 'search-select'}
-          {...triggerProps}
-          className={cn('justify-between', !label && className, triggerProps?.className)}
-        />
-      }
-    >
-      {triggerContent}
-    </ComboboxTrigger>
-  );
-
   return (
-    <ComboboxPrimitive.Root
-      id={id}
-      name={name}
-      items={ids}
-      multiple={Boolean(props.multiple) as any}
-      value={rootValue as any}
-      filter={filter ? filterIds : null}
+    <FieldAdapter
+      id={id ?? triggerProps?.id}
+      label={label}
+      description={description}
+      error={error}
       disabled={disabled}
-      open={open}
-      defaultOpen={defaultOpen}
-      itemToStringLabel={(itemId: string) => getItem(itemId)?.name ?? ''}
-      onValueChange={(next: string | string[] | null) => handleValueChange(next)}
-      inputValue={search}
-      onInputValueChange={handleSearch}
-      onOpenChange={nextOpen => onOpenChange?.(nextOpen)}
+      labelMode={props.multiple ? 'labelledby' : 'for'}
+      aria-invalid={ariaInvalid ?? triggerProps?.['aria-invalid']}
+      aria-describedby={ariaDescribedBy ?? triggerProps?.['aria-describedby']}
+      aria-labelledby={ariaLabelledBy ?? triggerProps?.['aria-labelledby']}
+      data-slot="search-select"
+      className={cn('w-auto', className)}
     >
-      {label ? (
-        <Field data-slot="search-select" className={cn('w-auto', className)}>
-          <ComboboxPrimitive.Label render={<FieldLabel />}>{label}</ComboboxPrimitive.Label>
-          {trigger}
-        </Field>
-      ) : (
-        trigger
-      )}
-      <ComboboxContent
-        {...contentProps}
-        className={cn('min-w-(--anchor-width)', contentProps?.className)}
-      >
-        <ComboboxPrimitive.Input
-          render={
-            <SearchField
-              className="rounded-none border-0 border-b border-b-input! bg-transparent shadow-none has-[[data-slot=input-group-control]:focus-visible]:ring-0 dark:bg-transparent"
-              placeholder={searchPlaceholder}
-              onValueChange={nextSearch => nextSearch === '' && handleSearch('')}
-            />
-          }
-        />
-        {isLoading ? (
-          <div
-            data-slot="search-select-loading"
-            role="status"
-            aria-label="Loading"
-            className="flex flex-col p-1"
-          >
-            {LOADING_WIDTHS.map(width => (
-              <div key={width} className="flex h-8 items-center px-2">
-                <Skeleton className="h-3.5" style={{ width }} />
-              </div>
-            ))}
-          </div>
-        ) : (
-          <>
-            <ComboboxEmpty data-slot="search-select-empty">{emptyMessage}</ComboboxEmpty>
-            <ComboboxList
-              data-slot="search-select-list"
-              style={maxHeight === undefined ? undefined : { maxHeight }}
-            >
-              {(itemId: string) => {
-                const item = itemsById.get(itemId);
+      {fieldControl => {
+        const handleTriggerRef = (element: HTMLButtonElement | null) => {
+          triggerRef.current = element;
+          assignRef(triggerProps?.ref, element);
+          fieldControl.registerControl(element);
+        };
 
-                return (
-                  item && (
-                    <ComboboxItem key={item.id} value={item.id} disabled={item.disabled}>
-                      {renderItem ? renderItem(item) : item.name}
-                    </ComboboxItem>
-                  )
-                );
+        const handleTriggerBlur: ComponentProps<typeof Button>['onBlur'] = event => {
+          triggerProps?.onBlur?.(event);
+          const nextTarget = event.relatedTarget as Node | null;
+          // Do not mark touched when focus moves from the trigger into the popup.
+          if (
+            !openRef.current &&
+            !triggerRef.current?.contains(nextTarget) &&
+            !contentRef.current?.contains(nextTarget)
+          ) {
+            onBlur?.(event);
+          }
+        };
+
+        const sharedTriggerAttrs = {
+          id: fieldControl.id,
+          'aria-invalid': fieldControl['aria-invalid'],
+          'aria-describedby': fieldControl['aria-describedby'],
+          'aria-labelledby': fieldControl['aria-labelledby'],
+          onBlur: handleTriggerBlur,
+        };
+
+        const trigger = props.multiple ? (
+          // The badges hold their own remove buttons, which cannot sit inside a <button>.
+          <ComboboxTrigger
+            nativeButton={false}
+            render={
+              <Button
+                variant="outline"
+                nativeButton={false}
+                render={<div />}
+                data-slot={hasOwnShell ? undefined : 'search-select'}
+                {...triggerProps}
+                {...sharedTriggerAttrs}
+                ref={handleTriggerRef}
+                className={cn(
+                  'h-auto min-h-9 justify-between py-1 whitespace-normal has-data-[slot=search-select-badge]:pl-1 data-disabled:pointer-events-none data-disabled:opacity-50',
+                  !hasOwnShell && className,
+                  triggerProps?.className,
+                )}
+              />
+            }
+          >
+            {triggerContent}
+          </ComboboxTrigger>
+        ) : (
+          <ComboboxTrigger
+            render={
+              <Button
+                variant="outline"
+                data-slot={hasOwnShell ? undefined : 'search-select'}
+                {...triggerProps}
+                {...sharedTriggerAttrs}
+                ref={handleTriggerRef}
+                className={cn(
+                  'justify-between',
+                  !hasOwnShell && className,
+                  triggerProps?.className,
+                )}
+              />
+            }
+          >
+            {triggerContent}
+          </ComboboxTrigger>
+        );
+
+        return (
+          <ComboboxPrimitive.Root
+            name={name}
+            items={ids}
+            multiple={Boolean(props.multiple) as any}
+            value={rootValue as any}
+            filter={filter ? filterIds : null}
+            disabled={fieldControl.disabled}
+            open={open}
+            defaultOpen={defaultOpen}
+            itemToStringLabel={(itemId: string) => getItem(itemId)?.name ?? ''}
+            onValueChange={(next: string | string[] | null) => handleValueChange(next)}
+            inputValue={search}
+            onInputValueChange={handleSearch}
+            onOpenChange={nextOpen => {
+              const wasOpen = openRef.current;
+              openRef.current = nextOpen;
+              onOpenChange?.(nextOpen);
+              if (wasOpen && !nextOpen) {
+                queueMicrotask(() => {
+                  const active = typeof document !== 'undefined' ? document.activeElement : null;
+                  if (
+                    !triggerRef.current?.contains(active) &&
+                    !contentRef.current?.contains(active)
+                  ) {
+                    onBlur?.({
+                      target: triggerRef.current,
+                      currentTarget: triggerRef.current,
+                    } as unknown as FocusEvent<HTMLElement>);
+                  }
+                });
+              }
+            }}
+          >
+            {trigger}
+            <ComboboxContent
+              {...contentProps}
+              ref={node => {
+                contentRef.current = node;
+                assignRef(contentProps?.ref, node);
               }}
-            </ComboboxList>
-          </>
-        )}
-      </ComboboxContent>
-    </ComboboxPrimitive.Root>
+              className={cn('min-w-(--anchor-width)', contentProps?.className)}
+            >
+              <FieldWiringReset>
+                <ComboboxPrimitive.Input
+                  render={
+                    <SearchField
+                      className="rounded-none border-0 border-b border-b-input! bg-transparent shadow-none has-[[data-slot=input-group-control]:focus-visible]:ring-0 dark:bg-transparent"
+                      placeholder={searchPlaceholder}
+                      onValueChange={nextSearch => nextSearch === '' && handleSearch('')}
+                    />
+                  }
+                />
+              </FieldWiringReset>
+              {isLoading ? (
+                <div
+                  data-slot="search-select-loading"
+                  role="status"
+                  aria-label="Loading"
+                  className="flex flex-col p-1"
+                >
+                  {LOADING_WIDTHS.map(width => (
+                    <div key={width} className="flex h-8 items-center px-2">
+                      <Skeleton className="h-3.5" style={{ width }} />
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <>
+                  <ComboboxEmpty data-slot="search-select-empty">{emptyMessage}</ComboboxEmpty>
+                  <ComboboxList
+                    data-slot="search-select-list"
+                    style={maxHeight === undefined ? undefined : { maxHeight }}
+                  >
+                    {(itemId: string) => {
+                      const item = itemsById.get(itemId);
+
+                      return (
+                        item && (
+                          <ComboboxItem key={item.id} value={item.id} disabled={item.disabled}>
+                            {renderItem ? renderItem(item) : item.name}
+                          </ComboboxItem>
+                        )
+                      );
+                    }}
+                  </ComboboxList>
+                </>
+              )}
+            </ComboboxContent>
+          </ComboboxPrimitive.Root>
+        );
+      }}
+    </FieldAdapter>
   );
 }

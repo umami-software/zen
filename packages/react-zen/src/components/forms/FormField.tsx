@@ -1,9 +1,11 @@
 import {
+  Children,
   type ComponentProps,
   cloneElement,
   isValidElement,
   type ReactElement,
   type ReactNode,
+  type Ref,
 } from 'react';
 import {
   type ControllerFieldState,
@@ -14,20 +16,28 @@ import {
   useController,
   useFormContext,
 } from 'react-hook-form';
-import { useFieldId } from '@/components/hooks/useFieldId';
+import { Autocomplete } from '@/components/Autocomplete';
+import { CheckboxGroup } from '@/components/CheckboxGroup';
+import { DatePicker } from '@/components/DatePicker';
+import { List } from '@/components/List';
+import {
+  assignRef,
+  type FieldControlProps,
+  type FieldLabelMode,
+  FieldShell,
+  mergeIds,
+} from '@/components/lib/field';
+import { NumberField } from '@/components/NumberField';
 import { PasswordField } from '@/components/PasswordField';
 import { SearchField } from '@/components/SearchField';
+import { SearchSelect } from '@/components/SearchSelect';
 import { TextField } from '@/components/TextField';
 import { Checkbox } from '@/components/ui/checkbox';
-import {
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldError,
-  FieldLabel,
-} from '@/components/ui/field';
+import type { Field } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { InputGroupInput, InputGroupTextarea } from '@/components/ui/input-group';
+import { RadioGroup } from '@/components/ui/radio-group';
+import { Select, SelectTrigger } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
 import { Toggle } from '@/components/ui/toggle';
@@ -80,6 +90,22 @@ const bindings = new Map<unknown, Binding>([
   [SearchField, 'text'],
 ]);
 
+/** Controls that wire themselves to `FieldWiringContext` (no ref/aria injection needed on wrapper). */
+const contextWiredControls = new Set<unknown>([
+  TextField,
+  PasswordField,
+  SearchField,
+  NumberField,
+  DatePicker,
+  SearchSelect,
+  Autocomplete,
+  CheckboxGroup,
+  List,
+]);
+
+/** Group controls whose root is not a labelable HTML element (`aria-labelledby` instead of `for`). */
+const labelledByControls = new Set<unknown>([CheckboxGroup, RadioGroup, List]);
+
 function getBinding(type: unknown): Binding {
   if (typeof type === 'string') {
     return 'event';
@@ -87,11 +113,26 @@ function getBinding(type: unknown): Binding {
   return bindings.get(type) ?? 'value';
 }
 
+function getLabelMode(children: FormFieldProps['children']): FieldLabelMode {
+  if (isValidElement(children)) {
+    if (labelledByControls.has(children.type)) {
+      return 'labelledby';
+    }
+    if (
+      children.type === SearchSelect &&
+      Boolean((children.props as Record<string, unknown>).multiple)
+    ) {
+      return 'labelledby';
+    }
+  }
+  return 'for';
+}
+
 function bindField(
   binding: Binding,
-  { value, onChange, onBlur, name, ref, disabled }: ControllerRenderProps<FieldValues, string>,
+  { value, onChange, onBlur, name, disabled }: ControllerRenderProps<FieldValues, string>,
 ) {
-  const common: Record<string, unknown> = { name, onBlur, ref };
+  const common: Record<string, unknown> = { name, onBlur };
 
   if (disabled !== undefined) {
     common.disabled = disabled;
@@ -111,6 +152,36 @@ function bindField(
   }
 }
 
+function getElementRef(element: ReactElement): Ref<HTMLElement> | undefined {
+  const propsRef = (element.props as Record<string, unknown>)?.ref as Ref<HTMLElement> | undefined;
+  const legacyRef = (element as unknown as { ref?: Ref<HTMLElement> }).ref;
+  return propsRef ?? legacyRef;
+}
+
+function wireSelectChildren(selectChildren: ReactNode, controlProps: FieldControlProps): ReactNode {
+  return Children.map(selectChildren, child => {
+    if (!isValidElement<Record<string, unknown>>(child)) {
+      return child;
+    }
+    if (child.type === SelectTrigger) {
+      const ownRef = getElementRef(child);
+      return cloneElement(child, {
+        id: (child.props.id as string | undefined) ?? controlProps.id,
+        'aria-invalid': child.props['aria-invalid'] ?? controlProps['aria-invalid'],
+        'aria-describedby': mergeIds(
+          child.props['aria-describedby'] as string | undefined,
+          controlProps['aria-describedby'],
+        ),
+        ref: (el: HTMLElement | null) => {
+          assignRef(ownRef, el);
+          controlProps.registerControl(el);
+        },
+      });
+    }
+    return child;
+  });
+}
+
 export function FormField({
   id,
   name,
@@ -121,69 +192,76 @@ export function FormField({
   children,
   ...props
 }: FormFieldProps) {
-  const fieldId = useFieldId(id);
-  const descriptionId = `${fieldId}-description`;
-  const errorId = `${fieldId}-error`;
   const context = useFormContext();
   const { field, fieldState } = useController({ name, control: context.control, rules });
-  const { invalid, error } = fieldState;
-
-  const controlProps = {
-    id: fieldId,
-    'aria-invalid': invalid || undefined,
-    'aria-describedby':
-      [description && descriptionId, invalid && errorId].filter(Boolean).join(' ') || undefined,
-  } as const;
-
-  let control: ReactNode;
-
-  if (typeof children === 'function') {
-    control = children({ field, fieldState, context, controlProps });
-  } else if (isValidElement<Record<string, unknown>>(children)) {
-    const ownDescribedBy = children.props['aria-describedby'];
-
-    control = cloneElement(children, {
-      ...bindField(getBinding(children.type), field),
-      ...controlProps,
-      'aria-describedby':
-        [ownDescribedBy, controlProps['aria-describedby']].filter(Boolean).join(' ') || undefined,
-    });
-  } else {
-    control = children;
-  }
-
-  const labelNode = label && <FieldLabel htmlFor={fieldId}>{label}</FieldLabel>;
-  const descriptionNode = description && (
-    <FieldDescription id={descriptionId}>{description}</FieldDescription>
-  );
-  const errorNode = invalid && <FieldError id={errorId}>{error?.message}</FieldError>;
+  const { invalid, error, isTouched } = fieldState;
+  const labelMode = getLabelMode(children);
+  // If the child explicitly provides its own id, align the shell's label htmlFor with it.
+  const childExplicitId = isValidElement<Record<string, unknown>>(children)
+    ? (children.props.id as string | undefined)
+    : undefined;
 
   return (
-    <Field
+    <FieldShell
       {...props}
-      orientation={orientation}
-      data-invalid={invalid || undefined}
-      data-disabled={field.disabled || undefined}
+      id={id ?? childExplicitId}
+      label={label}
+      description={description}
+      error={invalid ? error?.message : undefined}
+      invalid={invalid}
+      disabled={field.disabled}
+      touched={isTouched}
+      orientation={orientation ?? 'vertical'}
+      labelMode={labelMode}
+      focusRef={field.ref}
     >
-      {orientation === 'horizontal' ? (
-        <>
-          {control}
-          {(labelNode || descriptionNode || errorNode) && (
-            <FieldContent>
-              {labelNode}
-              {descriptionNode}
-              {errorNode}
-            </FieldContent>
-          )}
-        </>
-      ) : (
-        <>
-          {labelNode}
-          {control}
-          {descriptionNode}
-          {errorNode}
-        </>
-      )}
-    </Field>
+      {shellControlProps => {
+        const publicControlProps = {
+          id: shellControlProps.id,
+          'aria-invalid': shellControlProps['aria-invalid'],
+          'aria-describedby': shellControlProps['aria-describedby'],
+        };
+
+        if (typeof children === 'function') {
+          return children({ field, fieldState, context, controlProps: publicControlProps });
+        }
+
+        if (!isValidElement<Record<string, unknown>>(children)) {
+          return children;
+        }
+
+        const bound = bindField(getBinding(children.type), field);
+
+        if (children.type === Select) {
+          return cloneElement(children, {
+            ...bound,
+            id: (children.props.id as string | undefined) ?? shellControlProps.id,
+            children: wireSelectChildren(children.props.children as ReactNode, shellControlProps),
+          });
+        }
+
+        if (contextWiredControls.has(children.type)) {
+          return cloneElement(children, bound);
+        }
+
+        const ownDescribedBy = children.props['aria-describedby'] as string | undefined;
+        const ownLabelledBy = children.props['aria-labelledby'] as string | undefined;
+        const ownRef = getElementRef(children);
+
+        return cloneElement(children, {
+          ...bound,
+          id: (children.props.id as string | undefined) ?? shellControlProps.id,
+          'aria-invalid': children.props['aria-invalid'] ?? shellControlProps['aria-invalid'],
+          'aria-describedby': mergeIds(ownDescribedBy, shellControlProps['aria-describedby']),
+          ...(shellControlProps['aria-labelledby'] && {
+            'aria-labelledby': mergeIds(ownLabelledBy, shellControlProps['aria-labelledby']),
+          }),
+          ref: (el: HTMLElement | null) => {
+            assignRef(ownRef, el);
+            shellControlProps.registerControl(el);
+          },
+        });
+      }}
+    </FieldShell>
   );
 }

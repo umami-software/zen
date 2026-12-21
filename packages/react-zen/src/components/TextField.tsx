@@ -7,8 +7,7 @@ import type {
   TextareaHTMLAttributes,
 } from 'react';
 import { forwardRef, useEffect, useRef, useState } from 'react';
-import { useFieldId } from '@/components/hooks/useFieldId';
-import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/ui/field';
+import { assignRef, FieldAdapter } from '@/components/lib/field';
 import {
   InputGroup,
   InputGroupAddon,
@@ -48,14 +47,6 @@ const resizeClasses = {
 
 const COPY_TIMEOUT = 2000;
 
-function setRef<T>(ref: Ref<T> | undefined, value: T | null) {
-  if (typeof ref === 'function') {
-    ref(value);
-  } else if (ref && typeof ref === 'object') {
-    (ref as { current: T | null }).current = value;
-  }
-}
-
 export const TextField = forwardRef<FieldElement, TextFieldProps>(function TextField(
   {
     label,
@@ -69,13 +60,14 @@ export const TextField = forwardRef<FieldElement, TextFieldProps>(function TextF
     onValueChange,
     className,
     id,
+    disabled,
+    'aria-invalid': ariaInvalid,
+    'aria-describedby': ariaDescribedBy,
+    'aria-labelledby': ariaLabelledBy,
     ...props
   },
   forwardedRef,
 ) {
-  const fieldId = useFieldId(id);
-  const descriptionId = `${fieldId}-description`;
-  const errorId = `${fieldId}-error`;
   const innerRef = useRef<FieldElement | null>(null);
   // Only tracks emptiness so the copy button can be enabled/disabled. The value
   // itself stays owned by the caller (controlled) or the DOM (uncontrolled).
@@ -87,11 +79,6 @@ export const TextField = forwardRef<FieldElement, TextFieldProps>(function TextF
   const copyTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => () => clearTimeout(copyTimer.current), []);
-
-  const handleRef = (element: FieldElement | null) => {
-    innerRef.current = element;
-    setRef(forwardedRef, element);
-  };
 
   const handleChange = (event: ChangeEvent<FieldElement>) => {
     if (allowCopy) {
@@ -114,83 +101,85 @@ export const TextField = forwardRef<FieldElement, TextFieldProps>(function TextF
     copyTimer.current = setTimeout(() => setCopied(false), COPY_TIMEOUT);
   };
 
-  const invalid = props['aria-invalid'] ?? (error ? true : undefined);
-  const isInvalid = invalid === true || invalid === 'true';
-  const describedBy =
-    [props['aria-describedby'], description && descriptionId, error && errorId]
-      .filter(Boolean)
-      .join(' ') || undefined;
-
   const isQuiet = variant === 'quiet';
-
-  const controlProps = {
-    ...props,
-    id: fieldId,
-    'aria-invalid': invalid,
-    'aria-describedby': describedBy,
-    onChange: handleChange,
-  };
-
   // Controlled fields keep the copy button in sync without any local mirror.
   const copyDisabled = props.value !== undefined ? !props.value : !hasValue;
 
-  const control = (
-    <InputGroup
-      data-slot="text-field"
-      data-variant={isQuiet ? 'quiet' : undefined}
-      data-disabled={props.disabled ? 'true' : undefined}
-      className={cn(
-        isQuiet &&
-          'h-auto rounded-none border-transparent shadow-none dark:bg-transparent has-[[data-slot=input-group-control]:focus-visible]:border-transparent has-[[data-slot=input-group-control]:focus-visible]:border-b-border has-[[data-slot=input-group-control]:focus-visible]:ring-0',
-        className,
-      )}
-    >
-      {asTextArea ? (
-        <InputGroupTextarea
-          {...(controlProps as TextareaHTMLAttributes<HTMLTextAreaElement>)}
-          ref={handleRef as Ref<HTMLTextAreaElement>}
-          className={cn(
-            resize && resizeClasses[resize],
-            allowCopy && 'pr-10',
-            isQuiet && 'text-[length:inherit] md:text-[length:inherit]',
-          )}
-        />
-      ) : (
-        <InputGroupInput
-          {...(controlProps as InputHTMLAttributes<HTMLInputElement>)}
-          ref={handleRef as Ref<HTMLInputElement>}
-          className={cn(isQuiet && 'h-auto text-[length:inherit] md:text-[length:inherit]')}
-        />
-      )}
-      {allowCopy && (
-        <InputGroupAddon
-          align="inline-end"
-          className={cn(asTextArea && 'absolute top-1 right-1 p-0 has-[>button]:mr-0')}
-        >
-          <InputGroupButton
-            size="icon-xs"
-            aria-label="Copy"
-            data-copied={copied || undefined}
-            disabled={copyDisabled || props.disabled}
-            onClick={handleCopy}
-          >
-            {copied ? <CheckIcon /> : <CopyIcon />}
-          </InputGroupButton>
-        </InputGroupAddon>
-      )}
-    </InputGroup>
-  );
-
-  if (!label && !description && !error) {
-    return control;
-  }
-
   return (
-    <Field data-invalid={isInvalid || undefined} data-disabled={props.disabled ? true : undefined}>
-      {label && <FieldLabel htmlFor={fieldId}>{label}</FieldLabel>}
-      {control}
-      {description && <FieldDescription id={descriptionId}>{description}</FieldDescription>}
-      {error && <FieldError id={errorId}>{error}</FieldError>}
-    </Field>
+    <FieldAdapter
+      id={id}
+      label={label}
+      description={description}
+      error={error}
+      disabled={disabled}
+      aria-invalid={ariaInvalid}
+      aria-describedby={ariaDescribedBy}
+      aria-labelledby={ariaLabelledBy}
+    >
+      {fieldControl => {
+        const handleRef = (element: FieldElement | null) => {
+          innerRef.current = element;
+          assignRef(forwardedRef, element);
+          fieldControl.registerControl(element);
+        };
+
+        const controlProps = {
+          ...props,
+          id: fieldControl.id,
+          disabled: fieldControl.disabled,
+          'aria-invalid': fieldControl['aria-invalid'],
+          'aria-describedby': fieldControl['aria-describedby'],
+          'aria-labelledby': fieldControl['aria-labelledby'],
+          onChange: handleChange,
+        };
+
+        return (
+          <InputGroup
+            data-slot="text-field"
+            data-variant={isQuiet ? 'quiet' : undefined}
+            data-disabled={fieldControl.disabled ? 'true' : undefined}
+            className={cn(
+              isQuiet &&
+                'h-auto rounded-none border-transparent shadow-none dark:bg-transparent has-[[data-slot=input-group-control]:focus-visible]:border-transparent has-[[data-slot=input-group-control]:focus-visible]:border-b-border has-[[data-slot=input-group-control]:focus-visible]:ring-0',
+              className,
+            )}
+          >
+            {asTextArea ? (
+              <InputGroupTextarea
+                {...(controlProps as TextareaHTMLAttributes<HTMLTextAreaElement>)}
+                ref={handleRef as Ref<HTMLTextAreaElement>}
+                className={cn(
+                  resize && resizeClasses[resize],
+                  allowCopy && 'pr-10',
+                  isQuiet && 'text-[length:inherit] md:text-[length:inherit]',
+                )}
+              />
+            ) : (
+              <InputGroupInput
+                {...(controlProps as InputHTMLAttributes<HTMLInputElement>)}
+                ref={handleRef as Ref<HTMLInputElement>}
+                className={cn(isQuiet && 'h-auto text-[length:inherit] md:text-[length:inherit]')}
+              />
+            )}
+            {allowCopy && (
+              <InputGroupAddon
+                align="inline-end"
+                className={cn(asTextArea && 'absolute top-1 right-1 p-0 has-[>button]:mr-0')}
+              >
+                <InputGroupButton
+                  size="icon-xs"
+                  aria-label="Copy"
+                  data-copied={copied || undefined}
+                  disabled={copyDisabled || fieldControl.disabled}
+                  onClick={handleCopy}
+                >
+                  {copied ? <CheckIcon /> : <CopyIcon />}
+                </InputGroupButton>
+              </InputGroupAddon>
+            )}
+          </InputGroup>
+        );
+      }}
+    </FieldAdapter>
   );
 });

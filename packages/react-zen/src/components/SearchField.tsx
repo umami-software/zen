@@ -1,8 +1,7 @@
 import { SearchIcon, XIcon } from 'lucide-react';
 import type { ChangeEvent, InputHTMLAttributes, ReactNode } from 'react';
 import { forwardRef, useCallback, useEffect, useRef, useState } from 'react';
-import { useFieldId } from '@/components/hooks/useFieldId';
-import { Field, FieldLabel } from '@/components/ui/field';
+import { assignRef, FieldAdapter, useFieldWiring } from '@/components/lib/field';
 import {
   InputGroup,
   InputGroupAddon,
@@ -13,6 +12,8 @@ import {
 export interface SearchFieldProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'onSearch' | 'children'> {
   label?: ReactNode;
+  description?: ReactNode;
+  error?: ReactNode;
   /** Debounce delay in milliseconds for `onSearch`. */
   delay?: number;
   /** Called with the new string value on every change (and on clear). */
@@ -24,6 +25,8 @@ export interface SearchFieldProps
 export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(function SearchField(
   {
     label,
+    description,
+    error,
     value,
     defaultValue,
     delay = 0,
@@ -33,11 +36,15 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(functi
     onKeyDown,
     className,
     id,
+    disabled,
+    'aria-invalid': ariaInvalid,
+    'aria-describedby': ariaDescribedBy,
+    'aria-labelledby': ariaLabelledBy,
     ...props
   },
   forwardedRef,
 ) {
-  const fieldId = useFieldId(id);
+  const outerField = useFieldWiring();
   const inputRef = useRef<HTMLInputElement | null>(null);
   // Tracks whether the clear button should be visible. The value itself is owned
   // by the caller (controlled) or the DOM (uncontrolled).
@@ -92,68 +99,75 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(functi
     handleValue('', true);
   };
 
-  const handleRef = (element: HTMLInputElement | null) => {
-    inputRef.current = element;
-    if (typeof forwardedRef === 'function') {
-      forwardedRef(element);
-    } else if (forwardedRef) {
-      forwardedRef.current = element;
-    }
-  };
-
-  const isLabelled = Boolean(label || props['aria-label'] || props['aria-labelledby']);
+  const isLabelled = Boolean(
+    label || outerField?.hasLabel || props['aria-label'] || ariaLabelledBy,
+  );
   const showClear = value !== undefined ? value !== '' : hasValue;
 
-  const control = (
-    <InputGroup
-      role="search"
-      data-slot="search-field"
-      data-disabled={props.disabled ? 'true' : undefined}
-      className={className}
-    >
-      <InputGroupInput
-        {...props}
-        ref={handleRef}
-        id={fieldId}
-        type="search"
-        value={value}
-        defaultValue={defaultValue}
-        aria-label={isLabelled ? props['aria-label'] : 'Search'}
-        className="[&::-webkit-search-cancel-button]:hidden"
-        onChange={handleChange}
-        onKeyDown={event => {
-          onKeyDown?.(event);
-          if (event.key === 'Enter') {
-            handleValue(event.currentTarget.value, true);
-          }
-        }}
-      />
-      <InputGroupAddon align="inline-start">
-        <SearchIcon />
-      </InputGroupAddon>
-      {showClear && (
-        <InputGroupAddon align="inline-end">
-          <InputGroupButton
-            size="icon-xs"
-            disabled={props.disabled}
-            aria-label="Clear search"
-            onClick={handleClear}
-          >
-            <XIcon />
-          </InputGroupButton>
-        </InputGroupAddon>
-      )}
-    </InputGroup>
-  );
-
-  if (!label) {
-    return control;
-  }
-
   return (
-    <Field data-disabled={props.disabled ? true : undefined}>
-      <FieldLabel htmlFor={fieldId}>{label}</FieldLabel>
-      {control}
-    </Field>
+    <FieldAdapter
+      id={id}
+      label={label}
+      description={description}
+      error={error}
+      disabled={disabled}
+      aria-invalid={ariaInvalid}
+      aria-describedby={ariaDescribedBy}
+      aria-labelledby={ariaLabelledBy}
+    >
+      {fieldControl => {
+        const handleRef = (element: HTMLInputElement | null) => {
+          inputRef.current = element;
+          assignRef(forwardedRef, element);
+          fieldControl.registerControl(element);
+        };
+
+        return (
+          <InputGroup
+            role="search"
+            data-slot="search-field"
+            data-disabled={fieldControl.disabled ? 'true' : undefined}
+            className={className}
+          >
+            <InputGroupInput
+              {...props}
+              ref={handleRef}
+              id={fieldControl.id}
+              type="search"
+              value={value}
+              defaultValue={defaultValue}
+              disabled={fieldControl.disabled}
+              aria-invalid={fieldControl['aria-invalid']}
+              aria-describedby={fieldControl['aria-describedby']}
+              aria-labelledby={fieldControl['aria-labelledby']}
+              aria-label={isLabelled ? props['aria-label'] : 'Search'}
+              className="[&::-webkit-search-cancel-button]:hidden"
+              onChange={handleChange}
+              onKeyDown={event => {
+                onKeyDown?.(event);
+                if (event.key === 'Enter') {
+                  handleValue(event.currentTarget.value, true);
+                }
+              }}
+            />
+            <InputGroupAddon align="inline-start">
+              <SearchIcon />
+            </InputGroupAddon>
+            {showClear && (
+              <InputGroupAddon align="inline-end">
+                <InputGroupButton
+                  size="icon-xs"
+                  disabled={fieldControl.disabled}
+                  aria-label="Clear search"
+                  onClick={handleClear}
+                >
+                  <XIcon />
+                </InputGroupButton>
+              </InputGroupAddon>
+            )}
+          </InputGroup>
+        );
+      }}
+    </FieldAdapter>
   );
 });
