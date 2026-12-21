@@ -1,6 +1,6 @@
 import type { HTMLAttributes } from 'react';
 import type { BorderRadius, BoxShadow, ObjectFit, Responsive } from '@/lib/types';
-import { cn, mapBorderRadius, mapShadow } from './lib/tailwind';
+import { cn, resolveStyleProps } from './lib/tailwind';
 
 export interface ImageProps extends HTMLAttributes<HTMLImageElement> {
   src: string;
@@ -31,8 +31,7 @@ export function Image({
 }: ImageProps) {
   const classes = cn(
     'block max-w-full',
-    mapBorderRadius(borderRadius as Responsive<string>),
-    mapShadow(shadow as Responsive<string>),
+    resolveStyleProps({ borderRadius, shadow }).className,
     objectFit && objectFitMap[objectFit],
     objectFit && 'w-full h-full',
     centered && 'mx-auto',

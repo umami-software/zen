@@ -1,16 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
+import { BREAKPOINT_MIN_WIDTHS, type Breakpoint } from '@/lib/breakpoints';
 import { debounce } from '@/lib/utils';
 
-// Tailwind 4 default breakpoints (min-width values)
-const breakpoints = {
-  sm: 640,
-  md: 768,
-  lg: 1024,
-  xl: 1280,
-  '2xl': 1536,
-};
-
-export type BreakpointKey = 'base' | keyof typeof breakpoints;
+export type BreakpointKey = Breakpoint;
 
 const DEBOUNCE_DELAY_MS = 150;
 
@@ -26,7 +18,7 @@ export function useBreakpoint() {
 
     // Find the largest breakpoint that the current width satisfies (mobile-first)
     let currentBreakpoint: BreakpointKey = 'base';
-    for (const [key, minWidth] of Object.entries(breakpoints)) {
+    for (const [key, minWidth] of Object.entries(BREAKPOINT_MIN_WIDTHS)) {
       if (width >= minWidth) {
         currentBreakpoint = key as BreakpointKey;
       }

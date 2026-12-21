@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import type { HeadingSize, Responsive } from '@/lib/types';
-import { cn, mapHeadingSize } from './lib/tailwind';
 import { Text, type TextProps } from './Text';
 
 type HeadingElement = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
@@ -20,13 +19,19 @@ export function Heading({
   children,
   ...props
 }: HeadingProps) {
+  const resolvedSize =
+    typeof size === 'object' && size !== null && !('base' in size)
+      ? { base: 'sm' as const, ...size }
+      : size;
+
   return (
     <Text
       {...props}
       as={as}
+      size={resolvedSize}
       spacing={spacing}
       weight={weight}
-      className={cn(mapHeadingSize(size), className)}
+      className={className}
     >
       {children}
     </Text>

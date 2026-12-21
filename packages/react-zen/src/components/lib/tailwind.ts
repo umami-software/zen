@@ -1,793 +1,246 @@
-export { cn } from 'cn';
+import { cn } from 'cn';
+import type { CSSProperties } from 'react';
+import { type Breakpoint, Breakpoints, type Responsive } from '../../lib/breakpoints';
+import type {
+  AlignContent,
+  AlignItems,
+  AlignSelf,
+  BackgroundColor,
+  Border,
+  BorderColor,
+  BorderRadius,
+  BorderWidth,
+  BoxShadow,
+  Cursor,
+  Display,
+  FlexDirection,
+  FlexDisplay,
+  FlexGrow,
+  FlexShrink,
+  FlexWrap,
+  FontColor,
+  FontSize,
+  FontWeight,
+  Gap,
+  GridAutoFlow,
+  GridColumns,
+  GridDisplay,
+  GridRows,
+  GridTemplateAreas,
+  Height,
+  JustifyContent,
+  JustifyItems,
+  JustifySelf,
+  LetterSpacing,
+  LineHeight,
+  Margin,
+  MaxHeight,
+  MaxWidth,
+  MinHeight,
+  MinWidth,
+  Opacity,
+  Overflow,
+  Padding,
+  PointerEvents,
+  Position,
+  Spacing,
+  StateStyles,
+  TextAlign,
+  TextDecorationStyle,
+  TextIndent,
+  TextTransform,
+  TextWrap,
+  VerticalAlign,
+  Whitespace,
+  Width,
+  WordBreak,
+} from '../../lib/types';
 
-// Breakpoint prefixes - aligned with Tailwind 4 defaults
-type Breakpoint = 'base' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
-type Responsive<T> = T | Partial<Record<Breakpoint, T>>;
+export { cn };
 
-// Padding maps - explicit class names for Tailwind JIT detection
-const paddingMap: Record<string, string> = {
-  '0': 'p-0',
-  px: 'p-px',
-  '0.5': 'p-0.5',
-  '1': 'p-1',
-  '1.5': 'p-1.5',
-  '2': 'p-2',
-  '2.5': 'p-2.5',
-  '3': 'p-3',
-  '3.5': 'p-3.5',
-  '4': 'p-4',
-  '5': 'p-5',
-  '6': 'p-6',
-  '7': 'p-7',
-  '8': 'p-8',
-  '9': 'p-9',
-  '10': 'p-10',
-  '11': 'p-11',
-  '12': 'p-12',
-  '14': 'p-14',
-  '16': 'p-16',
-  '20': 'p-20',
-  '24': 'p-24',
-  '28': 'p-28',
-  '32': 'p-32',
-  '36': 'p-36',
-  '40': 'p-40',
-  '44': 'p-44',
-  '48': 'p-48',
-  '52': 'p-52',
-  '56': 'p-56',
-  '60': 'p-60',
-  '64': 'p-64',
-  '72': 'p-72',
-  '80': 'p-80',
-  '96': 'p-96',
-  true: 'px-3 py-2',
-};
-const pxMap: Record<string, string> = {
-  '0': 'px-0',
-  px: 'px-px',
-  '0.5': 'px-0.5',
-  '1': 'px-1',
-  '1.5': 'px-1.5',
-  '2': 'px-2',
-  '2.5': 'px-2.5',
-  '3': 'px-3',
-  '3.5': 'px-3.5',
-  '4': 'px-4',
-  '5': 'px-5',
-  '6': 'px-6',
-  '7': 'px-7',
-  '8': 'px-8',
-  '9': 'px-9',
-  '10': 'px-10',
-  '11': 'px-11',
-  '12': 'px-12',
-  '14': 'px-14',
-  '16': 'px-16',
-  '20': 'px-20',
-  '24': 'px-24',
-  '28': 'px-28',
-  '32': 'px-32',
-  '36': 'px-36',
-  '40': 'px-40',
-  '44': 'px-44',
-  '48': 'px-48',
-  '52': 'px-52',
-  '56': 'px-56',
-  '60': 'px-60',
-  '64': 'px-64',
-  '72': 'px-72',
-  '80': 'px-80',
-  '96': 'px-96',
-  true: 'px-3',
-};
-const pyMap: Record<string, string> = {
-  '0': 'py-0',
-  px: 'py-px',
-  '0.5': 'py-0.5',
-  '1': 'py-1',
-  '1.5': 'py-1.5',
-  '2': 'py-2',
-  '2.5': 'py-2.5',
-  '3': 'py-3',
-  '3.5': 'py-3.5',
-  '4': 'py-4',
-  '5': 'py-5',
-  '6': 'py-6',
-  '7': 'py-7',
-  '8': 'py-8',
-  '9': 'py-9',
-  '10': 'py-10',
-  '11': 'py-11',
-  '12': 'py-12',
-  '14': 'py-14',
-  '16': 'py-16',
-  '20': 'py-20',
-  '24': 'py-24',
-  '28': 'py-28',
-  '32': 'py-32',
-  '36': 'py-36',
-  '40': 'py-40',
-  '44': 'py-44',
-  '48': 'py-48',
-  '52': 'py-52',
-  '56': 'py-56',
-  '60': 'py-60',
-  '64': 'py-64',
-  '72': 'py-72',
-  '80': 'py-80',
-  '96': 'py-96',
-  true: 'py-2',
-};
-const ptMap: Record<string, string> = {
-  '0': 'pt-0',
-  px: 'pt-px',
-  '0.5': 'pt-0.5',
-  '1': 'pt-1',
-  '1.5': 'pt-1.5',
-  '2': 'pt-2',
-  '2.5': 'pt-2.5',
-  '3': 'pt-3',
-  '3.5': 'pt-3.5',
-  '4': 'pt-4',
-  '5': 'pt-5',
-  '6': 'pt-6',
-  '7': 'pt-7',
-  '8': 'pt-8',
-  '9': 'pt-9',
-  '10': 'pt-10',
-  '11': 'pt-11',
-  '12': 'pt-12',
-  '14': 'pt-14',
-  '16': 'pt-16',
-  '20': 'pt-20',
-  '24': 'pt-24',
-  '28': 'pt-28',
-  '32': 'pt-32',
-  '36': 'pt-36',
-  '40': 'pt-40',
-  '44': 'pt-44',
-  '48': 'pt-48',
-  '52': 'pt-52',
-  '56': 'pt-56',
-  '60': 'pt-60',
-  '64': 'pt-64',
-  '72': 'pt-72',
-  '80': 'pt-80',
-  '96': 'pt-96',
-};
-const prMap: Record<string, string> = {
-  '0': 'pr-0',
-  px: 'pr-px',
-  '0.5': 'pr-0.5',
-  '1': 'pr-1',
-  '1.5': 'pr-1.5',
-  '2': 'pr-2',
-  '2.5': 'pr-2.5',
-  '3': 'pr-3',
-  '3.5': 'pr-3.5',
-  '4': 'pr-4',
-  '5': 'pr-5',
-  '6': 'pr-6',
-  '7': 'pr-7',
-  '8': 'pr-8',
-  '9': 'pr-9',
-  '10': 'pr-10',
-  '11': 'pr-11',
-  '12': 'pr-12',
-  '14': 'pr-14',
-  '16': 'pr-16',
-  '20': 'pr-20',
-  '24': 'pr-24',
-  '28': 'pr-28',
-  '32': 'pr-32',
-  '36': 'pr-36',
-  '40': 'pr-40',
-  '44': 'pr-44',
-  '48': 'pr-48',
-  '52': 'pr-52',
-  '56': 'pr-56',
-  '60': 'pr-60',
-  '64': 'pr-64',
-  '72': 'pr-72',
-  '80': 'pr-80',
-  '96': 'pr-96',
-};
-const pbMap: Record<string, string> = {
-  '0': 'pb-0',
-  px: 'pb-px',
-  '0.5': 'pb-0.5',
-  '1': 'pb-1',
-  '1.5': 'pb-1.5',
-  '2': 'pb-2',
-  '2.5': 'pb-2.5',
-  '3': 'pb-3',
-  '3.5': 'pb-3.5',
-  '4': 'pb-4',
-  '5': 'pb-5',
-  '6': 'pb-6',
-  '7': 'pb-7',
-  '8': 'pb-8',
-  '9': 'pb-9',
-  '10': 'pb-10',
-  '11': 'pb-11',
-  '12': 'pb-12',
-  '14': 'pb-14',
-  '16': 'pb-16',
-  '20': 'pb-20',
-  '24': 'pb-24',
-  '28': 'pb-28',
-  '32': 'pb-32',
-  '36': 'pb-36',
-  '40': 'pb-40',
-  '44': 'pb-44',
-  '48': 'pb-48',
-  '52': 'pb-52',
-  '56': 'pb-56',
-  '60': 'pb-60',
-  '64': 'pb-64',
-  '72': 'pb-72',
-  '80': 'pb-80',
-  '96': 'pb-96',
-};
-const plMap: Record<string, string> = {
-  '0': 'pl-0',
-  px: 'pl-px',
-  '0.5': 'pl-0.5',
-  '1': 'pl-1',
-  '1.5': 'pl-1.5',
-  '2': 'pl-2',
-  '2.5': 'pl-2.5',
-  '3': 'pl-3',
-  '3.5': 'pl-3.5',
-  '4': 'pl-4',
-  '5': 'pl-5',
-  '6': 'pl-6',
-  '7': 'pl-7',
-  '8': 'pl-8',
-  '9': 'pl-9',
-  '10': 'pl-10',
-  '11': 'pl-11',
-  '12': 'pl-12',
-  '14': 'pl-14',
-  '16': 'pl-16',
-  '20': 'pl-20',
-  '24': 'pl-24',
-  '28': 'pl-28',
-  '32': 'pl-32',
-  '36': 'pl-36',
-  '40': 'pl-40',
-  '44': 'pl-44',
-  '48': 'pl-48',
-  '52': 'pl-52',
-  '56': 'pl-56',
-  '60': 'pl-60',
-  '64': 'pl-64',
-  '72': 'pl-72',
-  '80': 'pl-80',
-  '96': 'pl-96',
-};
+// ---------------------------------------------------------------------------
+// Scales & class maps
+// ---------------------------------------------------------------------------
 
-// Margin maps
-const marginMap: Record<string, string> = {
-  auto: 'm-auto',
-  '0': 'm-0',
-  px: 'm-px',
-  '0.5': 'm-0.5',
-  '1': 'm-1',
-  '1.5': 'm-1.5',
-  '2': 'm-2',
-  '2.5': 'm-2.5',
-  '3': 'm-3',
-  '3.5': 'm-3.5',
-  '4': 'm-4',
-  '5': 'm-5',
-  '6': 'm-6',
-  '7': 'm-7',
-  '8': 'm-8',
-  '9': 'm-9',
-  '10': 'm-10',
-  '11': 'm-11',
-  '12': 'm-12',
-  '14': 'm-14',
-  '16': 'm-16',
-  '20': 'm-20',
-  '24': 'm-24',
-  '28': 'm-28',
-  '32': 'm-32',
-  '36': 'm-36',
-  '40': 'm-40',
-  '44': 'm-44',
-  '48': 'm-48',
-  '52': 'm-52',
-  '56': 'm-56',
-  '60': 'm-60',
-  '64': 'm-64',
-  '72': 'm-72',
-  '80': 'm-80',
-  '96': 'm-96',
-  '-px': '-m-px',
-  '-0.5': '-m-0.5',
-  '-1': '-m-1',
-  '-1.5': '-m-1.5',
-  '-2': '-m-2',
-  '-2.5': '-m-2.5',
-  '-3': '-m-3',
-  '-3.5': '-m-3.5',
-  '-4': '-m-4',
-  '-5': '-m-5',
-  '-6': '-m-6',
-  '-7': '-m-7',
-  '-8': '-m-8',
-  '-9': '-m-9',
-  '-10': '-m-10',
-  '-11': '-m-11',
-  '-12': '-m-12',
-  '-14': '-m-14',
-  '-16': '-m-16',
-  '-20': '-m-20',
-  '-24': '-m-24',
-};
-const mxMap: Record<string, string> = {
-  auto: 'mx-auto',
-  '0': 'mx-0',
-  px: 'mx-px',
-  '0.5': 'mx-0.5',
-  '1': 'mx-1',
-  '1.5': 'mx-1.5',
-  '2': 'mx-2',
-  '2.5': 'mx-2.5',
-  '3': 'mx-3',
-  '3.5': 'mx-3.5',
-  '4': 'mx-4',
-  '5': 'mx-5',
-  '6': 'mx-6',
-  '7': 'mx-7',
-  '8': 'mx-8',
-  '9': 'mx-9',
-  '10': 'mx-10',
-  '11': 'mx-11',
-  '12': 'mx-12',
-  '14': 'mx-14',
-  '16': 'mx-16',
-  '20': 'mx-20',
-  '24': 'mx-24',
-  '28': 'mx-28',
-  '32': 'mx-32',
-  '36': 'mx-36',
-  '40': 'mx-40',
-  '-px': '-mx-px',
-  '-0.5': '-mx-0.5',
-  '-1': '-mx-1',
-  '-1.5': '-mx-1.5',
-  '-2': '-mx-2',
-  '-2.5': '-mx-2.5',
-  '-3': '-mx-3',
-  '-3.5': '-mx-3.5',
-  '-4': '-mx-4',
-};
-const myMap: Record<string, string> = {
-  auto: 'my-auto',
-  '0': 'my-0',
-  px: 'my-px',
-  '0.5': 'my-0.5',
-  '1': 'my-1',
-  '1.5': 'my-1.5',
-  '2': 'my-2',
-  '2.5': 'my-2.5',
-  '3': 'my-3',
-  '3.5': 'my-3.5',
-  '4': 'my-4',
-  '5': 'my-5',
-  '6': 'my-6',
-  '7': 'my-7',
-  '8': 'my-8',
-  '9': 'my-9',
-  '10': 'my-10',
-  '11': 'my-11',
-  '12': 'my-12',
-  '14': 'my-14',
-  '16': 'my-16',
-  '20': 'my-20',
-  '24': 'my-24',
-  '28': 'my-28',
-  '32': 'my-32',
-  '36': 'my-36',
-  '40': 'my-40',
-  '-px': '-my-px',
-  '-0.5': '-my-0.5',
-  '-1': '-my-1',
-  '-1.5': '-my-1.5',
-  '-2': '-my-2',
-  '-2.5': '-my-2.5',
-  '-3': '-my-3',
-  '-3.5': '-my-3.5',
-  '-4': '-my-4',
-};
-const mtMap: Record<string, string> = {
-  auto: 'mt-auto',
-  '0': 'mt-0',
-  px: 'mt-px',
-  '0.5': 'mt-0.5',
-  '1': 'mt-1',
-  '1.5': 'mt-1.5',
-  '2': 'mt-2',
-  '2.5': 'mt-2.5',
-  '3': 'mt-3',
-  '3.5': 'mt-3.5',
-  '4': 'mt-4',
-  '5': 'mt-5',
-  '6': 'mt-6',
-  '7': 'mt-7',
-  '8': 'mt-8',
-  '9': 'mt-9',
-  '10': 'mt-10',
-  '11': 'mt-11',
-  '12': 'mt-12',
-  '14': 'mt-14',
-  '16': 'mt-16',
-  '20': 'mt-20',
-  '24': 'mt-24',
-  '28': 'mt-28',
-  '32': 'mt-32',
-  '36': 'mt-36',
-  '40': 'mt-40',
-  '-px': '-mt-px',
-  '-0.5': '-mt-0.5',
-  '-1': '-mt-1',
-  '-1.5': '-mt-1.5',
-  '-2': '-mt-2',
-  '-2.5': '-mt-2.5',
-  '-3': '-mt-3',
-  '-3.5': '-mt-3.5',
-  '-4': '-mt-4',
-};
-const mrMap: Record<string, string> = {
-  auto: 'mr-auto',
-  '0': 'mr-0',
-  px: 'mr-px',
-  '0.5': 'mr-0.5',
-  '1': 'mr-1',
-  '1.5': 'mr-1.5',
-  '2': 'mr-2',
-  '2.5': 'mr-2.5',
-  '3': 'mr-3',
-  '3.5': 'mr-3.5',
-  '4': 'mr-4',
-  '5': 'mr-5',
-  '6': 'mr-6',
-  '7': 'mr-7',
-  '8': 'mr-8',
-  '9': 'mr-9',
-  '10': 'mr-10',
-  '11': 'mr-11',
-  '12': 'mr-12',
-  '14': 'mr-14',
-  '16': 'mr-16',
-  '20': 'mr-20',
-  '24': 'mr-24',
-  '28': 'mr-28',
-  '32': 'mr-32',
-  '36': 'mr-36',
-  '40': 'mr-40',
-  '-px': '-mr-px',
-  '-0.5': '-mr-0.5',
-  '-1': '-mr-1',
-  '-1.5': '-mr-1.5',
-  '-2': '-mr-2',
-  '-2.5': '-mr-2.5',
-  '-3': '-mr-3',
-  '-3.5': '-mr-3.5',
-  '-4': '-mr-4',
-};
-const mbMap: Record<string, string> = {
-  auto: 'mb-auto',
-  '0': 'mb-0',
-  px: 'mb-px',
-  '0.5': 'mb-0.5',
-  '1': 'mb-1',
-  '1.5': 'mb-1.5',
-  '2': 'mb-2',
-  '2.5': 'mb-2.5',
-  '3': 'mb-3',
-  '3.5': 'mb-3.5',
-  '4': 'mb-4',
-  '5': 'mb-5',
-  '6': 'mb-6',
-  '7': 'mb-7',
-  '8': 'mb-8',
-  '9': 'mb-9',
-  '10': 'mb-10',
-  '11': 'mb-11',
-  '12': 'mb-12',
-  '14': 'mb-14',
-  '16': 'mb-16',
-  '20': 'mb-20',
-  '24': 'mb-24',
-  '28': 'mb-28',
-  '32': 'mb-32',
-  '36': 'mb-36',
-  '40': 'mb-40',
-  '-px': '-mb-px',
-  '-0.5': '-mb-0.5',
-  '-1': '-mb-1',
-  '-1.5': '-mb-1.5',
-  '-2': '-mb-2',
-  '-2.5': '-mb-2.5',
-  '-3': '-mb-3',
-  '-3.5': '-mb-3.5',
-  '-4': '-mb-4',
-};
-const mlMap: Record<string, string> = {
-  auto: 'ml-auto',
-  '0': 'ml-0',
-  px: 'ml-px',
-  '0.5': 'ml-0.5',
-  '1': 'ml-1',
-  '1.5': 'ml-1.5',
-  '2': 'ml-2',
-  '2.5': 'ml-2.5',
-  '3': 'ml-3',
-  '3.5': 'ml-3.5',
-  '4': 'ml-4',
-  '5': 'ml-5',
-  '6': 'ml-6',
-  '7': 'ml-7',
-  '8': 'ml-8',
-  '9': 'ml-9',
-  '10': 'ml-10',
-  '11': 'ml-11',
-  '12': 'ml-12',
-  '14': 'ml-14',
-  '16': 'ml-16',
-  '20': 'ml-20',
-  '24': 'ml-24',
-  '28': 'ml-28',
-  '32': 'ml-32',
-  '36': 'ml-36',
-  '40': 'ml-40',
-  '-px': '-ml-px',
-  '-0.5': '-ml-0.5',
-  '-1': '-ml-1',
-  '-1.5': '-ml-1.5',
-  '-2': '-ml-2',
-  '-2.5': '-ml-2.5',
-  '-3': '-ml-3',
-  '-3.5': '-ml-3.5',
-  '-4': '-ml-4',
-};
+const SPACING_SCALE = [
+  '0',
+  'px',
+  '0.5',
+  '1',
+  '1.5',
+  '2',
+  '2.5',
+  '3',
+  '3.5',
+  '4',
+  '5',
+  '6',
+  '7',
+  '8',
+  '9',
+  '10',
+  '11',
+  '12',
+  '14',
+  '16',
+  '20',
+  '24',
+  '28',
+  '32',
+  '36',
+  '40',
+  '44',
+  '48',
+  '52',
+  '56',
+  '60',
+  '64',
+  '72',
+  '80',
+  '96',
+] as const;
 
-// Gap maps
-const gapMap: Record<string, string> = {
-  '0': 'gap-0',
-  px: 'gap-px',
-  '0.5': 'gap-0.5',
-  '1': 'gap-1',
-  '1.5': 'gap-1.5',
-  '2': 'gap-2',
-  '2.5': 'gap-2.5',
-  '3': 'gap-3',
-  '3.5': 'gap-3.5',
-  '4': 'gap-4',
-  '5': 'gap-5',
-  '6': 'gap-6',
-  '7': 'gap-7',
-  '8': 'gap-8',
-  '9': 'gap-9',
-  '10': 'gap-10',
-  '11': 'gap-11',
-  '12': 'gap-12',
-  '14': 'gap-14',
-  '16': 'gap-16',
-  '20': 'gap-20',
-  '24': 'gap-24',
-  '28': 'gap-28',
-  '32': 'gap-32',
-  '36': 'gap-36',
-  '40': 'gap-40',
-  '44': 'gap-44',
-  '48': 'gap-48',
-  '52': 'gap-52',
-  '56': 'gap-56',
-  '60': 'gap-60',
-  '64': 'gap-64',
-  '72': 'gap-72',
-  '80': 'gap-80',
-  '96': 'gap-96',
-  true: 'gap-3',
-};
-const gapXMap: Record<string, string> = {
-  '0': 'gap-x-0',
-  px: 'gap-x-px',
-  '0.5': 'gap-x-0.5',
-  '1': 'gap-x-1',
-  '1.5': 'gap-x-1.5',
-  '2': 'gap-x-2',
-  '2.5': 'gap-x-2.5',
-  '3': 'gap-x-3',
-  '3.5': 'gap-x-3.5',
-  '4': 'gap-x-4',
-  '5': 'gap-x-5',
-  '6': 'gap-x-6',
-  '7': 'gap-x-7',
-  '8': 'gap-x-8',
-  '9': 'gap-x-9',
-  '10': 'gap-x-10',
-  '11': 'gap-x-11',
-  '12': 'gap-x-12',
-  '14': 'gap-x-14',
-  '16': 'gap-x-16',
-  '20': 'gap-x-20',
-  '24': 'gap-x-24',
-  '28': 'gap-x-28',
-  '32': 'gap-x-32',
-  true: 'gap-x-3',
-};
-const gapYMap: Record<string, string> = {
-  '0': 'gap-y-0',
-  px: 'gap-y-px',
-  '0.5': 'gap-y-0.5',
-  '1': 'gap-y-1',
-  '1.5': 'gap-y-1.5',
-  '2': 'gap-y-2',
-  '2.5': 'gap-y-2.5',
-  '3': 'gap-y-3',
-  '3.5': 'gap-y-3.5',
-  '4': 'gap-y-4',
-  '5': 'gap-y-5',
-  '6': 'gap-y-6',
-  '7': 'gap-y-7',
-  '8': 'gap-y-8',
-  '9': 'gap-y-9',
-  '10': 'gap-y-10',
-  '11': 'gap-y-11',
-  '12': 'gap-y-12',
-  '14': 'gap-y-14',
-  '16': 'gap-y-16',
-  '20': 'gap-y-20',
-  '24': 'gap-y-24',
-  '28': 'gap-y-28',
-  '32': 'gap-y-32',
-  true: 'gap-y-3',
-};
+const NEGATIVE_SPACING_SCALE = [
+  '-px',
+  '-0.5',
+  '-1',
+  '-1.5',
+  '-2',
+  '-2.5',
+  '-3',
+  '-3.5',
+  '-4',
+  '-5',
+  '-6',
+  '-7',
+  '-8',
+  '-9',
+  '-10',
+  '-11',
+  '-12',
+  '-14',
+  '-16',
+  '-20',
+  '-24',
+] as const;
 
-// Space-between maps (for child spacing utilities)
-const spaceXMap: Record<string, string> = {
-  '0': 'space-x-0',
-  px: 'space-x-px',
-  '0.5': 'space-x-0.5',
-  '1': 'space-x-1',
-  '1.5': 'space-x-1.5',
-  '2': 'space-x-2',
-  '2.5': 'space-x-2.5',
-  '3': 'space-x-3',
-  '3.5': 'space-x-3.5',
-  '4': 'space-x-4',
-  '5': 'space-x-5',
-  '6': 'space-x-6',
-  '7': 'space-x-7',
-  '8': 'space-x-8',
-  '9': 'space-x-9',
-  '10': 'space-x-10',
-  '11': 'space-x-11',
-  '12': 'space-x-12',
-  '14': 'space-x-14',
-  '16': 'space-x-16',
-  '20': 'space-x-20',
-  '24': 'space-x-24',
-  '28': 'space-x-28',
-  '32': 'space-x-32',
-  '36': 'space-x-36',
-  '40': 'space-x-40',
-  '44': 'space-x-44',
-  '48': 'space-x-48',
-  '52': 'space-x-52',
-  '56': 'space-x-56',
-  '60': 'space-x-60',
-  '64': 'space-x-64',
-  '72': 'space-x-72',
-  '80': 'space-x-80',
-  '96': 'space-x-96',
-};
-const spaceYMap: Record<string, string> = {
-  '0': 'space-y-0',
-  px: 'space-y-px',
-  '0.5': 'space-y-0.5',
-  '1': 'space-y-1',
-  '1.5': 'space-y-1.5',
-  '2': 'space-y-2',
-  '2.5': 'space-y-2.5',
-  '3': 'space-y-3',
-  '3.5': 'space-y-3.5',
-  '4': 'space-y-4',
-  '5': 'space-y-5',
-  '6': 'space-y-6',
-  '7': 'space-y-7',
-  '8': 'space-y-8',
-  '9': 'space-y-9',
-  '10': 'space-y-10',
-  '11': 'space-y-11',
-  '12': 'space-y-12',
-  '14': 'space-y-14',
-  '16': 'space-y-16',
-  '20': 'space-y-20',
-  '24': 'space-y-24',
-  '28': 'space-y-28',
-  '32': 'space-y-32',
-  '36': 'space-y-36',
-  '40': 'space-y-40',
-  '44': 'space-y-44',
-  '48': 'space-y-48',
-  '52': 'space-y-52',
-  '56': 'space-y-56',
-  '60': 'space-y-60',
-  '64': 'space-y-64',
-  '72': 'space-y-72',
-  '80': 'space-y-80',
-  '96': 'space-y-96',
-};
+const FRACTION_SCALE = [
+  '1/2',
+  '1/3',
+  '2/3',
+  '1/4',
+  '2/4',
+  '3/4',
+  '1/5',
+  '2/5',
+  '3/5',
+  '4/5',
+  '1/6',
+  '2/6',
+  '3/6',
+  '4/6',
+  '5/6',
+  '1/12',
+  '2/12',
+  '3/12',
+  '4/12',
+  '5/12',
+  '6/12',
+  '7/12',
+  '8/12',
+  '9/12',
+  '10/12',
+  '11/12',
+] as const;
 
-// Font size mapping - native Tailwind typography utilities
-const fontSizeMap: Record<string, string> = {
-  xs: 'text-xs',
-  sm: 'text-sm',
-  base: 'text-base',
-  lg: 'text-lg',
-  xl: 'text-xl',
-  '2xl': 'text-2xl',
-  '3xl': 'text-3xl',
-  '4xl': 'text-4xl',
-  '5xl': 'text-5xl',
-  '6xl': 'text-6xl',
-  '7xl': 'text-7xl',
-  '8xl': 'text-8xl',
-  '9xl': 'text-9xl',
-};
+const COLOR_SHADES = [
+  '50',
+  '100',
+  '200',
+  '300',
+  '400',
+  '500',
+  '600',
+  '700',
+  '800',
+  '900',
+  '950',
+] as const;
 
-// Heading size mapping
-const headingSizeMap: Record<string, string> = {
-  sm: 'text-sm',
-  base: 'text-base',
-  lg: 'text-lg',
-  xl: 'text-xl',
-  '2xl': 'text-2xl',
-  '3xl': 'text-3xl',
-  '4xl': 'text-4xl',
-  '5xl': 'text-5xl',
-  '6xl': 'text-6xl',
-  '7xl': 'text-7xl',
-  '8xl': 'text-8xl',
-  '9xl': 'text-9xl',
-};
+function buildPrefixedMap(
+  prefix: string,
+  values: readonly string[],
+  extra?: Record<string, string>,
+): Record<string, string> {
+  const map: Record<string, string> = {};
+  for (const val of values) {
+    if (val.startsWith('-')) {
+      map[val] = `-${prefix}-${val.slice(1)}`;
+    } else {
+      map[val] = `${prefix}-${val}`;
+    }
+  }
+  return extra ? { ...map, ...extra } : map;
+}
 
-// Font weight mapping - Tailwind native names
-const fontWeightMap: Record<string, string> = {
-  thin: 'font-thin',
-  extralight: 'font-extralight',
-  light: 'font-light',
-  normal: 'font-normal',
-  medium: 'font-medium',
-  semibold: 'font-semibold',
-  bold: 'font-bold',
-  extrabold: 'font-extrabold',
-  black: 'font-black',
-};
+const paddingMap = buildPrefixedMap('p', SPACING_SCALE, { true: 'px-3 py-2' });
+const pxMap = buildPrefixedMap('px', SPACING_SCALE, { true: 'px-3' });
+const pyMap = buildPrefixedMap('py', SPACING_SCALE, { true: 'py-2' });
+const ptMap = buildPrefixedMap('pt', SPACING_SCALE);
+const prMap = buildPrefixedMap('pr', SPACING_SCALE);
+const pbMap = buildPrefixedMap('pb', SPACING_SCALE);
+const plMap = buildPrefixedMap('pl', SPACING_SCALE);
 
-// Border radius mapping - Tailwind native names
-const borderRadiusMap: Record<string, string> = {
-  none: 'rounded-none',
-  sm: 'rounded-sm',
-  md: 'rounded-md',
-  lg: 'rounded-lg',
-  xl: 'rounded-xl',
-  '2xl': 'rounded-2xl',
-  '3xl': 'rounded-3xl',
-  '4xl': 'rounded-4xl',
-  full: 'rounded-full',
-  true: 'rounded-lg',
-};
+const marginValues = ['auto', ...SPACING_SCALE, ...NEGATIVE_SPACING_SCALE] as const;
+const marginMap = buildPrefixedMap('m', marginValues);
+const mxMap = buildPrefixedMap('mx', marginValues);
+const myMap = buildPrefixedMap('my', marginValues);
+const mtMap = buildPrefixedMap('mt', marginValues);
+const mrMap = buildPrefixedMap('mr', marginValues);
+const mbMap = buildPrefixedMap('mb', marginValues);
+const mlMap = buildPrefixedMap('ml', marginValues);
 
-// Border width mapping - sm=1, md=2, lg=4, xl=8
+const gapMap = buildPrefixedMap('gap', SPACING_SCALE, { true: 'gap-3' });
+const gapXMap = buildPrefixedMap('gap-x', SPACING_SCALE, { true: 'gap-x-3' });
+const gapYMap = buildPrefixedMap('gap-y', SPACING_SCALE, { true: 'gap-y-3' });
+
+const spaceXMap = buildPrefixedMap('space-x', SPACING_SCALE);
+const spaceYMap = buildPrefixedMap('space-y', SPACING_SCALE);
+
+const fontSizeMap = buildPrefixedMap('text', [
+  'xs',
+  'sm',
+  'base',
+  'lg',
+  'xl',
+  '2xl',
+  '3xl',
+  '4xl',
+  '5xl',
+  '6xl',
+  '7xl',
+  '8xl',
+  '9xl',
+]);
+
+const fontWeightMap = buildPrefixedMap('font', [
+  'thin',
+  'extralight',
+  'light',
+  'normal',
+  'medium',
+  'semibold',
+  'bold',
+  'extrabold',
+  'black',
+]);
+
+const borderRadiusMap = buildPrefixedMap(
+  'rounded',
+  ['none', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', 'full'],
+  { true: 'rounded-lg' },
+);
+
 const borderWidthMap: Record<string, string> = {
   sm: 'border',
   md: 'border-2',
@@ -795,116 +248,10 @@ const borderWidthMap: Record<string, string> = {
   xl: 'border-8',
 };
 
-// Box shadow mapping - Tailwind native names
-const shadowMap: Record<string, string> = {
-  none: 'shadow-none',
-  sm: 'shadow-sm',
-  md: 'shadow-md',
-  lg: 'shadow-lg',
-  xl: 'shadow-xl',
-  '2xl': 'shadow-2xl',
-  inner: 'shadow-inner',
+const shadowMap = buildPrefixedMap('shadow', ['none', 'sm', 'md', 'lg', 'xl', '2xl', 'inner'], {
   true: 'shadow-md',
-};
+});
 
-// Theme token colors. Prop value = token name, class = `${prefix}-${value}`.
-// Every generated class is safelisted in src/styles/tailwind.css.
-const statusColorTokens = ['destructive', 'success', 'warning', 'info'];
-
-// Text color props already mean "foreground", so `muted` resolves to the
-// `muted-foreground` token rather than the `muted` background shade.
-const textColorAliases: Record<string, string> = {
-  muted: 'muted-foreground',
-};
-
-const textColorTokens = new Set([
-  'foreground',
-  'muted',
-  'primary',
-  'primary-foreground',
-  'secondary-foreground',
-  'accent-foreground',
-  'background',
-  'card-foreground',
-  'popover-foreground',
-  ...statusColorTokens,
-]);
-
-const backgroundColorTokens = new Set([
-  'background',
-  'page',
-  'card',
-  'popover',
-  'primary',
-  'secondary',
-  'muted',
-  'accent',
-  'foreground',
-  'sidebar',
-  ...statusColorTokens,
-]);
-
-const borderColorTokens = new Set(['border', 'input', 'ring', 'primary', ...statusColorTokens]);
-
-// Token used when a color prop is `true`
-const defaultColorToken = {
-  text: 'foreground',
-  bg: 'muted',
-  border: 'border',
-  decoration: 'foreground',
-} as const;
-
-// Tailwind color names for pattern matching
-const tailwindColors = new Set([
-  'gray',
-  'slate',
-  'zinc',
-  'neutral',
-  'stone',
-  'red',
-  'orange',
-  'amber',
-  'yellow',
-  'lime',
-  'green',
-  'emerald',
-  'teal',
-  'cyan',
-  'sky',
-  'blue',
-  'indigo',
-  'violet',
-  'purple',
-  'fuchsia',
-  'pink',
-  'rose',
-]);
-
-// Check if value is a Tailwind color (base or with shade)
-function isTailwindColor(value: string): boolean {
-  // Check for color-shade format (e.g., 'blue-500')
-  const parts = value.split('-');
-  if (parts.length === 2 && tailwindColors.has(parts[0]) && /^\d+$/.test(parts[1])) {
-    return true;
-  }
-  // Check for base color name (e.g., 'blue')
-  return tailwindColors.has(value);
-}
-
-// Get Tailwind color class (handles both 'blue' and 'blue-500' formats)
-function getTailwindColorClass(
-  value: string,
-  prefix: 'text' | 'bg' | 'border' | 'decoration',
-): string {
-  // If it's a base color without shade, default to 500
-  if (tailwindColors.has(value)) {
-    return `${prefix}-${value}-500`;
-  }
-  // Otherwise use the full color-shade value
-  return `${prefix}-${value}`;
-}
-
-// Display mapping
 const displayMap: Record<string, string> = {
   none: 'hidden',
   block: 'block',
@@ -916,7 +263,6 @@ const displayMap: Record<string, string> = {
   'inline-grid': 'inline-grid',
 };
 
-// Position mapping
 const positionMap: Record<string, string> = {
   static: 'static',
   relative: 'relative',
@@ -925,76 +271,55 @@ const positionMap: Record<string, string> = {
   sticky: 'sticky',
 };
 
-// Overflow mapping
-const overflowMap: Record<string, string> = {
-  visible: 'overflow-visible',
-  hidden: 'overflow-hidden',
-  clip: 'overflow-clip',
-  scroll: 'overflow-scroll',
-  auto: 'overflow-auto',
-};
-const overflowXMap: Record<string, string> = {
-  visible: 'overflow-x-visible',
-  hidden: 'overflow-x-hidden',
-  clip: 'overflow-x-clip',
-  scroll: 'overflow-x-scroll',
-  auto: 'overflow-x-auto',
-};
-const overflowYMap: Record<string, string> = {
-  visible: 'overflow-y-visible',
-  hidden: 'overflow-y-hidden',
-  clip: 'overflow-y-clip',
-  scroll: 'overflow-y-scroll',
-  auto: 'overflow-y-auto',
-};
+const overflowValues = ['visible', 'hidden', 'clip', 'scroll', 'auto'] as const;
+const overflowMap = buildPrefixedMap('overflow', overflowValues);
+const overflowXMap = buildPrefixedMap('overflow-x', overflowValues);
+const overflowYMap = buildPrefixedMap('overflow-y', overflowValues);
 
-// Cursor mapping
-const cursorMap: Record<string, string> = {
-  auto: 'cursor-auto',
-  default: 'cursor-default',
-  pointer: 'cursor-pointer',
-  wait: 'cursor-wait',
-  text: 'cursor-text',
-  move: 'cursor-move',
-  help: 'cursor-help',
-  'not-allowed': 'cursor-not-allowed',
-  none: 'cursor-none',
-  grab: 'cursor-grab',
-  grabbing: 'cursor-grabbing',
-};
+const cursorMap = buildPrefixedMap('cursor', [
+  'auto',
+  'default',
+  'pointer',
+  'wait',
+  'text',
+  'move',
+  'help',
+  'not-allowed',
+  'none',
+  'grab',
+  'grabbing',
+]);
 
-// Opacity mapping
-const opacityMap: Record<string, string> = {
-  '0': 'opacity-0',
-  '5': 'opacity-5',
-  '10': 'opacity-10',
-  '15': 'opacity-15',
-  '20': 'opacity-20',
-  '25': 'opacity-25',
-  '30': 'opacity-30',
-  '35': 'opacity-35',
-  '40': 'opacity-40',
-  '45': 'opacity-45',
-  '50': 'opacity-50',
-  '55': 'opacity-55',
-  '60': 'opacity-60',
-  '65': 'opacity-65',
-  '70': 'opacity-70',
-  '75': 'opacity-75',
-  '80': 'opacity-80',
-  '85': 'opacity-85',
-  '90': 'opacity-90',
-  '95': 'opacity-95',
-  '100': 'opacity-100',
-};
+const opacityValues = [
+  '0',
+  '5',
+  '10',
+  '15',
+  '20',
+  '25',
+  '30',
+  '35',
+  '40',
+  '45',
+  '50',
+  '55',
+  '60',
+  '65',
+  '70',
+  '75',
+  '80',
+  '85',
+  '90',
+  '95',
+  '100',
+] as const;
+const opacityMap = buildPrefixedMap('opacity', opacityValues);
 
-// Pointer events mapping
 const pointerEventsMap: Record<string, string> = {
   none: 'pointer-events-none',
   auto: 'pointer-events-auto',
 };
 
-// Flex direction mapping
 const flexDirectionMap: Record<string, string> = {
   row: 'flex-row',
   'row-reverse': 'flex-row-reverse',
@@ -1002,35 +327,53 @@ const flexDirectionMap: Record<string, string> = {
   'column-reverse': 'flex-col-reverse',
 };
 
-// Flex wrap mapping
 const flexWrapMap: Record<string, string> = {
   wrap: 'flex-wrap',
   nowrap: 'flex-nowrap',
   'wrap-reverse': 'flex-wrap-reverse',
 };
 
-// Justify content mapping
 const justifyContentMap: Record<string, string> = {
   center: 'justify-center',
   start: 'justify-start',
   end: 'justify-end',
   'flex-start': 'justify-start',
   'flex-end': 'justify-end',
+  left: '[justify-content:left]',
+  right: '[justify-content:right]',
   'space-between': 'justify-between',
   'space-around': 'justify-around',
   'space-evenly': 'justify-evenly',
   stretch: 'justify-stretch',
 };
 
-// Justify items mapping
 const justifyItemsMap: Record<string, string> = {
   start: 'justify-items-start',
   end: 'justify-items-end',
+  'flex-start': 'justify-items-start',
+  'flex-end': 'justify-items-end',
+  'self-start': 'justify-items-start',
+  'self-end': 'justify-items-end',
+  left: '[justify-items:left]',
+  right: '[justify-items:right]',
   center: 'justify-items-center',
   stretch: 'justify-items-stretch',
+  baseline: '[justify-items:baseline]',
 };
 
-// Align content mapping
+const justifySelfMap: Record<string, string> = {
+  auto: 'justify-self-auto',
+  center: 'justify-self-center',
+  start: 'justify-self-start',
+  end: 'justify-self-end',
+  'flex-start': 'justify-self-start',
+  'flex-end': 'justify-self-end',
+  'self-start': '[justify-self:self-start]',
+  'self-end': '[justify-self:self-end]',
+  stretch: 'justify-self-stretch',
+  baseline: '[justify-self:baseline]',
+};
+
 const alignContentMap: Record<string, string> = {
   center: 'content-center',
   start: 'content-start',
@@ -1044,18 +387,18 @@ const alignContentMap: Record<string, string> = {
   baseline: 'content-baseline',
 };
 
-// Align items mapping
 const alignItemsMap: Record<string, string> = {
   center: 'items-center',
   start: 'items-start',
   end: 'items-end',
   'flex-start': 'items-start',
   'flex-end': 'items-end',
+  'self-start': 'items-start',
+  'self-end': 'items-end',
   stretch: 'items-stretch',
   baseline: 'items-baseline',
 };
 
-// Align self mapping
 const alignSelfMap: Record<string, string> = {
   auto: 'self-auto',
   center: 'self-center',
@@ -1063,26 +406,15 @@ const alignSelfMap: Record<string, string> = {
   end: 'self-end',
   'flex-start': 'self-start',
   'flex-end': 'self-end',
+  'self-start': 'self-start',
+  'self-end': 'self-end',
   stretch: 'self-stretch',
   baseline: 'self-baseline',
 };
 
-// Text align mapping
-const textAlignMap: Record<string, string> = {
-  left: 'text-left',
-  center: 'text-center',
-  right: 'text-right',
-};
+const textAlignMap = buildPrefixedMap('text', ['left', 'center', 'right']);
+const textWrapMap = buildPrefixedMap('text', ['wrap', 'nowrap', 'balance', 'pretty']);
 
-// Text wrap mapping
-const textWrapMap: Record<string, string> = {
-  wrap: 'text-wrap',
-  nowrap: 'text-nowrap',
-  balance: 'text-balance',
-  pretty: 'text-pretty',
-};
-
-// Text transform mapping
 const textTransformMap: Record<string, string> = {
   uppercase: 'uppercase',
   lowercase: 'lowercase',
@@ -1090,45 +422,41 @@ const textTransformMap: Record<string, string> = {
   none: 'normal-case',
 };
 
-// Letter spacing mapping - Tailwind native names
-const letterSpacingMap: Record<string, string> = {
-  tighter: 'tracking-tighter',
-  tight: 'tracking-tight',
-  normal: 'tracking-normal',
-  wide: 'tracking-wide',
-  wider: 'tracking-wider',
-  widest: 'tracking-widest',
-};
+const letterSpacingMap = buildPrefixedMap('tracking', [
+  'tighter',
+  'tight',
+  'normal',
+  'wide',
+  'wider',
+  'widest',
+]);
 
-// Line height mapping
-const lineHeightMap: Record<string, string> = {
-  none: 'leading-none',
-  tight: 'leading-tight',
-  snug: 'leading-snug',
-  normal: 'leading-normal',
-  relaxed: 'leading-relaxed',
-  loose: 'leading-loose',
-  '3': 'leading-3',
-  '4': 'leading-4',
-  '5': 'leading-5',
-  '6': 'leading-6',
-  '7': 'leading-7',
-  '8': 'leading-8',
-  '9': 'leading-9',
-  '10': 'leading-10',
-};
+const lineHeightMap = buildPrefixedMap('leading', [
+  'none',
+  'tight',
+  'snug',
+  'normal',
+  'relaxed',
+  'loose',
+  '3',
+  '4',
+  '5',
+  '6',
+  '7',
+  '8',
+  '9',
+  '10',
+]);
 
-// Whitespace mapping
-const whitespaceMap: Record<string, string> = {
-  normal: 'whitespace-normal',
-  nowrap: 'whitespace-nowrap',
-  pre: 'whitespace-pre',
-  'pre-line': 'whitespace-pre-line',
-  'pre-wrap': 'whitespace-pre-wrap',
-  'break-spaces': 'whitespace-break-spaces',
-};
+const whitespaceMap = buildPrefixedMap('whitespace', [
+  'normal',
+  'nowrap',
+  'pre',
+  'pre-line',
+  'pre-wrap',
+  'break-spaces',
+]);
 
-// Word break mapping
 const wordBreakMap: Record<string, string> = {
   normal: 'break-normal',
   words: 'break-words',
@@ -1136,54 +464,27 @@ const wordBreakMap: Record<string, string> = {
   keep: 'break-keep',
 };
 
-// Vertical align mapping
-const verticalAlignMap: Record<string, string> = {
-  baseline: 'align-baseline',
-  top: 'align-top',
-  middle: 'align-middle',
-  bottom: 'align-bottom',
-  'text-top': 'align-text-top',
-  'text-bottom': 'align-text-bottom',
-  sub: 'align-sub',
-  super: 'align-super',
-};
+const verticalAlignMap = buildPrefixedMap('align', [
+  'baseline',
+  'top',
+  'middle',
+  'bottom',
+  'text-top',
+  'text-bottom',
+  'sub',
+  'super',
+]);
 
-// Text decoration style mapping
-const textDecorationStyleMap: Record<string, string> = {
-  solid: 'decoration-solid',
-  double: 'decoration-double',
-  dotted: 'decoration-dotted',
-  dashed: 'decoration-dashed',
-  wavy: 'decoration-wavy',
-};
+const textDecorationStyleMap = buildPrefixedMap('decoration', [
+  'solid',
+  'double',
+  'dotted',
+  'dashed',
+  'wavy',
+]);
 
-// Text indent mapping
-const textIndentMap: Record<string, string> = {
-  '0': 'indent-0',
-  px: 'indent-px',
-  '0.5': 'indent-0.5',
-  '1': 'indent-1',
-  '1.5': 'indent-1.5',
-  '2': 'indent-2',
-  '2.5': 'indent-2.5',
-  '3': 'indent-3',
-  '3.5': 'indent-3.5',
-  '4': 'indent-4',
-  '5': 'indent-5',
-  '6': 'indent-6',
-  '7': 'indent-7',
-  '8': 'indent-8',
-  '9': 'indent-9',
-  '10': 'indent-10',
-  '11': 'indent-11',
-  '12': 'indent-12',
-  '14': 'indent-14',
-  '16': 'indent-16',
-  '20': 'indent-20',
-  '24': 'indent-24',
-};
+const textIndentMap = buildPrefixedMap('indent', SPACING_SCALE.slice(0, 22));
 
-// Grid auto flow mapping
 const gridAutoFlowMap: Record<string, string> = {
   row: 'grid-flow-row',
   column: 'grid-flow-col',
@@ -1192,43 +493,25 @@ const gridAutoFlowMap: Record<string, string> = {
   'column-dense': 'grid-flow-col-dense',
 };
 
-// Grid columns mapping
-const gridColumnsMap: Record<string, string> = {
-  '1': 'grid-cols-1',
-  '2': 'grid-cols-2',
-  '3': 'grid-cols-3',
-  '4': 'grid-cols-4',
-  '5': 'grid-cols-5',
-  '6': 'grid-cols-6',
-  '7': 'grid-cols-7',
-  '8': 'grid-cols-8',
-  '9': 'grid-cols-9',
-  '10': 'grid-cols-10',
-  '11': 'grid-cols-11',
-  '12': 'grid-cols-12',
-  none: 'grid-cols-none',
-  subgrid: 'grid-cols-subgrid',
-};
+const gridTrackValues = [
+  '1',
+  '2',
+  '3',
+  '4',
+  '5',
+  '6',
+  '7',
+  '8',
+  '9',
+  '10',
+  '11',
+  '12',
+  'none',
+  'subgrid',
+] as const;
+const gridColumnsMap = buildPrefixedMap('grid-cols', gridTrackValues);
+const gridRowsMap = buildPrefixedMap('grid-rows', gridTrackValues);
 
-// Grid rows mapping
-const gridRowsMap: Record<string, string> = {
-  '1': 'grid-rows-1',
-  '2': 'grid-rows-2',
-  '3': 'grid-rows-3',
-  '4': 'grid-rows-4',
-  '5': 'grid-rows-5',
-  '6': 'grid-rows-6',
-  '7': 'grid-rows-7',
-  '8': 'grid-rows-8',
-  '9': 'grid-rows-9',
-  '10': 'grid-rows-10',
-  '11': 'grid-rows-11',
-  '12': 'grid-rows-12',
-  none: 'grid-rows-none',
-  subgrid: 'grid-rows-subgrid',
-};
-
-// Border mapping
 const borderMap: Record<string, string> = {
   true: 'border border-border',
   none: 'border-0',
@@ -1238,246 +521,160 @@ const borderMap: Record<string, string> = {
   left: 'border-l border-border',
 };
 
-// Helper to handle responsive values
-function mapResponsive<T extends string | number | boolean>(
-  value: Responsive<T> | undefined,
-  mapper: (val: T) => string | undefined,
-): string {
-  if (value === undefined || value === null) return '';
+const borderWithoutColorMap: Record<string, string> = {
+  true: 'border',
+  none: 'border-0',
+  top: 'border-t',
+  right: 'border-r',
+  bottom: 'border-b',
+  left: 'border-l',
+};
 
-  if (typeof value === 'object' && !Array.isArray(value)) {
-    const classes: string[] = [];
-    for (const [breakpoint, val] of Object.entries(value)) {
-      if (val === undefined) continue;
-      const mapped = mapper(val as T);
-      if (mapped) {
-        // 'base' means mobile-first styles, no prefix needed
-        if (breakpoint === 'base') {
-          classes.push(mapped);
-        } else {
-          classes.push(`${breakpoint}:${mapped}`);
-        }
-      }
-    }
-    return classes.join(' ');
-  }
+const widthMap = buildPrefixedMap('w', [
+  ...SPACING_SCALE,
+  ...FRACTION_SCALE,
+  'auto',
+  'full',
+  'screen',
+  'svw',
+  'lvw',
+  'dvw',
+  'min',
+  'max',
+  'fit',
+]);
 
-  return mapper(value as T) || '';
-}
+const heightMap = buildPrefixedMap('h', [
+  ...SPACING_SCALE,
+  ...FRACTION_SCALE,
+  'auto',
+  'full',
+  'screen',
+  'svh',
+  'lvh',
+  'dvh',
+  'min',
+  'max',
+  'fit',
+]);
 
-// Props to Tailwind class mappers
-export function mapDisplay(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => displayMap[v] || v);
-}
+const minWidthMap = buildPrefixedMap('min-w', [
+  ...SPACING_SCALE,
+  ...FRACTION_SCALE,
+  'full',
+  'min',
+  'max',
+  'fit',
+]);
 
-export function mapPosition(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => positionMap[v]);
-}
+const maxWidthMap = buildPrefixedMap('max-w', [
+  ...SPACING_SCALE,
+  ...FRACTION_SCALE,
+  'none',
+  'xs',
+  'sm',
+  'md',
+  'lg',
+  'xl',
+  '2xl',
+  '3xl',
+  '4xl',
+  '5xl',
+  '6xl',
+  '7xl',
+  'full',
+  'min',
+  'max',
+  'fit',
+  'prose',
+  'screen-sm',
+  'screen-md',
+  'screen-lg',
+  'screen-xl',
+  'screen-2xl',
+]);
 
-export function mapOverflow(value: Responsive<string> | undefined, axis?: 'x' | 'y'): string {
-  const map = axis === 'x' ? overflowXMap : axis === 'y' ? overflowYMap : overflowMap;
-  return mapResponsive(value, v => map[v]);
-}
+const minHeightMap = buildPrefixedMap('min-h', [
+  ...SPACING_SCALE,
+  ...FRACTION_SCALE,
+  'full',
+  'screen',
+  'svh',
+  'lvh',
+  'dvh',
+  'min',
+  'max',
+  'fit',
+]);
 
-export function mapCursor(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => cursorMap[v]);
-}
+const maxHeightMap = buildPrefixedMap('max-h', [
+  ...SPACING_SCALE,
+  ...FRACTION_SCALE,
+  'none',
+  'full',
+  'screen',
+  'svh',
+  'lvh',
+  'dvh',
+  'min',
+  'max',
+  'fit',
+]);
 
-export function mapOpacity(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => opacityMap[v]);
-}
+// ---------------------------------------------------------------------------
+// Theme & palette colors
+// ---------------------------------------------------------------------------
 
-export function mapPointerEvents(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => pointerEventsMap[v]);
-}
+const statusColorTokens = ['destructive', 'success', 'warning', 'info'] as const;
 
-export function mapPadding(value: Responsive<string> | undefined, side?: string): string {
-  const map =
-    side === 'x'
-      ? pxMap
-      : side === 'y'
-        ? pyMap
-        : side === 't'
-          ? ptMap
-          : side === 'r'
-            ? prMap
-            : side === 'b'
-              ? pbMap
-              : side === 'l'
-                ? plMap
-                : paddingMap;
-  return mapResponsive(value, v => map[String(v)]);
-}
+// Text color props already mean "foreground", so `muted` resolves to the
+// `muted-foreground` token rather than the `muted` background shade.
+const textColorAliases: Record<string, string> = {
+  muted: 'muted-foreground',
+};
 
-export function mapMargin(value: Responsive<string> | undefined, side?: string): string {
-  const map =
-    side === 'x'
-      ? mxMap
-      : side === 'y'
-        ? myMap
-        : side === 't'
-          ? mtMap
-          : side === 'r'
-            ? mrMap
-            : side === 'b'
-              ? mbMap
-              : side === 'l'
-                ? mlMap
-                : marginMap;
-  return mapResponsive(value, v => map[String(v)]);
-}
+const textColorTokens = new Set<string>([
+  'foreground',
+  'muted',
+  'primary',
+  'primary-foreground',
+  'secondary-foreground',
+  'accent-foreground',
+  'background',
+  'card-foreground',
+  'popover-foreground',
+  ...statusColorTokens,
+]);
 
-export function mapGap(value: Responsive<string> | undefined, axis?: 'x' | 'y'): string {
-  const map = axis === 'x' ? gapXMap : axis === 'y' ? gapYMap : gapMap;
-  return mapResponsive(value, v => map[String(v)]);
-}
+const backgroundColorTokens = new Set<string>([
+  'background',
+  'page',
+  'card',
+  'popover',
+  'primary',
+  'secondary',
+  'muted',
+  'accent',
+  'foreground',
+  'sidebar',
+  ...statusColorTokens,
+]);
 
-export function mapSpace(value: Responsive<string> | undefined, axis: 'x' | 'y'): string {
-  const map = axis === 'x' ? spaceXMap : spaceYMap;
-  return mapResponsive(value, v => map[String(v)]);
-}
+const borderColorTokens = new Set<string>([
+  'border',
+  'input',
+  'ring',
+  'primary',
+  ...statusColorTokens,
+]);
 
-export function mapFontSize(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => fontSizeMap[v]);
-}
+const defaultColorToken = {
+  text: 'foreground',
+  bg: 'muted',
+  border: 'border',
+  decoration: 'foreground',
+} as const;
 
-export function mapHeadingSize(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => headingSizeMap[v]);
-}
-
-export function mapFontWeight(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => fontWeightMap[v]);
-}
-
-type ColorPrefix = 'text' | 'bg' | 'border' | 'decoration';
-
-function mapColor(
-  value: string | undefined,
-  prefix: ColorPrefix,
-  tokens: Set<string>,
-  aliases: Record<string, string> = {},
-): string {
-  if (!value) return '';
-  if (value === 'true') return `${prefix}-${defaultColorToken[prefix]}`;
-  if (value === 'transparent') return `${prefix}-transparent`;
-  if (tokens.has(value)) return `${prefix}-${aliases[value] ?? value}`;
-  if (isTailwindColor(value)) return getTailwindColorClass(value, prefix);
-  return '';
-}
-
-export function mapTextColor(value: string | undefined): string {
-  return mapColor(value, 'text', textColorTokens, textColorAliases);
-}
-
-export function mapDecorationColor(value: string | undefined): string {
-  return mapColor(value, 'decoration', textColorTokens, textColorAliases);
-}
-
-export function mapBackgroundColor(value: string | undefined): string {
-  return mapColor(value, 'bg', backgroundColorTokens);
-}
-
-export function mapBorderRadius(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => borderRadiusMap[String(v)]);
-}
-
-export function mapBorderWidth(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => borderWidthMap[v]);
-}
-
-export function mapShadow(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => shadowMap[v]);
-}
-
-export function mapFlexDirection(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => flexDirectionMap[v]);
-}
-
-export function mapFlexWrap(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => flexWrapMap[v]);
-}
-
-export function mapJustifyContent(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => justifyContentMap[v]);
-}
-
-export function mapJustifyItems(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => justifyItemsMap[v]);
-}
-
-export function mapAlignContent(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => alignContentMap[v]);
-}
-
-export function mapAlignItems(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => alignItemsMap[v]);
-}
-
-export function mapAlignSelf(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => alignSelfMap[v]);
-}
-
-export function mapTextAlign(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => textAlignMap[v]);
-}
-
-export function mapTextWrap(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => textWrapMap[v]);
-}
-
-export function mapTextTransform(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => textTransformMap[v]);
-}
-
-export function mapLetterSpacing(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => letterSpacingMap[v]);
-}
-
-export function mapLineHeight(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => lineHeightMap[v]);
-}
-
-export function mapWhitespace(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => whitespaceMap[v]);
-}
-
-export function mapWordBreak(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => wordBreakMap[v]);
-}
-
-export function mapVerticalAlign(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => verticalAlignMap[v]);
-}
-
-export function mapTextDecorationStyle(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => textDecorationStyleMap[v]);
-}
-
-export function mapTextIndent(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => textIndentMap[v]);
-}
-
-export function mapGridAutoFlow(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => gridAutoFlowMap[v]);
-}
-
-export function mapGridColumns(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => gridColumnsMap[v]);
-}
-
-export function mapGridRows(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => gridRowsMap[v]);
-}
-
-export function mapBorder(value: Responsive<string | boolean> | undefined): string {
-  return mapResponsive(value, v => borderMap[String(v)]);
-}
-
-export function mapBorderColor(value: string | undefined): string {
-  return mapColor(value, 'border', borderColorTokens);
-}
-
-// Tailwind color hex values (500 shade as default)
 const tailwindColorHex: Record<string, Record<string, string>> = {
   gray: {
     '50': '#f9fafb',
@@ -1767,470 +964,755 @@ const tailwindColorHex: Record<string, Record<string, string>> = {
   },
 };
 
-// CSS color value for SVG stroke/fill props. Accepts the same values as text color.
-export function getCssColorValue(value: string | undefined): string | undefined {
-  if (!value) return undefined;
-  if (value === 'true') return `var(--${defaultColorToken.text})`;
-  if (value === 'transparent') return 'transparent';
-  if (textColorTokens.has(value)) return `var(--${textColorAliases[value] ?? value})`;
+const tailwindColors = new Set(Object.keys(tailwindColorHex));
+const colorShadeSet = new Set<string>(COLOR_SHADES);
 
-  // Tailwind color with shade (e.g. 'blue-500')
+function isTailwindColor(value: string): boolean {
   const parts = value.split('-');
+  if (parts.length === 2 && tailwindColors.has(parts[0]) && colorShadeSet.has(parts[1])) {
+    return true;
+  }
+  return tailwindColors.has(value);
+}
+
+type ColorPrefix = 'text' | 'bg' | 'border' | 'decoration';
+
+function normalizeColorProp(value: string | boolean | undefined): string | undefined {
+  if (value === undefined || value === null || value === false) return undefined;
+  return value === true ? 'true' : value;
+}
+
+function resolveColorClass(
+  value: string | boolean | undefined,
+  prefix: ColorPrefix,
+  tokens: Set<string>,
+  aliases: Record<string, string> = {},
+): string {
+  const normalized = normalizeColorProp(value);
+  if (!normalized) return '';
+  if (normalized === 'true') return `${prefix}-${defaultColorToken[prefix]}`;
+  if (normalized === 'transparent') return `${prefix}-transparent`;
+  if (tokens.has(normalized)) return `${prefix}-${aliases[normalized] ?? normalized}`;
+  if (isTailwindColor(normalized)) {
+    return tailwindColors.has(normalized)
+      ? `${prefix}-${normalized}-500`
+      : `${prefix}-${normalized}`;
+  }
+  return '';
+}
+
+/** CSS color value for SVG stroke/fill props. Accepts the same values as text color. */
+export function getCssColorValue(value: FontColor | string | undefined): string | undefined {
+  const normalized = normalizeColorProp(value);
+  if (!normalized) return undefined;
+  if (normalized === 'true') return `var(--${defaultColorToken.text})`;
+  if (normalized === 'transparent') return 'transparent';
+  if (textColorTokens.has(normalized)) {
+    return `var(--${textColorAliases[normalized] ?? normalized})`;
+  }
+
+  const parts = normalized.split('-');
   if (parts.length === 2 && tailwindColors.has(parts[0])) {
     return tailwindColorHex[parts[0]]?.[parts[1]];
   }
-
-  // Base color without shade defaults to 500
-  if (tailwindColors.has(value)) {
-    return tailwindColorHex[value]?.['500'];
+  if (tailwindColors.has(normalized)) {
+    return tailwindColorHex[normalized]?.['500'];
   }
 
   return undefined;
 }
 
-// Width mapping - spacing scale + fractions + special values
-const widthMap: Record<string, string> = {
-  // Spacing scale
-  '0': 'w-0',
-  px: 'w-px',
-  '0.5': 'w-0.5',
-  '1': 'w-1',
-  '1.5': 'w-1.5',
-  '2': 'w-2',
-  '2.5': 'w-2.5',
-  '3': 'w-3',
-  '3.5': 'w-3.5',
-  '4': 'w-4',
-  '5': 'w-5',
-  '6': 'w-6',
-  '7': 'w-7',
-  '8': 'w-8',
-  '9': 'w-9',
-  '10': 'w-10',
-  '11': 'w-11',
-  '12': 'w-12',
-  '14': 'w-14',
-  '16': 'w-16',
-  '20': 'w-20',
-  '24': 'w-24',
-  '28': 'w-28',
-  '32': 'w-32',
-  '36': 'w-36',
-  '40': 'w-40',
-  '44': 'w-44',
-  '48': 'w-48',
-  '52': 'w-52',
-  '56': 'w-56',
-  '60': 'w-60',
-  '64': 'w-64',
-  '72': 'w-72',
-  '80': 'w-80',
-  '96': 'w-96',
-  // Fractions
-  '1/2': 'w-1/2',
-  '1/3': 'w-1/3',
-  '2/3': 'w-2/3',
-  '1/4': 'w-1/4',
-  '2/4': 'w-2/4',
-  '3/4': 'w-3/4',
-  '1/5': 'w-1/5',
-  '2/5': 'w-2/5',
-  '3/5': 'w-3/5',
-  '4/5': 'w-4/5',
-  '1/6': 'w-1/6',
-  '2/6': 'w-2/6',
-  '3/6': 'w-3/6',
-  '4/6': 'w-4/6',
-  '5/6': 'w-5/6',
-  '1/12': 'w-1/12',
-  '2/12': 'w-2/12',
-  '3/12': 'w-3/12',
-  '4/12': 'w-4/12',
-  '5/12': 'w-5/12',
-  '6/12': 'w-6/12',
-  '7/12': 'w-7/12',
-  '8/12': 'w-8/12',
-  '9/12': 'w-9/12',
-  '10/12': 'w-10/12',
-  '11/12': 'w-11/12',
-  // Special values
-  auto: 'w-auto',
-  full: 'w-full',
-  screen: 'w-screen',
-  svw: 'w-svw',
-  lvw: 'w-lvw',
-  dvw: 'w-dvw',
-  min: 'w-min',
-  max: 'w-max',
-  fit: 'w-fit',
-};
+// ---------------------------------------------------------------------------
+// Responsive & hybrid (preset / custom CSS) resolution helpers
+// ---------------------------------------------------------------------------
 
-// Height mapping - spacing scale + fractions + special values
-const heightMap: Record<string, string> = {
-  // Spacing scale
-  '0': 'h-0',
-  px: 'h-px',
-  '0.5': 'h-0.5',
-  '1': 'h-1',
-  '1.5': 'h-1.5',
-  '2': 'h-2',
-  '2.5': 'h-2.5',
-  '3': 'h-3',
-  '3.5': 'h-3.5',
-  '4': 'h-4',
-  '5': 'h-5',
-  '6': 'h-6',
-  '7': 'h-7',
-  '8': 'h-8',
-  '9': 'h-9',
-  '10': 'h-10',
-  '11': 'h-11',
-  '12': 'h-12',
-  '14': 'h-14',
-  '16': 'h-16',
-  '20': 'h-20',
-  '24': 'h-24',
-  '28': 'h-28',
-  '32': 'h-32',
-  '36': 'h-36',
-  '40': 'h-40',
-  '44': 'h-44',
-  '48': 'h-48',
-  '52': 'h-52',
-  '56': 'h-56',
-  '60': 'h-60',
-  '64': 'h-64',
-  '72': 'h-72',
-  '80': 'h-80',
-  '96': 'h-96',
-  // Fractions
-  '1/2': 'h-1/2',
-  '1/3': 'h-1/3',
-  '2/3': 'h-2/3',
-  '1/4': 'h-1/4',
-  '2/4': 'h-2/4',
-  '3/4': 'h-3/4',
-  '1/5': 'h-1/5',
-  '2/5': 'h-2/5',
-  '3/5': 'h-3/5',
-  '4/5': 'h-4/5',
-  '1/6': 'h-1/6',
-  '2/6': 'h-2/6',
-  '3/6': 'h-3/6',
-  '4/6': 'h-4/6',
-  '5/6': 'h-5/6',
-  // Special values
-  auto: 'h-auto',
-  full: 'h-full',
-  screen: 'h-screen',
-  svh: 'h-svh',
-  lvh: 'h-lvh',
-  dvh: 'h-dvh',
-  min: 'h-min',
-  max: 'h-max',
-  fit: 'h-fit',
-};
-
-// Min-width mapping
-const minWidthMap: Record<string, string> = {
-  '0': 'min-w-0',
-  px: 'min-w-px',
-  '0.5': 'min-w-0.5',
-  '1': 'min-w-1',
-  '1.5': 'min-w-1.5',
-  '2': 'min-w-2',
-  '2.5': 'min-w-2.5',
-  '3': 'min-w-3',
-  '3.5': 'min-w-3.5',
-  '4': 'min-w-4',
-  '5': 'min-w-5',
-  '6': 'min-w-6',
-  '7': 'min-w-7',
-  '8': 'min-w-8',
-  '9': 'min-w-9',
-  '10': 'min-w-10',
-  '11': 'min-w-11',
-  '12': 'min-w-12',
-  '14': 'min-w-14',
-  '16': 'min-w-16',
-  '20': 'min-w-20',
-  '24': 'min-w-24',
-  '28': 'min-w-28',
-  '32': 'min-w-32',
-  '36': 'min-w-36',
-  '40': 'min-w-40',
-  '44': 'min-w-44',
-  '48': 'min-w-48',
-  '52': 'min-w-52',
-  '56': 'min-w-56',
-  '60': 'min-w-60',
-  '64': 'min-w-64',
-  '72': 'min-w-72',
-  '80': 'min-w-80',
-  '96': 'min-w-96',
-  full: 'min-w-full',
-  min: 'min-w-min',
-  max: 'min-w-max',
-  fit: 'min-w-fit',
-};
-
-// Max-width mapping (includes container sizes)
-const maxWidthMap: Record<string, string> = {
-  '0': 'max-w-0',
-  px: 'max-w-px',
-  '0.5': 'max-w-0.5',
-  '1': 'max-w-1',
-  '1.5': 'max-w-1.5',
-  '2': 'max-w-2',
-  '2.5': 'max-w-2.5',
-  '3': 'max-w-3',
-  '3.5': 'max-w-3.5',
-  '4': 'max-w-4',
-  '5': 'max-w-5',
-  '6': 'max-w-6',
-  '7': 'max-w-7',
-  '8': 'max-w-8',
-  '9': 'max-w-9',
-  '10': 'max-w-10',
-  '11': 'max-w-11',
-  '12': 'max-w-12',
-  '14': 'max-w-14',
-  '16': 'max-w-16',
-  '20': 'max-w-20',
-  '24': 'max-w-24',
-  '28': 'max-w-28',
-  '32': 'max-w-32',
-  '36': 'max-w-36',
-  '40': 'max-w-40',
-  '44': 'max-w-44',
-  '48': 'max-w-48',
-  '52': 'max-w-52',
-  '56': 'max-w-56',
-  '60': 'max-w-60',
-  '64': 'max-w-64',
-  '72': 'max-w-72',
-  '80': 'max-w-80',
-  '96': 'max-w-96',
-  // Container sizes
-  none: 'max-w-none',
-  xs: 'max-w-xs',
-  sm: 'max-w-sm',
-  md: 'max-w-md',
-  lg: 'max-w-lg',
-  xl: 'max-w-xl',
-  '2xl': 'max-w-2xl',
-  '3xl': 'max-w-3xl',
-  '4xl': 'max-w-4xl',
-  '5xl': 'max-w-5xl',
-  '6xl': 'max-w-6xl',
-  '7xl': 'max-w-7xl',
-  full: 'max-w-full',
-  min: 'max-w-min',
-  max: 'max-w-max',
-  fit: 'max-w-fit',
-  prose: 'max-w-prose',
-  'screen-sm': 'max-w-screen-sm',
-  'screen-md': 'max-w-screen-md',
-  'screen-lg': 'max-w-screen-lg',
-  'screen-xl': 'max-w-screen-xl',
-  'screen-2xl': 'max-w-screen-2xl',
-};
-
-// Min-height mapping
-const minHeightMap: Record<string, string> = {
-  '0': 'min-h-0',
-  px: 'min-h-px',
-  '0.5': 'min-h-0.5',
-  '1': 'min-h-1',
-  '1.5': 'min-h-1.5',
-  '2': 'min-h-2',
-  '2.5': 'min-h-2.5',
-  '3': 'min-h-3',
-  '3.5': 'min-h-3.5',
-  '4': 'min-h-4',
-  '5': 'min-h-5',
-  '6': 'min-h-6',
-  '7': 'min-h-7',
-  '8': 'min-h-8',
-  '9': 'min-h-9',
-  '10': 'min-h-10',
-  '11': 'min-h-11',
-  '12': 'min-h-12',
-  '14': 'min-h-14',
-  '16': 'min-h-16',
-  '20': 'min-h-20',
-  '24': 'min-h-24',
-  '28': 'min-h-28',
-  '32': 'min-h-32',
-  '36': 'min-h-36',
-  '40': 'min-h-40',
-  '44': 'min-h-44',
-  '48': 'min-h-48',
-  '52': 'min-h-52',
-  '56': 'min-h-56',
-  '60': 'min-h-60',
-  '64': 'min-h-64',
-  '72': 'min-h-72',
-  '80': 'min-h-80',
-  '96': 'min-h-96',
-  full: 'min-h-full',
-  screen: 'min-h-screen',
-  svh: 'min-h-svh',
-  lvh: 'min-h-lvh',
-  dvh: 'min-h-dvh',
-  min: 'min-h-min',
-  max: 'min-h-max',
-  fit: 'min-h-fit',
-};
-
-// Max-height mapping
-const maxHeightMap: Record<string, string> = {
-  '0': 'max-h-0',
-  px: 'max-h-px',
-  '0.5': 'max-h-0.5',
-  '1': 'max-h-1',
-  '1.5': 'max-h-1.5',
-  '2': 'max-h-2',
-  '2.5': 'max-h-2.5',
-  '3': 'max-h-3',
-  '3.5': 'max-h-3.5',
-  '4': 'max-h-4',
-  '5': 'max-h-5',
-  '6': 'max-h-6',
-  '7': 'max-h-7',
-  '8': 'max-h-8',
-  '9': 'max-h-9',
-  '10': 'max-h-10',
-  '11': 'max-h-11',
-  '12': 'max-h-12',
-  '14': 'max-h-14',
-  '16': 'max-h-16',
-  '20': 'max-h-20',
-  '24': 'max-h-24',
-  '28': 'max-h-28',
-  '32': 'max-h-32',
-  '36': 'max-h-36',
-  '40': 'max-h-40',
-  '44': 'max-h-44',
-  '48': 'max-h-48',
-  '52': 'max-h-52',
-  '56': 'max-h-56',
-  '60': 'max-h-60',
-  '64': 'max-h-64',
-  '72': 'max-h-72',
-  '80': 'max-h-80',
-  '96': 'max-h-96',
-  none: 'max-h-none',
-  full: 'max-h-full',
-  screen: 'max-h-screen',
-  svh: 'max-h-svh',
-  lvh: 'max-h-lvh',
-  dvh: 'max-h-dvh',
-  min: 'max-h-min',
-  max: 'max-h-max',
-  fit: 'max-h-fit',
-};
-
-// Sizing mapper functions
-export function mapWidth(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => widthMap[v]);
-}
-
-export function mapHeight(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => heightMap[v]);
-}
-
-export function mapMinWidth(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => minWidthMap[v]);
-}
-
-export function mapMaxWidth(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => maxWidthMap[v]);
-}
-
-export function mapMinHeight(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => minHeightMap[v]);
-}
-
-export function mapMaxHeight(value: Responsive<string> | undefined): string {
-  return mapResponsive(value, v => maxHeightMap[v]);
-}
-
-// Check if a value is a known preset (returns true if it should use Tailwind class)
-export function isWidthPreset(value: string): boolean {
-  return value in widthMap;
-}
-
-export function isHeightPreset(value: string): boolean {
-  return value in heightMap;
-}
-
-export function isMinWidthPreset(value: string): boolean {
-  return value in minWidthMap;
-}
-
-export function isMaxWidthPreset(value: string): boolean {
-  return value in maxWidthMap;
-}
-
-export function isMinHeightPreset(value: string): boolean {
-  return value in minHeightMap;
-}
-
-export function isMaxHeightPreset(value: string): boolean {
-  return value in maxHeightMap;
-}
-
-// State styles mapping (hover, focus, active)
-type StatePrefix = 'hover' | 'focus' | 'active';
-
-interface StateStylesInput {
-  color?: string | boolean;
-  backgroundColor?: string | boolean;
-  borderColor?: string | boolean;
-  opacity?: string;
-}
-
-function addStatePrefix(prefix: StatePrefix, className: string): string {
-  if (!className) return '';
-  // Handle multiple classes
-  return className
-    .split(' ')
+function prefixTokens(prefix: string, classList: string): string {
+  if (!classList) return '';
+  return classList
+    .split(/\s+/)
     .filter(Boolean)
-    .map(cls => `${prefix}:${cls}`)
+    .map(token => `${prefix}:${token}`)
     .join(' ');
 }
 
-export function mapStateStyles(prefix: StatePrefix, styles: StateStylesInput | undefined): string {
+function prefixForBreakpoint(bp: Breakpoint, classList: string): string {
+  if (!classList || bp === 'base') return classList;
+  return prefixTokens(bp, classList);
+}
+
+function isResponsiveObject<T>(value: Responsive<T>): value is Partial<Record<Breakpoint, T>> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function resolveResponsiveMap<T extends string | number | boolean>(
+  value: Responsive<T> | undefined,
+  map: Record<string, string>,
+): string {
+  if (value === undefined || value === null) return '';
+
+  if (isResponsiveObject(value)) {
+    const classes: string[] = [];
+    for (const bp of Breakpoints) {
+      const val = value[bp];
+      if (val === undefined || val === false) continue;
+      const mapped = map[String(val)];
+      if (mapped) {
+        classes.push(prefixForBreakpoint(bp, mapped));
+      }
+    }
+    return classes.join(' ');
+  }
+
+  if (value === false) return '';
+  return map[String(value)] || '';
+}
+
+interface BooleanStyleSpec {
+  on: string;
+  off: string;
+}
+
+const BOOLEAN_TEXT_SPECS = {
+  italic: { on: 'italic', off: 'not-italic' },
+} as const satisfies Record<string, BooleanStyleSpec>;
+
+const TRUNCATE_ON = 'truncate';
+const TRUNCATE_RESET_OVERFLOW = 'overflow-visible text-clip';
+const DECORATION_BOTH = '[text-decoration-line:underline_line-through]';
+
+function resolveResponsiveBoolean(
+  value: Responsive<boolean> | undefined,
+  spec: BooleanStyleSpec,
+): string {
+  if (value === undefined || value === null || value === false) return '';
+  if (value === true) return spec.on;
+
+  const classes: string[] = [];
+  let active = false;
+  for (const bp of Breakpoints) {
+    const val = value[bp];
+    if (val === undefined) continue;
+    if (val) {
+      classes.push(prefixForBreakpoint(bp, spec.on));
+      active = true;
+    } else if (active) {
+      classes.push(prefixForBreakpoint(bp, spec.off));
+      active = false;
+    }
+  }
+  return classes.join(' ');
+}
+
+function getEffectiveValueAtBreakpoint<T extends string>(
+  value: Responsive<T> | undefined,
+  bp: Breakpoint,
+): T | undefined {
+  if (value === undefined || value === null) return undefined;
+  if (!isResponsiveObject(value)) return value;
+  let effective: T | undefined;
+  for (const candidate of Breakpoints) {
+    if (value[candidate] !== undefined) {
+      effective = value[candidate];
+    }
+    if (candidate === bp) break;
+  }
+  return effective;
+}
+
+function resolveTruncate(
+  truncate: Responsive<boolean> | undefined,
+  whitespace: Responsive<Whitespace> | undefined,
+): string {
+  if (truncate === undefined || truncate === null || truncate === false) return '';
+  if (truncate === true) return TRUNCATE_ON;
+
+  const classes: string[] = [];
+  let active = false;
+  for (const bp of Breakpoints) {
+    const val = truncate[bp];
+    if (val === undefined) continue;
+    if (val) {
+      classes.push(prefixForBreakpoint(bp, TRUNCATE_ON));
+      active = true;
+    } else if (active) {
+      const effectiveWhitespace = getEffectiveValueAtBreakpoint(whitespace, bp);
+      const whitespaceClass = effectiveWhitespace
+        ? whitespaceMap[effectiveWhitespace]
+        : 'whitespace-normal';
+      classes.push(prefixForBreakpoint(bp, `${TRUNCATE_RESET_OVERFLOW} ${whitespaceClass}`));
+      active = false;
+    }
+  }
+  return classes.join(' ');
+}
+
+function getBooleanAtBreakpoint(
+  value: Responsive<boolean> | undefined,
+  bp: Breakpoint,
+): boolean | undefined {
+  if (value === undefined || value === null) return undefined;
+  if (!isResponsiveObject(value)) return bp === 'base' ? value : undefined;
+  return value[bp];
+}
+
+function resolveTextDecorations(
+  underline: Responsive<boolean> | undefined,
+  strikethrough: Responsive<boolean> | undefined,
+): string {
+  if (underline === undefined && strikethrough === undefined) return '';
+
+  const classes: string[] = [];
+  let u = false;
+  let s = false;
+  let emittedLine: 'none' | 'underline' | 'line-through' | 'both' = 'none';
+
+  for (const bp of Breakpoints) {
+    const nextU = getBooleanAtBreakpoint(underline, bp);
+    const nextS = getBooleanAtBreakpoint(strikethrough, bp);
+    if (nextU === undefined && nextS === undefined) continue;
+
+    if (nextU !== undefined) u = nextU;
+    if (nextS !== undefined) s = nextS;
+
+    const desired: 'none' | 'underline' | 'line-through' | 'both' =
+      u && s ? 'both' : u ? 'underline' : s ? 'line-through' : 'none';
+
+    if (desired === emittedLine) continue;
+
+    if (desired === 'both') {
+      classes.push(prefixForBreakpoint(bp, DECORATION_BOTH));
+    } else if (desired === 'underline') {
+      classes.push(prefixForBreakpoint(bp, 'underline'));
+    } else if (desired === 'line-through') {
+      classes.push(prefixForBreakpoint(bp, 'line-through'));
+    } else if (emittedLine !== 'none') {
+      classes.push(prefixForBreakpoint(bp, 'no-underline'));
+    }
+
+    emittedLine = desired;
+  }
+
+  return classes.join(' ');
+}
+
+const CSS_WIDE_KEYWORDS = new Set(['inherit', 'initial', 'unset', 'revert', 'revert-layer']);
+
+interface HybridStyleSpec {
+  map: Record<string, string>;
+  twPrefix: string;
+  varBase: string;
+  cssProp: keyof CSSProperties;
+  cssKebabProp: string;
+}
+
+const HYBRID_SPECS = {
+  width: {
+    map: widthMap,
+    twPrefix: 'w',
+    varBase: '--zen-w',
+    cssProp: 'width',
+    cssKebabProp: 'width',
+  },
+  minWidth: {
+    map: minWidthMap,
+    twPrefix: 'min-w',
+    varBase: '--zen-min-w',
+    cssProp: 'minWidth',
+    cssKebabProp: 'min-width',
+  },
+  maxWidth: {
+    map: maxWidthMap,
+    twPrefix: 'max-w',
+    varBase: '--zen-max-w',
+    cssProp: 'maxWidth',
+    cssKebabProp: 'max-width',
+  },
+  height: {
+    map: heightMap,
+    twPrefix: 'h',
+    varBase: '--zen-h',
+    cssProp: 'height',
+    cssKebabProp: 'height',
+  },
+  minHeight: {
+    map: minHeightMap,
+    twPrefix: 'min-h',
+    varBase: '--zen-min-h',
+    cssProp: 'minHeight',
+    cssKebabProp: 'min-height',
+  },
+  maxHeight: {
+    map: maxHeightMap,
+    twPrefix: 'max-h',
+    varBase: '--zen-max-h',
+    cssProp: 'maxHeight',
+    cssKebabProp: 'max-height',
+  },
+  columns: {
+    map: gridColumnsMap,
+    twPrefix: 'grid-cols',
+    varBase: '--zen-cols',
+    cssProp: 'gridTemplateColumns',
+    cssKebabProp: 'grid-template-columns',
+  },
+  rows: {
+    map: gridRowsMap,
+    twPrefix: 'grid-rows',
+    varBase: '--zen-rows',
+    cssProp: 'gridTemplateRows',
+    cssKebabProp: 'grid-template-rows',
+  },
+} as const satisfies Record<string, HybridStyleSpec>;
+
+function resolveHybridProp(
+  value: Responsive<string> | undefined,
+  spec: HybridStyleSpec,
+  classes: string[],
+  inlineStyles: Record<string, unknown>,
+): void {
+  if (value === undefined || value === null) return;
+
+  if (typeof value === 'string') {
+    if (!value) return;
+    const mapped = spec.map[value];
+    if (mapped) {
+      classes.push(mapped);
+    } else {
+      inlineStyles[spec.cssProp] = value;
+    }
+    return;
+  }
+
+  if (isResponsiveObject(value)) {
+    for (const bp of Breakpoints) {
+      const val = value[bp];
+      if (typeof val !== 'string' || !val) continue;
+      const mapped = spec.map[val];
+      if (mapped) {
+        classes.push(prefixForBreakpoint(bp, mapped));
+      } else if (CSS_WIDE_KEYWORDS.has(val)) {
+        // CSS-wide keywords (e.g. inherit) must be set on the target property directly,
+        // not through a custom property which would inherit the custom property itself.
+        classes.push(prefixForBreakpoint(bp, `[${spec.cssKebabProp}:${val}]`));
+      } else {
+        const varName = bp === 'base' ? spec.varBase : `${spec.varBase}-${bp}`;
+        classes.push(prefixForBreakpoint(bp, `${spec.twPrefix}-(${varName})`));
+        inlineStyles[varName] = val;
+      }
+    }
+  }
+}
+
+type StatePrefix = 'hover' | 'focus' | 'active';
+
+function resolveStateStyles(prefix: StatePrefix, styles: StateStyles | undefined): string {
   if (!styles) return '';
 
   const classes: string[] = [];
 
   if (styles.color !== undefined) {
-    const colorClass = mapTextColor(
-      typeof styles.color === 'boolean' ? 'true' : String(styles.color),
-    );
-    if (colorClass) classes.push(addStatePrefix(prefix, colorClass));
+    const colorClass = resolveColorClass(styles.color, 'text', textColorTokens, textColorAliases);
+    if (colorClass) classes.push(prefixTokens(prefix, colorClass));
   }
 
   if (styles.backgroundColor !== undefined) {
-    const bgClass = mapBackgroundColor(
-      typeof styles.backgroundColor === 'boolean' ? 'true' : String(styles.backgroundColor),
-    );
-    if (bgClass) classes.push(addStatePrefix(prefix, bgClass));
+    const bgClass = resolveColorClass(styles.backgroundColor, 'bg', backgroundColorTokens);
+    if (bgClass) classes.push(prefixTokens(prefix, bgClass));
   }
 
   if (styles.borderColor !== undefined) {
-    const borderClass = mapBorderColor(
-      typeof styles.borderColor === 'boolean' ? 'true' : String(styles.borderColor),
-    );
-    if (borderClass) classes.push(addStatePrefix(prefix, borderClass));
+    const borderClass = resolveColorClass(styles.borderColor, 'border', borderColorTokens);
+    if (borderClass) classes.push(prefixTokens(prefix, borderClass));
   }
 
   if (styles.opacity !== undefined) {
-    const opacityClass = mapOpacity(styles.opacity);
-    if (opacityClass) classes.push(addStatePrefix(prefix, opacityClass));
+    const opacityClass = opacityMap[styles.opacity];
+    if (opacityClass) classes.push(prefixTokens(prefix, opacityClass));
   }
 
   return classes.join(' ');
+}
+
+// ---------------------------------------------------------------------------
+// Public style prop resolution seam
+// ---------------------------------------------------------------------------
+
+export interface StyleProps {
+  display?: Responsive<Display | FlexDisplay | GridDisplay>;
+  color?: FontColor;
+  backgroundColor?: BackgroundColor;
+  border?: Responsive<Border>;
+  borderWidth?: Responsive<BorderWidth>;
+  borderColor?: BorderColor;
+  borderRadius?: Responsive<BorderRadius>;
+  shadow?: Responsive<BoxShadow>;
+
+  padding?: Responsive<Padding>;
+  paddingX?: Responsive<Padding>;
+  paddingY?: Responsive<Padding>;
+  paddingTop?: Responsive<Padding>;
+  paddingRight?: Responsive<Padding>;
+  paddingBottom?: Responsive<Padding>;
+  paddingLeft?: Responsive<Padding>;
+
+  margin?: Responsive<Margin>;
+  marginX?: Responsive<Margin>;
+  marginY?: Responsive<Margin>;
+  marginTop?: Responsive<Margin>;
+  marginRight?: Responsive<Margin>;
+  marginBottom?: Responsive<Margin>;
+  marginLeft?: Responsive<Margin>;
+
+  spaceX?: Responsive<Spacing>;
+  spaceY?: Responsive<Spacing>;
+
+  width?: Responsive<Width | string>;
+  minWidth?: Responsive<MinWidth | string>;
+  maxWidth?: Responsive<MaxWidth | string>;
+  height?: Responsive<Height | string>;
+  minHeight?: Responsive<MinHeight | string>;
+  maxHeight?: Responsive<MaxHeight | string>;
+
+  position?: Responsive<Position>;
+  top?: string;
+  right?: string;
+  bottom?: string;
+  left?: string;
+
+  overflow?: Responsive<Overflow>;
+  overflowX?: Responsive<Overflow>;
+  overflowY?: Responsive<Overflow>;
+
+  cursor?: Responsive<Cursor>;
+  opacity?: Responsive<Opacity>;
+  pointerEvents?: Responsive<PointerEvents>;
+
+  alignContent?: Responsive<AlignContent>;
+  alignItems?: Responsive<AlignItems>;
+  alignSelf?: Responsive<AlignSelf>;
+  justifyContent?: Responsive<JustifyContent>;
+  justifyItems?: Responsive<JustifyItems>;
+  justifySelf?: Responsive<JustifySelf>;
+
+  flexDirection?: Responsive<FlexDirection>;
+  flexWrap?: Responsive<FlexWrap>;
+  flexBasis?: string;
+  flexGrow?: FlexGrow;
+  flexShrink?: FlexShrink;
+  fill?: boolean;
+
+  gap?: Responsive<Gap>;
+  gapX?: Responsive<Gap>;
+  gapY?: Responsive<Gap>;
+
+  autoFlow?: Responsive<GridAutoFlow>;
+  rows?: Responsive<GridRows | string>;
+  columns?: Responsive<GridColumns | string>;
+  areas?: GridTemplateAreas;
+  gridArea?: string;
+  gridRow?: string;
+  gridColumn?: string;
+
+  order?: number;
+  zIndex?: number;
+  theme?: 'dark';
+
+  hover?: StateStyles;
+  focus?: StateStyles;
+  active?: StateStyles;
+
+  // Typography
+  fontSize?: Responsive<FontSize>;
+  fontWeight?: Responsive<FontWeight>;
+  textAlign?: Responsive<TextAlign>;
+  letterSpacing?: Responsive<LetterSpacing>;
+  lineHeight?: Responsive<LineHeight>;
+  textWrap?: Responsive<TextWrap>;
+  whitespace?: Responsive<Whitespace>;
+  wordBreak?: Responsive<WordBreak>;
+  textTransform?: Responsive<TextTransform>;
+  textIndent?: Responsive<TextIndent>;
+  verticalAlign?: Responsive<VerticalAlign>;
+  truncate?: Responsive<boolean>;
+  italic?: Responsive<boolean>;
+  underline?: Responsive<boolean>;
+  strikethrough?: Responsive<boolean>;
+  decorationStyle?: Responsive<TextDecorationStyle>;
+  decorationColor?: FontColor;
+}
+
+export interface ResolvedStyles {
+  className?: string;
+  style?: CSSProperties;
+}
+
+export function resolveStyleProps(
+  props: StyleProps,
+  base?: { className?: string; style?: CSSProperties },
+): ResolvedStyles {
+  const classes: string[] = [];
+  const inlineStyles: Record<string, unknown> = {};
+
+  const push = (cls: string) => {
+    if (cls) classes.push(cls);
+  };
+
+  push(resolveResponsiveMap(props.display, displayMap));
+  push(resolveColorClass(props.color, 'text', textColorTokens, textColorAliases));
+  push(resolveColorClass(props.backgroundColor, 'bg', backgroundColorTokens));
+  push(
+    resolveResponsiveMap(
+      props.border,
+      props.borderColor !== undefined ? borderWithoutColorMap : borderMap,
+    ),
+  );
+  push(resolveResponsiveMap(props.borderWidth, borderWidthMap));
+  push(resolveColorClass(props.borderColor, 'border', borderColorTokens));
+  push(resolveResponsiveMap(props.borderRadius, borderRadiusMap));
+  push(resolveResponsiveMap(props.shadow, shadowMap));
+
+  push(resolveResponsiveMap(props.padding, paddingMap));
+  push(resolveResponsiveMap(props.paddingX, pxMap));
+  push(resolveResponsiveMap(props.paddingY, pyMap));
+  push(resolveResponsiveMap(props.paddingTop, ptMap));
+  push(resolveResponsiveMap(props.paddingRight, prMap));
+  push(resolveResponsiveMap(props.paddingBottom, pbMap));
+  push(resolveResponsiveMap(props.paddingLeft, plMap));
+
+  push(resolveResponsiveMap(props.margin, marginMap));
+  push(resolveResponsiveMap(props.marginX, mxMap));
+  push(resolveResponsiveMap(props.marginY, myMap));
+  push(resolveResponsiveMap(props.marginTop, mtMap));
+  push(resolveResponsiveMap(props.marginRight, mrMap));
+  push(resolveResponsiveMap(props.marginBottom, mbMap));
+  push(resolveResponsiveMap(props.marginLeft, mlMap));
+
+  push(resolveResponsiveMap(props.spaceX, spaceXMap));
+  push(resolveResponsiveMap(props.spaceY, spaceYMap));
+
+  resolveHybridProp(props.width, HYBRID_SPECS.width, classes, inlineStyles);
+  resolveHybridProp(props.minWidth, HYBRID_SPECS.minWidth, classes, inlineStyles);
+  resolveHybridProp(props.maxWidth, HYBRID_SPECS.maxWidth, classes, inlineStyles);
+  resolveHybridProp(props.height, HYBRID_SPECS.height, classes, inlineStyles);
+  resolveHybridProp(props.minHeight, HYBRID_SPECS.minHeight, classes, inlineStyles);
+  resolveHybridProp(props.maxHeight, HYBRID_SPECS.maxHeight, classes, inlineStyles);
+
+  push(resolveResponsiveMap(props.position, positionMap));
+  push(resolveResponsiveMap(props.overflow, overflowMap));
+  push(resolveResponsiveMap(props.overflowX, overflowXMap));
+  push(resolveResponsiveMap(props.overflowY, overflowYMap));
+  push(resolveResponsiveMap(props.cursor, cursorMap));
+  push(resolveResponsiveMap(props.opacity, opacityMap));
+  push(resolveResponsiveMap(props.pointerEvents, pointerEventsMap));
+
+  push(resolveResponsiveMap(props.alignContent, alignContentMap));
+  push(resolveResponsiveMap(props.alignItems, alignItemsMap));
+  push(resolveResponsiveMap(props.alignSelf, alignSelfMap));
+  push(resolveResponsiveMap(props.justifyContent, justifyContentMap));
+  push(resolveResponsiveMap(props.justifyItems, justifyItemsMap));
+  push(resolveResponsiveMap(props.justifySelf, justifySelfMap));
+
+  push(resolveResponsiveMap(props.flexDirection, flexDirectionMap));
+  push(resolveResponsiveMap(props.flexWrap, flexWrapMap));
+
+  push(resolveResponsiveMap(props.gap, gapMap));
+  push(resolveResponsiveMap(props.gapX, gapXMap));
+  push(resolveResponsiveMap(props.gapY, gapYMap));
+
+  push(resolveResponsiveMap(props.autoFlow, gridAutoFlowMap));
+  resolveHybridProp(props.columns, HYBRID_SPECS.columns, classes, inlineStyles);
+  resolveHybridProp(props.rows, HYBRID_SPECS.rows, classes, inlineStyles);
+
+  if (props.theme === 'dark') {
+    classes.push('dark');
+  }
+
+  push(resolveStateStyles('hover', props.hover));
+  push(resolveStateStyles('focus', props.focus));
+  push(resolveStateStyles('active', props.active));
+
+  // Typography
+  push(resolveResponsiveMap(props.fontSize, fontSizeMap));
+  push(resolveResponsiveMap(props.fontWeight, fontWeightMap));
+  push(resolveResponsiveMap(props.textAlign, textAlignMap));
+  push(resolveResponsiveMap(props.letterSpacing, letterSpacingMap));
+  push(resolveResponsiveMap(props.lineHeight, lineHeightMap));
+  push(resolveResponsiveMap(props.textWrap, textWrapMap));
+  push(resolveResponsiveMap(props.whitespace, whitespaceMap));
+  push(resolveResponsiveMap(props.wordBreak, wordBreakMap));
+  push(resolveResponsiveMap(props.textTransform, textTransformMap));
+  push(resolveResponsiveMap(props.textIndent, textIndentMap));
+  push(resolveResponsiveMap(props.verticalAlign, verticalAlignMap));
+  push(resolveTruncate(props.truncate, props.whitespace));
+  push(resolveResponsiveBoolean(props.italic, BOOLEAN_TEXT_SPECS.italic));
+  push(resolveTextDecorations(props.underline, props.strikethrough));
+  push(resolveResponsiveMap(props.decorationStyle, textDecorationStyleMap));
+  push(resolveColorClass(props.decorationColor, 'decoration', textColorTokens, textColorAliases));
+
+  // Direct inline style props
+  if (props.top) inlineStyles.top = props.top;
+  if (props.right) inlineStyles.right = props.right;
+  if (props.bottom) inlineStyles.bottom = props.bottom;
+  if (props.left) inlineStyles.left = props.left;
+  if (props.flexBasis) inlineStyles.flexBasis = props.flexBasis;
+  if (props.flexGrow !== undefined) inlineStyles.flexGrow = props.flexGrow;
+  if (props.flexShrink !== undefined) inlineStyles.flexShrink = props.flexShrink;
+  if (props.fill) inlineStyles.flex = 1;
+  if (props.areas) inlineStyles.gridTemplateAreas = props.areas;
+  if (props.gridArea) inlineStyles.gridArea = props.gridArea;
+  if (props.gridRow) inlineStyles.gridRow = props.gridRow;
+  if (props.gridColumn) inlineStyles.gridColumn = props.gridColumn;
+  if (props.order !== undefined) inlineStyles.order = props.order;
+  if (props.zIndex !== undefined) inlineStyles.zIndex = props.zIndex;
+
+  const className = cn(...classes, base?.className) || undefined;
+  const hasComputedInlineStyles = Object.keys(inlineStyles).length > 0;
+  const style: CSSProperties | undefined = hasComputedInlineStyles
+    ? ({ ...base?.style, ...inlineStyles } as CSSProperties)
+    : base?.style;
+
+  return { className, style };
+}
+
+// ---------------------------------------------------------------------------
+// Safelist data export (consumed directly by css.mjs)
+// ---------------------------------------------------------------------------
+
+const RESPONSIVE_MAPS: Record<string, Record<string, string>> = {
+  paddingMap,
+  pxMap,
+  pyMap,
+  ptMap,
+  prMap,
+  pbMap,
+  plMap,
+  marginMap,
+  mxMap,
+  myMap,
+  mtMap,
+  mrMap,
+  mbMap,
+  mlMap,
+  gapMap,
+  gapXMap,
+  gapYMap,
+  spaceXMap,
+  spaceYMap,
+  fontSizeMap,
+  fontWeightMap,
+  borderRadiusMap,
+  borderWidthMap,
+  shadowMap,
+  displayMap,
+  positionMap,
+  overflowMap,
+  overflowXMap,
+  overflowYMap,
+  cursorMap,
+  opacityMap,
+  pointerEventsMap,
+  flexDirectionMap,
+  flexWrapMap,
+  justifyContentMap,
+  justifyItemsMap,
+  justifySelfMap,
+  alignContentMap,
+  alignItemsMap,
+  alignSelfMap,
+  textAlignMap,
+  textWrapMap,
+  textTransformMap,
+  letterSpacingMap,
+  lineHeightMap,
+  whitespaceMap,
+  wordBreakMap,
+  verticalAlignMap,
+  textDecorationStyleMap,
+  textIndentMap,
+  gridAutoFlowMap,
+  gridColumnsMap,
+  gridRowsMap,
+  borderMap,
+  widthMap,
+  heightMap,
+  minWidthMap,
+  maxWidthMap,
+  minHeightMap,
+  maxHeightMap,
+};
+
+/**
+ * Generates Tailwind `@source inline(...)` directives for every runtime-constructed
+ * class produced by `resolveStyleProps`, directly from the maps and token tables above.
+ */
+export function getStyleSafelist(): string[] {
+  const bpVariants = `{${Breakpoints.map(bp => (bp === 'base' ? '' : `${bp}:`)).join(',')}}`;
+  const stateVariants = '{,hover:,focus:,active:}';
+  const lines: string[] = [];
+
+  for (const [name, map] of Object.entries(RESPONSIVE_MAPS)) {
+    const classes = new Set(
+      Object.values(map).flatMap(value => value.split(/\s+/).filter(Boolean)),
+    );
+    if (classes.size > 0) {
+      lines.push(`/* ${name} */`);
+      lines.push(`@source inline("${bpVariants}{${[...classes].join(',')}}");`);
+    }
+  }
+
+  // Boolean responsive text utilities (on and off states)
+  const booleanClasses = new Set([
+    TRUNCATE_ON,
+    ...TRUNCATE_RESET_OVERFLOW.split(/\s+/),
+    'whitespace-normal',
+    'underline',
+    'line-through',
+    'no-underline',
+    DECORATION_BOTH,
+    ...Object.values(BOOLEAN_TEXT_SPECS).flatMap(spec => [
+      ...spec.on.split(/\s+/).filter(Boolean),
+      ...spec.off.split(/\s+/).filter(Boolean),
+    ]),
+  ]);
+  lines.push('/* booleanText */');
+  lines.push(`@source inline("${bpVariants}{${[...booleanClasses].join(',')}}");`);
+
+  // Responsive custom-value sizing and grid template utilities backed by CSS variables
+  const hybridClasses: string[] = [];
+  const keywordUtilities: string[] = [];
+  const cssWideList = [...CSS_WIDE_KEYWORDS].join(',');
+  for (const spec of Object.values(HYBRID_SPECS)) {
+    for (const bp of Breakpoints) {
+      const varName = bp === 'base' ? spec.varBase : `${spec.varBase}-${bp}`;
+      hybridClasses.push(prefixForBreakpoint(bp, `${spec.twPrefix}-(${varName})`));
+    }
+    keywordUtilities.push(`[${spec.cssKebabProp}:{${cssWideList}}]`);
+  }
+  lines.push('/* responsiveCustomVars */');
+  lines.push(`@source inline("${hybridClasses.join(' ')}");`);
+  lines.push(`@source inline("${bpVariants}{${keywordUtilities.join(',')}}");`);
+
+  // Theme token and Tailwind palette colors (+ hover/focus/active state variants)
+  const resolvedTextTokens = [...textColorTokens].map(t => textColorAliases[t] ?? t);
+  const bgTokens = [...backgroundColorTokens];
+  const borderTokens = [...borderColorTokens];
+  const paletteNames = [...tailwindColors].join(',');
+  const paletteShades = COLOR_SHADES.join(',');
+
+  lines.push('/* colors & state styles */');
+  lines.push(
+    `@source inline("${stateVariants}text-{${['transparent', ...resolvedTextTokens].join(',')}}");`,
+  );
+  lines.push(`@source inline("${stateVariants}bg-{${['transparent', ...bgTokens].join(',')}}");`);
+  lines.push(
+    `@source inline("${stateVariants}border-{${['transparent', ...borderTokens].join(',')}}");`,
+  );
+  lines.push(
+    `@source inline("${stateVariants}{bg,text,border}-{${paletteNames}}-{${paletteShades}}");`,
+  );
+  lines.push(`@source inline("{hover:,focus:,active:}opacity-{${opacityValues.join(',')}}");`);
+  lines.push(`@source inline("decoration-{${['transparent', ...resolvedTextTokens].join(',')}}");`);
+  lines.push(`@source inline("decoration-{${paletteNames}}-{${paletteShades}}");`);
+
+  return lines;
 }

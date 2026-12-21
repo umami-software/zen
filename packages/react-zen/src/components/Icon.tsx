@@ -1,6 +1,6 @@
 import { cloneElement, type HTMLAttributes, isValidElement, type ReactElement } from 'react';
 import type { FillColor, FontColor, StrokeColor } from '@/lib/types';
-import { cn, getCssColorValue, mapTextColor } from './lib/tailwind';
+import { cn, getCssColorValue, resolveStyleProps } from './lib/tailwind';
 
 export type StrokeWidth = '0.5' | '1' | '1.5' | '2' | '3' | '4';
 
@@ -45,15 +45,8 @@ export function Icon({
   children,
   ...props
 }: IconProps) {
-  // Convert color to string for mapping
-  const colorStr = color === true ? 'true' : color;
-
   // Wrapper classes for positioning and rotation
   const wrapperClasses = cn('inline-flex items-center justify-center shrink-0');
-
-  // Map stroke/fill colors for SVG compatibility
-  const strokeColorStr = strokeColor === true ? 'true' : strokeColor;
-  const fillColorStr = fillColor === true ? 'true' : fillColor;
 
   const wrapperStyle: React.CSSProperties = {
     ...style,
@@ -63,7 +56,7 @@ export function Icon({
   // Build SVG classes
   const svgClasses = cn(
     size ? sizeMap[size] : 'size-(--icon-size)',
-    mapTextColor(colorStr),
+    resolveStyleProps({ color }).className,
     strokeWidth && strokeWidthMap[strokeWidth],
     className,
   );
@@ -73,11 +66,13 @@ export function Icon({
     className: svgClasses,
   };
 
-  if (strokeColorStr) {
-    svgProps.stroke = getCssColorValue(strokeColorStr);
+  const resolvedStroke = getCssColorValue(strokeColor);
+  const resolvedFill = getCssColorValue(fillColor);
+  if (resolvedStroke) {
+    svgProps.stroke = resolvedStroke;
   }
-  if (fillColorStr) {
-    svgProps.fill = getCssColorValue(fillColorStr);
+  if (resolvedFill) {
+    svgProps.fill = resolvedFill;
   }
 
   // Clone the child element to pass SVG props

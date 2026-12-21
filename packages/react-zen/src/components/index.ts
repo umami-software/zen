@@ -38,7 +38,13 @@ export * from './List';
 export * from './Loading';
 export * from './LoadingButton';
 export * from './lib/render';
-export * from './lib/tailwind';
+export {
+  cn,
+  getCssColorValue,
+  type ResolvedStyles,
+  resolveStyleProps,
+  type StyleProps,
+} from './lib/tailwind';
 export * from './Meter';
 export * from './Navbar';
 export * from './NumberField';

@@ -16,23 +16,7 @@ import type {
   WordBreak,
 } from '@/lib/types';
 import { type RenderProp, resolveRender } from './lib/render';
-import {
-  cn,
-  mapDecorationColor,
-  mapFontSize,
-  mapFontWeight,
-  mapLetterSpacing,
-  mapLineHeight,
-  mapTextAlign,
-  mapTextColor,
-  mapTextDecorationStyle,
-  mapTextIndent,
-  mapTextTransform,
-  mapTextWrap,
-  mapVerticalAlign,
-  mapWhitespace,
-  mapWordBreak,
-} from './lib/tailwind';
+import { resolveStyleProps } from './lib/tailwind';
 
 export interface TextProps extends Omit<HTMLAttributes<HTMLElement>, 'color'> {
   color?: FontColor;
@@ -102,30 +86,28 @@ export function Text({
 }: TextProps) {
   const Component = as;
 
-  // Convert color to string for mapping
-  const colorStr = color === true ? 'true' : color;
-  const decorationColorStr = decorationColor === true ? 'true' : decorationColor;
-
-  const classes = cn(
-    mapFontSize(size),
-    mapFontWeight(weight),
-    mapTextAlign(align),
-    mapLetterSpacing(spacing),
-    mapLineHeight(lineHeight),
-    mapTextWrap(wrap),
-    mapWhitespace(whitespace),
-    mapWordBreak(wordBreak),
-    mapTextTransform(transform),
-    mapTextIndent(indent),
-    mapVerticalAlign(verticalAlign),
-    mapTextColor(colorStr),
-    truncate && 'truncate',
-    italic && 'italic',
-    underline && 'underline',
-    strikethrough && 'line-through',
-    mapTextDecorationStyle(decorationStyle),
-    mapDecorationColor(decorationColorStr),
-    className,
+  const { className: classes = '' } = resolveStyleProps(
+    {
+      fontSize: size,
+      fontWeight: weight,
+      textAlign: align,
+      letterSpacing: spacing,
+      lineHeight,
+      textWrap: wrap,
+      whitespace,
+      wordBreak,
+      textTransform: transform,
+      textIndent: indent,
+      verticalAlign,
+      color,
+      truncate,
+      italic,
+      underline,
+      strikethrough,
+      decorationStyle,
+      decorationColor,
+    },
+    { className },
   );
 
   const renderProps: TextRenderProps = {

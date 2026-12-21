@@ -10,17 +10,7 @@ import type {
   Responsive,
 } from '@/lib/types';
 import { Box, type BoxProps } from './Box';
-import {
-  cn,
-  mapAlignContent,
-  mapAlignItems,
-  mapDisplay,
-  mapFlexDirection,
-  mapFlexWrap,
-  mapGap,
-  mapJustifyContent,
-  mapJustifyItems,
-} from './lib/tailwind';
+import { resolveStyleProps } from './lib/tailwind';
 
 export interface FlexboxProps extends Omit<BoxProps, 'display' | 'gap'> {
   display?: Responsive<FlexDisplay>;
@@ -28,8 +18,8 @@ export interface FlexboxProps extends Omit<BoxProps, 'display' | 'gap'> {
   wrap?: Responsive<FlexWrap>;
   justifyContent?: Responsive<JustifyContent>;
   justifyItems?: Responsive<JustifyItems>;
-  alignContent?: AlignContent;
-  alignItems?: AlignItems;
+  alignContent?: Responsive<AlignContent>;
+  alignItems?: Responsive<AlignItems>;
   gap?: Responsive<Gap>;
   gapX?: Responsive<Gap>;
   gapY?: Responsive<Gap>;
@@ -39,10 +29,6 @@ export function Flexbox({
   display = 'flex',
   direction,
   wrap,
-  justifyContent,
-  justifyItems,
-  alignContent,
-  alignItems,
   gap,
   gapX,
   gapY,
@@ -50,22 +36,13 @@ export function Flexbox({
   children,
   ...props
 }: FlexboxProps) {
-  const classes = cn(
-    mapDisplay(display),
-    mapFlexDirection(direction),
-    mapFlexWrap(wrap),
-    mapJustifyContent(justifyContent),
-    mapJustifyItems(justifyItems),
-    mapAlignContent(alignContent),
-    mapAlignItems(alignItems),
-    mapGap(gap as Responsive<string>),
-    mapGap(gapX as Responsive<string>, 'x'),
-    mapGap(gapY as Responsive<string>, 'y'),
-    className,
+  const resolved = resolveStyleProps(
+    { display, flexDirection: direction, flexWrap: wrap, gap, gapX, gapY },
+    { className },
   );
 
   return (
-    <Box {...props} className={classes}>
+    <Box {...props} className={resolved.className}>
       {children}
     </Box>
   );

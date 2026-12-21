@@ -33,10 +33,11 @@
     "build": "npm-run-all tsup css",
     "dev": "npm-run-all --parallel dev:tsup dev:css",
     "dev:tsup": "tsup --watch",
-    "dev:css": "node css.mjs --watch",
+    "dev:css": "tsx css.mjs --watch",
     "lint": "biome check ./src",
+    "test": "tsx --test \"src/**/*.test.ts\" \"src/**/*.test.tsx\"",
     "icons": "svgr ./src/assets --out-dir src/components/svg --typescript",
-    "css": "node css.mjs",
+    "css": "tsx css.mjs",
     "tsup": "tsup",
     "prepublishOnly": "pnpm build"
   },
