@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority';
 import type { HTMLAttributes, ReactNode } from 'react';
-import type { ToastVariant } from '@/components/hooks/useToast';
 import { X } from '@/components/icons';
+import type { ToastVariant } from '@/components/toast/toastStore';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 

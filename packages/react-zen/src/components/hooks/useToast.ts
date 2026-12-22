@@ -1,60 +1,72 @@
-import { useContext } from 'react';
-import { create } from 'zustand';
-import { ToastContext } from '@/components/toast/ToastProvider';
+import { useCallback, useContext, useRef, useSyncExternalStore } from 'react';
+import {
+  ToastContext,
+  type ToastOptions,
+  type ToastState,
+  type ToastVariant,
+  toastManager,
+} from '@/components/toast/toastStore';
 
-let TOAST_ID = 1;
-const TOAST_DURATION = 0;
+export type { ToastOptions, ToastState, ToastVariant };
 
-export type ToastVariant = 'default' | 'success' | 'destructive';
+const UNSUBSCRIBED_SNAPSHOT: ToastState[] = [];
 
-export interface ToastOptions {
-  duration?: number;
-  title?: string;
-  actions?: string[];
-  allowClose?: boolean;
-  variant?: ToastVariant;
-  onClose?: (action?: string) => void;
+export function removeToast(id: string, action?: string) {
+  toastManager.dismiss(id, action);
 }
 
-export interface ToastState extends ToastOptions {
-  id: string;
-  message: string;
-  timestamp: number;
+/** Subscribes to the active toast queue (used by `Toaster`). */
+export function useToasts(): ToastState[] {
+  return toastManager.useStore(state => state.toasts);
 }
 
-const initialState: { duration: number; toasts: ToastState[] } = {
-  duration: TOAST_DURATION,
-  toasts: [],
-};
-
-const store = create(() => ({ ...initialState }));
-
-export function removeToast(id: string) {
-  store.setState(({ toasts }) => {
-    return { toasts: toasts.filter(toast => toast.id !== id) };
-  });
-}
-
-function displayToast(
-  message: string,
-  { duration = TOAST_DURATION, ...options }: ToastOptions = {},
-) {
-  const id = `toast-${TOAST_ID++}`;
-
-  store.setState(({ toasts }) => {
-    return {
-      toasts: [...toasts, { ...options, id, message, timestamp: Date.now() }],
-    };
-  });
-}
-
+/**
+ * Returns `toast` and `dismiss` helpers (plus a lazy `toasts` getter for compatibility).
+ * Callers that only destructure `{ toast }` or `{ toast, dismiss }` do not re-render when
+ * toasts are added or dismissed; callers that read `.toasts` subscribe automatically.
+ */
 export function useToast() {
-  const { toasts } = store();
   const config = useContext(ToastContext);
+  const defaultDuration = config.duration;
+  const readsToastsRef = useRef(false);
 
-  const toast = (message: string, options?: ToastOptions) => {
-    displayToast(message, { ...options, ...config });
+  const subscribe = useCallback(
+    (onStoreChange: () => void) =>
+      toastManager.useStore.subscribe(() => {
+        if (readsToastsRef.current) {
+          onStoreChange();
+        }
+      }),
+    [],
+  );
+
+  const getSnapshot = useCallback(
+    () => (readsToastsRef.current ? toastManager.getToasts() : UNSUBSCRIBED_SNAPSHOT),
+    [],
+  );
+
+  const subscribedToasts = useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
+
+  const toast = useCallback(
+    (message: string, options?: ToastOptions) => {
+      const duration = options?.duration !== undefined ? options.duration : defaultDuration;
+      return toastManager.add(message, { ...options, duration });
+    },
+    [defaultDuration],
+  );
+
+  const dismiss = useCallback((id: string, action?: string) => {
+    toastManager.dismiss(id, action);
+  }, []);
+
+  return {
+    toast,
+    dismiss,
+    get toasts(): ToastState[] {
+      readsToastsRef.current = true;
+      return subscribedToasts === UNSUBSCRIBED_SNAPSHOT
+        ? toastManager.getToasts()
+        : subscribedToasts;
+    },
   };
-
-  return { toast, toasts };
 }

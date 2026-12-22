@@ -1,23 +1,12 @@
 import { animated, useTransition } from '@react-spring/web';
-import { useEffect, useState } from 'react';
-import { removeToast, useToast } from '@/components/hooks/useToast';
+import { useEffect } from 'react';
 import { Toast } from '@/components/toast/Toast';
+import { type ToastConfig, type ToastPosition, toastManager } from '@/components/toast/toastStore';
 import { cn } from '@/lib/utils';
 
-export type ToastPosition =
-  | 'top-left'
-  | 'top'
-  | 'top-right'
-  | 'bottom-left'
-  | 'bottom'
-  | 'bottom-right'
-  | 'left'
-  | 'right';
+export type { ToastPosition };
 
-export interface ToasterProps {
-  duration?: number;
-  position?: ToastPosition;
-}
+export interface ToasterProps extends ToastConfig {}
 
 const positionClasses: Record<ToastPosition, string> = {
   'top-left': 'top-4 left-4 items-start',
@@ -31,8 +20,18 @@ const positionClasses: Record<ToastPosition, string> = {
 };
 
 export function Toaster({ duration = 0, position = 'bottom-right' }: ToasterProps) {
-  const { toasts } = useToast();
-  const [hovered, setHovered] = useState(false);
+  const toasts = toastManager.useStore(state => state.toasts);
+
+  useEffect(() => {
+    toastManager.setDefaultDuration(duration);
+  }, [duration]);
+
+  useEffect(() => {
+    return () => {
+      toastManager.setDefaultDuration(0);
+      toastManager.resume();
+    };
+  }, []);
 
   const transitions = useTransition(toasts, {
     from: {
@@ -47,23 +46,6 @@ export function Toaster({ duration = 0, position = 'bottom-right' }: ToasterProp
     config: { duration: 100 },
   });
 
-  useEffect(() => {
-    if (!duration || hovered || !toasts.length) {
-      return;
-    }
-
-    // One timer per toast instead of a global poller.
-    const timers = toasts.map(toast => {
-      const remaining = Math.max(toast.timestamp + duration - Date.now(), 0);
-
-      return setTimeout(() => removeToast(toast.id), remaining);
-    });
-
-    return () => {
-      timers.forEach(clearTimeout);
-    };
-  }, [duration, toasts, hovered]);
-
   return (
     <div
       role="region"
@@ -71,16 +53,24 @@ export function Toaster({ duration = 0, position = 'bottom-right' }: ToasterProp
       aria-label="Notifications"
       data-slot="toaster"
       className={cn('fixed z-50 flex flex-col gap-2', positionClasses[position])}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      onMouseEnter={() => toastManager.pause()}
+      onMouseLeave={() => toastManager.resume()}
     >
       {transitions((style, item) => {
-        const { id, ...props } = item;
+        const { id, message, title, actions, allowClose, variant } = item;
 
         return (
           // @ts-expect-error react-spring's animated types lag behind React 19
           <animated.div key={id} style={style}>
-            <Toast {...props} id={id} onClose={() => removeToast(id)} />
+            <Toast
+              id={id}
+              message={message}
+              title={title}
+              actions={actions}
+              allowClose={allowClose}
+              variant={variant}
+              onClose={action => toastManager.dismiss(id, action)}
+            />
           </animated.div>
         );
       })}
