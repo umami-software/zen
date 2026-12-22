@@ -29,7 +29,8 @@ export function ThemeButton({
   onClick,
   ...props
 }: ThemeButtonProps) {
-  const globalTheme = useTheme();
+  const globalTheme = useTheme(state => state.theme);
+  const setGlobalTheme = useTheme(state => state.setTheme);
   const [localTheme, setLocalTheme] = useState<Theme | null>(null);
   const initializedRef = useRef(false);
 
@@ -41,13 +42,13 @@ export function ThemeButton({
       const element = getElement(target);
       if (element) {
         initializedRef.current = true;
-        setLocalTheme(globalTheme.theme);
-        applyTheme(element, globalTheme.theme);
+        setLocalTheme(globalTheme);
+        applyTheme(element, globalTheme);
       }
     }
-  }, [isLocal, target, globalTheme.theme]);
+  }, [isLocal, target, globalTheme]);
 
-  const theme = isLocal ? (localTheme ?? globalTheme.theme) : globalTheme.theme;
+  const theme = isLocal ? (localTheme ?? globalTheme) : globalTheme;
 
   const transitions = useTransition(theme, {
     initial: { opacity: 1 },
@@ -72,7 +73,7 @@ export function ThemeButton({
         setLocalTheme(newTheme);
       }
     } else {
-      globalTheme.setTheme(newTheme);
+      setGlobalTheme(newTheme);
     }
 
     onClick?.(event);

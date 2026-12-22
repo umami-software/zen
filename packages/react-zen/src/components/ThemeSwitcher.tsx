@@ -1,61 +1,32 @@
-import { useEffect, useState } from 'react';
-import { type Theme, useTheme } from '@/components/hooks/useTheme';
+import { useEffect } from 'react';
+import { type ThemeMode, useTheme } from '@/components/hooks/useTheme';
 import { Monitor, Moon, Sun } from '@/components/icons';
 import { cn } from '@/lib/utils';
 
-export type ThemeMode = 'light' | 'dark' | 'system';
+export type { ThemeMode };
 
 export interface ThemeSwitcherProps {
   className?: string;
 }
 
-const STORAGE_KEY = 'theme-mode';
-
-function getSystemTheme(): Theme {
-  if (typeof window === 'undefined') return 'light';
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-}
+const options: { value: ThemeMode; icon: React.ReactNode; label: string }[] = [
+  { value: 'light', icon: <Sun />, label: 'Light' },
+  { value: 'dark', icon: <Moon />, label: 'Dark' },
+  { value: 'system', icon: <Monitor />, label: 'System' },
+];
 
 export function ThemeSwitcher({ className }: ThemeSwitcherProps) {
-  const { setTheme } = useTheme();
-  const [mode, setMode] = useState<ThemeMode>('system');
+  const mode = useTheme(state => state.mode);
+  const setMode = useTheme(state => state.setMode);
+  const ensureInitialized = useTheme(state => state.ensureInitialized);
 
-  // Initialize mode from localStorage
+  // Restore stored preference when rendered standalone without ZenProvider,
+  // without overriding an already-initialized provider.
   useEffect(() => {
-    const stored = localStorage.getItem(STORAGE_KEY) as ThemeMode | null;
-    if (stored && ['light', 'dark', 'system'].includes(stored)) {
-      setMode(stored);
-    }
-  }, []);
-
-  // Apply theme when mode changes
-  useEffect(() => {
-    if (mode === 'system') {
-      setTheme(getSystemTheme());
-    } else {
-      setTheme(mode);
-    }
-    localStorage.setItem(STORAGE_KEY, mode);
-  }, [mode, setTheme]);
-
-  // Listen for system theme changes when in system mode
-  useEffect(() => {
-    if (mode !== 'system') return;
-
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    const handleChange = () => {
-      setTheme(getSystemTheme());
-    };
-
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
-  }, [mode, setTheme]);
-
-  const options: { value: ThemeMode; icon: React.ReactNode; label: string }[] = [
-    { value: 'light', icon: <Sun />, label: 'Light' },
-    { value: 'dark', icon: <Moon />, label: 'Dark' },
-    { value: 'system', icon: <Monitor />, label: 'System' },
-  ];
+    const release = useTheme.retain();
+    ensureInitialized();
+    return release;
+  }, [ensureInitialized]);
 
   return (
     <div

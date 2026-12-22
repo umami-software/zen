@@ -13,32 +13,60 @@ function getDocumentTheme(): Theme {
   return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
 }
 
-function syncTheme(theme: Theme, persistShisoTheme = false) {
-  document.documentElement.classList.toggle('dark', theme === 'dark');
-  useTheme.setState({ theme });
-
-  try {
-    localStorage.setItem('theme', theme);
-    if (persistShisoTheme) {
+function syncFromShiso(theme: Theme, isUserChange: boolean) {
+  if (isUserChange) {
+    useTheme.getState().setTheme(theme);
+    try {
       localStorage.setItem('shiso-theme', theme);
+    } catch {
+      // Theme still works when storage is unavailable.
     }
+    return;
+  }
+
+  // On initial load, preserve any stored Zen preference (such as 'system') instead
+  // of overwriting it with Shiso's resolved light/dark value.
+  let storedMode: string | null = null;
+  try {
+    storedMode = localStorage.getItem('theme');
   } catch {
-    // Theme still works when storage is unavailable.
+    storedMode = null;
+  }
+
+  if (storedMode === 'system') {
+    useTheme.getState().initTheme();
+    document.documentElement.setAttribute('data-theme', useTheme.getState().theme);
+  } else {
+    useTheme.getState().initTheme(undefined, theme);
   }
 }
 
+// Keep Shiso's data-theme attribute aligned when Zen controls (ThemeSwitcher / ThemeButton) change theme.
+useTheme.subscribe((state, prevState) => {
+  if (state.theme !== prevState.theme) {
+    if (document.documentElement.getAttribute('data-theme') !== state.theme) {
+      document.documentElement.setAttribute('data-theme', state.theme);
+    }
+    try {
+      localStorage.setItem('shiso-theme', state.theme);
+    } catch {
+      // Ignore storage errors.
+    }
+  }
+});
+
 // Shiso initializes data-theme before this bundle runs, while React Zen also
 // relies on the dark class and its own store. Keep both theme systems aligned.
-syncTheme(getDocumentTheme());
+syncFromShiso(getDocumentTheme(), false);
 
 const themeObserver = new MutationObserver(mutations => {
+  const current = getDocumentTheme();
   const themeChanged = mutations.some(
-    mutation =>
-      mutation.attributeName === 'data-theme' && mutation.oldValue !== getDocumentTheme(),
+    mutation => mutation.attributeName === 'data-theme' && mutation.oldValue !== current,
   );
 
-  if (themeChanged) {
-    syncTheme(getDocumentTheme(), true);
+  if (themeChanged && current !== useTheme.getState().theme) {
+    syncFromShiso(current, true);
   }
 });
 
