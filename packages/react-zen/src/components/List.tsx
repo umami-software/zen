@@ -7,8 +7,8 @@ import {
   type ReactNode,
   useContext,
   useId,
-  useState,
 } from 'react';
+import { useControllableState } from '@/components/hooks/useControllableState';
 import { assignRef, FieldAdapter } from '@/components/lib/field';
 import { cn } from '@/lib/utils';
 
@@ -47,8 +47,14 @@ export interface ListProps
   showCheckmark?: boolean;
 }
 
-export const List = forwardRef<HTMLDivElement, ListProps>(function List(
-  {
+const EMPTY_SELECTION: string[] = [];
+
+function sameStringArray(a: string[], b: string[]): boolean {
+  return a.length === b.length && a.every((v, i) => v === b[i]);
+}
+
+export const List = forwardRef<HTMLDivElement, ListProps>(function List(allProps, forwardedRef) {
+  const {
     id,
     label,
     description,
@@ -67,11 +73,16 @@ export const List = forwardRef<HTMLDivElement, ListProps>(function List(
     'aria-describedby': ariaDescribedBy,
     'aria-labelledby': ariaLabelledBy,
     ...props
-  },
-  forwardedRef,
-) {
-  const [uncontrolled, setUncontrolled] = useState<string[]>(() => defaultValue ?? []);
-  const selectedValues = value ?? uncontrolled;
+  } = allProps;
+  const [selectedValues, setSelectedValues] = useControllableState<string[]>({
+    value: Array.isArray(value) ? value : undefined,
+    controlled: 'value' in allProps,
+    defaultValue,
+    hasDefault: 'defaultValue' in allProps,
+    fallback: EMPTY_SELECTION,
+    onChange: onValueChange,
+    isEqual: sameStringArray,
+  });
   const selected = new Set(selectedValues);
 
   return (
@@ -104,10 +115,7 @@ export const List = forwardRef<HTMLDivElement, ListProps>(function List(
             next = selected.has(itemValue) ? [] : [itemValue];
           }
 
-          if (value === undefined) {
-            setUncontrolled(next);
-          }
-          onValueChange?.(next);
+          setSelectedValues(next);
         };
 
         // Roving focus: the container is the single tab stop and the arrow keys move

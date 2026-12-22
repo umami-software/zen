@@ -1,6 +1,7 @@
 import { EyeIcon, EyeOffIcon } from 'lucide-react';
 import type { ChangeEvent, InputHTMLAttributes, ReactNode } from 'react';
-import { forwardRef, useState } from 'react';
+import { forwardRef } from 'react';
+import { useControllableState } from '@/components/hooks/useControllableState';
 import { assignRef, FieldAdapter, useFieldWiring } from '@/components/lib/field';
 import {
   InputGroup,
@@ -23,14 +24,14 @@ export interface PasswordFieldProps
 }
 
 export const PasswordField = forwardRef<HTMLInputElement, PasswordFieldProps>(
-  function PasswordField(
-    {
+  function PasswordField(allProps, ref) {
+    const {
       label,
       description,
       error,
       className,
       revealed: revealedProp,
-      defaultRevealed = false,
+      defaultRevealed,
       onRevealedChange,
       onChange,
       onValueChange,
@@ -41,24 +42,22 @@ export const PasswordField = forwardRef<HTMLInputElement, PasswordFieldProps>(
       'aria-describedby': ariaDescribedBy,
       'aria-labelledby': ariaLabelledBy,
       ...props
-    },
-    ref,
-  ) {
+    } = allProps;
     const outerField = useFieldWiring();
-    const [uncontrolledRevealed, setUncontrolledRevealed] = useState(defaultRevealed);
-    const revealed = revealedProp ?? uncontrolledRevealed;
+    const [revealed, setRevealed] = useControllableState<boolean>({
+      value: revealedProp,
+      controlled: 'revealed' in allProps,
+      defaultValue: defaultRevealed,
+      hasDefault: 'defaultRevealed' in allProps,
+      fallback: false,
+      onChange: onRevealedChange,
+    });
     const isLabelled = Boolean(
       label || outerField?.hasLabel || props['aria-label'] || ariaLabelledBy,
     );
 
     const toggleRevealed = () => {
-      const next = !revealed;
-
-      if (revealedProp === undefined) {
-        setUncontrolledRevealed(next);
-      }
-
-      onRevealedChange?.(next);
+      setRevealed(prev => !prev);
     };
 
     const handleChange = (event: ChangeEvent<HTMLInputElement>) => {

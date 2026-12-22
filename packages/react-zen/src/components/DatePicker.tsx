@@ -1,7 +1,8 @@
 import { CalendarIcon } from 'lucide-react';
 import type { ComponentProps, FocusEvent, ReactNode } from 'react';
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import type { Matcher } from 'react-day-picker';
+import { useControllableState } from '@/components/hooks/useControllableState';
 import { assignRef, FieldAdapter } from '@/components/lib/field';
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
@@ -13,7 +14,7 @@ type CalendarProps = ComponentProps<typeof Calendar>;
 export interface DatePickerProps {
   id?: string;
   name?: string;
-  value?: Date;
+  value?: Date | null;
   defaultValue?: Date;
   /** Earliest selectable date. */
   min?: Date;
@@ -42,37 +43,59 @@ export interface DatePickerProps {
   className?: string;
 }
 
-export function DatePicker({
-  id,
-  name,
-  value,
-  defaultValue,
-  min,
-  max,
-  label,
-  description,
-  error,
-  placeholder = 'Select date',
-  locale,
-  disabled,
-  readOnly,
-  open: openProp,
-  defaultOpen,
-  onOpenChange,
-  formatOptions = { dateStyle: 'medium' },
-  onValueChange,
-  onBlur,
-  'aria-invalid': ariaInvalid,
-  'aria-describedby': ariaDescribedBy,
-  'aria-labelledby': ariaLabelledBy,
-  triggerProps,
-  calendarProps,
-  className,
-}: DatePickerProps) {
-  const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen ?? false);
-  const [uncontrolledValue, setUncontrolledValue] = useState<Date | undefined>(defaultValue);
-  const date = value ?? uncontrolledValue;
-  const open = openProp ?? uncontrolledOpen;
+export function DatePicker(props: DatePickerProps) {
+  const {
+    id,
+    name,
+    value,
+    defaultValue,
+    min,
+    max,
+    label,
+    description,
+    error,
+    placeholder = 'Select date',
+    locale,
+    disabled,
+    readOnly,
+    open: openProp,
+    defaultOpen,
+    onOpenChange,
+    formatOptions = { dateStyle: 'medium' },
+    onValueChange,
+    onBlur,
+    'aria-invalid': ariaInvalid,
+    'aria-describedby': ariaDescribedBy,
+    'aria-labelledby': ariaLabelledBy,
+    triggerProps,
+    calendarProps,
+    className,
+  } = props;
+
+  const normalizedValue = value instanceof Date ? value : value === null ? null : undefined;
+  const normalizedDefault = defaultValue instanceof Date ? defaultValue : undefined;
+
+  const [rawDate, setDate] = useControllableState<Date | null | undefined>({
+    value: normalizedValue,
+    controlled: 'value' in props,
+    defaultValue: normalizedDefault,
+    hasDefault: 'defaultValue' in props,
+    fallback: undefined,
+    onChange: onValueChange ? next => onValueChange(next ?? undefined) : undefined,
+    isEqual: (a, b) =>
+      (a instanceof Date ? a.getTime() : null) === (b instanceof Date ? b.getTime() : null),
+  });
+  const date = rawDate ?? undefined;
+
+  const [open, setOpenState] = useControllableState<boolean>({
+    value: openProp,
+    controlled: 'open' in props,
+    defaultValue: defaultOpen,
+    hasDefault: 'defaultOpen' in props,
+    fallback: false,
+    onChange: onOpenChange,
+  });
+
   const isDisabled = disabled ?? triggerProps?.disabled;
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const contentRef = useRef<HTMLDivElement | null>(null);
@@ -82,10 +105,7 @@ export function DatePicker({
   const setOpen = (nextOpen: boolean) => {
     const wasOpen = openRef.current;
     openRef.current = nextOpen;
-    if (openProp === undefined) {
-      setUncontrolledOpen(nextOpen);
-    }
-    onOpenChange?.(nextOpen);
+    setOpenState(nextOpen);
     if (wasOpen && !nextOpen) {
       // Defer blur notification until focus has settled outside the composite picker.
       queueMicrotask(() => {
@@ -105,10 +125,7 @@ export function DatePicker({
       return;
     }
 
-    if (value === undefined) {
-      setUncontrolledValue(nextDate);
-    }
-    onValueChange?.(nextDate);
+    setDate(nextDate);
     setOpen(false);
   };
 

@@ -11,6 +11,7 @@ import {
   useRef,
   useState,
 } from 'react';
+import { useControllableState } from '@/components/hooks/useControllableState';
 import { assignRef, FieldAdapter, FieldWiringReset } from '@/components/lib/field';
 import { SearchField } from '@/components/SearchField';
 import { Button } from '@/components/ui/button';
@@ -105,6 +106,12 @@ const defaultRemoveLabel = (item: SearchSelectItem) => `Remove ${item.name}`;
 // Varied widths so the loading rows read as a list rather than a block.
 const LOADING_WIDTHS = ['70%', '55%', '62%', '48%', '66%'];
 
+const EMPTY_IDS: string[] = [];
+
+function sameIds(a: string[], b: string[]): boolean {
+  return a.length === b.length && a.every((v, i) => v === b[i]);
+}
+
 // Keeps a press on a badge's remove button from also toggling the popup.
 const stopPropagation = (event: SyntheticEvent) => event.stopPropagation();
 
@@ -144,19 +151,43 @@ export function SearchSelect(props: SearchSelectProps) {
   const ids = useMemo(() => items.map(item => item.id), [items]);
   const itemsById = useMemo(() => new Map(items.map(item => [item.id, item])), [items]);
   const [search, setSearch] = useState('');
-  const [selectedId, setSelectedId] = useState(
-    props.multiple ? null : (props.defaultValue ?? null),
-  );
-  const [selectedIds, setSelectedIds] = useState<string[]>(
-    props.multiple ? (props.defaultValue ?? []) : [],
-  );
+  const [singleId, setSingleId] = useControllableState<string | null>({
+    value: !props.multiple ? props.value : undefined,
+    controlled: !props.multiple && 'value' in props,
+    defaultValue: !props.multiple ? props.defaultValue : undefined,
+    hasDefault: !props.multiple && 'defaultValue' in props,
+    fallback: null,
+    onChange:
+      !props.multiple && props.onValueChange
+        ? next => {
+            if (typeof next === 'string' && next) {
+              props.onValueChange?.(next);
+            }
+          }
+        : undefined,
+  });
+  const [multiIds, setMultiIds] = useControllableState<string[]>({
+    value: props.multiple && Array.isArray(props.value) ? props.value : undefined,
+    controlled: Boolean(props.multiple) && 'value' in props,
+    defaultValue: props.multiple ? props.defaultValue : undefined,
+    hasDefault: Boolean(props.multiple) && 'defaultValue' in props,
+    fallback: EMPTY_IDS,
+    onChange: props.multiple ? props.onValueChange : undefined,
+    isEqual: sameIds,
+  });
+  const [isOpen, setIsOpen] = useControllableState<boolean>({
+    value: open,
+    controlled: 'open' in props,
+    defaultValue: defaultOpen,
+    hasDefault: 'defaultOpen' in props,
+    fallback: false,
+    onChange: onOpenChange,
+  });
 
   const triggerRef = useRef<HTMLElement | null>(null);
   const contentRef = useRef<HTMLDivElement | null>(null);
-  const openRef = useRef(Boolean(open ?? defaultOpen));
-  if (open !== undefined) {
-    openRef.current = open;
-  }
+  const openRef = useRef(isOpen);
+  openRef.current = isOpen;
 
   // Remember every item seen, so the trigger keeps the labels of selected items while a
   // server-side search returns a list that does not contain them.
@@ -187,19 +218,13 @@ export function SearchSelect(props: SearchSelectProps) {
   let triggerContent: ReactNode;
 
   if (props.multiple) {
-    const currentIds =
-      props.value === undefined ? selectedIds : Array.isArray(props.value) ? props.value : [];
+    const currentIds = multiIds;
     // An id that was never listed has no known name, so show the id itself.
     const selected = currentIds.map(itemId => getItem(itemId) ?? { id: itemId, name: itemId });
     const removeLabel = props.removeLabel ?? defaultRemoveLabel;
 
-    const setIds = (nextIds: string[]) => {
-      setSelectedIds(nextIds);
-      props.onValueChange?.(nextIds);
-    };
-
     rootValue = currentIds;
-    handleValueChange = next => setIds(Array.isArray(next) ? next : []);
+    handleValueChange = next => setMultiIds(Array.isArray(next) ? next : EMPTY_IDS);
 
     triggerContent =
       typeof props.renderValue === 'function'
@@ -224,7 +249,7 @@ export function SearchSelect(props: SearchSelectProps) {
                     onMouseDown={stopPropagation}
                     onClick={event => {
                       event.stopPropagation();
-                      setIds(currentIds.filter(itemId => itemId !== item.id));
+                      setMultiIds(currentIds.filter(itemId => itemId !== item.id));
                     }}
                     onKeyDown={event => {
                       if (event.key === 'Enter' || event.key === ' ') {
@@ -241,14 +266,13 @@ export function SearchSelect(props: SearchSelectProps) {
             <span className="flex-1 truncate text-left text-muted-foreground">{placeholder}</span>
           )));
   } else {
-    const currentId = props.value === undefined ? selectedId : props.value;
+    const currentId = singleId;
     const selected = currentId == null ? undefined : getItem(currentId);
 
     rootValue = currentId;
     handleValueChange = next => {
       if (typeof next === 'string' && next) {
-        setSelectedId(next);
-        props.onValueChange?.(next);
+        setSingleId(next);
       }
     };
 
@@ -353,8 +377,7 @@ export function SearchSelect(props: SearchSelectProps) {
             value={rootValue as any}
             filter={filter ? filterIds : null}
             disabled={fieldControl.disabled}
-            open={open}
-            defaultOpen={defaultOpen}
+            open={isOpen}
             itemToStringLabel={(itemId: string) => getItem(itemId)?.name ?? ''}
             onValueChange={(next: string | string[] | null) => handleValueChange(next)}
             inputValue={search}
@@ -362,7 +385,7 @@ export function SearchSelect(props: SearchSelectProps) {
             onOpenChange={nextOpen => {
               const wasOpen = openRef.current;
               openRef.current = nextOpen;
-              onOpenChange?.(nextOpen);
+              setIsOpen(nextOpen);
               if (wasOpen && !nextOpen) {
                 queueMicrotask(() => {
                   const active = typeof document !== 'undefined' ? document.activeElement : null;

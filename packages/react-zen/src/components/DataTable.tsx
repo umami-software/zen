@@ -29,6 +29,7 @@ import {
 } from 'react';
 import { DataCard } from '@/components/DataCard';
 import { Grid } from '@/components/Grid';
+import { useControllableState } from '@/components/hooks/useControllableState';
 import { ArrowDown, ArrowUp, ChevronsUpDown } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -175,29 +176,21 @@ export function DataColumn<TData = any>(_props: DataColumnProps<TData>) {
   return null;
 }
 
+const EMPTY_SELECTED_ROWS: string[] = [];
+const EMPTY_SORTING: DataTableSorting = [];
+
+function sameStringArray(a: string[], b: string[]): boolean {
+  return a.length === b.length && a.every((v, i) => v === b[i]);
+}
+
+function sameSorting(a: DataTableSorting, b: DataTableSorting): boolean {
+  return a.length === b.length && a.every((s, i) => s.id === b[i].id && s.desc === b[i].desc);
+}
+
 type Updater<T> = T | ((old: T) => T);
 
 function resolve<T>(updater: Updater<T>, old: T): T {
   return typeof updater === 'function' ? (updater as (old: T) => T)(old) : updater;
-}
-
-/** State that is controlled when `value` is defined and uncontrolled otherwise. */
-function useControllableState<T>(
-  value: T | undefined,
-  defaultValue: T,
-  onChange?: (value: T) => void,
-): [T, (next: T) => void] {
-  const [uncontrolled, setUncontrolled] = useState(defaultValue);
-  const current = value === undefined ? uncontrolled : value;
-
-  const setValue = (next: T) => {
-    if (value === undefined) {
-      setUncontrolled(next);
-    }
-    onChange?.(next);
-  };
-
-  return [current, setValue];
 }
 
 function defaultGetRowId(row: any, index: number) {
@@ -220,43 +213,60 @@ function renderCell<TData>(column: DataColumnProps<TData>, row: TData, index: nu
   return as ? createElement(as, {}, content) : content;
 }
 
-export function DataTable<TData extends RowData = any>({
-  data = [],
-  displayMode = 'table',
-  cardMinWidth,
-  renderCard,
-  renderCardSkeleton,
-  getRowId = defaultGetRowId,
-  selectionMode = 'none',
-  selectedRows: selectedRowsProp,
-  defaultSelectedRows = [],
-  onSelectedRowsChange,
-  sorting: sortingProp,
-  defaultSorting = [],
-  onSortingChange,
-  filter = '',
-  pageSize,
-  pageIndex: pageIndexProp,
-  defaultPageIndex = 0,
-  onPageIndexChange,
-  emptyState = 'No results.',
-  loading = false,
-  loadingRows,
-  className,
-  children,
-  ...props
-}: DataTableProps<TData>) {
-  const [selectedRows, setSelectedRows] = useControllableState(
-    selectedRowsProp,
+export function DataTable<TData extends RowData = any>(allProps: DataTableProps<TData>) {
+  const {
+    data = [],
+    displayMode = 'table',
+    cardMinWidth,
+    renderCard,
+    renderCardSkeleton,
+    getRowId = defaultGetRowId,
+    selectionMode = 'none',
+    selectedRows: selectedRowsProp,
     defaultSelectedRows,
     onSelectedRowsChange,
-  );
-  const [sorting, setSorting] = useControllableState(sortingProp, defaultSorting, onSortingChange);
-  const [pageIndex, setPageIndex] = useControllableState(
-    pageIndexProp,
+    sorting: sortingProp,
+    defaultSorting,
+    onSortingChange,
+    filter = '',
+    pageSize,
+    pageIndex: pageIndexProp,
     defaultPageIndex,
     onPageIndexChange,
-  );
+    emptyState = 'No results.',
+    loading = false,
+    loadingRows,
+    className,
+    children,
+    ...props
+  } = allProps;
+
+  const [selectedRows, setSelectedRows] = useControllableState<string[]>({
+    value: selectedRowsProp,
+    controlled: 'selectedRows' in allProps,
+    defaultValue: defaultSelectedRows,
+    hasDefault: 'defaultSelectedRows' in allProps,
+    fallback: EMPTY_SELECTED_ROWS,
+    onChange: onSelectedRowsChange,
+    isEqual: sameStringArray,
+  });
+  const [sorting, setSorting] = useControllableState<DataTableSorting>({
+    value: sortingProp,
+    controlled: 'sorting' in allProps,
+    defaultValue: defaultSorting,
+    hasDefault: 'defaultSorting' in allProps,
+    fallback: EMPTY_SORTING,
+    onChange: onSortingChange,
+    isEqual: sameSorting,
+  });
+  const [pageIndex, setPageIndex] = useControllableState<number>({
+    value: pageIndexProp,
+    controlled: 'pageIndex' in allProps,
+    defaultValue: defaultPageIndex,
+    hasDefault: 'defaultPageIndex' in allProps,
+    fallback: 0,
+    onChange: onPageIndexChange,
+  });
 
   const columns = Children.toArray(children)
     .filter(isValidElement)
