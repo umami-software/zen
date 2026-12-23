@@ -88,22 +88,22 @@ describe('field wiring contract inside FormField', () => {
     {
       name: 'NumberField',
       element: <NumberField />,
-      controlPattern: /<input[^>]*data-slot="input-group-control"[^>]*>/,
+      controlPattern: /<input[^>]*data-slot="number-input-control"[^>]*>/,
     },
     {
       name: 'DatePicker',
       element: <DatePicker />,
-      controlPattern: /<button[^>]*data-slot="date-picker-trigger"[^>]*>/,
+      controlPattern: /<button[^>]*data-zen="date-picker-trigger"[^>]*>/,
     },
     {
       name: 'SearchSelect (single)',
       element: <SearchSelect items={items} />,
-      controlPattern: /<button[^>]*data-slot="search-select"[^>]*>/,
+      controlPattern: /<button[^>]*data-zen="search-select"[^>]*>/,
     },
     {
       name: 'Autocomplete',
       element: <Autocomplete items={['Alpha', 'Beta']} />,
-      controlPattern: /<input[^>]*data-slot="input-group-control"[^>]*>/,
+      controlPattern: /<input[^>]*data-slot="autocomplete-input"[^>]*>/,
     },
     {
       name: 'Select',
@@ -149,9 +149,9 @@ describe('field wiring contract inside FormField', () => {
         <NumberField />
       </FormWithError>,
     );
-    const root = getElementTag(html, /<div[^>]*data-slot="number-field"[^>]*>/);
-    const input = getElementTag(html, /<input[^>]*data-slot="input-group-control"[^>]*>/);
-    const dec = getElementTag(html, /<button[^>]*data-slot="number-field-decrement"[^>]*>/);
+    const root = getElementTag(html, /<div[^>]*data-zen="number-field"[^>]*>/);
+    const input = getElementTag(html, /<input[^>]*data-slot="number-input-control"[^>]*>/);
+    const dec = getElementTag(html, /<button[^>]*data-zen="number-field-decrement"[^>]*>/);
     assert.equal(getAttr(root, 'aria-invalid'), undefined);
     assert.equal(getAttr(input, 'name'), undefined);
     assert.equal(getAttr(dec, 'aria-controls'), getAttr(input, 'id'));
@@ -230,7 +230,7 @@ describe('field wiring contract inside FormField', () => {
     {
       name: 'SearchSelect (multiple)',
       element: <SearchSelect multiple items={items} />,
-      controlPattern: /<div[^>]*data-slot="search-select"[^>]*>/,
+      controlPattern: /<button[^>]*data-zen="search-select"[^>]*>/,
     },
   ];
 
@@ -265,12 +265,12 @@ describe('field wiring contract with standalone props', () => {
       {
         name: 'NumberField',
         element: <NumberField label="Count" description="Max 10" error="Too high" />,
-        pattern: /<input[^>]*data-slot="input-group-control"[^>]*>/,
+        pattern: /<input[^>]*data-slot="number-input-control"[^>]*>/,
       },
       {
         name: 'DatePicker',
         element: <DatePicker label="Date" description="Start" error="Required" />,
-        pattern: /<button[^>]*data-slot="date-picker-trigger"[^>]*>/,
+        pattern: /<button[^>]*data-zen="date-picker-trigger"[^>]*>/,
       },
       {
         name: 'SearchSelect',
@@ -284,7 +284,7 @@ describe('field wiring contract with standalone props', () => {
         element: (
           <Autocomplete items={['A']} label="City" description="Any city" error="Required" />
         ),
-        pattern: /<input[^>]*data-slot="input-group-control"[^>]*>/,
+        pattern: /<input[^>]*data-slot="autocomplete-input"[^>]*>/,
       },
     ];
 

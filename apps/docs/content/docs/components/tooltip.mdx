@@ -128,7 +128,7 @@ A disabled button doesn't fire pointer events. Wrap it in a `span` so the toolti
 `ZenProvider` wraps the app in a `TooltipProvider`, which shares the open delay across tooltips so
 moving between them opens the next one instantly. Configure it with `ZenProvider`'s `tooltip` prop,
 for example `<ZenProvider tooltip={{ delay: 300 }}>`. Set `delay` and `closeDelay` on a single
-`TooltipTrigger` to override it.
+`Tooltip` to override it.
 
 ## Floating
 
@@ -160,6 +160,8 @@ for example `<ZenProvider tooltip={{ delay: 300 }}>`. Set `delay` and `closeDela
 
 <PropertiesTable>
   <PropertiesTable.Row name="open" type="boolean">Controlled open state</PropertiesTable.Row>
+  <PropertiesTable.Row name="delay" type="number">Milliseconds before opening. Overrides the provider</PropertiesTable.Row>
+  <PropertiesTable.Row name="closeDelay" type="number">Milliseconds before closing. Overrides the provider</PropertiesTable.Row>
   <PropertiesTable.Row name="defaultOpen" type="boolean">Initial open state when uncontrolled</PropertiesTable.Row>
   <PropertiesTable.Row name="onOpenChange" type="(open: boolean, details) => void">Called when the tooltip opens or closes</PropertiesTable.Row>
   <PropertiesTable.Row name="disabled" type="boolean">Prevents the tooltip from opening</PropertiesTable.Row>
@@ -169,14 +171,12 @@ for example `<ZenProvider tooltip={{ delay: 300 }}>`. Set `delay` and `closeDela
 
 <PropertiesTable>
   <PropertiesTable.Row name="render" type="ReactElement | function">Replaces the rendered `button`, e.g. `render={<Button variant="outline" />}`</PropertiesTable.Row>
-  <PropertiesTable.Row name="delay" type="number">Milliseconds before opening. Overrides the provider</PropertiesTable.Row>
-  <PropertiesTable.Row name="closeDelay" type="number">Milliseconds before closing. Overrides the provider</PropertiesTable.Row>
 </PropertiesTable>
 
 ### TooltipContent
 
 <PropertiesTable>
-  <PropertiesTable.Row name="side" type="string">"top" | "right" | "bottom" | "left" | "inline-start" | "inline-end" (default: "top")</PropertiesTable.Row>
+  <PropertiesTable.Row name="side" type="string">"top" | "right" | "bottom" | "left" | "start" | "end" (default: "top")</PropertiesTable.Row>
   <PropertiesTable.Row name="align" type="string">"start" | "center" | "end" (default: "center")</PropertiesTable.Row>
   <PropertiesTable.Row name="sideOffset" type="number">Distance from the trigger in pixels (default: 4)</PropertiesTable.Row>
   <PropertiesTable.Row name="alignOffset" type="number">Offset along the alignment axis in pixels (default: 0)</PropertiesTable.Row>

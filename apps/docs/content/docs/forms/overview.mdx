@@ -14,11 +14,11 @@ The form system consists of several components that work together:
 - **Form** - Wraps your form and provides react-hook-form context
 - **FormField** - Connects any input component to the form with automatic value binding and validation
 - **FormButtons** - A plain `div` that right-aligns the form's action buttons (`flex justify-end gap-3`)
-- **FormSubmitButton** - A shadcn `Button` with `type="submit"` that shows a spinner and disables itself while the form is submitting
-- **FormResetButton** - A shadcn `Button` (`variant="outline"` by default) that resets the form to its default values
+- **FormSubmitButton** - A Zen `Button` with `type="submit"` that shows a spinner and disables itself while the form is submitting
+- **FormResetButton** - A Zen `Button` (`variant="outline"` by default) that resets the form to its default values
 - **FormFieldArray** / **FormController** - For dynamic lists of fields and fully custom bindings
 
-`FormField` renders a shadcn `Field` with a `FieldLabel`, the control, a `FieldDescription` and a
+`FormField` renders a Zen `Field` with a `FieldLabel`, the control, a `FieldDescription` and a
 `FieldError`, and connects them with `id`, `aria-invalid` and `aria-describedby`.
 
 ## Basic usage
@@ -506,19 +506,19 @@ with `flex flex-col gap-6`.
 ### FormSubmitButton
 
 <PropertiesTable>
-  <PropertiesTable.Row name="variant" type="string">shadcn Button variant: "default" | "secondary" | "outline" | "ghost" | "destructive" | "link" (default: "default")</PropertiesTable.Row>
+  <PropertiesTable.Row name="variant" type="string">Zen Button variant: "default" | "secondary" | "outline" | "ghost" | "destructive" | "link" (default: "default")</PropertiesTable.Row>
   <PropertiesTable.Row name="disabled" type="boolean">Override automatic disabled state</PropertiesTable.Row>
   <PropertiesTable.Row name="loading" type="boolean">Override automatic loading state</PropertiesTable.Row>
   <PropertiesTable.Row name="requireValid" type="boolean">Also disable while the form is pristine or invalid</PropertiesTable.Row>
 </PropertiesTable>
 
-Accepts all other shadcn `Button` props.
+Accepts all other Zen `Button` props.
 
 ### FormResetButton
 
 <PropertiesTable>
   <PropertiesTable.Row name="values" type="object">Values to reset the form to (default: original defaultValues)</PropertiesTable.Row>
-  <PropertiesTable.Row name="variant" type="string">shadcn Button variant (default: "outline")</PropertiesTable.Row>
+  <PropertiesTable.Row name="variant" type="string">Zen Button variant (default: "outline")</PropertiesTable.Row>
   <PropertiesTable.Row name="onClick" type="(event) => void">Called before the reset. Call `event.preventDefault()` to cancel it.</PropertiesTable.Row>
 </PropertiesTable>
 

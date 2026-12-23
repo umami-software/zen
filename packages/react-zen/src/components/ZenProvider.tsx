@@ -13,7 +13,7 @@ export interface ZenProviderProps {
   colorScheme?: 'light' | 'dark' | 'system';
   palette?: Palette;
   toast?: ToasterProps;
-  /** Props for the shared `TooltipProvider` (`delay`, `closeDelay`, `timeout`). */
+  /** Props for the shared `TooltipProvider` (`delay`, `closeDelay`). */
   tooltip?: Omit<ComponentProps<typeof TooltipProvider>, 'children'>;
   children: ReactNode;
 }

@@ -6,7 +6,7 @@ description: "A number field allows a user to enter a numeric value with stepper
 import { Box, Example, NumberField } from '../../../mdx-components';
 
 A number field allows a user to enter a numeric value with stepper buttons for incrementing and
-decrementing. It is built on Base UI's `NumberField`.
+decrementing. It is built on UI SDK's `NumberInput`.
 
 <Example>
   <Box width="200px"><NumberField label="Quantity" defaultValue={1} /></Box>
@@ -62,7 +62,7 @@ const [value, setValue] = useState(1);
 
 ## Component props
 
-Other Base UI `NumberField.Root` props (`name`, `locale`, `largeStep`, `smallStep`, …) are passed through.
+Other UI SDK `NumberInput` props (`name`, `locale`, `largeStep`, `smallStep`, …) are passed through.
 
 <PropertiesTable>
   <PropertiesTable.Row name="label" type="ReactNode">Label displayed above the field</PropertiesTable.Row>

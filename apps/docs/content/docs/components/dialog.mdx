@@ -236,7 +236,7 @@ Limit the height of the body and let it scroll, keeping the header and footer in
 
 - `Dialog` is the root. It holds the open state.
 - `DialogTrigger` opens the dialog. Use `render={<Button />}` to style it.
-- `DialogContent` is the popup, rendered in a portal over a backdrop. It sets its own width (`sm:max-w-md`); pass a `className` to change it.
+- `DialogContent` is the popup, displayed in the browser top layer over a backdrop. It sets its own width (`sm:max-w-md`); pass a `className` to change it.
 - `DialogHeader`, `DialogTitle` and `DialogDescription` make up the header. Always include a `DialogTitle` so the dialog has an accessible name.
 - `DialogFooter` lays out the actions.
 - `DialogClose` closes the dialog. It also accepts `render`.
@@ -250,15 +250,15 @@ Limit the height of the body and let it scroll, keeping the header and footer in
   <PropertiesTable.Row name="defaultOpen" type="boolean">Initial open state when uncontrolled (default: false)</PropertiesTable.Row>
   <PropertiesTable.Row name="onOpenChange" type="(open, eventDetails) => void">Called when the dialog opens or closes</PropertiesTable.Row>
   <PropertiesTable.Row name="modal" type="boolean | 'trap-focus'">Whether focus is trapped and page scroll is locked (default: true)</PropertiesTable.Row>
-  <PropertiesTable.Row name="disablePointerDismissal" type="boolean">Prevents closing the dialog by clicking outside (default: false)</PropertiesTable.Row>
+  <PropertiesTable.Row name="closeOnOutsidePress" type="boolean">Allows closing the dialog by clicking outside (default: true)</PropertiesTable.Row>
 </PropertiesTable>
 
 ### DialogContent
 
 <PropertiesTable>
   <PropertiesTable.Row name="showCloseButton" type="boolean">Shows an X close button in the top-right corner (default: false)</PropertiesTable.Row>
-  <PropertiesTable.Row name="initialFocus" type="boolean | RefObject | function">Element to focus when the dialog opens</PropertiesTable.Row>
-  <PropertiesTable.Row name="finalFocus" type="boolean | RefObject | function">Element to focus when the dialog closes</PropertiesTable.Row>
+  <PropertiesTable.Row name="initialFocus" type="string | HTMLElement | function">Element to focus when the dialog opens</PropertiesTable.Row>
+  <PropertiesTable.Row name="finalFocus" type="string | HTMLElement | function">Element to focus when the dialog closes</PropertiesTable.Row>
 </PropertiesTable>
 
 ### DialogFooter

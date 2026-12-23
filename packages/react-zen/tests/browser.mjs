@@ -1,0 +1,467 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { buildSync } from 'esbuild';
+import { chromium, firefox, webkit } from 'playwright';
+
+const engine = process.env.BROWSER || 'chromium';
+const browser = await { chromium, firefox, webkit }[engine].launch({
+  channel: process.env.CHANNEL,
+});
+const page = await browser.newPage();
+page.setDefaultTimeout(5000);
+const errors = [];
+page.on('pageerror', error => errors.push(error.message));
+page.on('console', msg => {
+  if (['error', 'warning'].includes(msg.type())) errors.push(msg.text());
+});
+const css = readFileSync('styles.full.css', 'utf8');
+const click = name => page.getByRole('button', { name, exact: true }).click();
+const key = code => page.keyboard.press(code);
+
+async function fixture(children, extra = '') {
+  const code = buildSync({
+    stdin: {
+      contents: `
+        import * as Z from '@umami/react-zen';
+        import * as React from 'react';
+        import {createRoot} from 'react-dom/client';
+        ${extra}
+        function App(){
+          const {toast, dismiss} = Z.useToast();
+          return <>${children}</>
+        }
+        createRoot(document.querySelector('main')).render(<Z.ZenProvider><App/></Z.ZenProvider>);
+      `,
+      resolveDir: process.cwd(),
+      loader: 'tsx',
+    },
+    alias: {
+      '@umami/react-zen': resolve(
+        process.env.SOURCE ? 'src/components/index.ts' : 'dist/index.mjs',
+      ),
+    },
+    loader: { '.css': 'empty' },
+    bundle: true,
+    write: false,
+    jsx: 'automatic',
+    define: { 'process.env.NODE_ENV': '"development"' },
+  }).outputFiles[0].text;
+  await page.goto('https://zen.test/');
+  await page.addStyleTag({ content: css });
+  await page.addScriptTag({ content: code });
+  await page.locator('main > *').first().waitFor({ state: 'attached' });
+}
+try {
+  await page.route('https://zen.test/', route =>
+    route.fulfill({ body: '<!doctype html><main></main>', contentType: 'text/html' }),
+  );
+  await fixture(`<Z.ThemeButton/><Z.Button onClick={()=>{
+    window.closedActions=[];
+    const onClose = action => window.closedActions.push(action || 'auto');
+    toast('Fast',{duration:80,onClose});
+    toast('Stay',{duration:0,onClose});
+    toast('Action',{duration:0,actions:['Undo'],onClose});
+  }}>Notify</Z.Button>`);
+  for (let i = 0; i < 5; i++) await click('Toggle theme');
+  assert.equal(await page.locator('html.dark').count(), 1);
+  await click('Notify');
+  await page.getByText('Fast').waitFor({ state: 'detached' });
+  await click('Undo');
+  await page.getByText('Action').waitFor({ state: 'detached' });
+  await click('Close');
+  await page.locator('[data-slot=toast]').first().waitFor({ state: 'detached' });
+  assert.deepEqual(await page.evaluate(() => window.closedActions), ['auto', 'Undo', 'close']);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await click('Notify');
+  await click('Undo');
+  await page.getByText('Action').waitFor({ state: 'detached' });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await fixture(`<Z.Button render={<a href="#target"/>}>Link</Z.Button>
+    <Z.Tabs defaultValue="a"><Z.TabsList><Z.TabsTrigger value="a">First</Z.TabsTrigger>
+    <Z.TabsTrigger disabled value="b">Skip</Z.TabsTrigger><Z.TabsTrigger value="c">Last</Z.TabsTrigger></Z.TabsList>
+    <Z.TabsContent value="a">Alpha</Z.TabsContent><Z.TabsContent value="c">Gamma</Z.TabsContent></Z.Tabs>
+    <Z.Dialog><Z.DialogTrigger render={<Z.Button/>}>Open</Z.DialogTrigger><Z.DialogContent showCloseButton>
+      <Z.DialogTitle>Choose</Z.DialogTitle>
+      <Z.Select name="city"><Z.SelectTrigger><Z.SelectValue placeholder="City"/></Z.SelectTrigger>
+      <Z.SelectContent><Z.SelectItem value="a">Athens</Z.SelectItem></Z.SelectContent></Z.Select>
+      <Z.SearchSelect placeholder="Country" items={[{id:'fr',name:'France'},{id:'it',name:'Italy'}]}/>
+    </Z.DialogContent></Z.Dialog>`);
+  await page.getByRole('link').click();
+  await page.getByRole('tab', { name: 'First' }).focus();
+  await key('ArrowRight');
+  assert.equal(await page.locator('[role=tab]:focus').innerText(), 'Skip');
+  assert.equal(await page.locator('[aria-selected=true]').innerText(), 'First');
+  await key('ArrowRight');
+  await page.getByText('Gamma').waitFor();
+  await click('Open');
+  await page.getByRole('dialog', { name: 'Choose' }).waitFor();
+  await page.getByText('City').click();
+  await page.getByRole('option', { name: 'Athens' }).click();
+  await page.getByText('Country').click();
+  const search = page.getByPlaceholder('Search');
+  await search.waitFor();
+  assert(await search.evaluate(el => el === document.activeElement));
+  await search.fill('ita');
+  await page.getByRole('option', { name: 'Italy' }).click();
+  await page.getByText('Italy').first().waitFor();
+  await key('Escape');
+  await page.getByRole('dialog').waitFor({ state: 'hidden' });
+  await page.waitForSelector('button:focus');
+  assert.equal(await page.locator('button:focus').innerText(), 'Open');
+  await fixture(`<Z.Dialog><Z.DialogTrigger render={<Z.Button/>}>Edit</Z.DialogTrigger>
+  <Z.DialogContent><Z.DialogTitle>Edit</Z.DialogTitle>
+    <Z.DropdownMenu><Z.DropdownMenuTrigger render={<Z.Button/>}>Actions</Z.DropdownMenuTrigger>
+      <Z.DropdownMenuContent><Z.DropdownMenuItem onClick={()=>toast('Saved',{actions:['Undo'],duration:0})}>Save</Z.DropdownMenuItem></Z.DropdownMenuContent>
+    </Z.DropdownMenu>
+  </Z.DialogContent></Z.Dialog>
+  <Z.ConfirmationDialog title="Really?" value="yes" trigger={<Z.Button>Delete</Z.Button>}
+    onConfirm={async()=>{if(!window.attempts){window.attempts=1;throw Error('Retry')}}}/>`);
+  await click('Edit');
+  await click('Actions');
+  await page.getByRole('menuitem', { name: 'Save' }).click();
+  await click('Undo');
+  assert(await page.getByRole('dialog').isVisible());
+  await key('Escape');
+  await click('Delete');
+  await page.getByRole('textbox').fill('yes');
+  await click('Confirm');
+  await click('Confirm');
+  await page.getByRole('alertdialog').waitFor({ state: 'hidden' });
+  await click('Delete');
+  assert.equal(await page.getByRole('textbox').inputValue(), '');
+  await click('Cancel');
+
+  await fixture(
+    `<form onSubmit={e=>{e.preventDefault(); window.submitted=true}}>
+    <Z.SearchSelect multiple name="colors" defaultValue={['a','b','c']} items={[{id:'a',name:'Red'},{id:'b',name:'Blue'},{id:'c',name:'Green'}]}/>
+    <Remote/></form>`,
+    `function Remote(){const [results,setResults]=React.useState([{id:"paris",name:"Paris"}]);return <><Z.SearchSelect name="server" placeholder="Remote" filter={null} items={results} onSearch={q=>window.query=q} onValueChange={()=>setResults([{id:'ny',name:'New York'}])}/>
+    <Z.SearchSelect name="controlled" value={null} placeholder="Fixed" items={[{id:'x',name:'No'}]} onValueChange={()=>window.changes=(window.changes||0)+1}/>
+    <Z.Checkbox name="ok" value="yes" defaultChecked/>
+    <Z.Switch disabled name="disabled" defaultChecked/>
+    <Z.NumberField name="count" defaultValue={2} step={2} max={4}/>
+    </>}`,
+  );
+  for (const [name, method] of [
+    ['Red', 'click'],
+    ['Blue', 'Enter'],
+    ['Green', 'Space'],
+  ]) {
+    const remove = page.getByRole('button', { name: `Remove ${name}`, exact: true });
+    if (method === 'click') await remove.click();
+    else await remove.press(method);
+    await remove.waitFor({ state: 'detached' });
+    assert.equal(await page.getByRole('listbox').count(), 0);
+  }
+  assert.equal(await page.evaluate(() => window.submitted), undefined);
+  await page.getByText('Remote').click();
+  await page.getByPlaceholder('Search').fill('unmatched');
+  assert.equal(await page.evaluate(() => window.query), 'unmatched');
+  await page.getByRole('option', { name: 'Paris' }).click();
+  await page.getByText('Paris', { exact: true }).first().waitFor();
+  await page.getByText('Fixed').click();
+  await page.getByRole('option', { name: 'No', exact: true }).click();
+  await page.getByText('Fixed').waitFor();
+  assert.equal(await page.evaluate(() => window.changes), 1);
+  await click('Increase');
+  const entries = await page.locator('form').evaluate(form => [...new FormData(form)]);
+  assert.deepEqual(
+    entries.filter(([name]) => ['ok', 'count', 'disabled', 'server'].includes(name)),
+    [
+      ['server', 'paris'],
+      ['ok', 'yes'],
+      ['count', '4'],
+    ],
+  );
+  await fixture(`
+    <Z.Accordion><Z.AccordionItem value="one"><Z.AccordionTrigger>More</Z.AccordionTrigger><Z.AccordionContent>Details</Z.AccordionContent></Z.AccordionItem></Z.Accordion>
+    <Z.ToggleGroup defaultValue={['a']}><Z.ToggleGroupItem value="a">Left</Z.ToggleGroupItem><Z.ToggleGroupItem value="b">Right</Z.ToggleGroupItem></Z.ToggleGroup>
+    <Z.Checkbox indeterminate aria-label="Mixed"/>
+    <Z.Slider defaultValue={[2,7]} max={10} />
+    <Z.Autocomplete items={['Alpha','Beta']} placeholder="Suggest" showClear/>
+    <Z.ContextMenu><Z.ContextMenuTrigger>Context</Z.ContextMenuTrigger><Z.ContextMenuContent><Z.ContextMenuCheckboxItem>Active</Z.ContextMenuCheckboxItem></Z.ContextMenuContent></Z.ContextMenu>
+    <Z.Tooltip><Z.TooltipTrigger render={<Z.Button/>}>Hint</Z.TooltipTrigger><Z.TooltipContent>Helpful</Z.TooltipContent></Z.Tooltip>
+    <Z.Drawer showSwipeHandle><Z.DrawerTrigger>Slide</Z.DrawerTrigger><Z.DrawerContent><Z.DrawerTitle>Sliding</Z.DrawerTitle><Z.DrawerClose>Done</Z.DrawerClose></Z.DrawerContent></Z.Drawer>`);
+  await click('More');
+  await page.getByText('Details').waitFor();
+  await click('More');
+  await page.getByText('Details').waitFor({ state: 'hidden' });
+  await click('Right');
+  await page.waitForSelector('[data-slot="toggle"][data-pressed]');
+  assert.equal(await page.locator('[data-slot="toggle"][data-pressed]').innerText(), 'Right');
+  assert.equal(await page.getByRole('checkbox').getAttribute('aria-checked'), 'mixed');
+  const low = page.getByRole('slider').first();
+  await low.press('ArrowRight');
+  assert.equal(await low.inputValue(), '3');
+  const suggest = page.getByPlaceholder('Suggest');
+  await suggest.fill('Al');
+  await page.getByText('1 suggestion available', { exact: true }).waitFor({ state: 'attached' });
+  await page.getByRole('option', { name: 'Alpha' }).click();
+  assert.equal(await suggest.inputValue(), 'Alpha');
+  await suggest.fill('Free text');
+  await page.getByText('No suggestions found.').waitFor();
+  await click('Clear');
+  assert.equal(await suggest.inputValue(), '');
+  await key('Escape');
+  await page.getByText('Context', { exact: true }).click({ button: 'right' });
+  await page.getByRole('menuitemcheckbox').click();
+  await key('Escape');
+  await page.getByRole('button', { name: 'Hint' }).hover();
+  await page.getByRole('tooltip').waitFor();
+  await click('Slide');
+  await page.getByRole('dialog', { name: 'Sliding' }).waitFor();
+  await click('Done');
+
+  const example = async (name, file = name) =>
+    fixture(
+      '<Demo/>',
+      `import { ${name}Example as Demo } from '../../apps/docs/app/examples/${file}Example.tsx';`,
+    );
+  await example('FormInputs');
+  await page.getByText('Select an option').click();
+  await page.locator('[data-slot=select-item]').getByText('Two').click();
+  await page.getByRole('checkbox', { name: 'Checkbox' }).click();
+  await page.getByRole('switch').click();
+  await click('Reset');
+  await page.getByText('Select an option').waitFor();
+  assert.equal(await page.getByRole('switch').isChecked(), false);
+  await example('FormFieldArray');
+  const initial = await page.getByRole('textbox').count();
+  await click('Add');
+  assert.equal(await page.getByRole('textbox').count(), initial + 1);
+  await page.getByRole('button', { name: 'Remove' }).first().click();
+  await example('CommandDialog', 'Command');
+  await click('Open command palette');
+  await page.getByPlaceholder('Type a command or search...').fill('calendar');
+  await key('Enter');
+  await page.getByRole('dialog').waitFor({ state: 'hidden' });
+  await example('ComboboxMultiple', 'Combobox');
+  await page.getByPlaceholder('Add framework').fill('Rem');
+  await page.getByRole('option', { name: 'Remix' }).click();
+  await page.locator('[data-slot=combobox-chip]').filter({ hasText: 'Remix' }).waitFor();
+  await example('Sidebar');
+  await key('Control+b');
+  await page.waitForFunction(() => document.cookie.includes('sidebar_state=false'));
+  await page.locator('[data-state=collapsed]').first().waitFor();
+  await page.setViewportSize({ width: 390, height: 820 });
+  await page.locator('[data-state=collapsed]').first().waitFor({ state: 'detached' });
+  await click('Toggle Sidebar');
+  await page.getByRole('dialog', { name: 'Sidebar' }).waitFor();
+  await key('Escape');
+  await page.setViewportSize({ width: 1200, height: 850 });
+  for (const [name, file] of [
+    ['SearchSelect'],
+    ['ConfirmationDialog'],
+    ['DataTableSorting', 'DataTable'],
+    ['ThemeButton'],
+    ['Toast'],
+    ['InputOTP'],
+    ['CarouselApi', 'Carousel'],
+    ['Calendar'],
+    ['DatePicker'],
+    ['Playground'],
+  ]) {
+    await example(name, file);
+    await page.locator('main > :not([data-slot=toaster])').first().waitFor({ state: 'attached' });
+  }
+  await fixture(`
+   <Z.Tabs orientation="vertical" defaultValue="1" activation="manual"><Z.TabsList variant="line">
+    <Z.TabsTrigger value="1">January</Z.TabsTrigger><Z.TabsTrigger value="2">February</Z.TabsTrigger></Z.TabsList>
+    <Z.TabsContent value="1">Winter</Z.TabsContent><Z.TabsContent value="2">Next</Z.TabsContent>
+   </Z.Tabs>
+   <Z.Collapsible><Z.CollapsibleTrigger>Expand</Z.CollapsibleTrigger><Z.CollapsibleContent>Expanded</Z.CollapsibleContent></Z.Collapsible>
+   <Z.Avatar><Z.AvatarFallback>AB</Z.AvatarFallback></Z.Avatar>
+   <Z.Separator orientation="vertical"/>
+   <Z.Progress value={24}/><Z.ProgressCircle value={null}/><Z.Meter value={3} max={10}/>
+   <Z.ScrollArea style={{height:80}}><div style={{height:500}}>Scroll</div></Z.ScrollArea>
+   <Z.HoverCard delay={0}><Z.HoverCardTrigger render={<a href="#test"/>}>Hover</Z.HoverCardTrigger><Z.HoverCardContent>Profile</Z.HoverCardContent></Z.HoverCard>
+   <Z.DatePicker/>
+   <Z.Menubar><Z.MenubarMenu><Z.MenubarTrigger>File</Z.MenubarTrigger>
+   <Z.MenubarContent><Z.MenubarItem>Export</Z.MenubarItem></Z.MenubarContent></Z.MenubarMenu></Z.Menubar>
+   <Z.Navbar><Z.NavbarItem label="Pages"><Z.NavbarLink href="#docs">Docs</Z.NavbarLink></Z.NavbarItem></Z.Navbar>
+   <Z.Toolbar><Z.ToolbarButton>Back</Z.ToolbarButton><Z.ToolbarButton>Forward</Z.ToolbarButton></Z.Toolbar>
+   <Z.ResizablePanelGroup style={{height:100}}><Z.ResizablePanel>Start</Z.ResizablePanel><Z.ResizableHandle/><Z.ResizablePanel>End</Z.ResizablePanel></Z.ResizablePanelGroup>
+   <Z.Form defaultValues={{city:null}} onSubmit={v=>window.saved=v}><Z.FormField name="city" label="City" rules={{required:"Required"}}>
+   <Z.Select><Z.SelectTrigger><Z.SelectValue placeholder="Choose city"/></Z.SelectTrigger><Z.SelectContent><Z.SelectItem value="fr">France</Z.SelectItem></Z.SelectContent></Z.Select>
+   </Z.FormField><Z.FormSubmitButton>Apply</Z.FormSubmitButton></Z.Form>
+  `);
+  await page.getByRole('tab', { name: 'January' }).press('ArrowDown');
+  assert.equal(await page.locator('[role=tab]:focus').innerText(), 'February');
+  assert.equal(await page.getByText('Winter').isVisible(), true);
+  await key('Enter');
+  await page.getByText('Next', { exact: true }).waitFor();
+  await click('Expand');
+  await page.getByText('Expanded', { exact: true }).waitFor();
+  await page.getByText('AB', { exact: true }).waitFor();
+  assert.equal(await page.getByRole('progressbar').first().getAttribute('aria-valuenow'), '24');
+  assert.equal(await page.getByRole('progressbar').last().getAttribute('aria-valuenow'), null);
+  assert.equal(await page.getByRole('meter').getAttribute('aria-valuenow'), '3');
+  assert(
+    await page
+      .locator('[data-slot=scroll-area-viewport]')
+      .evaluate(el => el.scrollHeight > el.clientHeight),
+  );
+  await page.getByText('Hover', { exact: true }).hover();
+  await page.getByText('Profile').waitFor();
+  await page.mouse.move(0, 0);
+  await key('Escape');
+  await page.getByText('Select date').click();
+  await page.locator('[role=grid] button').first().click();
+  await page.getByText('Select date').waitFor({ state: 'hidden' });
+  await page.getByText('File', { exact: true }).click();
+  await page.getByRole('menuitem', { name: 'Export' }).click();
+  await page.getByText('Pages', { exact: true }).click();
+  await page.getByRole('link', { name: 'Docs' }).click();
+  await page.getByRole('button', { name: 'Back', exact: true }).press('ArrowRight');
+  assert.equal(await page.locator('button:focus').innerText(), 'Forward');
+  const panel = page.getByText('Start', { exact: true });
+  const width = (await panel.boundingBox()).width;
+  await page.locator('[data-slot=resizable-handle]').press('ArrowRight');
+  await page.waitForFunction(
+    w => document.querySelector('[data-slot=resizable-panel]').getBoundingClientRect().width !== w,
+    width,
+  );
+  await click('Apply');
+  await page.getByText('Required', { exact: true }).waitFor();
+  await page.locator('[data-slot=select-trigger]:focus').waitFor();
+  await page.getByText('Choose city').click();
+  await page.getByRole('option', { name: 'France' }).click();
+  await click('Apply');
+  await page.waitForFunction(() => window.saved?.city === 'fr');
+  await example('InputOTP');
+  await page.locator('input').fill('123456');
+  await page.getByText('You entered: 123456').waitFor();
+  await example('CarouselApi', 'Carousel');
+  await click('Next slide');
+  await page.getByText('Slide 2 of 5').waitFor();
+  await fixture(
+    `<form onSubmit={e=>{window.submits=1;e.preventDefault()}}>
+    <Z.Button render={<RouterLink to="#home"/>} onClick={()=>window.clicks=(window.clicks||0)+1}>Home</Z.Button>
+    <Z.Button disabled>Off</Z.Button>
+    <Z.SearchSelect placeholder="Find" items={[{id:'1',name:'First',disabled:true},{id:'2',name:'Second'}]} onSearch={q=>(window.queries??=[]).push(q)}/>
+    <Z.SearchSelect isLoading placeholder="Busy" items={[]}/>
+    <Z.Dialog><Z.DialogTrigger render={<Z.Button/>}>Modal</Z.DialogTrigger><Z.DialogContent><Z.DialogTitle>Modal</Z.DialogTitle>
+    <Z.Button>Inside</Z.Button><Z.DialogClose>Exit</Z.DialogClose>
+    </Z.DialogContent></Z.Dialog>
+    </form><div style={{height:2000}}/>`,
+    `function RouterLink({to,...props}){return <a href={to} {...props}/>}`,
+  );
+  await page.getByRole('link', { name: 'Home' }).click();
+  assert.deepEqual(
+    await page.evaluate(() => [
+      location.hash,
+      window.clicks,
+      document.querySelectorAll('button a,a button').length,
+    ]),
+    ['#home', 1, 0],
+  );
+  assert(await page.getByRole('button', { name: 'Off' }).isDisabled());
+  await page.getByText('Find', { exact: true }).click();
+  await page.getByRole('option', { name: 'First' }).waitFor();
+  assert(await page.getByRole('option', { name: 'First' }).isDisabled());
+  await page.getByPlaceholder('Search').fill('absent');
+  await page.getByText('No results found.').waitFor();
+  await click('Clear search');
+  await page.getByRole('option', { name: 'Second' }).waitFor();
+  assert.deepEqual(await page.evaluate(() => window.queries), ['absent', '']);
+  await key('Escape');
+  await page.getByText('Busy', { exact: true }).click();
+  await page.getByRole('status', { name: 'Loading' }).waitFor();
+  await key('Escape');
+  await click('Modal');
+  await page.getByRole('dialog').waitFor();
+  for (let i = 0; i < 4; i++) {
+    await key('Tab');
+    assert(await page.evaluate(() => !!document.activeElement.closest('[role=dialog]')));
+  }
+  await page.waitForFunction(() =>
+    [document.documentElement, document.body].some(el =>
+      ['hidden', 'clip'].includes(getComputedStyle(el).overflowY),
+    ),
+  );
+  await page.mouse.click(10, 10);
+  await page.getByRole('dialog').waitFor({ state: 'hidden' });
+  assert.equal(await page.evaluate(() => window.submits), undefined);
+  await page.waitForFunction(() =>
+    [document.documentElement, document.body].every(
+      el => !['hidden', 'clip'].includes(getComputedStyle(el).overflowY),
+    ),
+  );
+  await fixture(`<Z.DropdownMenu><Z.DropdownMenuTrigger style={{position:"fixed",bottom:4,right:4}}>Choices</Z.DropdownMenuTrigger>
+    <Z.DropdownMenuContent><Z.DropdownMenuItem>About</Z.DropdownMenuItem>
+    <Z.DropdownMenuSub><Z.DropdownMenuSubTrigger>Tools</Z.DropdownMenuSubTrigger>
+    <Z.DropdownMenuSubContent><Z.DropdownMenuItem>Inspect</Z.DropdownMenuItem></Z.DropdownMenuSubContent></Z.DropdownMenuSub>
+    <Z.DropdownMenuRadioGroup defaultValue="a"><Z.DropdownMenuRadioItem value="a">Always</Z.DropdownMenuRadioItem><Z.DropdownMenuRadioItem value="b" closeOnSelect={false}>Sometimes</Z.DropdownMenuRadioItem></Z.DropdownMenuRadioGroup>
+    </Z.DropdownMenuContent></Z.DropdownMenu>`);
+  await page.getByRole('button', { name: 'Choices' }).press('ArrowDown');
+  await page.getByRole('menuitem', { name: 'About' }).waitFor();
+  await key('t');
+  await page.locator('[role=menuitem]:focus').filter({ hasText: 'Tools' }).waitFor();
+  await key('ArrowRight');
+  await page.getByRole('menuitem', { name: 'Inspect' }).waitFor();
+  await page.waitForFunction(() =>
+    Array.from(document.querySelectorAll('[role=menu]')).every(el => {
+      const { left, top, bottom, right } = el.getBoundingClientRect();
+      return left >= 0 && top >= 0 && right <= innerWidth && bottom <= innerHeight;
+    }),
+  );
+  await key('ArrowLeft');
+  await page.locator('[role=menuitem]:focus').filter({ hasText: 'Tools' }).waitFor();
+  const sometimes = page.getByRole('menuitemradio', { name: 'Sometimes' });
+  await sometimes.click();
+  assert(await sometimes.isChecked());
+  await key('Escape');
+  await fixture(`<form>
+  <Z.CheckboxGroup name="group" defaultValue={['x']}><Z.Checkbox value="x" aria-label="X"/><Z.Checkbox value="y" aria-label="Y"/></Z.CheckboxGroup>
+  <Z.RadioGroup name="radio" defaultValue="one"><Z.RadioGroupItem value="one" aria-label="One"/><Z.RadioGroupItem value="two" aria-label="Two"/></Z.RadioGroup>
+  <Z.Switch readOnly name="locked" defaultChecked aria-label="Locked"/>
+  <Z.NumberField min={0} max={10} name="num" label="Number" defaultValue={1}/>
+  <Z.Select multiple name="flavor" defaultValue={['a']} items={[{value:'a',label:'Apple'},{value:'b',label:'Berry'},{value:'c',label:'Citrus',disabled:true}]}>
+  <Z.SelectTrigger><Z.SelectValue/></Z.SelectTrigger>
+  <Z.SelectContent><Z.SelectGroup><Z.SelectLabel>Flavors</Z.SelectLabel><Z.SelectItem value="a">Apple</Z.SelectItem><Z.SelectItem value="b">Berry</Z.SelectItem><Z.SelectItem disabled value="c">Citrus</Z.SelectItem></Z.SelectGroup></Z.SelectContent>
+  </Z.Select>
+  </form>
+  <Z.Drawer showSwipeHandle><Z.DrawerTrigger>Drag</Z.DrawerTrigger><Z.DrawerContent style={{height:240}}><Z.DrawerTitle>Drag down</Z.DrawerTitle></Z.DrawerContent></Z.Drawer>`);
+  await page.getByRole('checkbox', { name: 'Y' }).press('Space');
+  await page.getByRole('radio', { name: 'One' }).press('ArrowRight');
+  await page.getByRole('switch').press('Space');
+  assert(await page.getByRole('switch').isChecked());
+  const number = page.locator('[data-slot=number-input-control]');
+  await number.fill('');
+  await number.press('Tab');
+  assert.equal(await number.inputValue(), '');
+  await number.fill('14');
+  await number.press('Tab');
+  await page.getByText('Apple', { exact: true }).first().click();
+  assert(await page.getByRole('option', { name: 'Citrus' }).isDisabled());
+  await page.getByRole('option', { name: 'Berry' }).click();
+  await key('Escape');
+  assert.deepEqual(
+    await page.locator('form').evaluate(form => {
+      const data = new FormData(form);
+      return ['group', 'radio', 'num', 'flavor'].map(name => data.getAll(name));
+    }),
+    [['x', 'y'], ['two'], ['10'], ['a', 'b']],
+  );
+  await click('Drag');
+  const handle = page.locator('[data-slot=drawer-handle]');
+  await handle.hover();
+  const box = await handle.boundingBox();
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2, box.y + 204, { steps: 10 });
+  await page.mouse.up();
+  await page.getByRole('dialog').waitFor({ state: 'hidden' });
+  assert.deepEqual(errors, []);
+  console.log(engine, 'passed');
+} catch (error) {
+  console.error(await page.locator('body').ariaSnapshot());
+  console.error(
+    'focus',
+    await page.evaluate(() => document.activeElement?.outerHTML.slice(0, 150)),
+  );
+  throw error;
+} finally {
+  if (errors.length) console.error(errors.slice(0, 5));
+  await browser.close();
+}

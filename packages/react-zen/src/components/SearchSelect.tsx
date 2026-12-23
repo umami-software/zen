@@ -1,4 +1,4 @@
-import { Combobox as ComboboxPrimitive } from '@base-ui/react/combobox';
+import { ComboboxInput as SearchInput } from '@ui-sdk/react/combobox';
 import { XIcon } from 'lucide-react';
 import {
   type ComponentProps,
@@ -16,6 +16,7 @@ import { assignRef, FieldAdapter, FieldWiringReset } from '@/components/lib/fiel
 import { SearchField } from '@/components/SearchField';
 import { Button } from '@/components/ui/button';
 import {
+  Combobox,
   ComboboxContent,
   ComboboxEmpty,
   ComboboxItem,
@@ -197,7 +198,10 @@ export function SearchSelect(props: SearchSelectProps) {
   }
   const getItem = (itemId: string) => itemsById.get(itemId) ?? knownRef.current.get(itemId);
 
+  const lastSearch = useRef('');
   const handleSearch = (nextSearch: string) => {
+    if (nextSearch === lastSearch.current) return;
+    lastSearch.current = nextSearch;
     setSearch(nextSearch);
     onSearch?.(nextSearch);
   };
@@ -244,7 +248,7 @@ export function SearchSelect(props: SearchSelectProps) {
                     data-slot="search-select-badge-remove"
                     aria-label={removeLabel(item)}
                     disabled={disabled}
-                    className="flex size-5 shrink-0 items-center justify-center rounded-sm opacity-50 outline-none hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none"
+                    className="pointer-events-auto flex size-5 shrink-0 items-center justify-center rounded-sm opacity-50 outline-none hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none"
                     onPointerDown={stopPropagation}
                     onMouseDown={stopPropagation}
                     onClick={event => {
@@ -326,34 +330,43 @@ export function SearchSelect(props: SearchSelectProps) {
         };
 
         const trigger = props.multiple ? (
-          // The badges hold their own remove buttons, which cannot sit inside a <button>.
-          <ComboboxTrigger
-            nativeButton={false}
-            render={
-              <Button
-                variant="outline"
-                nativeButton={false}
-                render={<div />}
-                data-slot={hasOwnShell ? undefined : 'search-select'}
-                {...triggerProps}
-                {...sharedTriggerAttrs}
-                ref={handleTriggerRef}
-                className={cn(
-                  'h-auto min-h-9 justify-between py-1 whitespace-normal has-data-[slot=search-select-badge]:pl-1 data-disabled:pointer-events-none data-disabled:opacity-50',
-                  !hasOwnShell && className,
-                  triggerProps?.className,
-                )}
-              />
-            }
+          // Keep the native trigger and badge removal controls as siblings.
+          <div
+            className={cn('relative grid min-h-9 min-w-0 items-center', !hasOwnShell && className)}
           >
-            {triggerContent}
-          </ComboboxTrigger>
+            <ComboboxTrigger
+              render={
+                <Button
+                  variant="outline"
+                  data-zen="search-select"
+                  {...triggerProps}
+                  {...sharedTriggerAttrs}
+                  aria-label={
+                    triggerProps?.['aria-label'] ??
+                    (sharedTriggerAttrs['aria-labelledby']
+                      ? undefined
+                      : typeof placeholder === 'string'
+                        ? placeholder
+                        : searchPlaceholder)
+                  }
+                  ref={handleTriggerRef}
+                  className={cn(
+                    'col-start-1 row-start-1 h-full w-full justify-end',
+                    triggerProps?.className,
+                  )}
+                />
+              }
+            />
+            <div className="pointer-events-none relative col-start-1 row-start-1 flex min-w-0 items-center py-1 pr-9 pl-2.5 text-sm has-data-[slot=search-select-badge]:pl-1">
+              {triggerContent}
+            </div>
+          </div>
         ) : (
           <ComboboxTrigger
             render={
               <Button
                 variant="outline"
-                data-slot={hasOwnShell ? undefined : 'search-select'}
+                data-zen={hasOwnShell ? undefined : 'search-select'}
                 {...triggerProps}
                 {...sharedTriggerAttrs}
                 ref={handleTriggerRef}
@@ -370,19 +383,20 @@ export function SearchSelect(props: SearchSelectProps) {
         );
 
         return (
-          <ComboboxPrimitive.Root
+          <Combobox<string, boolean>
             name={name}
             items={ids}
-            multiple={Boolean(props.multiple) as any}
-            value={rootValue as any}
+            multiple={Boolean(props.multiple)}
+            value={rootValue}
             filter={filter ? filterIds : null}
             disabled={fieldControl.disabled}
             open={isOpen}
             itemToStringLabel={(itemId: string) => getItem(itemId)?.name ?? ''}
             onValueChange={(next: string | string[] | null) => handleValueChange(next)}
-            inputValue={search}
-            onInputValueChange={handleSearch}
+            query={search}
+            onQueryChange={handleSearch}
             onOpenChange={nextOpen => {
+              if (nextOpen && search) handleSearch('');
               const wasOpen = openRef.current;
               openRef.current = nextOpen;
               setIsOpen(nextOpen);
@@ -404,6 +418,7 @@ export function SearchSelect(props: SearchSelectProps) {
           >
             {trigger}
             <ComboboxContent
+              anchor={triggerRef}
               {...contentProps}
               ref={node => {
                 contentRef.current = node;
@@ -412,10 +427,12 @@ export function SearchSelect(props: SearchSelectProps) {
               className={cn('min-w-(--anchor-width)', contentProps?.className)}
             >
               <FieldWiringReset>
-                <ComboboxPrimitive.Input
+                <SearchInput
+                  autoFocus
+                  aria-label={searchPlaceholder}
                   render={
                     <SearchField
-                      className="rounded-none border-0 border-b border-b-input! bg-transparent shadow-none has-[[data-slot=input-group-control]:focus-visible]:ring-0 dark:bg-transparent"
+                      className="rounded-none border-0 border-b border-b-input! bg-transparent shadow-none has-[:is(input,textarea):focus-visible]:ring-0 dark:bg-transparent"
                       placeholder={searchPlaceholder}
                       onValueChange={nextSearch => nextSearch === '' && handleSearch('')}
                     />
@@ -457,7 +474,7 @@ export function SearchSelect(props: SearchSelectProps) {
                 </>
               )}
             </ComboboxContent>
-          </ComboboxPrimitive.Root>
+          </Combobox>
         );
       }}
     </FieldAdapter>

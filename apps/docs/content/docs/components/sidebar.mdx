@@ -5,7 +5,7 @@ description: "A composable, themeable and collapsible application sidebar."
 
 import { Example, SidebarControlledExample, SidebarExample, SidebarSkeletonExample, SidebarVariantsExample } from '../../../mdx-components';
 
-A composable, themeable and collapsible sidebar: the shadcn/ui Sidebar on Base UI. It collapses off canvas or down to icons on desktop, becomes a `Sheet` on small screens, remembers its state in a cookie, and toggles with <kbd>⌘ B</kbd> / <kbd>Ctrl B</kbd>.
+A composable, themeable and collapsible sidebar: built with Zen controls. It collapses off canvas or down to icons on desktop, becomes a `Sheet` on small screens, remembers its state in a cookie, and toggles with <kbd>⌘ B</kbd> / <kbd>Ctrl B</kbd>.
 
 <Example padding="4">
   <SidebarExample />
@@ -205,7 +205,7 @@ const { state, open, setOpen, openMobile, setOpenMobile, isMobile, toggleSidebar
 
 ## Theming
 
-The sidebar has its own shadcn tokens: `--sidebar`, `--sidebar-foreground`, `--sidebar-primary`, `--sidebar-primary-foreground`, `--sidebar-accent`, `--sidebar-accent-foreground`, `--sidebar-border` and `--sidebar-ring`. Its widths come from CSS variables on `SidebarProvider`, which you can override with `style`:
+The sidebar has its own Zen tokens: `--sidebar`, `--sidebar-foreground`, `--sidebar-primary`, `--sidebar-primary-foreground`, `--sidebar-accent`, `--sidebar-accent-foreground`, `--sidebar-border` and `--sidebar-ring`. Its widths come from CSS variables on `SidebarProvider`, which you can override with `style`:
 
 ```jsx
 <SidebarProvider style={{ '--sidebar-width': '20rem', '--sidebar-width-icon': '3.5rem' }}>

@@ -1,6 +1,7 @@
+@import "../../packages/react-zen/layer.css";
 @import "tailwindcss";
 
-/* Consume the package's stylesheet (theme tokens + shadcn utilities + component
+/* Consume the package's stylesheet (theme tokens + Zen utilities + component
    CSS) the same way a Tailwind consumer does, so the docs can't drift from what
    ships. Regenerate with `pnpm --filter @umami/react-zen build`. */
 @import "../../packages/react-zen/styles.css";

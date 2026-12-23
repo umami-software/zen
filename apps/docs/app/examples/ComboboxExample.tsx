@@ -24,7 +24,7 @@ export function ComboboxMultipleExample() {
           {(values: string[]) => (
             <>
               {values.map(value => (
-                <ComboboxChip key={value}>{value}</ComboboxChip>
+                <ComboboxChip key={value} value={value}>{value}</ComboboxChip>
               ))}
               <ComboboxChipsInput placeholder="Add framework" />
             </>

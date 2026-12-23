@@ -1,5 +1,5 @@
-import { animated, useTransition } from '@react-spring/web';
-import { useEffect } from 'react';
+import { bindPersistentLayer } from '@ui-sdk/core';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { Toast } from '@/components/toast/Toast';
 import { type ToastConfig, type ToastPosition, toastManager } from '@/components/toast/toastStore';
 import { cn } from '@/lib/utils';
@@ -20,6 +20,17 @@ const positionClasses: Record<ToastPosition, string> = {
 };
 
 export function Toaster({ duration = 0, position = 'bottom-right' }: ToasterProps) {
+  const region = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const element = region.current;
+    if (!element) return;
+    element.showPopover?.();
+    const release = bindPersistentLayer(element);
+    return () => {
+      release();
+      element.hidePopover?.();
+    };
+  }, []);
   const toasts = toastManager.useStore(state => state.toasts);
 
   useEffect(() => {
@@ -33,35 +44,45 @@ export function Toaster({ duration = 0, position = 'bottom-right' }: ToasterProp
     };
   }, []);
 
-  const transitions = useTransition(toasts, {
-    from: {
-      opacity: 0,
-      transform: position?.includes('left') ? 'translateX(-100%)' : 'translateX(100%)',
-    },
-    enter: { opacity: 1, transform: 'translateY(0px)' },
-    leave: {
-      opacity: 0,
-      transform: position?.includes('top') ? 'translateY(-80%)' : 'translateY(80%)',
-    },
-    config: { duration: 100 },
-  });
+  // Keep the original stacking order until each dismissed toast finishes leaving.
+  const [previous, setPrevious] = useState(toasts);
+  const [visible, setVisible] = useState(toasts);
+  if (previous !== toasts) {
+    setPrevious(toasts);
+    const active = new Map(toasts.map(t => [t.id, t]));
+    const retained = visible.map(t => {
+      const item = active.get(t.id);
+      active.delete(t.id);
+      return item ?? t;
+    });
+    setVisible([...retained, ...active.values()]);
+  }
 
   return (
     <div
+      ref={region}
+      popover="manual"
       role="region"
       aria-live="polite"
       aria-label="Notifications"
       data-slot="toaster"
-      className={cn('fixed z-50 flex flex-col gap-2', positionClasses[position])}
+      data-position={position}
+      className={cn(
+        'fixed inset-auto m-0 border-0 bg-transparent p-0 text-inherit z-50 flex flex-col gap-2',
+        positionClasses[position],
+      )}
       onMouseEnter={() => toastManager.pause()}
       onMouseLeave={() => toastManager.resume()}
     >
-      {transitions((style, item) => {
+      {visible.map(item => {
         const { id, message, title, actions, allowClose, variant } = item;
 
         return (
-          // @ts-expect-error react-spring's animated types lag behind React 19
-          <animated.div key={id} style={style}>
+          <ToastFrame
+            key={id}
+            leaving={!toasts.some(t => t.id === id)}
+            remove={() => setVisible(list => list.filter(t => t.id !== id))}
+          >
             <Toast
               id={id}
               message={message}
@@ -71,9 +92,55 @@ export function Toaster({ duration = 0, position = 'bottom-right' }: ToasterProp
               variant={variant}
               onClose={action => toastManager.dismiss(id, action)}
             />
-          </animated.div>
+          </ToastFrame>
         );
       })}
+    </div>
+  );
+}
+
+function ToastFrame({
+  leaving,
+  remove,
+  children,
+}: {
+  leaving: boolean;
+  remove: () => void;
+  children: ReactNode;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!leaving) return;
+    const element = ref.current;
+    const exit = element
+      ?.getAnimations?.()
+      .find(
+        animation => 'animationName' in animation && animation.animationName === 'zen-toast-exit',
+      );
+    if (!exit) {
+      remove();
+      return;
+    }
+    let mounted = true;
+    const finish = () => {
+      if (mounted) remove();
+    };
+    exit.finished.then(finish, finish);
+    const fallback = setTimeout(finish, 200);
+    return () => {
+      mounted = false;
+      clearTimeout(fallback);
+    };
+  }, [leaving]);
+
+  return (
+    <div
+      ref={ref}
+      inert={leaving}
+      aria-hidden={leaving || undefined}
+      data-leaving={leaving || undefined}
+    >
+      {children}
     </div>
   );
 }

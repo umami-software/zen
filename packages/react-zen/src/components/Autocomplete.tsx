@@ -1,7 +1,8 @@
-import { Autocomplete as BaseAutocomplete } from '@base-ui/react/autocomplete';
+import * as SDK from '@ui-sdk/react/autocomplete';
 import { XIcon } from 'lucide-react';
 import { forwardRef, type ReactNode } from 'react';
 import { assignRef, FieldAdapter } from '@/components/lib/field';
+import type { PartProps } from '@/components/lib/parts';
 import {
   InputGroup,
   InputGroupAddon,
@@ -11,7 +12,9 @@ import {
 import { cn } from '@/lib/utils';
 
 export interface AutocompleteProps
-  extends Omit<BaseAutocomplete.Root.Props<string>, 'children' | 'items' | 'inline'> {
+  extends Omit<SDK.AutocompleteProps, 'children' | 'items' | 'inline'> {
+  id?: string;
+  onBlur?: React.FocusEventHandler<HTMLInputElement>;
   items: readonly string[];
   label?: ReactNode;
   description?: ReactNode;
@@ -23,8 +26,8 @@ export interface AutocompleteProps
   'aria-invalid'?: boolean | 'true' | 'false' | 'grammar' | 'spelling';
   'aria-describedby'?: string;
   'aria-labelledby'?: string;
-  inputProps?: BaseAutocomplete.Input.Props;
-  positionerProps?: BaseAutocomplete.Positioner.Props;
+  inputProps?: Omit<PartProps<typeof SDK.AutocompleteInput>, 'render'>;
+  positionerProps?: Omit<PartProps<typeof SDK.AutocompleteContent>, 'children'>;
   renderItem?: (item: string) => ReactNode;
   emptyMessage?: ReactNode;
 }
@@ -33,6 +36,7 @@ export const Autocomplete = forwardRef<HTMLInputElement, AutocompleteProps>(
   (
     {
       id,
+      onBlur,
       items,
       label,
       description,
@@ -70,19 +74,24 @@ export const Autocomplete = forwardRef<HTMLInputElement, AutocompleteProps>(
         {fieldControl => {
           const handleRef = (element: HTMLInputElement | null) => {
             assignRef(ref, element);
+            assignRef(inputProps?.ref, element);
             fieldControl.registerControl(element);
           };
 
           return (
-            <BaseAutocomplete.Root {...props} items={items} disabled={fieldControl.disabled}>
+            <SDK.Autocomplete {...props} disabled={fieldControl.disabled}>
               <InputGroup
                 data-slot={hasOwnShell ? undefined : 'autocomplete'}
                 data-disabled={fieldControl.disabled ? 'true' : undefined}
                 className={cn(!hasOwnShell && className)}
               >
-                <BaseAutocomplete.Input
+                <SDK.AutocompleteInput
                   placeholder={placeholder}
                   {...inputProps}
+                  onBlur={event => {
+                    inputProps?.onBlur?.(event);
+                    onBlur?.(event);
+                  }}
                   id={fieldControl.id}
                   ref={handleRef}
                   aria-invalid={fieldControl['aria-invalid']}
@@ -95,59 +104,52 @@ export const Autocomplete = forwardRef<HTMLInputElement, AutocompleteProps>(
                     <InputGroupButton
                       size="icon-xs"
                       aria-label="Clear"
-                      render={<BaseAutocomplete.Clear />}
+                      render={<SDK.AutocompleteClear />}
                     >
                       <XIcon />
                     </InputGroupButton>
                   </InputGroupAddon>
                 )}
               </InputGroup>
-              <BaseAutocomplete.Status data-slot="autocomplete-status" className="sr-only">
-                {items.length} suggestion{items.length === 1 ? '' : 's'} available
-              </BaseAutocomplete.Status>
-              <BaseAutocomplete.Portal>
-                <BaseAutocomplete.Positioner
-                  align="start"
-                  sideOffset={6}
-                  {...positionerProps}
-                  data-slot="autocomplete-positioner"
-                  className={state =>
-                    cn(
-                      'isolate z-50',
-                      typeof positionerProps?.className === 'function'
-                        ? positionerProps.className(state)
-                        : positionerProps?.className,
-                    )
-                  }
+              <SDK.AutocompleteStatus data-slot="autocomplete-status" className="sr-only">
+                {({ count, loading }) =>
+                  loading
+                    ? 'Loading suggestions'
+                    : `${count} suggestion${count === 1 ? '' : 's'} available`
+                }
+              </SDK.AutocompleteStatus>
+              <SDK.AutocompleteContent
+                align="start"
+                sideOffset={6}
+                {...positionerProps}
+                className={cn(
+                  'isolate z-50',
+                  positionerProps?.className,
+                  'relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) overflow-hidden rounded-md bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-ending-style:animate-out data-ending-style:fade-out-0 data-ending-style:zoom-out-95',
+                )}
+              >
+                <SDK.AutocompleteList
+                  data-slot="autocomplete-list"
+                  className="no-scrollbar max-h-[min(calc(--spacing(72)---spacing(9)),calc(var(--available-height)---spacing(9)))] scroll-py-1 overflow-y-auto overscroll-contain p-1 data-empty:p-0"
                 >
-                  <BaseAutocomplete.Popup
-                    data-slot="autocomplete-content"
-                    className="relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) overflow-hidden rounded-md bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95"
-                  >
-                    <BaseAutocomplete.List
-                      data-slot="autocomplete-list"
-                      className="no-scrollbar max-h-[min(calc(--spacing(72)---spacing(9)),calc(var(--available-height)---spacing(9)))] scroll-py-1 overflow-y-auto overscroll-contain p-1 data-empty:p-0"
+                  {items.map(item => (
+                    <SDK.AutocompleteItem
+                      key={item}
+                      value={item}
+                      data-slot="autocomplete-item"
+                      className="relative flex w-full cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--icon-size)"
                     >
-                      {(item: string) => (
-                        <BaseAutocomplete.Item
-                          key={item}
-                          value={item}
-                          data-slot="autocomplete-item"
-                          className="relative flex w-full cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--icon-size)"
-                        >
-                          {renderItem ? renderItem(item) : item}
-                        </BaseAutocomplete.Item>
-                      )}
-                    </BaseAutocomplete.List>
-                    <BaseAutocomplete.Empty data-slot="autocomplete-empty">
-                      <div className="flex w-full justify-center py-2 text-center text-sm text-muted-foreground">
-                        {emptyMessage}
-                      </div>
-                    </BaseAutocomplete.Empty>
-                  </BaseAutocomplete.Popup>
-                </BaseAutocomplete.Positioner>
-              </BaseAutocomplete.Portal>
-            </BaseAutocomplete.Root>
+                      {renderItem ? renderItem(item) : item}
+                    </SDK.AutocompleteItem>
+                  ))}
+                </SDK.AutocompleteList>
+                <SDK.AutocompleteEmpty data-slot="autocomplete-empty">
+                  <div className="flex w-full justify-center py-2 text-center text-sm text-muted-foreground">
+                    {emptyMessage}
+                  </div>
+                </SDK.AutocompleteEmpty>
+              </SDK.AutocompleteContent>
+            </SDK.Autocomplete>
           );
         }}
       </FieldAdapter>

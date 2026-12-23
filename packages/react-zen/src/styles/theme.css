@@ -2,8 +2,7 @@
  * @umami/react-zen theme
  *
  * Tokens are shadcn/ui "base-vega" (preset bIkeymG), generated from
- * https://ui.shadcn.com/init?base=base&preset=<code>. Do not hand-edit the
- * palette values; regenerate them from shadcn instead.
+ * https://ui.shadcn.com/init?base=base&preset=<code>.
  *
  * Palettes are shadcn base colors, selected with <html data-palette="...">.
  * Dark mode is the `.dark` class, as in shadcn.

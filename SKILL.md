@@ -1,16 +1,9 @@
-# SKILL.md - Using @umami/react-zen 1.0
+# SKILL.md - Using @umami/react-zen 2.0
 
 This guide covers how to use the zen component library in your React applications.
 
-Zen 1.0 is built on [shadcn/ui](https://ui.shadcn.com/) (**base-vega** style) on
-[Base UI](https://base-ui.com/), styled with Tailwind CSS v4. It has two kinds of components:
-
-- **shadcn components** (Button, Badge, Dialog, DropdownMenu, Select, Tabs, Tooltip, Checkbox,
-  Switch, Table, Sidebar, …) are the unmodified shadcn base-vega components, exported with shadcn's
-  names and parts. Their shadcn docs apply as written.
-- **Zen components** add layout and typography primitives with style props (Box, Row, Column, Grid,
-  Text, Heading), richer fields (TextField, PasswordField, SearchField, NumberField, DatePicker),
-  react-hook-form forms, DataTable, List, TagGroup, toasts, ConfirmationDialog and theming.
+Zen uses React 19, UI SDK and Tailwind CSS v4. Import controls and their parts from Zen.
+See [MIGRATION-2.0.md](./MIGRATION-2.0.md) for changes to timing, slots, events and portals.
 
 Upgrading from 0.x? Read `MIGRATION-1.0.md` and run its codemod once.
 
@@ -25,13 +18,12 @@ pnpm add @umami/react-zen
 In your main stylesheet:
 
 ```css
+@import "@umami/react-zen/layer.css";
 @import "tailwindcss";
 @import "@umami/react-zen/styles.css";
-
-@source "../node_modules/@umami/react-zen/dist";
 ```
 
-The `@source` path is relative to the stylesheet. There is no Tailwind config or preset.
+Zen includes its own class sources. There is no Tailwind config or preset.
 
 ### Without Tailwind CSS
 
@@ -59,13 +51,13 @@ function App({ children }) {
 | `colorScheme` | `'light'` \| `'dark'` \| `'system'` | Initial scheme when nothing is stored |
 | `palette` | `'neutral'` \| `'stone'` \| `'zinc'` \| `'mauve'` \| `'olive'` \| `'mist'` \| `'taupe'` | Color palette (shadcn base colors) |
 | `toast` | `{ duration?: number, position?: ... }` | Toast defaults |
-| `tooltip` | `TooltipProvider` props (`delay`, `closeDelay`, `timeout`) | Shared tooltip settings |
+| `tooltip` | `TooltipProvider` props (`delay`, `closeDelay`) | Shared tooltip settings |
 
 `ZenProvider` wraps children in `TooltipProvider` and `ToastProvider`.
 
 ## Theme
 
-- **Tokens** are the shadcn CSS variables: `--background`, `--foreground`, `--card`, `--popover`,
+- **Tokens** are the Zen CSS variables: `--background`, `--foreground`, `--card`, `--popover`,
   `--primary`, `--secondary`, `--muted`, `--muted-foreground`, `--accent`, `--destructive`,
   `--border`, `--input`, `--ring`, `--chart-1..5`, `--sidebar-*`, `--radius`. Zen adds
   `--success`, `--warning` and `--info`. Each is also a Tailwind color (`bg-muted`,
@@ -181,7 +173,7 @@ color**. The value becomes the class: `backgroundColor="muted"` → `bg-muted`. 
 
 ## Buttons
 
-shadcn Button. Variants: `default` (primary, the default), `secondary`, `outline`, `ghost`,
+Zen Button. Variants: `default` (primary, the default), `secondary`, `outline`, `ghost`,
 `destructive`, `link`. Sizes: `default`, `xs`, `sm`, `lg`, `icon`, `icon-xs`, `icon-sm`, `icon-lg`.
 
 ```tsx
@@ -265,7 +257,7 @@ itself. `FormSubmitButton` takes `loading`, `disabled` and Button variants; `For
 
 `onChange` on these fields is the native input event; use `onValueChange` for the value.
 
-### shadcn controls
+### Zen controls
 
 Checkbox and Switch take no label children. Pair them with `Field` + `FieldLabel` (or `Label`):
 
@@ -340,7 +332,7 @@ List `value` is always a `string[]`.
 
 ## Overlays
 
-All overlays are shadcn parts. Triggers use Base UI's `render` prop to render your own element.
+All overlays are Zen parts. Triggers use UI SDK's `render` prop to render your own element.
 
 ```tsx
 <Dialog>
@@ -505,7 +497,7 @@ loading placeholder.
 
 ## Sidebar
 
-The shadcn Sidebar. Collapses off canvas or to icons on desktop, renders as a `Sheet` below `md`,
+The Zen Sidebar. Collapses off canvas or to icons on desktop, renders as a `Sheet` below `md`,
 and toggles with Cmd/Ctrl+B.
 
 ```tsx
@@ -579,7 +571,7 @@ const isMobile = useIsMobile();
 
 ## Render Prop
 
-Base UI components take a `render` prop to swap the rendered element, which is how you use a router
+Zen components take a `render` prop to swap the rendered element, which is how you use a router
 link:
 
 ```tsx
@@ -605,11 +597,11 @@ type TextColor = TextProps['color'];
    follows dark mode and the palette.
 2. **Prefer component props over raw `className`** on Zen layout components
    (`<Text color="muted">` rather than `<Text className="text-muted-foreground">`).
-   shadcn components are styled with `variant`, `size` and `className`.
+   Zen components are styled with `variant`, `size` and `className`.
 3. **Use responsive props** for mobile-first responsive design.
 4. **Use FormField** for form inputs to get labels, descriptions and error handling.
 5. **Use Row/Column** for simple layouts, Flexbox for complex ones.
-6. **Follow shadcn's docs** for shadcn components: names, parts and props are unchanged.
+6. **Use explicit string values** on TabsTrigger and TabsContent. Set defaultValue on Tabs.
 
 ## Component Reference
 

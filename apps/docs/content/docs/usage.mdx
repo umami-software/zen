@@ -9,9 +9,7 @@ This guide covers the core components and conventions used to build interfaces w
 
 ## Component Categories
 
-Zen components fall into two categories, each with a distinct purpose. Most interactive components
-are the [shadcn/ui](https://ui.shadcn.com/docs/components) base-vega components, exported with
-shadcn's names and parts. Zen adds the layout primitives and a set of higher-level components.
+Zen maintains layout primitives and interactive controls. Import both from the same package.
 
 ### Layout Components
 
@@ -40,8 +38,8 @@ Layout components handle **positioning, spacing, and structure**. They accept a 
 Interactive components handle **user interaction and display**. They focus on their core functionality
 and delegate layout concerns to their parent.
 
-Examples: `Button`, `TextField`, `Select`, `Checkbox`, `Tabs`, etc. The shadcn components take
-shadcn's props: `variant` and `size`, `disabled`, `onClick`, and `className` for anything else.
+Examples: `Button`, `TextField`, `Select`, `Checkbox`, `Tabs`, etc. The Zen components take
+props such as `variant` and `size`, `disabled`, `onClick`, and `className` for anything else.
 
 ## The Composition Pattern
 
@@ -317,7 +315,7 @@ function MyForm() {
 
 ### Light and Dark Mode
 
-Dark mode is the `.dark` class on `<html>`, as in shadcn. `ZenProvider` sets it up:
+Dark mode is the `.dark` class on `<html>`, as in compatible themes. `ZenProvider` sets it up:
 
 ```jsx
 <ZenProvider colorScheme="system">
@@ -367,7 +365,7 @@ Tailwind palette colors such as `blue-500` work too, but don't change with the t
 
 ### Cards
 
-Use the shadcn `Card` parts for cards:
+Use the Zen `Card` parts for cards:
 
 <Example>
   <Card className="w-full max-w-xs">
@@ -425,7 +423,7 @@ Use the shadcn `Card` parts for cards:
 
 ### Empty State
 
-For a ready-made empty state, see the shadcn `Empty` component. With layout primitives:
+For a ready-made empty state, see the Zen `Empty` component. With layout primitives:
 
 <Example>
   <Column alignItems="center" gap="4" padding="12">

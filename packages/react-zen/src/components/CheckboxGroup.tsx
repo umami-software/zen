@@ -1,9 +1,10 @@
-import { CheckboxGroup as BaseCheckboxGroup } from '@base-ui/react/checkbox-group';
+import * as SDK from '@ui-sdk/react/checkbox';
 import type { ReactNode } from 'react';
 import { FieldAdapter } from '@/components/lib/field';
+import type { PartProps } from '@/components/lib/parts';
 import { cn } from '@/lib/utils';
 
-export interface CheckboxGroupProps extends Omit<BaseCheckboxGroup.Props, 'className'> {
+export interface CheckboxGroupProps extends Omit<PartProps<typeof SDK.CheckboxGroup>, 'className'> {
   className?: string;
   label?: ReactNode;
   description?: ReactNode;
@@ -42,7 +43,7 @@ export function CheckboxGroup({
       className={className}
     >
       {fieldControl => (
-        <BaseCheckboxGroup
+        <SDK.CheckboxGroup
           {...props}
           id={fieldControl.id}
           role="group"
@@ -59,7 +60,7 @@ export function CheckboxGroup({
           )}
         >
           {children}
-        </BaseCheckboxGroup>
+        </SDK.CheckboxGroup>
       )}
     </FieldAdapter>
   );

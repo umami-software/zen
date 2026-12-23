@@ -1,12 +1,14 @@
-import { NumberField as BaseNumberField } from '@base-ui/react/number-field';
+import * as SDK from '@ui-sdk/react/number-input';
 import { MinusIcon, PlusIcon } from 'lucide-react';
 import { forwardRef, type ReactNode } from 'react';
 import { assignRef, FieldAdapter } from '@/components/lib/field';
+import type { PartProps } from '@/components/lib/parts';
 import { buttonVariants } from '@/components/ui/button';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';
 import { cn } from '@/lib/utils';
 
-export interface NumberFieldProps extends BaseNumberField.Root.Props {
+export interface NumberFieldProps extends PartProps<typeof SDK.NumberInput> {
+  inputRef?: React.Ref<HTMLInputElement>;
   label?: ReactNode;
   description?: ReactNode;
   error?: ReactNode;
@@ -58,28 +60,29 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
         };
 
         return (
-          <BaseNumberField.Root
+          <SDK.NumberInput
             {...props}
             ref={ref}
-            id={fieldControl.id}
             disabled={fieldControl.disabled}
-            inputRef={handleInputRef}
-            data-slot="number-field"
+            data-zen="number-field"
             className={cn('flex w-full flex-col', className)}
           >
-            <BaseNumberField.Group
+            <SDK.NumberInputGroup
               render={<InputGroup data-disabled={fieldControl.disabled ? 'true' : undefined} />}
             >
               <InputGroupAddon align="inline-start">
-                <BaseNumberField.Decrement
+                <SDK.NumberInputDecrement
+                  render={<button type="button" aria-controls={fieldControl.id} />}
                   aria-label={decrementLabel}
-                  data-slot="number-field-decrement"
+                  data-zen="number-field-decrement"
                   className={stepperClassName}
                 >
                   <MinusIcon />
-                </BaseNumberField.Decrement>
+                </SDK.NumberInputDecrement>
               </InputGroupAddon>
-              <BaseNumberField.Input
+              <SDK.NumberInputControl
+                id={fieldControl.id}
+                ref={handleInputRef}
                 placeholder={placeholder}
                 aria-invalid={fieldControl['aria-invalid']}
                 aria-describedby={fieldControl['aria-describedby']}
@@ -87,16 +90,17 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
                 render={<InputGroupInput className="text-center tabular-nums" />}
               />
               <InputGroupAddon align="inline-end">
-                <BaseNumberField.Increment
+                <SDK.NumberInputIncrement
+                  render={<button type="button" aria-controls={fieldControl.id} />}
                   aria-label={incrementLabel}
-                  data-slot="number-field-increment"
+                  data-zen="number-field-increment"
                   className={stepperClassName}
                 >
                   <PlusIcon />
-                </BaseNumberField.Increment>
+                </SDK.NumberInputIncrement>
               </InputGroupAddon>
-            </BaseNumberField.Group>
-          </BaseNumberField.Root>
+            </SDK.NumberInputGroup>
+          </SDK.NumberInput>
         );
       }}
     </FieldAdapter>

@@ -5,8 +5,7 @@ description: "Displays a button or a component that looks like a button."
 
 import { Button, Example, Lucide, Spinner } from '../../../mdx-components';
 
-Displays a button or a component that looks like a button. `Button` is the shadcn/ui button built on
-the Base UI `Button` primitive.
+Displays a button or a component that looks like a button. `Button` is the Zen wrapper for the UI SDK `Button` primitive.
 
 <Example>
   <Button>Button</Button>
@@ -152,16 +151,15 @@ pattern.
 
 ## Link
 
-Use the `render` prop to render a button as a link or a router link. Set `nativeButton={false}` when
-the rendered element is not a `<button>`.
+Use the `render` prop to render a button as a link or a router link.
 
 <Example>
-  <Button variant="outline" render={<a href="#" />} nativeButton={false}>
+  <Button variant="outline" render={<a href="#" />}>
     Go to page
   </Button>
 
   ```jsx
-  <Button variant="outline" render={<a href="#" />} nativeButton={false}>
+  <Button variant="outline" render={<a href="#" />}>
     Go to page
   </Button>
   ```
@@ -183,5 +181,4 @@ To style another element as a button without rendering `Button`, use `buttonVari
   <PropertiesTable.Row name="disabled" type="boolean">Disables the button</PropertiesTable.Row>
   <PropertiesTable.Row name="onClick" type="(event) => void">Called when the button is clicked</PropertiesTable.Row>
   <PropertiesTable.Row name="render" type="ReactElement | function">Replaces the rendered element, e.g. a link or a router link</PropertiesTable.Row>
-  <PropertiesTable.Row name="nativeButton" type="boolean">Set to false when `render` is not a `button` element (default: true)</PropertiesTable.Row>
 </PropertiesTable>

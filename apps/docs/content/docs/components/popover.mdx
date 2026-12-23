@@ -1,11 +1,11 @@
 ---
 title: Popover
-description: "Displays rich content in a portal, triggered by a button."
+description: "Displays rich content in the browser top layer, triggered by a button."
 ---
 
 import { Button, Example, Field, FieldGroup, FieldLabel, Input, Popover, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger } from '../../../mdx-components';
 
-Displays rich content in a portal, triggered by a button. Use the `render` prop on
+Displays rich content in the browser top layer, triggered by a button. Use the `render` prop on
 `PopoverTrigger` to render it as your own button.
 
 <Example>
@@ -108,6 +108,7 @@ const [open, setOpen] = useState(false);
   <PropertiesTable.Row name="open" type="boolean">Controlled open state</PropertiesTable.Row>
   <PropertiesTable.Row name="defaultOpen" type="boolean">Initial open state when uncontrolled</PropertiesTable.Row>
   <PropertiesTable.Row name="onOpenChange" type="(open: boolean, details) => void">Called when the popover opens or closes</PropertiesTable.Row>
+  <PropertiesTable.Row name="openOnHover" type="boolean">Also opens the popover on hover</PropertiesTable.Row>
   <PropertiesTable.Row name="modal" type="boolean | 'trap-focus'">Locks page scroll and traps focus while open (default: false)</PropertiesTable.Row>
 </PropertiesTable>
 
@@ -115,13 +116,12 @@ const [open, setOpen] = useState(false);
 
 <PropertiesTable>
   <PropertiesTable.Row name="render" type="ReactElement | function">Replaces the rendered `button`, e.g. `render={<Button variant="outline" />}`</PropertiesTable.Row>
-  <PropertiesTable.Row name="openOnHover" type="boolean">Also opens the popover on hover</PropertiesTable.Row>
 </PropertiesTable>
 
 ### PopoverContent
 
 <PropertiesTable>
-  <PropertiesTable.Row name="side" type="string">"top" | "right" | "bottom" | "left" | "inline-start" | "inline-end" (default: "bottom")</PropertiesTable.Row>
+  <PropertiesTable.Row name="side" type="string">"top" | "right" | "bottom" | "left" | "start" | "end" (default: "bottom")</PropertiesTable.Row>
   <PropertiesTable.Row name="align" type="string">"start" | "center" | "end" (default: "center")</PropertiesTable.Row>
   <PropertiesTable.Row name="sideOffset" type="number">Distance from the trigger in pixels (default: 4)</PropertiesTable.Row>
   <PropertiesTable.Row name="alignOffset" type="number">Offset along the alignment axis in pixels (default: 0)</PropertiesTable.Row>
@@ -131,6 +131,6 @@ const [open, setOpen] = useState(false);
 
 <PropertiesTable>
   <PropertiesTable.Row name="PopoverHeader" type="div">Stacks the title and description</PropertiesTable.Row>
-  <PropertiesTable.Row name="PopoverTitle" type="Base UI Popover.Title">Labels the popup</PropertiesTable.Row>
-  <PropertiesTable.Row name="PopoverDescription" type="Base UI Popover.Description">Describes the popup</PropertiesTable.Row>
+  <PropertiesTable.Row name="PopoverTitle" type="UI SDK PopoverTitle">Labels the popup</PropertiesTable.Row>
+  <PropertiesTable.Row name="PopoverDescription" type="UI SDK PopoverDescription">Describes the popup</PropertiesTable.Row>
 </PropertiesTable>

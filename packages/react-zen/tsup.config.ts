@@ -2,9 +2,31 @@
 import { defineConfig } from 'tsup';
 
 export default defineConfig({
-  entry: ['src/components/index.ts'],
+  // Separate entry chunks let consumers discard unrelated widget dependencies.
+  entry: {
+    index: 'src/components/index.ts',
+    ...Object.fromEntries(
+      [
+        'DataTable',
+        'ZenProvider',
+        'SearchSelect',
+        'forms/FormField',
+        'ui/input-otp',
+        'ui/resizable',
+        'ui/button',
+        'ui/tabs',
+        'ui/switch',
+        'ui/combobox',
+        'ui/select',
+        'ui/dialog',
+        'ui/popover',
+        'ui/tooltip',
+        'ui/dropdown-menu',
+      ].map(name => [`parts/${name}`, `src/components/${name}.tsx`]),
+    ),
+  },
   format: ['cjs', 'esm'],
-  dts: true,
+  dts: { entry: ['src/components/index.ts'] },
   splitting: true,
   sourcemap: true,
   clean: true,
@@ -14,11 +36,11 @@ export default defineConfig({
     'react',
     'react-dom',
     'react/jsx-runtime',
-    '@base-ui/react',
+    '@ui-sdk/core',
+    '@ui-sdk/react',
     '@tanstack/react-table',
     'react-hook-form',
     'zustand',
-    '@react-spring/web',
     'react-day-picker',
     'recharts',
     'cn',
@@ -46,30 +68,26 @@ export default defineConfig({
     // Remove CSS imports from the built files
     const files = ['dist/index.js', 'dist/index.mjs'];
     for (const file of files) {
-      try {
-        let content = await fs.readFile(file, 'utf-8');
-        content = content.replace(/^import\s+['"]\.\/[^'"]+\.css['"];?\s*$/gm, match =>
-          match.replace(/[^\n]/g, ''),
-        );
-        content = content.replace(/^require\(['"]\.\/[^'"]+\.css['"]\);?\s*$/gm, match =>
-          match.replace(/[^\n]/g, ''),
-        );
-        // Mark the entry as a client module boundary. Done here rather than via
-        // `banner` because tsup's treeshake pass strips (and warns about)
-        // module-level directives.
-        if (!content.startsWith("'use client';")) {
-          const mapFile = `${file}.map`;
-          const map = JSON.parse(await fs.readFile(mapFile, 'utf-8'));
-          // The directive adds one generated line before the mapped bundle.
-          map.mappings = `;${map.mappings}`;
-          await fs.writeFile(mapFile, JSON.stringify(map));
-          content = `'use client';
+      let content = await fs.readFile(file, 'utf-8');
+      content = content.replace(/^import\s+['"]\.\/[^'"]+\.css['"];?\s*$/gm, match =>
+        match.replace(/[^\n]/g, ''),
+      );
+      content = content.replace(/^require\(['"]\.\/[^'"]+\.css['"]\);?\s*$/gm, match =>
+        match.replace(/[^\n]/g, ''),
+      );
+      // Mark the entry as a client module boundary. Done here rather than via
+      // `banner` because tsup's treeshake pass strips (and warns about)
+      // module-level directives.
+      if (!content.startsWith("'use client';")) {
+        const mapFile = `${file}.map`;
+        const map = JSON.parse(await fs.readFile(mapFile, 'utf-8'));
+        // The directive adds one generated line before the mapped bundle.
+        map.mappings = `;${map.mappings}`;
+        await fs.writeFile(mapFile, JSON.stringify(map));
+        content = `'use client';
 ${content}`;
-        }
-        await fs.writeFile(file, content);
-      } catch (e) {
-        // File might not exist yet
       }
+      await fs.writeFile(file, content);
     }
   },
   // Keep source paths relative and embed source text for downstream debuggers.

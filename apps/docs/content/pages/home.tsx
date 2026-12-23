@@ -32,7 +32,7 @@ export default function HomePage() {
         >
           Umami’s design system for building consistent interfaces.
         </Text>
-        <Button render={<Link to="/docs" />} nativeButton={false}>
+        <Button render={<Link to="/docs" />}>
           Read the docs
         </Button>
       </Column>

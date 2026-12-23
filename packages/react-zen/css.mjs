@@ -1,11 +1,10 @@
 import { execFileSync, execSync } from 'node:child_process';
 import fs from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
-import { glob } from 'glob';
 
 // CSS files to concatenate for the minimal build (for apps that run Tailwind):
-// theme tokens, the vendored shadcn utilities/variants, Zen's adjustments to the
-// shadcn components, the generated style-prop safelist, then component CSS.
+// theme tokens, Zen utilities and variants, Zen's adjustments to the
+// components, the generated style-prop safelist, then component CSS.
 // Component stylesheets are discovered automatically so new components can't be
 // forgotten. theme.css must come first: it holds the only @import.
 // The list is resolved on every build, so a running --watch process picks up
@@ -17,7 +16,7 @@ async function getCssFiles() {
     .map(file => `./src/components/${file}`);
   return [
     './src/styles/theme.css',
-    './src/styles/shadcn.css',
+    './src/styles/utilities.css',
     './src/styles/zen.css',
     './src/styles/safelist.css',
     ...componentCssFiles,
@@ -97,6 +96,7 @@ async function buildFullCSS() {
 }
 
 async function buildCSS(fresh = false) {
+  await fs.copyFile(new URL(import.meta.resolve('@ui-sdk/core/layer.css')), './layer.css');
   await buildSafelist(fresh);
   await Promise.all([buildMinimalCSS(), buildFullCSS()]);
 }

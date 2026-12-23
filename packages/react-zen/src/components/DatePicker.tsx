@@ -174,7 +174,7 @@ export function DatePicker(props: DatePickerProps) {
                   ref={handleRef}
                   id={fieldControl.id}
                   name={name ?? triggerProps?.name}
-                  data-slot="date-picker-trigger"
+                  data-zen="date-picker-trigger"
                   data-empty={!date || undefined}
                   disabled={fieldControl.disabled}
                   aria-readonly={readOnly || undefined}
@@ -201,7 +201,7 @@ export function DatePicker(props: DatePickerProps) {
             </PopoverTrigger>
             <PopoverContent
               ref={contentRef}
-              data-slot="date-picker-content"
+              data-zen="date-picker-content"
               className="w-auto p-0"
               align="start"
             >

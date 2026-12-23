@@ -149,9 +149,10 @@ const [tab, setTab] = useState('overview');
 ### Tabs
 
 <PropertiesTable>
-  <PropertiesTable.Row name="value" type="any">Controlled active tab</PropertiesTable.Row>
-  <PropertiesTable.Row name="defaultValue" type="any">Initial active tab when uncontrolled (default: 0)</PropertiesTable.Row>
+  <PropertiesTable.Row name="value" type="string | null">Controlled active tab</PropertiesTable.Row>
+  <PropertiesTable.Row name="defaultValue" type="string">Initial active tab when uncontrolled</PropertiesTable.Row>
   <PropertiesTable.Row name="onValueChange" type="(value, details) => void">Called when the active tab changes</PropertiesTable.Row>
+  <PropertiesTable.Row name="activation" type="string">"automatic" selects on arrow focus. "manual" waits for Enter or Space.</PropertiesTable.Row>
   <PropertiesTable.Row name="orientation" type="string">"horizontal" | "vertical" (default: "horizontal")</PropertiesTable.Row>
 </PropertiesTable>
 
@@ -159,19 +160,18 @@ const [tab, setTab] = useState('overview');
 
 <PropertiesTable>
   <PropertiesTable.Row name="variant" type="string">"default" | "line" (default: "default")</PropertiesTable.Row>
-  <PropertiesTable.Row name="activateOnFocus" type="boolean">Activates a tab when it receives keyboard focus (default: false)</PropertiesTable.Row>
 </PropertiesTable>
 
 ### TabsTrigger
 
 <PropertiesTable>
-  <PropertiesTable.Row name="value" type="any">Matches the `value` of a `TabsContent` (required)</PropertiesTable.Row>
+  <PropertiesTable.Row name="value" type="string">Matches the `value` of a `TabsContent` (required)</PropertiesTable.Row>
   <PropertiesTable.Row name="disabled" type="boolean">Disables the tab</PropertiesTable.Row>
 </PropertiesTable>
 
 ### TabsContent
 
 <PropertiesTable>
-  <PropertiesTable.Row name="value" type="any">Matches the `value` of a `TabsTrigger` (required)</PropertiesTable.Row>
+  <PropertiesTable.Row name="value" type="string">Matches the `value` of a `TabsTrigger` (required)</PropertiesTable.Row>
   <PropertiesTable.Row name="keepMounted" type="boolean">Keeps the panel in the DOM while hidden (default: false)</PropertiesTable.Row>
 </PropertiesTable>

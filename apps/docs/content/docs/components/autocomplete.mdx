@@ -25,12 +25,12 @@ Free-text input with filtered suggestions.
 
 <Example>
 <Box width="300px">
-  <Autocomplete label="City" mode="both" autoHighlight items={["Amsterdam", "Berlin", "London", "Paris"]} />
+  <Autocomplete label="City" inlineComplete autoHighlight items={["Amsterdam", "Berlin", "London", "Paris"]} />
 </Box>
 
 ```jsx
 <Box width="300px">
-  <Autocomplete label="City" mode="both" autoHighlight items={["Amsterdam", "Berlin", "London", "Paris"]} />
+  <Autocomplete label="City" inlineComplete autoHighlight items={["Amsterdam", "Berlin", "London", "Paris"]} />
 </Box>
 ```
 </Example>
@@ -59,18 +59,19 @@ Free-text input with filtered suggestions.
 | `label` | `ReactNode` | Input label |
 | `placeholder` | `string` | Input placeholder |
 | `value` / `defaultValue` | `string` | Controlled or initial text |
-| `onValueChange` | `(value: string, details) => void` | Base UI callback; receives the new text and cancellable event details |
+| `onValueChange` | `(value: string, details) => void` | Receives the new text and cancellable event details |
 | `disabled` | `boolean` | Disables the input |
 | `showClear` | `boolean` | Shows a clear button while the input has a value |
-| `mode` | `'list' \| 'both' \| 'inline' \| 'none'` | Filtering and inline completion behavior |
-| `inputProps` | Base UI Input props | Input attributes, including `aria-label` when no label is shown |
-| `positionerProps` | Base UI Positioner props | Popup placement (`side`, `align`, `sideOffset`) |
+| `inlineComplete` | `boolean` | Completes a matching prefix and selects the remaining text |
+| `autoHighlight` | `boolean` | Highlights the first match while typing |
+| `inputProps` | Autocomplete input props | Input attributes, including `aria-label` when no label is shown |
+| `positionerProps` | Popup content props | Popup placement (`side`, `align`, `sideOffset`) |
 | `renderItem` | `(item: string) => ReactNode` | Custom suggestion content |
 | `emptyMessage` | `ReactNode` | Content shown when no suggestions match (default: `"No suggestions found."`) |
 
 The parts expose `data-slot` attributes (`autocomplete`, `autocomplete-input`, `autocomplete-clear`,
-`autocomplete-status`, `autocomplete-positioner`, `autocomplete-content`, `autocomplete-list`,
-`autocomplete-item`, `autocomplete-empty`), and a visually hidden `Autocomplete.Status` announces
-the number of available suggestions.
+`autocomplete-status`, `autocomplete-content`, `autocomplete-list`,
+`autocomplete-item`, `autocomplete-empty`), and a visually hidden status announces
+the number of matching suggestions.
 
-The forwarded ref targets the input. Other Base UI Autocomplete root props are supported, including `open`, `onOpenChange`, `filter`, and `readOnly`.
+The forwarded ref targets the input. Other UI SDK Autocomplete root props are supported, including `open`, `onOpenChange`, `filter`, and `readOnly`.

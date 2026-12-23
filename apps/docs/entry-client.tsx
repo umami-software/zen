@@ -1,5 +1,5 @@
 import { ShisoApp } from '@umami/shiso/client';
-import { type Theme, ToastProvider, useTheme } from '@umami/react-zen';
+import { type Theme, ToastContext, Toaster, useTheme } from '@umami/react-zen';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import './styles.css';
 
@@ -76,9 +76,9 @@ themeObserver.observe(document.documentElement, {
 });
 
 const app = (
-  <ToastProvider duration={3000}>
+  <ToastContext.Provider value={{ duration: 3000 }}>
     <ShisoApp />
-  </ToastProvider>
+  </ToastContext.Provider>
 );
 
 // Production pages are prerendered, so hydrate them. The dev server sends an
@@ -88,3 +88,9 @@ if (element.firstElementChild) {
 } else {
   createRoot(element).render(app);
 }
+
+// Shiso prerenders only the application. Keep this client-only sibling outside
+// its hydration root so the markup and React-generated IDs match on first load.
+const notifications = document.createElement('div');
+document.body.appendChild(notifications);
+createRoot(notifications).render(<Toaster duration={3000} />);

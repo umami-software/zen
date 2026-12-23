@@ -140,8 +140,8 @@ Set `multiple` to let more than one item stay open at a time.
 ### Accordion
 
 <PropertiesTable>
-  <PropertiesTable.Row name="value" type="any[]">The open items (controlled)</PropertiesTable.Row>
-  <PropertiesTable.Row name="defaultValue" type="any[]">The initially open items (uncontrolled)</PropertiesTable.Row>
+  <PropertiesTable.Row name="value" type="string[]">The open items (controlled)</PropertiesTable.Row>
+  <PropertiesTable.Row name="defaultValue" type="string[]">The initially open items (uncontrolled)</PropertiesTable.Row>
   <PropertiesTable.Row name="onValueChange" type="(value, eventDetails) => void">Called when an item opens or closes</PropertiesTable.Row>
   <PropertiesTable.Row name="multiple" type="boolean">Allows several items to be open at once (default: false)</PropertiesTable.Row>
   <PropertiesTable.Row name="disabled" type="boolean">Disables every item</PropertiesTable.Row>
@@ -150,7 +150,7 @@ Set `multiple` to let more than one item stay open at a time.
 ### AccordionItem
 
 <PropertiesTable>
-  <PropertiesTable.Row name="value" type="any">Identifies the item</PropertiesTable.Row>
+  <PropertiesTable.Row name="value" type="string">Identifies the item</PropertiesTable.Row>
   <PropertiesTable.Row name="disabled" type="boolean">Disables the item</PropertiesTable.Row>
   <PropertiesTable.Row name="onOpenChange" type="(open, eventDetails) => void">Called when this item opens or closes</PropertiesTable.Row>
 </PropertiesTable>

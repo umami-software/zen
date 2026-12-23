@@ -1,9 +1,8 @@
-import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
-
-import { Button } from "@/components/ui/button"
 import { CheckIcon, CopyIcon } from "lucide-react"
+import * as React from "react"
+import { Button } from "@/components/ui/button"
 
 const codeBlockVariants = cva(
   "group/code-block relative flex w-full min-w-0 flex-col overflow-hidden rounded-lg text-sm has-[>[data-slot=code-block-content]:focus-visible]:ring-3 has-[>[data-slot=code-block-content]:focus-visible]:ring-ring/50 data-[size=sm]:text-xs",
@@ -119,13 +118,7 @@ function CodeBlockCopyButton({
         }}
         {...props}
       >
-        {copied ? (
-          <CheckIcon
-          />
-        ) : (
-          <CopyIcon
-          />
-        )}
+        {copied ? <CheckIcon /> : <CopyIcon />}
       </Button>
       <span aria-live="polite" className="sr-only">
         {copied ? "Copied" : ""}
@@ -170,6 +163,7 @@ function CodeBlockContent({
               .replace(/\n$/, "")
               .split("\n")
               .map((line, index) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: a code line is keyed by its line number.
                 <CodeBlockLine key={index}>{line}</CodeBlockLine>
               ))
           : children}

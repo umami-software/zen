@@ -349,7 +349,7 @@ function VariableInput({
       <Select
         items={variable.options}
         value={value}
-        onValueChange={next => onChange(variable.name, (next as string) ?? THEME_DEFAULT)}
+        onValueChange={next => onChange(variable.name, next ?? THEME_DEFAULT)}
       >
         <SelectTrigger id={id} className="w-full">
           <SelectValue>
@@ -515,12 +515,12 @@ export function PlaygroundExample() {
       overflow="hidden"
       className="font-sans"
     >
-      <Row alignItems="stretch">
+      <Row alignItems="stretch" wrap="wrap">
         {/* Controls Sidebar */}
         <Box
           backgroundColor="muted"
           padding="6"
-          width="300px"
+          width="min(300px, 100%)"
           border="left"
           flexShrink="0"
           order={2}
@@ -580,7 +580,7 @@ export function PlaygroundExample() {
         </Box>
 
         {/* Preview Content */}
-        <Box padding="8" flexGrow="1" minWidth="0">
+        <Box padding={{ base: '4', md: '8' }} flexBasis="520px" flexGrow="1" minWidth="0">
           <Column gap="12">
             {/* Page structure */}
             <Column gap="3">
@@ -588,6 +588,7 @@ export function PlaygroundExample() {
               <Column gap="6">
                 <Row
                   width="100%"
+                  wrap="wrap"
                   paddingY="4"
                   alignItems="center"
                   justifyContent="space-between"

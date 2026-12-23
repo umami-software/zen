@@ -1,4 +1,3 @@
-import { animated, useTransition } from '@react-spring/web';
 import { type ComponentProps, type RefObject, useEffect, useRef, useState } from 'react';
 import { type Theme, useTheme } from '@/components/hooks/useTheme';
 import { Moon, Sun } from '@/components/icons';
@@ -34,6 +33,13 @@ export function ThemeButton({
   const [localTheme, setLocalTheme] = useState<Theme | null>(null);
   const initializedRef = useRef(false);
 
+  const [animate, setAnimate] = useState(false);
+  useEffect(() => {
+    // Apply the stored theme before enabling transitions.
+    const frame = requestAnimationFrame(() => setAnimate(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
   const isLocal = !!target;
 
   // Initialize local theme from global theme on mount and apply to target element
@@ -49,19 +55,6 @@ export function ThemeButton({
   }, [isLocal, target, globalTheme]);
 
   const theme = isLocal ? (localTheme ?? globalTheme) : globalTheme;
-
-  const transitions = useTransition(theme, {
-    initial: { opacity: 1 },
-    from: {
-      opacity: 0,
-      transform: `translateY(${theme === 'light' ? '20px' : '-20px'}) scale(0.5)`,
-    },
-    enter: { opacity: 1, transform: 'translateY(0px) scale(1.0)' },
-    leave: {
-      opacity: 0,
-      transform: `translateY(${theme === 'light' ? '-20px' : '20px'}) scale(0.5)`,
-    },
-  });
 
   const handleClick: ThemeButtonProps['onClick'] = event => {
     const newTheme = theme === 'light' ? 'dark' : 'light';
@@ -88,16 +81,22 @@ export function ThemeButton({
       className={cn('relative overflow-hidden', className)}
       onClick={handleClick}
     >
-      {transitions((style, item) => (
-        // @ts-expect-error react-spring's animated types lag behind React 19
-        <animated.div
-          key={item}
-          style={style}
-          className="absolute inset-0 flex items-center justify-center"
-        >
-          {item === 'light' ? <Sun /> : <Moon />}
-        </animated.div>
-      ))}
+      <Sun
+        aria-hidden
+        className={cn(
+          'absolute',
+          animate && 'motion-safe:transition-all',
+          theme !== 'light' && 'translate-y-5 scale-50 opacity-0',
+        )}
+      />
+      <Moon
+        aria-hidden
+        className={cn(
+          'absolute',
+          animate && 'motion-safe:transition-all',
+          theme !== 'dark' && '-translate-y-5 scale-50 opacity-0',
+        )}
+      />
     </Button>
   );
 }

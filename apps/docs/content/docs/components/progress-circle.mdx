@@ -5,7 +5,7 @@ description: "A circular progress indicator that visually represents completion 
 
 import { Example, ProgressCircle } from '../../../mdx-components';
 
-A circular progress indicator that visually represents completion status. Ideal for compact spaces, dashboards, or when you want a more visually distinctive progress display than a bar. It is built on Base UI's `Progress`.
+A circular progress indicator that visually represents completion status. Ideal for compact spaces, dashboards, or when you want a more visually distinctive progress display than a bar. It is built on UI SDK's `Progress`.
 
 <Example>
   <ProgressCircle value={45} />
@@ -49,7 +49,7 @@ Pass `value={null}` when progress is unknown.
 
 ## Component props
 
-Other Base UI `Progress.Root` props (`format`, `locale`, `getAriaValueText`, …) are passed through.
+Other UI SDK `Progress.Root` props (`format`, `locale`, …) are passed through.
 
 <PropertiesTable>
   <PropertiesTable.Row name="value" type="number | null">Current progress value. `null` is indeterminate</PropertiesTable.Row>

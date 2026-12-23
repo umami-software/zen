@@ -23,7 +23,7 @@ import {
   Lucide,
 } from '../../../mdx-components';
 
-Displays a menu of actions or options, opened by a button. Built on the Base UI `Menu`.
+Displays a menu of actions or options, opened by a button. Built on the UI SDK `Menu`.
 
 <Example>
   <DropdownMenu>
@@ -279,13 +279,12 @@ Use `render` to make an item a link or a router link.
   <PropertiesTable.Row name="defaultOpen" type="boolean">Initial open state when uncontrolled (default: false)</PropertiesTable.Row>
   <PropertiesTable.Row name="onOpenChange" type="(open, eventDetails) => void">Called when the menu opens or closes</PropertiesTable.Row>
   <PropertiesTable.Row name="modal" type="boolean">Locks page scroll and outside pointer events while open (default: true)</PropertiesTable.Row>
-  <PropertiesTable.Row name="openOnHover" type="boolean">Opens the menu when the trigger is hovered</PropertiesTable.Row>
 </PropertiesTable>
 
 ### DropdownMenuContent
 
 <PropertiesTable>
-  <PropertiesTable.Row name="side" type="string">"top" | "bottom" | "left" | "right" | "inline-start" | "inline-end" (default: "bottom")</PropertiesTable.Row>
+  <PropertiesTable.Row name="side" type="string">"top" | "bottom" | "left" | "right" | "start" | "end" (default: "bottom")</PropertiesTable.Row>
   <PropertiesTable.Row name="align" type="string">"start" | "center" | "end" (default: "start")</PropertiesTable.Row>
   <PropertiesTable.Row name="sideOffset" type="number">Distance from the trigger in pixels (default: 4)</PropertiesTable.Row>
   <PropertiesTable.Row name="alignOffset" type="number">Offset along the alignment axis in pixels (default: 0)</PropertiesTable.Row>
@@ -298,7 +297,7 @@ Use `render` to make an item a link or a router link.
   <PropertiesTable.Row name="variant" type="string">"default" | "destructive" (default: "default")</PropertiesTable.Row>
   <PropertiesTable.Row name="inset" type="boolean">Adds left padding to line up with checkbox and radio items</PropertiesTable.Row>
   <PropertiesTable.Row name="disabled" type="boolean">Disables the item</PropertiesTable.Row>
-  <PropertiesTable.Row name="closeOnClick" type="boolean">Closes the menu when the item is chosen (default: true)</PropertiesTable.Row>
+  <PropertiesTable.Row name="closeOnSelect" type="boolean">Closes the menu when the item is chosen (default: true)</PropertiesTable.Row>
   <PropertiesTable.Row name="render" type="ReactElement | function">Replaces the rendered element, e.g. a link</PropertiesTable.Row>
 </PropertiesTable>
 

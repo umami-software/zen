@@ -105,7 +105,7 @@ container as the popup `anchor` so the list lines up with it.
             {(values) => (
               <>
                 {values.map(value => (
-                  <ComboboxChip key={value}>{value}</ComboboxChip>
+                  <ComboboxChip key={value} value={value}>{value}</ComboboxChip>
                 ))}
                 <ComboboxChipsInput placeholder="Add framework" />
               </>
@@ -210,8 +210,10 @@ container as the popup `anchor` so the list lines up with it.
   <PropertiesTable.Row name="value" type="any">The selected value, or an array when `multiple` (controlled)</PropertiesTable.Row>
   <PropertiesTable.Row name="defaultValue" type="any">The initially selected value (uncontrolled)</PropertiesTable.Row>
   <PropertiesTable.Row name="onValueChange" type="(value, eventDetails) => void">Called when the selection changes</PropertiesTable.Row>
+  <PropertiesTable.Row name="query" type="string">Controlled search text</PropertiesTable.Row>
+  <PropertiesTable.Row name="onQueryChange" type="(query, details) => void">Called when the search text changes</PropertiesTable.Row>
   <PropertiesTable.Row name="inputValue" type="string">The query typed in the input (controlled)</PropertiesTable.Row>
-  <PropertiesTable.Row name="onInputValueChange" type="(inputValue, eventDetails) => void">Called when the query changes</PropertiesTable.Row>
+  <PropertiesTable.Row name="onInputValueChange" type="(inputValue: string) => void">Called when the query changes</PropertiesTable.Row>
   <PropertiesTable.Row name="multiple" type="boolean">Allows several values to be selected</PropertiesTable.Row>
   <PropertiesTable.Row name="autoHighlight" type="boolean">Highlights the first match while typing</PropertiesTable.Row>
   <PropertiesTable.Row name="open" type="boolean">Controlled open state of the popup</PropertiesTable.Row>
@@ -231,7 +233,7 @@ container as the popup `anchor` so the list lines up with it.
 ### ComboboxContent
 
 <PropertiesTable>
-  <PropertiesTable.Row name="side" type="string">"top" | "bottom" | "left" | "right" | "inline-start" | "inline-end" (default: "bottom")</PropertiesTable.Row>
+  <PropertiesTable.Row name="side" type="string">"top" | "bottom" | "left" | "right" | "start" | "end" (default: "bottom")</PropertiesTable.Row>
   <PropertiesTable.Row name="align" type="string">"start" | "center" | "end" (default: "start")</PropertiesTable.Row>
   <PropertiesTable.Row name="anchor" type="RefObject">Element to position the popup against, such as the chips container</PropertiesTable.Row>
 </PropertiesTable>

@@ -1,16 +1,17 @@
-import { Toolbar as BaseToolbar } from '@base-ui/react/toolbar';
+import * as SDK from '@ui-sdk/react/toolbar';
 import type { VariantProps } from 'class-variance-authority';
 import type { ReactNode } from 'react';
+import type { PartProps } from '@/components/lib/parts';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
-export interface ToolbarProps extends BaseToolbar.Root.Props {
+export interface ToolbarProps extends PartProps<typeof SDK.Toolbar> {
   children?: ReactNode;
 }
 
 export function Toolbar({ className, children, ...props }: ToolbarProps) {
   return (
-    <BaseToolbar.Root
+    <SDK.Toolbar
       {...props}
       data-slot="toolbar"
       className={cn(
@@ -20,17 +21,17 @@ export function Toolbar({ className, children, ...props }: ToolbarProps) {
       )}
     >
       {children}
-    </BaseToolbar.Root>
+    </SDK.Toolbar>
   );
 }
 
-export interface ToolbarGroupProps extends BaseToolbar.Group.Props {
+export interface ToolbarGroupProps extends PartProps<typeof SDK.ToolbarGroup> {
   children?: ReactNode;
 }
 
 export function ToolbarGroup({ className, children, ...props }: ToolbarGroupProps) {
   return (
-    <BaseToolbar.Group
+    <SDK.ToolbarGroup
       {...props}
       data-slot="toolbar-group"
       className={cn(
@@ -40,12 +41,12 @@ export function ToolbarGroup({ className, children, ...props }: ToolbarGroupProp
       )}
     >
       {children}
-    </BaseToolbar.Group>
+    </SDK.ToolbarGroup>
   );
 }
 
 export interface ToolbarButtonProps
-  extends Omit<BaseToolbar.Button.Props, 'className'>,
+  extends Omit<PartProps<typeof SDK.ToolbarButton>, 'className'>,
     VariantProps<typeof buttonVariants> {
   className?: string;
   children?: ReactNode;
@@ -53,7 +54,7 @@ export interface ToolbarButtonProps
 
 /**
  * A toolbar item styled like a `Button`. The button styles are applied directly
- * to the Base UI toolbar button so no nested interactive element is rendered.
+ * to the UI SDK toolbar button so no nested interactive element is rendered.
  */
 export function ToolbarButton({
   variant = 'ghost',
@@ -63,7 +64,7 @@ export function ToolbarButton({
   ...props
 }: ToolbarButtonProps) {
   return (
-    <BaseToolbar.Button
+    <SDK.ToolbarButton
       {...props}
       data-slot="toolbar-button"
       data-variant={variant}
@@ -71,37 +72,37 @@ export function ToolbarButton({
       className={cn(buttonVariants({ variant, size }), className)}
     >
       {children}
-    </BaseToolbar.Button>
+    </SDK.ToolbarButton>
   );
 }
 
-export interface ToolbarLinkProps extends BaseToolbar.Link.Props {
+export interface ToolbarLinkProps extends PartProps<typeof SDK.ToolbarLink> {
   children?: ReactNode;
 }
 
 export function ToolbarLink({ className, children, ...props }: ToolbarLinkProps) {
   return (
-    <BaseToolbar.Link {...props} data-slot="toolbar-link" className={className}>
+    <SDK.ToolbarLink {...props} data-slot="toolbar-link" className={className}>
       {children}
-    </BaseToolbar.Link>
+    </SDK.ToolbarLink>
   );
 }
 
-export interface ToolbarSeparatorProps extends BaseToolbar.Separator.Props {}
+export interface ToolbarSeparatorProps extends PartProps<typeof SDK.ToolbarSeparator> {}
 
 /**
  * Separator for a `Toolbar`. The orientation is derived from the toolbar via the
- * `data-orientation` attribute set by Base UI, so it flips automatically inside a
+ * `data-orientation` attribute set by UI SDK, so it flips automatically inside a
  * vertical toolbar.
  */
 export function ToolbarSeparator({ className, ...props }: ToolbarSeparatorProps) {
   return (
-    <BaseToolbar.Separator
+    <SDK.ToolbarSeparator
       {...props}
       data-slot="toolbar-separator"
       className={cn(
         'shrink-0 bg-border',
-        // Base UI sets `data-orientation` to the separator's own orientation,
+        // UI SDK sets `data-orientation` to the separator's own orientation,
         // which is the inverse of the toolbar's.
         'data-[orientation=vertical]:mx-1 data-[orientation=vertical]:h-5 data-[orientation=vertical]:w-px data-[orientation=vertical]:self-center',
         'data-[orientation=horizontal]:my-1 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full',

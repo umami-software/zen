@@ -140,7 +140,7 @@ export const TextField = forwardRef<FieldElement, TextFieldProps>(function TextF
             data-disabled={fieldControl.disabled ? 'true' : undefined}
             className={cn(
               isQuiet &&
-                'h-auto rounded-none border-transparent shadow-none dark:bg-transparent has-[[data-slot=input-group-control]:focus-visible]:border-transparent has-[[data-slot=input-group-control]:focus-visible]:border-b-border has-[[data-slot=input-group-control]:focus-visible]:ring-0',
+                'h-auto rounded-none border-transparent shadow-none dark:bg-transparent has-[:is(input,textarea):focus-visible]:border-transparent has-[:is(input,textarea):focus-visible]:border-b-border has-[:is(input,textarea):focus-visible]:ring-0',
               className,
             )}
           >

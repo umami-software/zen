@@ -1,6 +1,6 @@
-import type { AlertDialog as AlertDialogPrimitive } from '@base-ui/react/alert-dialog';
+import { type AlertDialogProps, createAlertDialogController } from '@ui-sdk/react/alert-dialog';
 import type { VariantProps } from 'class-variance-authority';
-import { type ReactElement, type ReactNode, useId, useRef, useState } from 'react';
+import { type ReactElement, type ReactNode, useEffect, useId, useRef, useState } from 'react';
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -15,8 +15,7 @@ import { Button, type buttonVariants } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 
-export interface ConfirmationDialogProps
-  extends Omit<AlertDialogPrimitive.Root.Props, 'children' | 'actionsRef'> {
+export interface ConfirmationDialogProps extends Omit<AlertDialogProps, 'children' | 'controller'> {
   /** Text the user must type before the confirm button is enabled. */
   value: string;
   /** Element that opens the dialog, e.g. `<Button variant="destructive">Delete</Button>`. */
@@ -53,52 +52,49 @@ export function ConfirmationDialog({
   children,
   ...props
 }: ConfirmationDialogProps) {
-  const actionsRef = useRef<AlertDialogPrimitive.Root.Actions>(null);
+  const [controller] = useState(() => createAlertDialogController());
+  const request = useRef(0);
   const [input, setInput] = useState('');
   const [pending, setPending] = useState(false);
   const inputId = useId();
+
+  useEffect(() => {
+    if (props.open === false) {
+      request.current++;
+      setInput('');
+      setPending(false);
+    }
+  }, [props.open]);
 
   const canConfirm = input === value && !pending;
 
   const handleOpenChange: ConfirmationDialogProps['onOpenChange'] = (open, details) => {
     if (!open) {
+      request.current++;
+      setPending(false);
       setInput('');
     }
     onOpenChange?.(open, details);
   };
 
-  const handleConfirm = () => {
-    let result: unknown;
-
+  const handleConfirm = async () => {
+    if (!canConfirm) return;
+    const id = ++request.current;
+    setPending(true);
     try {
-      result = onConfirm?.();
+      await onConfirm?.();
+      if (id === request.current) controller.close();
     } catch {
-      // Keep the dialog open when the handler throws synchronously.
-      return;
+      // Leave the input intact so the user can retry.
+    } finally {
+      if (id === request.current) setPending(false);
     }
-
-    if (result && typeof (result as Promise<unknown>).then === 'function') {
-      setPending(true);
-      (result as Promise<unknown>).then(
-        () => {
-          setPending(false);
-          actionsRef.current?.close();
-        },
-        () => {
-          // Rejected: leave the dialog open so the user can retry.
-          setPending(false);
-        },
-      );
-      return;
-    }
-
-    actionsRef.current?.close();
   };
 
   return (
-    <AlertDialog {...props} actionsRef={actionsRef} onOpenChange={handleOpenChange}>
+    <AlertDialog {...props} controller={controller} onOpenChange={handleOpenChange}>
       {trigger && <AlertDialogTrigger render={trigger} />}
-      <AlertDialogContent data-slot="confirmation-dialog" className={cn(className)}>
+      <AlertDialogContent data-zen="confirmation-dialog" className={cn(className)}>
         {(title || description) && (
           <AlertDialogHeader>
             {title && <AlertDialogTitle>{title}</AlertDialogTitle>}

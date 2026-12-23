@@ -1,17 +1,15 @@
-"use client"
-
-import * as React from "react"
-import { Toggle as TogglePrimitive } from "@base-ui/react/toggle"
-import { ToggleGroup as ToggleGroupPrimitive } from "@base-ui/react/toggle-group"
+import * as SDK from "@ui-sdk/react/toggle"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
+import * as React from "react"
+import type { PartProps } from "@/components/lib/parts"
 
 /*
  * A segmented control: the items always sit together in one muted track, and a pressed item is
  * raised out of it, styled like an outline Button.
  *
  * In single-select mode the raised pill is one indicator element that slides to the pressed item,
- * like TabsList's. Base UI's ToggleGroup has no Indicator part, so it is measured here. With
+ * like TabsList's. ToggleGroup has no Indicator part, so it is measured here. With
  * `multiple`, several items can be pressed at once, so each pressed item paints its own pill.
  */
 
@@ -69,7 +67,7 @@ function ToggleGroupIndicator() {
 
     const update = () => {
       const pressed = group.querySelector<HTMLElement>(
-        ':scope > [data-slot="toggle-group-item"][aria-pressed="true"]'
+        ':scope > [data-slot="toggle"][data-pressed]:not([data-pressed="false"])'
       )
 
       if (!pressed) {
@@ -100,7 +98,7 @@ function ToggleGroupIndicator() {
       resizeObserver.disconnect()
       resizeObserver.observe(group)
       for (const item of group.querySelectorAll(
-        ':scope > [data-slot="toggle-group-item"]'
+        ':scope > [data-slot="toggle"]'
       )) {
         resizeObserver.observe(item)
       }
@@ -114,7 +112,7 @@ function ToggleGroupIndicator() {
       childList: true,
       subtree: true,
       attributes: true,
-      attributeFilter: ["aria-pressed"],
+      attributeFilter: ["data-pressed"],
     })
 
     observeItems()
@@ -147,7 +145,7 @@ function ToggleGroup({
   multiple = false,
   children,
   ...props
-}: ToggleGroupPrimitive.Props &
+}: PartProps<typeof SDK.ToggleGroup> &
   VariantProps<typeof toggleGroupItemVariants> & {
     orientation?: "horizontal" | "vertical"
     /** @deprecated No effect: the group always renders as one segmented control. */
@@ -156,10 +154,8 @@ function ToggleGroup({
     spacing?: number
   }) {
   return (
-    <ToggleGroupPrimitive
-      data-slot="toggle-group"
+    <SDK.ToggleGroup
       data-size={size}
-      data-orientation={orientation}
       orientation={orientation}
       multiple={multiple}
       // Multi-select pills are separate, so a gap keeps neighbours from reading as one blob.
@@ -170,7 +166,7 @@ function ToggleGroup({
       <ToggleGroupContext.Provider value={{ size, hasIndicator: !multiple }}>
         {children}
       </ToggleGroupContext.Provider>
-    </ToggleGroupPrimitive>
+    </SDK.ToggleGroup>
   )
 }
 
@@ -178,13 +174,13 @@ function ToggleGroupItem({
   className,
   size,
   ...props
-}: TogglePrimitive.Props & VariantProps<typeof toggleGroupItemVariants>) {
+}: PartProps<typeof SDK.Toggle> &
+  VariantProps<typeof toggleGroupItemVariants>) {
   const context = React.useContext(ToggleGroupContext)
   const resolvedSize = size ?? context.size ?? "default"
 
   return (
-    <TogglePrimitive
-      data-slot="toggle-group-item"
+    <SDK.Toggle
       data-size={resolvedSize}
       className={cn(
         toggleGroupItemVariants({ size: resolvedSize }),

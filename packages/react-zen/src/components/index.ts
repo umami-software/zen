@@ -1,4 +1,4 @@
-// shadcn/ui (base-vega). Files in ./ui are added with the shadcn CLI and kept unmodified.
+// Zen maintains the UI parts and the public component names in this barrel.
 
 export type * from '@/lib/types';
 // Zen components

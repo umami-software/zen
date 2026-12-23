@@ -1,43 +1,40 @@
-import { Meter as BaseMeter } from '@base-ui/react/meter';
+import * as SDK from '@ui-sdk/react/meter';
 import type { ReactNode } from 'react';
+import type { PartProps } from '@/components/lib/parts';
 import { cn } from '@/lib/utils';
 
-export interface MeterProps extends BaseMeter.Root.Props {
+export interface MeterProps extends PartProps<typeof SDK.Meter> {
   label?: ReactNode;
   showValue?: boolean;
 }
 
 export function Meter({ label, showValue, className, ...props }: MeterProps) {
   return (
-    <BaseMeter.Root
-      {...props}
-      data-slot="meter"
-      className={cn('flex w-full flex-col gap-3', className)}
-    >
+    <SDK.Meter {...props} data-slot="meter" className={cn('flex w-full flex-col gap-3', className)}>
       {(label || showValue) && (
         <div data-slot="meter-header" className="flex items-center justify-between gap-3">
           {label && (
-            <BaseMeter.Label data-slot="meter-label" className="text-sm font-medium">
+            <SDK.MeterLabel data-slot="meter-label" className="text-sm font-medium">
               {label}
-            </BaseMeter.Label>
+            </SDK.MeterLabel>
           )}
           {showValue && (
-            <BaseMeter.Value
+            <SDK.MeterValue
               data-slot="meter-value"
               className="ml-auto text-sm text-muted-foreground tabular-nums"
             />
           )}
         </div>
       )}
-      <BaseMeter.Track
+      <SDK.MeterTrack
         data-slot="meter-track"
         className="relative h-1.5 w-full overflow-hidden rounded-full bg-muted"
       >
-        <BaseMeter.Indicator
+        <SDK.MeterIndicator
           data-slot="meter-indicator"
           className="h-full bg-primary transition-all"
         />
-      </BaseMeter.Track>
-    </BaseMeter.Root>
+      </SDK.MeterTrack>
+    </SDK.Meter>
   );
 }

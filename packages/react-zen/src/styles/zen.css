@@ -1,13 +1,6 @@
-/*
- * Zen adjustments to the shadcn components. The files in src/components/ui stay
- * unmodified so they can be re-pulled from shadcn; style decisions that differ
- * from shadcn belong here instead.
- *
- * Rules here should be unlayered: unlayered CSS outranks Tailwind's
- * `@layer utilities`, so they win over the utility classes in the ui files.
- */
+/* Unlayered component overrides take precedence over utility classes. */
 
-/* shadcn components give unsized icons a default of `size-4`, written as
+/* Zen components give unsized icons a default of `size-4`, written as
    `[&_svg:not([class*='size-'])]:size-4` and similar. These selectors match
    those utilities in the class attribute and use the theme's --icon-size
    (theme.css) instead. Icons
@@ -44,7 +37,7 @@
   padding-inline: 0;
 }
 
-[data-slot="tabs-list"][data-variant="line"] > [data-slot="tabs-trigger"] {
+[data-slot="tabs-list"][data-variant="line"] > [data-slot="tabs-tab"] {
   padding-inline: 0;
 }
 
@@ -88,4 +81,31 @@
 [data-slot="chart"] .recharts-tooltip-wrapper {
   /* biome-ignore lint/complexity/noImportantStyles: only !important overrides Recharts' inline style */
   transition: none !important;
+}
+
+@keyframes zen-toast-enter {
+  from {
+    opacity: 0;
+    transform: translateX(var(--toast-x, 100%));
+  }
+}
+@keyframes zen-toast-exit {
+  to {
+    opacity: 0;
+    transform: translateY(var(--toast-y, 80%));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="toaster"][data-position*="left"] {
+    --toast-x: -100%;
+  }
+  [data-slot="toaster"][data-position^="top"] {
+    --toast-y: -80%;
+  }
+  [data-slot="toaster"] > div {
+    animation: zen-toast-enter 100ms both;
+  }
+  [data-slot="toaster"] > [data-leaving] {
+    animation-name: zen-toast-exit;
+  }
 }

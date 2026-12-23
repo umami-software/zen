@@ -7,7 +7,7 @@ import { Button, ConfirmationDialog, ConfirmationDialogExample, Example, Text } 
 
 A high-friction dialog for dangerous or irreversible actions. Requires users to type a confirmation phrase before proceeding, preventing accidental deletions or critical changes.
 
-`ConfirmationDialog` renders its own shadcn `AlertDialog`. Pass the element that opens it as
+`ConfirmationDialog` renders its own Zen `AlertDialog`. Pass the element that opens it as
 `trigger`, or control it with `open` and `onOpenChange`.
 
 <Example>
@@ -43,7 +43,7 @@ closes when the promise resolves and stays open if it rejects, so the user can r
 
 ## Component props
 
-Other Base UI `AlertDialog` root props (`open`, `defaultOpen`, `onOpenChange`) are passed through.
+Other UI SDK `AlertDialog` root props (`open`, `defaultOpen`, `onOpenChange`) are passed through.
 
 <PropertiesTable>
   <PropertiesTable.Row name="value" type="string">Text the user must type to confirm (required)</PropertiesTable.Row>

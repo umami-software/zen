@@ -1,8 +1,8 @@
-import type { ProgressRoot } from '@base-ui/react/progress';
-import { Progress as BaseProgress } from '@base-ui/react/progress';
+import * as SDK from '@ui-sdk/react/progress';
+import type { PartProps } from '@/components/lib/parts';
 import { cn } from '@/lib/utils';
 
-export interface ProgressCircleProps extends ProgressRoot.Props {
+export interface ProgressCircleProps extends PartProps<typeof SDK.Progress> {
   showPercentage?: boolean;
 }
 
@@ -17,14 +17,14 @@ export function ProgressCircle({
   max = 100,
   ...props
 }: ProgressCircleProps) {
-  // `value == null` puts Base UI in the indeterminate state.
+  // `value == null` puts UI SDK in the indeterminate state.
   const isIndeterminate = value === null || value === undefined;
   const numericValue = isIndeterminate ? min : value;
   const percentage = Math.max(0, Math.min(100, ((numericValue - min) / (max - min)) * 100));
   const offset = CIRCUMFERENCE - (percentage / 100) * CIRCUMFERENCE;
 
   return (
-    <BaseProgress.Root
+    <SDK.Progress
       {...props}
       data-slot="progress-circle"
       value={value}
@@ -60,11 +60,11 @@ export function ProgressCircle({
         />
       </svg>
       {showPercentage && !isIndeterminate && (
-        <BaseProgress.Value
+        <SDK.ProgressValue
           data-slot="progress-circle-value"
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-sm font-medium tabular-nums"
         />
       )}
-    </BaseProgress.Root>
+    </SDK.Progress>
   );
 }

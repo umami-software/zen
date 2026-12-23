@@ -12,15 +12,11 @@ Source code is available on [GitHub](https://github.com/umami-software/react-zen
 
 ## Implementation
 
-Zen is built on [shadcn/ui](https://ui.shadcn.com/), with [Base UI](https://base-ui.com/)
-primitives for interactive behavior and [Tailwind CSS](https://tailwindcss.com/) v4 for styling.
+Zen uses React 19 and [UI SDK](https://ui-sdk.dev/docs/react/components) for interactions.
+Zen maintains the public controls and styles them with Tailwind CSS v4.
 
-- **shadcn components** (Button, Dialog, DropdownMenu, Select, Tabs, Tooltip and the rest) are the
-  unmodified shadcn components, exported with shadcn's names and parts. Their
-  [shadcn documentation](https://ui.shadcn.com/docs/components) applies as written.
-- **Zen components** add what shadcn doesn't have: layout and typography primitives with style props
-  (Box, Row, Column, Grid, Text, Heading), richer fields (TextField, SearchField, NumberField,
-  DatePicker), forms built on react-hook-form, DataTable, toasts, theming and more.
+- **Controls** include Button, Dialog, DropdownMenu, Select, Tabs and Tooltip.
+- **Layout and typography** include Box, Row, Grid, Heading and Text.
 - **The theme** is the shadcn token set (`--background`, `--primary`, `--muted`, …) with
   palettes, `.dark` mode and a few additional tokens of Zen's own. See
   [colors](/docs/design/colors) for the full list.
@@ -28,7 +24,7 @@ primitives for interactive behavior and [Tailwind CSS](https://tailwindcss.com/)
 ## What is included
 
 - A theme with [colors](/docs/design/colors), [palettes and dark mode](/docs/design/themes), and
-  [customization](/docs/design/customization) through shadcn CSS variables
+  [customization](/docs/design/customization) through Zen CSS variables
 - Layout and typography primitives
 - Form controls and interactive components
 - Reusable interface patterns and composed components

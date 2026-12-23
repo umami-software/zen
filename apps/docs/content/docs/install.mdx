@@ -5,7 +5,7 @@ description: "Install with your favorite package manager."
 
 import { Button, Example } from '../../mdx-components';
 
-Install with your favorite package manager.
+Use React 19 and React DOM 19. Install Zen with your package manager.
 
 ```shell
 pnpm add @umami/react-zen
@@ -17,20 +17,17 @@ Zen offers two setups, depending on whether your project uses Tailwind CSS.
 
 ### Option A: With Tailwind CSS (recommended)
 
-For projects on Tailwind CSS v4. Zen's stylesheet adds the theme tokens and the shadcn variants to
+For projects on Tailwind CSS v4. Zen's stylesheet adds the theme tokens and the Zen variants to
 your own Tailwind build, so utilities are generated once and only the classes you use ship.
 
-In your main stylesheet, import Tailwind, then Zen, and tell Tailwind to scan Zen's compiled
-components for class names:
+Import the pre-hydration layer before Tailwind. Zen includes its own class sources.
 
 ```css
+@import "@umami/react-zen/layer.css";
 @import "tailwindcss";
 @import "@umami/react-zen/styles.css";
-
-@source "../node_modules/@umami/react-zen/dist";
 ```
 
-The `@source` path is relative to the stylesheet, so adjust it to point at your `node_modules`.
 There is no Tailwind config or preset to add.
 
 ### Option B: Without Tailwind CSS
@@ -63,9 +60,9 @@ export default function App({ children }) {
 | `colorScheme` | `'light' \| 'dark' \| 'system'` | | Initial color scheme when no theme is stored |
 | `palette` | `'neutral' \| 'stone' \| 'zinc' \| 'mauve' \| 'olive' \| 'mist' \| 'taupe'` | `'neutral'` | Color palette. See [Themes](/docs/design/themes). |
 | `toast` | `ToasterProps` | `{ duration: 3000 }` | Toast notification settings |
-| `tooltip` | `TooltipProvider` props | | Shared tooltip settings (`delay`, `closeDelay`, `timeout`) |
+| `tooltip` | `TooltipProvider` props | | Shared tooltip settings (`delay`, `closeDelay`) |
 
-Dark mode is the `.dark` class on `<html>`, as in shadcn. Zen ships no font, so components use your
+Dark mode is the `.dark` class on `<html>`, as in compatible themes. Zen ships no font, so components use your
 app's font (`--font-sans`); see [Fonts](/docs/design/fonts).
 
 ## Use components
@@ -81,8 +78,7 @@ export function Component() {
   <Button>Button</Button>
 </Example>
 
-The shadcn components are exported with their shadcn names and parts, so their
-[shadcn documentation](https://ui.shadcn.com/docs/components) applies directly:
+Compose Zen parts to build a dialog.
 
 ```jsx
 import {
@@ -108,27 +104,8 @@ export function Example() {
 }
 ```
 
-## Migrating from 0.x
+## Upgrading
 
-1.0 replaces Zen's own design system with shadcn/ui base-vega on Base UI. There is no
-compatibility layer: removed props and values show up as TypeScript errors.
-
-1. Update your stylesheet as shown in [Setup](#setup). The `@umami/react-zen/tailwind-preset`
-   export is removed, and Tailwind apps must `@source` the Zen `dist` folder.
-2. Run the codemod **once**. It is not idempotent, because it adds `variant="secondary"` to Buttons
-   that have no variant. It lives in the
-   [react-zen repository](https://github.com/umami-software/react-zen), so run it from a checkout
-   (after `pnpm install`) against your app's source folder, previewing with `--dry` first:
-
-   ```shell
-   pnpm dlx tsx packages/react-zen/codemods/zen-1.0.ts <your-src-dir> --dry   # preview
-   pnpm dlx tsx packages/react-zen/codemods/zen-1.0.ts <your-src-dir> [--wrappers=LinkButton]
-   ```
-
-   `--wrappers` lists your own components that forward `variant` to a Zen Button.
-
-3. Run `tsc` and work through the errors and the `TODO(zen-1.0)` comments the codemod leaves.
-
-The [migration guide](https://github.com/umami-software/react-zen/blob/master/MIGRATION-1.0.md)
-lists every change: the token mapping, the components replaced by shadcn, variant values, and
-state props such as `isDisabled` → `disabled` and `onPress` → `onClick`.
+For React requirements, CSS changes, renamed props and examples, see the
+[2.0 migration guide](https://github.com/umami-software/react-zen/blob/main/MIGRATION-2.0.md).
+Apps on 0.x should first follow the [1.0 migration guide](https://github.com/umami-software/react-zen/blob/main/MIGRATION-1.0.md).

@@ -1,6 +1,7 @@
-import { NavigationMenu as BaseNavigationMenu } from '@base-ui/react/navigation-menu';
+import * as SDK from '@ui-sdk/react/navigation-menu';
 import { createContext, type HTMLAttributes, type ReactNode, useContext } from 'react';
 import { ChevronDown } from '@/components/icons';
+import type { PartProps } from '@/components/lib/parts';
 import { cn } from '@/lib/utils';
 
 interface NavbarContextValue {
@@ -15,7 +16,7 @@ const NavbarContentContext = createContext(false);
 const triggerClassName = cn(
   'inline-flex h-9 w-max items-center justify-center gap-1 rounded-md bg-background px-2.5 py-1.5 text-sm font-medium transition-all outline-none select-none',
   'hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50',
-  'disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-muted/50 data-popup-open:hover:bg-muted',
+  'disabled:pointer-events-none disabled:opacity-50 data-open:bg-muted/50 data-open:hover:bg-muted',
 );
 
 const linkClassName = cn(
@@ -32,7 +33,7 @@ const contentLinkClassName = cn(
 
 const contentClassName = cn(
   'flex w-max min-w-40 flex-col gap-0.5 p-1',
-  'transition-[opacity,transform,translate] duration-(--duration) ease-(--easing)',
+  'transition-[opacity,transform,translate] duration-150 ease-out',
   'data-starting-style:opacity-0 data-ending-style:opacity-0',
   'data-starting-style:data-[activation-direction=left]:translate-x-[-50%]',
   'data-starting-style:data-[activation-direction=right]:translate-x-[50%]',
@@ -40,25 +41,15 @@ const contentClassName = cn(
   'data-ending-style:data-[activation-direction=right]:translate-x-[-50%]',
 );
 
-const positionerClassName = cn(
-  'isolate z-50 box-border h-(--positioner-height) w-(--positioner-width) max-w-(--available-width)',
-  'transition-[top,left,right,bottom] duration-(--duration) ease-(--easing)',
-  'data-instant:transition-none',
-  // Invisible bridge so the pointer can travel from trigger to popup without closing.
-  'before:absolute before:content-[""]',
-  'data-[side=bottom]:before:top-[-10px] data-[side=bottom]:before:right-0 data-[side=bottom]:before:left-0 data-[side=bottom]:before:h-2.5',
-  'data-[side=top]:before:bottom-[-10px] data-[side=top]:before:right-0 data-[side=top]:before:left-0 data-[side=top]:before:h-2.5',
-);
-
 const popupClassName = cn(
-  'relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) overflow-hidden',
+  'z-50 h-(--viewport-height) w-(--viewport-width) origin-(--transform-origin) overflow-hidden',
   'rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-none',
-  'transition-[opacity,transform,width,height,scale,translate] duration-(--duration) ease-(--easing)',
+  'transition-[opacity,transform,width,height,scale,translate] duration-150 ease-out',
   'data-starting-style:scale-95 data-starting-style:opacity-0',
   'data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-150 data-ending-style:ease-[ease]',
 );
 
-export interface NavbarProps extends HTMLAttributes<HTMLElement> {
+export interface NavbarProps extends PartProps<typeof SDK.NavigationMenu> {
   /** Shows the dropdown arrow on items that have a label. Defaults to `true`. */
   showArrow?: boolean;
 }
@@ -72,30 +63,20 @@ export function Navbar({
 }: NavbarProps) {
   return (
     <NavbarContext.Provider value={{ showArrow }}>
-      <BaseNavigationMenu.Root
-        data-slot="navbar"
+      <SDK.NavigationMenu
+        data-zen="navbar"
         className={cn('relative isolate', className)}
         {...props}
       >
-        <BaseNavigationMenu.List data-slot="navbar-list" className="flex items-center gap-1">
+        <SDK.NavigationMenuList data-zen="navbar-list" className="flex items-center gap-1">
           {children}
-        </BaseNavigationMenu.List>
-        <BaseNavigationMenu.Portal>
-          <BaseNavigationMenu.Positioner
-            className={positionerClassName}
-            sideOffset={8}
-            collisionPadding={16}
-            style={{
-              ['--duration' as string]: '0.35s',
-              ['--easing' as string]: 'cubic-bezier(0.22, 1, 0.36, 1)',
-            }}
-          >
-            <BaseNavigationMenu.Popup data-slot="navbar-popup" className={popupClassName}>
-              <BaseNavigationMenu.Viewport className="relative h-full w-full overflow-hidden" />
-            </BaseNavigationMenu.Popup>
-          </BaseNavigationMenu.Positioner>
-        </BaseNavigationMenu.Portal>
-      </BaseNavigationMenu.Root>
+        </SDK.NavigationMenuList>
+        <SDK.NavigationMenuViewport
+          sideOffset={8}
+          collisionPadding={16}
+          className={popupClassName}
+        />
+      </SDK.NavigationMenu>
     </NavbarContext.Provider>
   );
 }
@@ -120,37 +101,37 @@ export function NavbarItem({
 
   if (label) {
     return (
-      <BaseNavigationMenu.Item data-slot="navbar-item" {...props}>
-        <BaseNavigationMenu.Trigger
-          data-slot="navbar-trigger"
+      <SDK.NavigationMenuItem data-zen="navbar-item" {...props}>
+        <SDK.NavigationMenuTrigger
+          data-zen="navbar-trigger"
           className={cn(triggerClassName, className)}
         >
           {label}
           {showArrow && (
-            <BaseNavigationMenu.Icon className="flex text-muted-foreground transition-transform duration-200 ease-in-out data-popup-open:rotate-180">
+            <span className="flex text-muted-foreground transition-transform duration-200 ease-in-out data-open:rotate-180">
               <ChevronDown className="size-3.5" />
-            </BaseNavigationMenu.Icon>
+            </span>
           )}
-        </BaseNavigationMenu.Trigger>
-        <BaseNavigationMenu.Content data-slot="navbar-content" className={contentClassName}>
+        </SDK.NavigationMenuTrigger>
+        <SDK.NavigationMenuContent data-zen="navbar-content" className={contentClassName}>
           <NavbarContentContext.Provider value={true}>{children}</NavbarContentContext.Provider>
-        </BaseNavigationMenu.Content>
-      </BaseNavigationMenu.Item>
+        </SDK.NavigationMenuContent>
+      </SDK.NavigationMenuItem>
     );
   }
 
   return (
-    <BaseNavigationMenu.Item
-      data-slot="navbar-item"
+    <SDK.NavigationMenuItem
+      data-zen="navbar-item"
       {...props}
       className={cn('flex items-center', className)}
     >
       {children}
-    </BaseNavigationMenu.Item>
+    </SDK.NavigationMenuItem>
   );
 }
 
-export interface NavbarLinkProps extends BaseNavigationMenu.Link.Props {}
+export type NavbarLinkProps = React.ComponentProps<typeof SDK.NavigationMenuLink>;
 
 /**
  * A semantic navigation link. Renders an `<a>` element and integrates with keyboard
@@ -160,8 +141,8 @@ export function NavbarLink({ className, ...props }: NavbarLinkProps) {
   const inContent = useContext(NavbarContentContext);
 
   return (
-    <BaseNavigationMenu.Link
-      data-slot="navbar-link"
+    <SDK.NavigationMenuLink
+      data-zen="navbar-link"
       className={state =>
         cn(
           inContent ? contentLinkClassName : linkClassName,

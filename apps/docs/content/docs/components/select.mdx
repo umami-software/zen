@@ -235,7 +235,7 @@ To filter the options as the user types, use [Combobox](/docs/components/combobo
   <PropertiesTable.Row name="value" type="any">Controlled selected value (an array when `multiple`)</PropertiesTable.Row>
   <PropertiesTable.Row name="defaultValue" type="any">Initial value when uncontrolled</PropertiesTable.Row>
   <PropertiesTable.Row name="onValueChange" type="(value, details) => void">Called when the selection changes</PropertiesTable.Row>
-  <PropertiesTable.Row name="items" type="Record<string, ReactNode> | { value, label }[]">Labels for each value, used by `SelectValue`</PropertiesTable.Row>
+  <PropertiesTable.Row name="items" type="string[] | { value, label: string }[]">Labels for each value, used by `SelectValue`</PropertiesTable.Row>
   <PropertiesTable.Row name="multiple" type="boolean">Allows selecting several items</PropertiesTable.Row>
   <PropertiesTable.Row name="open" type="boolean">Controlled open state</PropertiesTable.Row>
   <PropertiesTable.Row name="onOpenChange" type="(open: boolean, details) => void">Called when the popup opens or closes</PropertiesTable.Row>
@@ -268,8 +268,8 @@ To filter the options as the user types, use [Combobox](/docs/components/combobo
 ### Other parts
 
 <PropertiesTable>
-  <PropertiesTable.Row name="SelectItem" type="Base UI Select.Item">An option. `value` is required; `disabled` disables it</PropertiesTable.Row>
-  <PropertiesTable.Row name="SelectGroup" type="Base UI Select.Group">Groups related items</PropertiesTable.Row>
-  <PropertiesTable.Row name="SelectLabel" type="Base UI Select.GroupLabel">Heading for a group</PropertiesTable.Row>
-  <PropertiesTable.Row name="SelectSeparator" type="Base UI Select.Separator">Divider between groups</PropertiesTable.Row>
+  <PropertiesTable.Row name="SelectItem" type="UI SDK SelectItem">An option. `value` is required; `disabled` disables it</PropertiesTable.Row>
+  <PropertiesTable.Row name="SelectGroup" type="UI SDK SelectGroup">Groups related items</PropertiesTable.Row>
+  <PropertiesTable.Row name="SelectLabel" type="UI SDK SelectGroupLabel">Heading for a group</PropertiesTable.Row>
+  <PropertiesTable.Row name="SelectSeparator" type="UI SDK SelectSeparator">Divider between groups</PropertiesTable.Row>
 </PropertiesTable>

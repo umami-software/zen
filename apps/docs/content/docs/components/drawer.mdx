@@ -18,7 +18,7 @@ import {
   Text,
 } from '../../../mdx-components';
 
-A panel that slides in from an edge of the screen and can be swiped away, built on the Base UI
+A panel that slides in from an edge of the screen and can be swiped away, built on the UI SDK
 `Drawer`. It opens from the bottom by default, and supports side drawers and snap points. For a
 non-swipeable side panel, use `Sheet`.
 
@@ -184,7 +184,7 @@ the viewport height, larger numbers are pixels, and strings accept `px` or `rem`
 
 - `Drawer` is the root. It holds the open state, direction and snap points.
 - `DrawerTrigger` opens the drawer. Use `render={<Button />}` to style it.
-- `DrawerContent` is the popup, rendered in a portal with a backdrop (when `modal`).
+- `DrawerContent` is the popup, displayed in the browser top layer with a backdrop (when `modal`).
 - `DrawerHeader`, `DrawerTitle` and `DrawerDescription` make up the header. Always include a `DrawerTitle`.
 - `DrawerFooter` lays out the actions at the bottom.
 - `DrawerClose` closes the drawer. It also accepts `render`.
@@ -200,7 +200,7 @@ the viewport height, larger numbers are pixels, and strings accept `px` or `rem`
   <PropertiesTable.Row name="swipeDirection" type="string">"down" | "up" | "left" | "right" (default: "down")</PropertiesTable.Row>
   <PropertiesTable.Row name="showSwipeHandle" type="boolean">Shows a drag handle at the edge of the drawer (default: false)</PropertiesTable.Row>
   <PropertiesTable.Row name="modal" type="boolean | 'trap-focus'">Traps focus, locks scrolling and shows the backdrop (default: true)</PropertiesTable.Row>
-  <PropertiesTable.Row name="disablePointerDismissal" type="boolean">Prevents closing the drawer by clicking outside (default: false)</PropertiesTable.Row>
+  <PropertiesTable.Row name="closeOnOutsidePress" type="boolean">Allows closing the drawer by clicking outside (default: true)</PropertiesTable.Row>
   <PropertiesTable.Row name="snapPoints" type="(number | string)[]">Heights a vertical drawer can rest at</PropertiesTable.Row>
   <PropertiesTable.Row name="snapPoint" type="number | string | null">Active snap point (controlled)</PropertiesTable.Row>
   <PropertiesTable.Row name="defaultSnapPoint" type="number | string | null">Initial snap point (uncontrolled)</PropertiesTable.Row>

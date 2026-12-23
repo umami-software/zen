@@ -153,12 +153,14 @@ function bindField(
 }
 
 function getElementRef(element: ReactElement): Ref<HTMLElement> | undefined {
-  const propsRef = (element.props as Record<string, unknown>)?.ref as Ref<HTMLElement> | undefined;
-  const legacyRef = (element as unknown as { ref?: Ref<HTMLElement> }).ref;
-  return propsRef ?? legacyRef;
+  return (element.props as { ref?: Ref<HTMLElement> }).ref;
 }
 
-function wireSelectChildren(selectChildren: ReactNode, controlProps: FieldControlProps): ReactNode {
+function wireSelectChildren(
+  selectChildren: ReactNode,
+  controlProps: FieldControlProps,
+  onBlur: () => void,
+): ReactNode {
   return Children.map(selectChildren, child => {
     if (!isValidElement<Record<string, unknown>>(child)) {
       return child;
@@ -166,6 +168,17 @@ function wireSelectChildren(selectChildren: ReactNode, controlProps: FieldContro
     if (child.type === SelectTrigger) {
       const ownRef = getElementRef(child);
       return cloneElement(child, {
+        onBlur: (event: React.FocusEvent<HTMLButtonElement>) => {
+          (child.props.onBlur as React.FocusEventHandler<HTMLButtonElement> | undefined)?.(event);
+          const trigger = event.currentTarget;
+          queueMicrotask(() => {
+            if (
+              trigger.getAttribute('aria-expanded') !== 'true' &&
+              trigger !== document.activeElement
+            )
+              onBlur();
+          });
+        },
         id: (child.props.id as string | undefined) ?? controlProps.id,
         'aria-invalid': child.props['aria-invalid'] ?? controlProps['aria-invalid'],
         'aria-describedby': mergeIds(
@@ -234,9 +247,15 @@ export function FormField({
 
         if (children.type === Select) {
           return cloneElement(children, {
-            ...bound,
-            id: (children.props.id as string | undefined) ?? shellControlProps.id,
-            children: wireSelectChildren(children.props.children as ReactNode, shellControlProps),
+            name: field.name,
+            disabled: field.disabled ?? children.props.disabled,
+            onValueChange: field.onChange,
+            value: field.value ?? (children.props.multiple ? [] : null),
+            children: wireSelectChildren(
+              children.props.children as ReactNode,
+              shellControlProps,
+              field.onBlur,
+            ),
           });
         }
 

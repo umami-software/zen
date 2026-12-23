@@ -4,9 +4,9 @@ Zen is the design system and React component collection used by [Umami](https://
 It contains the theme, layout primitives, controls, and interface patterns used across Umami
 products.
 
-Zen 1.0 is built on [shadcn/ui](https://ui.shadcn.com/) with the **base-vega** style, uses
-[Base UI](https://base-ui.com/) primitives for interactive behavior, and is styled with
-[Tailwind CSS](https://tailwindcss.com/) v4.
+Zen 2.0 uses React 19, [UI SDK](https://ui-sdk.dev/docs/react/components) and
+[Tailwind CSS](https://tailwindcss.com/) v4. Read the [2.0 migration guide](./MIGRATION-2.0.md)
+before upgrading.
 
 [Documentation](https://zen.umami.is/) ·
 [Component source](./packages/react-zen/src/components) ·
@@ -14,7 +14,7 @@ Zen 1.0 is built on [shadcn/ui](https://ui.shadcn.com/) with the **base-vega** s
 
 ## Contents
 
-- The shadcn/ui components (base-vega), unmodified and exported with shadcn's names and parts
+- Zen maintains the interactive controls and their public parts
 - Layout and typography primitives with style props (Box, Row, Column, Grid, Text, Heading)
 - Fields, react-hook-form forms, DataTable, toasts and other Zen components
 - The shadcn theme tokens with seven palettes (neutral, stone, zinc, mauve, olive, mist, taupe),
@@ -28,9 +28,10 @@ pnpm add @umami/react-zen
 
 ### With Tailwind CSS
 
-For projects using Tailwind CSS v4, import Zen's stylesheet after Tailwind:
+For projects using Tailwind CSS v4, import the layer first, then Tailwind and Zen:
 
 ```css
+@import "@umami/react-zen/layer.css";
 @import "tailwindcss";
 @import "@umami/react-zen/styles.css";
 ```
@@ -64,7 +65,7 @@ export function App() {
 
 Dark mode is the `.dark` class on `<html>`. Color props on layout components take theme token names
 (`<Text color="muted">`, `<Box backgroundColor="muted">`). Zen ships no font; components
-use your app's `--font-sans`. To customize the theme, override the shadcn CSS variables
+use your app's `--font-sans`. To customize the theme, override the Zen CSS variables
 (`--primary`, `--radius`, …); any shadcn theme works.
 
 See the [documentation](https://zen.umami.is/docs) for component APIs, the theme, and patterns.
@@ -118,6 +119,20 @@ pnpm --filter react-zen-docs dev
 ```
 
 The documentation development server runs at `http://localhost:9001`.
+
+## Browser regression tests
+
+The suite bundles local fixtures and docs examples without a server.
+
+```shell
+pnpm --filter @umami/react-zen build
+pnpm --filter @umami/react-zen exec playwright install chromium firefox webkit
+pnpm --filter @umami/react-zen test:browser
+BROWSER=firefox pnpm --filter @umami/react-zen test:browser
+BROWSER=webkit pnpm --filter @umami/react-zen test:browser
+```
+
+Set `SOURCE=1` to exercise source or `CHANNEL=chrome` to run with installed Chrome.
 
 ## License
 
