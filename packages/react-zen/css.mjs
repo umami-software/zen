@@ -11,7 +11,10 @@ import { glob } from 'glob';
 // The list is resolved on every build, so a running --watch process picks up
 // new files instead of silently rebuilding without them.
 async function getCssFiles() {
-  const componentCssFiles = (await glob('./src/components/*.css', { posix: true })).sort();
+  const componentCssFiles = (await fs.readdir('./src/components'))
+    .filter(file => file.endsWith('.css'))
+    .sort()
+    .map(file => `./src/components/${file}`);
   return [
     './src/styles/theme.css',
     './src/styles/shadcn.css',

@@ -19,6 +19,10 @@
 		"href": "https://github.com/umami-software/react-zen"
 	}] },
     "footer": {
+      "attribution": {
+        "label": "Made by Umami Software",
+        "href": "https://umami.software"
+      },
       "socials": [
         {
           "icon": "github",
