@@ -452,6 +452,63 @@ try {
   await page.mouse.move(box.x + box.width / 2, box.y + 204, { steps: 10 });
   await page.mouse.up();
   await page.getByRole('dialog').waitFor({ state: 'hidden' });
+
+  // Field layout must preserve both anchor-sized and content-sized popups.
+  await fixture(`<div style={{width:300, margin:'24px auto'}}>
+    <Z.Autocomplete label="Language" placeholder="Type a language" items={['JavaScript','TypeScript']}/>
+    <Z.SearchSelect label="Country" placeholder="Choose country" items={[{id:'fr',name:'France'}]}/>
+    <Z.Field>
+      <Z.Select>
+        <Z.SelectTrigger><Z.SelectValue placeholder="Choose city"/></Z.SelectTrigger>
+        <Z.SelectContent alignItemWithTrigger={false}><Z.SelectItem value="paris">Paris</Z.SelectItem></Z.SelectContent>
+      </Z.Select>
+    </Z.Field>
+    <Z.DatePicker label="Date"/>
+  </div>
+  <Z.FieldGroup style={{maxWidth:640}}>
+    <Z.Field orientation="responsive">
+      <Z.Popover><Z.PopoverTrigger>Details</Z.PopoverTrigger><Z.PopoverContent>More information</Z.PopoverContent></Z.Popover>
+    </Z.Field>
+  </Z.FieldGroup>`);
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 850 });
+    const language = page.getByPlaceholder('Type a language');
+    await language.fill('Script');
+    const suggestions = page.locator('[data-slot=autocomplete-content]');
+    await suggestions.waitFor();
+    const input = await language.boundingBox();
+    assert(Math.abs(input.width - 300) <= 2);
+    // Layout dimensions ignore the opening scale animation.
+    const list = await suggestions.evaluate(el => ({ width: el.offsetWidth, x: el.offsetLeft }));
+    assert(Math.abs(list.width - input.width) <= 1);
+    assert(Math.abs(list.x - input.x) <= 1);
+    await language.clear();
+    await key('Escape');
+    await suggestions.waitFor({ state: 'hidden' });
+
+    for (const [name, slot, expected] of [
+      ['Choose country', 'combobox-content', 300],
+      ['Choose city', 'select-content', 300],
+      ['Select date', 'popover-content', 'calendar'],
+      ['Details', 'popover-content', 288],
+    ]) {
+      await page.getByText(name, { exact: true }).click();
+      const popup = page.locator(`[data-slot="${slot}"][data-open]`);
+      await popup.waitFor();
+      const actual = await popup.evaluate(el => el.offsetWidth);
+      if (expected === 'calendar') {
+        assert.equal(
+          actual,
+          await popup.locator('[data-slot=calendar]').evaluate(el => el.offsetWidth),
+        );
+      } else {
+        assert.equal(actual, expected, name);
+      }
+      await key('Escape');
+      await popup.waitFor({ state: 'hidden' });
+    }
+  }
+
   assert.deepEqual(errors, []);
   console.log(engine, 'passed');
 } catch (error) {

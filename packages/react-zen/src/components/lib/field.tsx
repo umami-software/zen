@@ -10,6 +10,7 @@ import {
   useRef,
 } from 'react';
 import { useFieldId } from '@/components/hooks/useFieldId';
+import { fieldVariants } from '@/components/lib/fieldVariants';
 import {
   FieldContent,
   FieldDescription,
@@ -59,22 +60,6 @@ const FOCUSABLE_SELECTOR = [
   '[role="radiogroup"] [role="radio"]:not([aria-disabled="true"])',
   '[tabindex]:not([tabindex="-1"]):not([disabled])',
 ].join(', ');
-
-const fieldOrientationClasses: Record<FieldOrientation, string> = {
-  vertical: 'flex-col *:w-full [&>.sr-only]:w-auto',
-  horizontal:
-    'flex-row items-center has-[>[data-slot=field-content]]:items-start *:data-[slot=field-label]:flex-auto has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px',
-  responsive:
-    'flex-col *:w-full @md/field-group:flex-row @md/field-group:items-center @md/field-group:*:w-auto @md/field-group:has-[>[data-slot=field-content]]:items-start @md/field-group:*:data-[slot=field-label]:flex-auto [&>.sr-only]:w-auto @md/field-group:has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px',
-};
-
-function getFieldClassName(orientation: FieldOrientation, className?: string) {
-  return cn(
-    'group/field flex w-full gap-3 data-[invalid=true]:text-destructive',
-    fieldOrientationClasses[orientation],
-    className,
-  );
-}
 
 export function mergeIds(...values: Array<string | undefined | false | null>): string | undefined {
   const seen = new Set<string>();
@@ -258,7 +243,7 @@ export function FieldShell({
         data-invalid={isInvalid || undefined}
         data-disabled={isDisabled || undefined}
         data-touched={isTouched || undefined}
-        className={getFieldClassName(orientation, className)}
+        className={cn(fieldVariants({ orientation }), className)}
       >
         {orientation === 'horizontal' ? (
           <>
@@ -421,7 +406,7 @@ export function FieldAdapter({
       data-orientation={hasOwnShell ? 'vertical' : undefined}
       data-invalid={hasOwnShell && isInvalid ? true : undefined}
       data-disabled={hasOwnShell && isDisabled ? true : undefined}
-      className={hasOwnShell ? getFieldClassName('vertical', className) : 'contents'}
+      className={hasOwnShell ? cn(fieldVariants(), className) : 'contents'}
     >
       {labelNode}
       {controlNode}
