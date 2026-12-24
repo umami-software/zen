@@ -434,6 +434,12 @@ try {
   await number.fill('14');
   await number.press('Tab');
   await page.getByText('Apple', { exact: true }).first().click();
+  assert.notEqual(
+    await page
+      .locator('[data-slot=select-content][data-open]')
+      .evaluate(el => getComputedStyle(el).animationName),
+    'none',
+  );
   assert(await page.getByRole('option', { name: 'Citrus' }).isDisabled());
   await page.getByRole('option', { name: 'Berry' }).click();
   await key('Escape');
@@ -495,6 +501,13 @@ try {
       await page.getByText(name, { exact: true }).click();
       const popup = page.locator(`[data-slot="${slot}"][data-open]`);
       await popup.waitFor();
+      if (slot === 'select-content') {
+        assert.notEqual(
+          await popup.evaluate(el => getComputedStyle(el).animationName),
+          'none',
+          name,
+        );
+      }
       const actual = await popup.evaluate(el => el.offsetWidth);
       if (expected === 'calendar') {
         assert.equal(
