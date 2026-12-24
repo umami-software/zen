@@ -116,7 +116,7 @@ html[data-theme="dark"] [data-slot="code-block"]:not(.not-prose *) {
   }
 }
 
-/* Home page: centered hero and animated grayscale brush-stroke backdrop */
+/* Home page: centered hero and animated ink brush-stroke backdrop */
 .grow:has(> .zen-home) {
   display: flex;
   flex-direction: column;
@@ -192,26 +192,6 @@ html[data-theme="dark"] .zen-brush-wash {
   background:
     radial-gradient(48% 44% at 68% 30%, rgba(255, 255, 255, 0.045) 0%, transparent 72%),
     radial-gradient(50% 46% at 30% 72%, rgba(255, 255, 255, 0.05) 0%, transparent 72%);
-}
-
-.zen-brush-veil {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    36vmax 36vmax at 50% 50%,
-    rgba(255, 255, 255, 0.7) 0%,
-    rgba(255, 255, 255, 0.3) 50%,
-    rgba(255, 255, 255, 0) 100%
-  );
-}
-
-html[data-theme="dark"] .zen-brush-veil {
-  background: radial-gradient(
-    36vmax 36vmax at 50% 50%,
-    rgba(10, 10, 10, 0.7) 0%,
-    rgba(10, 10, 10, 0.3) 50%,
-    rgba(10, 10, 10, 0) 100%
-  );
 }
 
 @keyframes zen-wash-drift {
