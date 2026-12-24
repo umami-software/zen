@@ -7,7 +7,7 @@ import { buttonVariants } from '@/components/ui/button';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';
 import { cn } from '@/lib/utils';
 
-export interface NumberFieldProps extends PartProps<typeof SDK.NumberInput> {
+export interface NumberInputProps extends PartProps<typeof SDK.NumberInput> {
   inputRef?: React.Ref<HTMLInputElement>;
   label?: ReactNode;
   description?: ReactNode;
@@ -23,7 +23,7 @@ const stepperClassName = cn(
   'rounded-[calc(var(--radius)-5px)] text-muted-foreground',
 );
 
-export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function NumberField(
+export const NumberInput = forwardRef<HTMLDivElement, NumberInputProps>(function NumberInput(
   {
     label,
     description,
@@ -64,7 +64,7 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
             {...props}
             ref={ref}
             disabled={fieldControl.disabled}
-            data-zen="number-field"
+            data-zen="number-input"
             className={cn('flex w-full flex-col', className)}
           >
             <SDK.NumberInputGroup
@@ -74,7 +74,7 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
                 <SDK.NumberInputDecrement
                   render={<button type="button" aria-controls={fieldControl.id} />}
                   aria-label={decrementLabel}
-                  data-zen="number-field-decrement"
+                  data-zen="number-input-decrement"
                   className={stepperClassName}
                 >
                   <MinusIcon />
@@ -93,7 +93,7 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
                 <SDK.NumberInputIncrement
                   render={<button type="button" aria-controls={fieldControl.id} />}
                   aria-label={incrementLabel}
-                  data-zen="number-field-increment"
+                  data-zen="number-input-increment"
                   className={stepperClassName}
                 >
                   <PlusIcon />

@@ -11,7 +11,7 @@ import {
   DataColumn,
   DataTable,
   Row,
-  SearchField,
+  SearchInput,
   Skeleton,
 } from '@umami/react-zen';
 import { useState } from 'react';
@@ -59,7 +59,7 @@ export function DataTableFilterExample() {
 
   return (
     <Column gap="4" width="100%">
-      <SearchField
+      <SearchInput
         aria-label="Search members"
         placeholder="Search members"
         value={search}

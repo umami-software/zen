@@ -208,8 +208,8 @@ import {
   FormField,
   FormResetButton,
   FormSubmitButton,
-  PasswordField,
-  TextField,
+  PasswordInput,
+  TextInput,
 } from '@umami/react-zen';
 
 function LoginForm() {
@@ -221,11 +221,11 @@ function LoginForm() {
         description="We'll never share your email"
         rules={{ required: 'Email is required' }}
       >
-        <TextField type="email" />
+        <TextInput type="email" />
       </FormField>
 
       <FormField name="password" label="Password" rules={{ required: 'Password is required' }}>
-        <PasswordField />
+        <PasswordInput />
       </FormField>
 
       <FormButtons>
@@ -239,7 +239,7 @@ function LoginForm() {
 
 `FormField` binds its child by type: `checked`/`onCheckedChange` (Checkbox, Switch),
 `pressed`/`onPressedChange` (Toggle), native `value`/`onChange` (Input, Textarea, native elements),
-and `value`/`onValueChange` for everything else (TextField, Select, RadioGroup, NumberField, …).
+and `value`/`onValueChange` for everything else (TextInput, Select, RadioGroup, NumberInput, …).
 A render-function child gets `{ field, fieldState, context, controlProps }` and wires the control
 itself. `FormSubmitButton` takes `loading`, `disabled` and Button variants; `FormButtons` is a plain
 `flex justify-end gap-3` div.
@@ -247,11 +247,11 @@ itself. `FormSubmitButton` takes `loading`, `disabled` and Button variants; `For
 ### Fields
 
 ```tsx
-<TextField label="Name" placeholder="Enter text" onValueChange={setName} />
-<TextField label="Notes" asTextArea />
-<PasswordField label="Password" />
-<SearchField label="Search" delay={300} onSearch={handleSearch} />
-<NumberField label="Quantity" min={0} max={10} onValueChange={setQty} />
+<TextInput label="Name" placeholder="Enter text" onValueChange={setName} />
+<TextInput label="Notes" asTextArea />
+<PasswordInput label="Password" />
+<SearchInput label="Search" delay={300} onSearch={handleSearch} />
+<NumberInput label="Quantity" min={0} max={10} onValueChange={setQty} />
 <DatePicker label="Date" value={date} onValueChange={setDate} />
 ```
 
@@ -301,7 +301,7 @@ For a searchable select use the `Combobox` parts.
       {fields.map((field, index) => (
         <Row key={field.id} gap="2">
           <FormField name={`items.${index}.name`}>
-            <TextField />
+            <TextInput />
           </FormField>
           <Button variant="ghost" onClick={() => remove(index)}>Remove</Button>
         </Row>
@@ -481,7 +481,7 @@ function MyComponent() {
   </DataColumn>
 </DataTable>
 
-<SearchField value={search} onValueChange={setSearch} />
+<SearchInput value={search} onValueChange={setSearch} />
 <DataTable data={rows} filter={search} pageSize={20} defaultSorting={[{ id: 'name', desc: false }]}>
   <DataColumn id="name" label="Name" sortable />
   <DataColumn id="created" label="Created" sortable value={row => new Date(row.created)}>
@@ -629,7 +629,7 @@ type TextColor = TextProps['color'];
 | Buttons | Button, ButtonGroup, LoadingButton, CopyButton, ThemeButton, Toggle, ToggleGroup, Toolbar |
 | Typography | Text, Heading, Code, Blockquote, Label, Kbd |
 | Forms | Form, FormField, FormFieldArray, FormController, FormButtons, FormSubmitButton, FormResetButton, Field |
-| Inputs | TextField, PasswordField, SearchField, NumberField, DatePicker, DateInput, TimeInput, ColorPicker, FileInput, Rating, TokenInput, Input, InputGroup, Textarea, OTPInput, Checkbox, CheckboxGroup, RadioGroup, Radio, Switch, Slider |
+| Inputs | TextInput, PasswordInput, SearchInput, NumberInput, DatePicker, DateInput, TimeInput, ColorPicker, FileInput, Rating, TokenInput, Input, InputGroup, Textarea, OTPInput, Checkbox, CheckboxGroup, RadioGroup, Radio, Switch, Slider |
 | Selection | Select, Combobox, Autocomplete, Command, Listbox, SegmentedControl, Tree, TagGroup |
 | Feedback | Alert, Badge, Empty, Toast, Loading, Spinner, Skeleton, Progress, ProgressCircle, Meter, StatusLight |
 | Overlays | Dialog, AlertDialog, ConfirmationDialog, Drawer, Popover, HoverCard, Tooltip, FloatingTooltip, Menu, Menubar, TriggerMenu |

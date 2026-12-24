@@ -140,7 +140,7 @@ try {
     <Z.SearchSelect name="controlled" value={null} placeholder="Fixed" items={[{id:'x',name:'No'}]} onValueChange={()=>window.changes=(window.changes||0)+1}/>
     <Z.Checkbox name="ok" value="yes" defaultChecked/>
     <Z.Switch disabled name="disabled" defaultChecked/>
-    <Z.NumberField name="count" defaultValue={2} step={2} max={4}/>
+    <Z.NumberInput name="count" defaultValue={2} step={2} max={4}/>
     </>}`,
   );
   for (const [name, method] of [
@@ -440,7 +440,7 @@ try {
   <Z.CheckboxGroup name="group" defaultValue={['x']}><Z.Checkbox value="x" aria-label="X"/><Z.Checkbox value="y" aria-label="Y"/></Z.CheckboxGroup>
   <Z.RadioGroup name="radio" defaultValue="one"><Z.Radio value="one" aria-label="One"/><Z.Radio value="two" aria-label="Two"/></Z.RadioGroup>
   <Z.Switch readOnly name="locked" defaultChecked aria-label="Locked"/>
-  <Z.NumberField min={0} max={10} name="num" label="Number" defaultValue={1}/>
+  <Z.NumberInput min={0} max={10} name="num" label="Number" defaultValue={1}/>
   <Z.Select multiple name="flavor" defaultValue={['a']} items={[{value:'a',label:'Apple'},{value:'b',label:'Berry'},{value:'c',label:'Citrus',disabled:true}]}>
   <Z.SelectTrigger><Z.SelectValue/></Z.SelectTrigger>
   <Z.SelectContent><Z.SelectGroup><Z.SelectGroupLabel>Flavors</Z.SelectGroupLabel><Z.SelectItem value="a">Apple</Z.SelectItem><Z.SelectItem value="b">Berry</Z.SelectItem><Z.SelectItem disabled value="c">Citrus</Z.SelectItem></Z.SelectGroup></Z.SelectContent>

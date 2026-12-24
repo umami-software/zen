@@ -1,5 +1,5 @@
 'use client';
-import { Form, FormButtons, FormField, FormSubmitButton, TextField } from '@umami/react-zen';
+import { Form, FormButtons, FormField, FormSubmitButton, TextInput } from '@umami/react-zen';
 import { useState } from 'react';
 
 export function FormErrorExample() {
@@ -14,7 +14,7 @@ export function FormErrorExample() {
   return (
     <Form defaultValues={{ email: '' }} error={error} onSubmit={handleSubmit}>
       <FormField name="email" label="Email">
-        <TextField />
+        <TextInput />
       </FormField>
       <FormButtons>
         <FormSubmitButton>Submit</FormSubmitButton>

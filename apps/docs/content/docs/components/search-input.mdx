@@ -1,19 +1,19 @@
 ---
-title: Search Field
+title: Search Input
 description: "A specialized text input for search functionality, featuring a search icon and clear button."
 ---
 
-import { Box, Example, SearchDelayExample, SearchField } from '../../../mdx-components';
+import { Box, Example, SearchDelayExample, SearchInput } from '../../../mdx-components';
 
-A specialized text input for search functionality, featuring a search icon and clear button. Provides familiar search UX patterns with keyboard support and accessible labeling. It is built on the Zen `InputGroup`.
+Use `SearchInput` for a search box with a clear button and an optional delay before searching.
 
 <Example>
   <Box width="300px">
-    <SearchField autoComplete="off" />
+    <SearchInput autoComplete="off" />
   </Box>
 
   ```jsx
-  <SearchField autoComplete="off" />
+  <SearchInput autoComplete="off" />
   ```
 </Example>
 
@@ -21,11 +21,11 @@ A specialized text input for search functionality, featuring a search icon and c
 
 <Example>
   <Box width="300px">
-    <SearchField placeholder="Enter some text" />
+    <SearchInput placeholder="Enter some text" />
   </Box>
 
   ```jsx
-  <SearchField placeholder="Enter some text" />
+  <SearchInput placeholder="Enter some text" />
   ```
 </Example>
 
@@ -33,11 +33,11 @@ A specialized text input for search functionality, featuring a search icon and c
 
 <Example>
   <Box width="300px">
-    <SearchField label="Search" placeholder="Search websites" />
+    <SearchInput label="Search" placeholder="Search websites" />
   </Box>
 
   ```jsx
-  <SearchField label="Search" placeholder="Search websites" />
+  <SearchInput label="Search" placeholder="Search websites" />
   ```
 </Example>
 
@@ -54,8 +54,8 @@ clears the field.
   ```jsx
   const [value, setValue] = useState('abc');
 
-  <SearchField delay={1000} onSearch={setValue} />
-  <TextField name="search" label="Search value" value={value} readOnly />
+  <SearchInput delay={1000} onSearch={setValue} />
+  <TextInput name="search" label="Search value" value={value} readOnly />
   ```
 </Example>
 

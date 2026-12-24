@@ -10,7 +10,7 @@ import {
   InputGroupInput,
 } from '@/components/ui/input-group';
 
-export interface PasswordFieldProps
+export interface PasswordInputProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'children'> {
   label?: ReactNode;
   description?: ReactNode;
@@ -23,8 +23,8 @@ export interface PasswordFieldProps
   onValueChange?: (value: string) => void;
 }
 
-export const PasswordField = forwardRef<HTMLInputElement, PasswordFieldProps>(
-  function PasswordField(allProps, ref) {
+export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
+  function PasswordInput(allProps, ref) {
     const {
       label,
       description,
@@ -84,7 +84,7 @@ export const PasswordField = forwardRef<HTMLInputElement, PasswordFieldProps>(
 
           return (
             <InputGroup
-              data-slot="password-field"
+              data-slot="password-input"
               data-disabled={fieldControl.disabled ? 'true' : undefined}
               className={className}
             >

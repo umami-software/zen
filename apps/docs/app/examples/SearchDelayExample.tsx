@@ -1,4 +1,4 @@
-import { Column, SearchField, TextField } from '@umami/react-zen';
+import { Column, SearchInput, TextInput } from '@umami/react-zen';
 import { useState } from 'react';
 
 export function SearchDelayExample() {
@@ -6,8 +6,8 @@ export function SearchDelayExample() {
 
   return (
     <Column gap="4">
-      <SearchField delay={1000} onSearch={setValue} />
-      <TextField name="search" label="Search value" value={value} readOnly />
+      <SearchInput delay={1000} onSearch={setValue} />
+      <TextInput name="search" label="Search value" value={value} readOnly />
     </Column>
   );
 }

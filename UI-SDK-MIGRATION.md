@@ -84,12 +84,12 @@ Track by source file. A row is complete when its docs examples render and its in
 
 | Done | Files or exports | SDK target and behavior to preserve |
 | --- | --- | --- |
-| [x] | Input, Textarea, Label, Field, InputGroup, TextField, PasswordField, SearchField | SDK Input where needed and existing native elements for straightforward markup. Preserve input refs, clear/password actions, event shapes and label associations. |
+| [x] | Input, Textarea, Label, Field, InputGroup, TextInput, PasswordInput, SearchInput | SDK Input where needed and existing native elements for straightforward markup. Preserve input refs, clear/password actions, event shapes and label associations. |
 | [x] | Checkbox, CheckboxGroup, RadioGroup, Switch | CheckboxGroup from `/checkbox`, RadioGroup and Radio from `/radio`, Switch and SwitchThumb. Check indeterminate state, labels, readonly/disabled, values and hidden inputs. |
 | [x] | Toggle, ToggleGroup | Use Toggle and ToggleGroup from `/toggle`. Retain array values, single and multiple modes, keyboard navigation and the single-selection sliding indicator. Update the indicator's DOM query and resize/selection observers. |
 | [x] | Accordion, Collapsible, Avatar, Separator | Use corresponding SDK parts. Test orientation, disclosure, measured heights, mount/unmount, disabled state and image fallback. |
 | [x] | Progress, ProgressCircle, Meter, Slider, ScrollArea | Migrate types as well as rendering. Check determinate and indeterminate output, range thumbs, keyboard steps, orientation, viewport and scrollbar behavior. |
-| [x] | NumberField | Map to NumberInput, NumberInputControl, Group and stepper parts. Preserve ref targeting, empty values, parsing, formatting, min/max, step, blur and form behavior. |
+| [x] | NumberInput | Compose the SDK root, control, group and stepper parts. Preserve ref targeting, empty values, parsing, formatting, min/max, step, blur and form behavior. |
 | [x] | AlertDialog, ConfirmationDialog, Drawer, Sheet | Use AlertDialog, Drawer and Dialog as appropriate. Preserve Sheet sides and Drawer gestures. Replace `actionsRef.current.close()` with a controller or controlled state. Keep async confirmation open on throw/rejection, prevent double submit and reset on close. |
 | [x] | Popover, HoverCard, Tooltip, ZenProvider, DatePicker | Compose SDK content directly. Preserve placement, arrow, delay overrides and Calendar selection. Check popup focus transitions and scoped themes. |
 | [x] | DropdownMenu, ContextMenu, Menubar, Navbar, Toolbar | Use Menu, MenuContextTrigger, MenuSub, Menubar, NavigationMenu and Toolbar. Verify right click, keyboard invocation, typeahead, submenu focus, check/radio items, links and close behavior. |

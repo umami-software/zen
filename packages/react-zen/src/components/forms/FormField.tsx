@@ -26,11 +26,11 @@ import {
   FieldShell,
   mergeIds,
 } from '@/components/lib/field';
-import { NumberField } from '@/components/NumberField';
-import { PasswordField } from '@/components/PasswordField';
-import { SearchField } from '@/components/SearchField';
+import { NumberInput } from '@/components/NumberInput';
+import { PasswordInput } from '@/components/PasswordInput';
+import { SearchInput } from '@/components/SearchInput';
 import { SearchSelect } from '@/components/SearchSelect';
-import { TextField } from '@/components/TextField';
+import { TextInput } from '@/components/TextInput';
 import { Checkbox } from '@/components/ui/checkbox';
 import { ColorPicker } from '@/components/ui/color-picker';
 import {
@@ -82,9 +82,9 @@ export interface FormFieldProps extends Omit<ComponentProps<typeof Field>, 'chil
  * - `checked`: boolean `checked` + `onCheckedChange` (Checkbox, Switch)
  * - `pressed`: boolean `pressed` + `onPressedChange` (Toggle)
  * - `event`: string `value` + native `onChange` event (input, textarea, Input, Textarea)
- * - `text`: string `value` + `onValueChange(value)` (TextField, PasswordField, SearchField)
+ * - `text`: string `value` + `onValueChange(value)` (TextInput, PasswordInput, SearchInput)
  * - `value`: `value` + `onValueChange(value)` (everything else: Select, RadioGroup,
- *   Slider, ToggleGroup, Combobox, NumberField, DatePicker, Listbox, CheckboxGroup, ...)
+ *   Slider, ToggleGroup, Combobox, NumberInput, DatePicker, Listbox, CheckboxGroup, ...)
  */
 type Binding = 'checked' | 'pressed' | 'event' | 'text' | 'value';
 
@@ -96,17 +96,17 @@ const bindings = new Map<unknown, Binding>([
   [Textarea, 'event'],
   [InputGroupInput, 'event'],
   [InputGroupTextarea, 'event'],
-  [TextField, 'text'],
-  [PasswordField, 'text'],
-  [SearchField, 'text'],
+  [TextInput, 'text'],
+  [PasswordInput, 'text'],
+  [SearchInput, 'text'],
 ]);
 
 /** Controls that wire themselves to `FieldWiringContext` (no ref/aria injection needed on wrapper). */
 const contextWiredControls = new Set<unknown>([
-  TextField,
-  PasswordField,
-  SearchField,
-  NumberField,
+  TextInput,
+  PasswordInput,
+  SearchInput,
+  NumberInput,
   DatePicker,
   SearchSelect,
   Autocomplete,

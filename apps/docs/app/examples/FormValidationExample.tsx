@@ -5,7 +5,7 @@ import {
   FormField,
   FormResetButton,
   FormSubmitButton,
-  TextField,
+  TextInput,
 } from '@umami/react-zen';
 
 export function FormValidationExample() {
@@ -20,14 +20,14 @@ export function FormValidationExample() {
   return (
     <Form defaultValues={{ name: '', age: '' }} onSubmit={values => console.log(values)}>
       <FormField name="name" label="Name" rules={{ required: 'Name is required' }}>
-        <TextField />
+        <TextInput />
       </FormField>
       <FormField
         name="age"
         label="Age"
         rules={{ required: 'Age is required', validate: validateAge }}
       >
-        <TextField />
+        <TextInput />
       </FormField>
       <FormButtons>
         <FormResetButton>Reset</FormResetButton>

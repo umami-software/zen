@@ -7,11 +7,11 @@ import { Autocomplete } from '@/components/Autocomplete';
 import { CheckboxGroup } from '@/components/CheckboxGroup';
 import { DatePicker } from '@/components/DatePicker';
 import { FormField } from '@/components/forms/FormField';
-import { NumberField } from '@/components/NumberField';
-import { PasswordField } from '@/components/PasswordField';
-import { SearchField } from '@/components/SearchField';
+import { NumberInput } from '@/components/NumberInput';
+import { PasswordInput } from '@/components/PasswordInput';
+import { SearchInput } from '@/components/SearchInput';
 import { SearchSelect } from '@/components/SearchSelect';
-import { TextField } from '@/components/TextField';
+import { TextInput } from '@/components/TextInput';
 import { Checkbox } from '@/components/ui/checkbox';
 import { ColorPicker } from '@/components/ui/color-picker';
 import {
@@ -81,13 +81,13 @@ describe('field wiring contract inside FormField', () => {
     controlPattern: RegExp;
   }> = [
     {
-      name: 'TextField',
-      element: <TextField />,
+      name: 'TextInput',
+      element: <TextInput />,
       controlPattern: /<input[^>]*data-slot="input-group-control"[^>]*>/,
     },
     {
-      name: 'TextField (textarea)',
-      element: <TextField asTextArea />,
+      name: 'TextInput (textarea)',
+      element: <TextInput asTextArea />,
       controlPattern: /<textarea[^>]*data-slot="input-group-control"[^>]*>/,
     },
     {
@@ -96,18 +96,18 @@ describe('field wiring contract inside FormField', () => {
       controlPattern: /<input[^>]*type="text"[^>]*>/,
     },
     {
-      name: 'SearchField',
-      element: <SearchField />,
+      name: 'SearchInput',
+      element: <SearchInput />,
       controlPattern: /<input[^>]*type="search"[^>]*>/,
     },
     {
-      name: 'PasswordField',
-      element: <PasswordField />,
+      name: 'PasswordInput',
+      element: <PasswordInput />,
       controlPattern: /<input[^>]*type="password"[^>]*>/,
     },
     {
-      name: 'NumberField',
-      element: <NumberField />,
+      name: 'NumberInput',
+      element: <NumberInput />,
       controlPattern: /<input[^>]*data-slot="number-input-control"[^>]*>/,
     },
     {
@@ -163,15 +163,15 @@ describe('field wiring contract inside FormField', () => {
     });
   }
 
-  it('does not put aria-invalid on NumberField outer wrapper div and links steppers to input id', () => {
+  it('does not put aria-invalid on NumberInput outer wrapper div and links steppers to input id', () => {
     const html = renderToStaticMarkup(
       <FormWithError>
-        <NumberField />
+        <NumberInput />
       </FormWithError>,
     );
-    const root = getElementTag(html, /<div[^>]*data-zen="number-field"[^>]*>/);
+    const root = getElementTag(html, /<div[^>]*data-zen="number-input"[^>]*>/);
     const input = getElementTag(html, /<input[^>]*data-slot="number-input-control"[^>]*>/);
-    const dec = getElementTag(html, /<button[^>]*data-zen="number-field-decrement"[^>]*>/);
+    const dec = getElementTag(html, /<button[^>]*data-zen="number-input-decrement"[^>]*>/);
     assert.equal(getAttr(root, 'aria-invalid'), undefined);
     assert.equal(getAttr(input, 'name'), undefined);
     assert.equal(getAttr(dec, 'aria-controls'), getAttr(input, 'id'));
@@ -180,7 +180,7 @@ describe('field wiring contract inside FormField', () => {
   it('merges local description with enclosing FormField wiring', () => {
     const html = renderToStaticMarkup(
       <FormWithError>
-        <TextField description="Work email" />
+        <TextInput description="Work email" />
       </FormWithError>,
     );
     const input = getElementTag(html, /<input[^>]*data-slot="input-group-control"[^>]*>/);
@@ -195,7 +195,7 @@ describe('field wiring contract inside FormField', () => {
   });
 
   it('aligns explicit id between label and control and preserves default data-slot="field"', () => {
-    const html = renderToStaticMarkup(<TextField id="email" label="Email" error="Invalid" />);
+    const html = renderToStaticMarkup(<TextInput id="email" label="Email" error="Invalid" />);
     const input = getElementTag(html, /<input[^>]*data-slot="input-group-control"[^>]*>/);
     const label = getElementTag(html, /<label[^>]*data-slot="field-label"[^>]*>/);
     const shell = getElementTag(html, /<div[^>]*data-slot="field"[^>]*>/);
@@ -340,13 +340,13 @@ describe('field wiring contract with standalone props', () => {
   it('wires label, description, error, and aria-invalid identically on standalone controls', () => {
     const controls: Array<{ name: string; element: ReactElement; pattern: RegExp }> = [
       {
-        name: 'TextField',
-        element: <TextField label="Email" description="Work email" error="Invalid email" />,
+        name: 'TextInput',
+        element: <TextInput label="Email" description="Work email" error="Invalid email" />,
         pattern: /<input[^>]*data-slot="input-group-control"[^>]*>/,
       },
       {
-        name: 'NumberField',
-        element: <NumberField label="Count" description="Max 10" error="Too high" />,
+        name: 'NumberInput',
+        element: <NumberInput label="Count" description="Max 10" error="Too high" />,
         pattern: /<input[^>]*data-slot="number-input-control"[^>]*>/,
       },
       {

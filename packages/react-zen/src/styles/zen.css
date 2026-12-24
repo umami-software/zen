@@ -16,8 +16,8 @@
 
 /* Fields have a solid background in light mode (shadcn's are transparent), so
    they read as fields on tinted surfaces, like outline buttons do. InputGroup
-   covers TextField, PasswordField, SearchField, NumberField and Combobox. Dark
-   mode keeps shadcn's `dark:bg-input/30`; TextField variant="quiet" stays
+   covers TextInput, PasswordInput, SearchInput, NumberInput and Combobox. Dark
+   mode keeps shadcn's `dark:bg-input/30`; TextInput variant="quiet" stays
    transparent. */
 :is(
     [data-slot="input"],

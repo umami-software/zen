@@ -3,7 +3,7 @@ title: Usage Guide
 description: "This guide covers the core components and conventions used to build interfaces with Zen."
 ---
 
-import { Box, Button, Card, CardDescription, CardFooter, CardHeader, CardTitle, Column, Example, Grid, Heading, Icon, Lucide, Row, Text, TextField } from '../../mdx-components';
+import { Box, Button, Card, CardDescription, CardFooter, CardHeader, CardTitle, Column, Example, Grid, Heading, Icon, Lucide, Row, Text, TextInput } from '../../mdx-components';
 
 This guide covers the core components and conventions used to build interfaces with Zen.
 
@@ -38,7 +38,7 @@ Layout components handle **positioning, spacing, and structure**. They accept a 
 Interactive components handle **user interaction and display**. They focus on their core functionality
 and delegate layout concerns to their parent.
 
-Examples: `Button`, `TextField`, `Select`, `Checkbox`, `Tabs`, etc. The Zen components take
+Examples: `Button`, `TextInput`, `Select`, `Checkbox`, `Tabs`, etc. The Zen components take
 props such as `variant` and `size`, `disabled`, `onClick`, and `className` for anything else.
 
 ## The Composition Pattern
@@ -56,9 +56,9 @@ When you need to position or add spacing to an interactive component, wrap it in
   <Button>Submit</Button>
 </Box>
 
-// Add margin to a text field
+// Add margin to a text input
 <Box marginBottom="4">
-  <TextField label="Email" />
+  <TextInput label="Email" />
 </Box>
 
 // Position a checkbox absolutely
@@ -129,16 +129,16 @@ Use `gap` for consistent spacing between children instead of individual margins:
 ```jsx
 // Preferred - consistent spacing
 <Column gap="4">
-  <TextField label="Name" />
-  <TextField label="Email" />
-  <TextField label="Message" />
+  <TextInput label="Name" />
+  <TextInput label="Email" />
+  <TextInput label="Message" />
 </Column>
 
 // Avoid - manual margins
 <Column>
-  <Box marginBottom="4"><TextField label="Name" /></Box>
-  <Box marginBottom="4"><TextField label="Email" /></Box>
-  <TextField label="Message" />
+  <Box marginBottom="4"><TextInput label="Name" /></Box>
+  <Box marginBottom="4"><TextInput label="Email" /></Box>
+  <TextInput label="Message" />
 </Column>
 ```
 
@@ -262,9 +262,9 @@ Use `Column` with consistent `gap` for form fields:
 <Example>
   <Box padding="6" border borderRadius="lg" width="100%" maxWidth="400px">
     <Column gap="4">
-      <TextField label="Name" placeholder="Enter your name" />
-      <TextField label="Email" type="email" placeholder="you@example.com" />
-      <TextField label="Message" placeholder="Your message..." asTextArea />
+      <TextInput label="Name" placeholder="Enter your name" />
+      <TextInput label="Email" type="email" placeholder="you@example.com" />
+      <TextInput label="Message" placeholder="Your message..." asTextArea />
       <Row justifyContent="end" gap="2">
         <Button variant="outline">Cancel</Button>
         <Button>Submit</Button>
@@ -275,9 +275,9 @@ Use `Column` with consistent `gap` for form fields:
   ```jsx
   <Box padding="6" border borderRadius="lg" width="100%" maxWidth="400px">
     <Column gap="4">
-      <TextField label="Name" placeholder="Enter your name" />
-      <TextField label="Email" type="email" placeholder="you@example.com" />
-      <TextField label="Message" placeholder="Your message..." asTextArea />
+      <TextInput label="Name" placeholder="Enter your name" />
+      <TextInput label="Email" type="email" placeholder="you@example.com" />
+      <TextInput label="Message" placeholder="Your message..." asTextArea />
       <Row justifyContent="end" gap="2">
         <Button variant="outline">Cancel</Button>
         <Button>Submit</Button>
@@ -292,7 +292,7 @@ Use `Column` with consistent `gap` for form fields:
 Zen provides form integration components. See [Forms](/docs/forms/overview) for details.
 
 ```jsx
-import { Column, Form, FormField, FormSubmitButton, TextField } from '@umami/react-zen';
+import { Column, Form, FormField, FormSubmitButton, TextInput } from '@umami/react-zen';
 import { useForm } from 'react-hook-form';
 
 function MyForm() {
@@ -302,7 +302,7 @@ function MyForm() {
     <Form form={form} onSubmit={data => console.log(data)}>
       <Column gap="4">
         <FormField name="email" label="Email" rules={{ required: 'Required' }}>
-          <TextField placeholder="you@example.com" />
+          <TextInput placeholder="you@example.com" />
         </FormField>
         <FormSubmitButton>Submit</FormSubmitButton>
       </Column>

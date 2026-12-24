@@ -8,11 +8,11 @@ import {
   FormSubmitButton,
   Label,
   Listbox,
-  PasswordField,
+  PasswordInput,
   Radio,
   RadioGroup,
   Row,
-  SearchField,
+  SearchInput,
   Select,
   SelectContent,
   SelectItem,
@@ -20,7 +20,7 @@ import {
   SelectValue,
   Slider,
   Switch,
-  TextField,
+  TextInput,
   Toggle,
 } from '@umami/react-zen';
 import { Bold } from 'lucide-react';
@@ -53,16 +53,16 @@ export function FormInputsExample() {
   return (
     <Form defaultValues={defaultValues} onSubmit={handleSubmit}>
       <FormField name="name" label="Name">
-        <TextField autoComplete="off" />
+        <TextInput autoComplete="off" />
       </FormField>
       <FormField name="bio" label="Bio">
-        <TextField autoComplete="off" asTextArea />
+        <TextInput autoComplete="off" asTextArea />
       </FormField>
       <FormField name="password" label="Password">
-        <PasswordField autoComplete="off" />
+        <PasswordInput autoComplete="off" />
       </FormField>
       <FormField name="search" label="Search">
-        <SearchField autoComplete="off" />
+        <SearchInput autoComplete="off" />
       </FormField>
       <FormField name="select" label="Select">
         <Select items={options}>

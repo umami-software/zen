@@ -178,7 +178,7 @@ replaces the default "No results." message.
   ```jsx
   const [search, setSearch] = useState('');
 
-  <SearchField placeholder="Search members" value={search} onValueChange={setSearch} />
+  <SearchInput placeholder="Search members" value={search} onValueChange={setSearch} />
   <DataTable data={data} filter={search} emptyState="No members match your search.">
     <DataColumn id="name" label="Name" />
     <DataColumn id="title" label="Title" />

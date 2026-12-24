@@ -24,7 +24,7 @@ type NativeFieldProps = Omit<
   'onChange' | 'children'
 >;
 
-export interface TextFieldProps extends NativeFieldProps {
+export interface TextInputProps extends NativeFieldProps {
   label?: ReactNode;
   description?: ReactNode;
   error?: ReactNode;
@@ -47,7 +47,7 @@ const resizeClasses = {
 
 const COPY_TIMEOUT = 2000;
 
-export const TextField = forwardRef<FieldElement, TextFieldProps>(function TextField(
+export const TextInput = forwardRef<FieldElement, TextInputProps>(function TextInput(
   {
     label,
     description,
@@ -135,7 +135,7 @@ export const TextField = forwardRef<FieldElement, TextFieldProps>(function TextF
 
         return (
           <InputGroup
-            data-slot="text-field"
+            data-slot="text-input"
             data-variant={isQuiet ? 'quiet' : undefined}
             data-disabled={fieldControl.disabled ? 'true' : undefined}
             className={cn(

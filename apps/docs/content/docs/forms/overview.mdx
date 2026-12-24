@@ -38,8 +38,8 @@ Wrap your inputs with `FormField` components inside a `Form`. Each `FormField` n
     FormField,
     FormResetButton,
     FormSubmitButton,
-    PasswordField,
-    TextField,
+    PasswordInput,
+    TextInput,
   } from '@umami/react-zen';
 
   function LoginForm() {
@@ -53,10 +53,10 @@ Wrap your inputs with `FormField` components inside a `Form`. Each `FormField` n
         onSubmit={handleSubmit}
       >
         <FormField name="username" label="Username" rules={{ required: 'Username is required' }}>
-          <TextField autoComplete="off" />
+          <TextInput autoComplete="off" />
         </FormField>
         <FormField name="password" label="Password" rules={{ required: 'Password is required' }}>
-          <PasswordField autoComplete="off" />
+          <PasswordInput autoComplete="off" />
         </FormField>
         <FormField name="remember_password" label="Remember me" orientation="horizontal">
           <Checkbox />
@@ -91,14 +91,14 @@ Add validation rules to `FormField` using the `rules` prop. This uses react-hook
 
   <Form defaultValues={{ name: '', age: '' }} onSubmit={handleSubmit}>
     <FormField name="name" label="Name" rules={{ required: 'Name is required' }}>
-      <TextField />
+      <TextInput />
     </FormField>
     <FormField
       name="age"
       label="Age"
       rules={{ required: 'Age is required', validate: validateAge }}
     >
-      <TextField />
+      <TextInput />
     </FormField>
     <FormButtons>
       <FormResetButton>Reset</FormResetButton>
@@ -139,7 +139,7 @@ Add validation rules to `FormField` using the `rules` prop. This uses react-hook
     }}
   >
     <FormField name="name" label="Name" rules={{ required: 'Name is required' }}>
-      <TextField />
+      <TextInput />
     </FormField>
     <FormButtons>
       <FormSubmitButton>Save</FormSubmitButton>
@@ -156,7 +156,7 @@ react-hook-form's default `onSubmit` mode `isValid` stays false until the first 
 ```jsx
 <Form mode="onChange" defaultValues={{ name: '' }} onSubmit={handleSubmit}>
   <FormField name="name" label="Name" rules={{ required: 'Name is required' }}>
-    <TextField />
+    <TextInput />
   </FormField>
   <FormButtons>
     <FormSubmitButton requireValid>Save</FormSubmitButton>
@@ -194,7 +194,7 @@ Pass an `error` prop to `Form` to display a destructive `Alert` above the form. 
         onSubmit={handleSubmit}
       >
         <FormField name="email" label="Email">
-          <TextField />
+          <TextInput />
         </FormField>
         <FormButtons>
           <FormSubmitButton>Submit</FormSubmitButton>
@@ -215,8 +215,8 @@ control:
 | `Checkbox`, `Switch` | `checked` + `onCheckedChange` |
 | `Toggle` | `pressed` + `onPressedChange` |
 | `Input`, `Textarea`, `InputGroupInput`, `InputGroupTextarea`, native elements | `value` + native `onChange` event |
-| `TextField`, `PasswordField`, `SearchField` | `value` + `onValueChange(value)` |
-| Everything else (`Select`, `RadioGroup`, `Slider`, `ToggleGroup`, `Combobox`, `NumberField`, `DatePicker`, `Listbox`, `CheckboxGroup`, ...) | `value` + `onValueChange(value)` |
+| `TextInput`, `PasswordInput`, `SearchInput` | `value` + `onValueChange(value)` |
+| Everything else (`Select`, `RadioGroup`, `Slider`, `ToggleGroup`, `Combobox`, `NumberInput`, `DatePicker`, `Listbox`, `CheckboxGroup`, ...) | `value` + `onValueChange(value)` |
 
 It also passes `name`, `onBlur`, `ref`, `disabled`, `id`, `aria-invalid` and `aria-describedby`.
 Use `orientation="horizontal"` to put the label next to the control, which suits checkboxes and
@@ -230,16 +230,16 @@ switches.
   ```jsx
   <Form defaultValues={defaultValues} onSubmit={handleSubmit}>
     <FormField name="name" label="Name">
-      <TextField autoComplete="off" />
+      <TextInput autoComplete="off" />
     </FormField>
     <FormField name="bio" label="Bio">
-      <TextField autoComplete="off" asTextArea />
+      <TextInput autoComplete="off" asTextArea />
     </FormField>
     <FormField name="password" label="Password">
-      <PasswordField autoComplete="off" />
+      <PasswordInput autoComplete="off" />
     </FormField>
     <FormField name="search" label="Search">
-      <SearchField autoComplete="off" />
+      <SearchInput autoComplete="off" />
     </FormField>
     <FormField name="select" label="Select">
       <Select items={options}>
@@ -334,7 +334,7 @@ Use `FormFieldArray` when you need to manage a list of fields that can be added 
             <Row key={field.id} gap>
               <FormController control={control} name={`items.${index}.name`}>
                 {({ field }) => (
-                  <TextField
+                  <TextInput
                     name={field.name}
                     value={field.value}
                     onValueChange={field.onChange}
@@ -373,7 +373,7 @@ The `Form` component accepts a render function as children, giving you access to
   {({ watch, formState }) => (
     <>
       <FormField name="name" label="Name">
-        <TextField />
+        <TextInput />
       </FormField>
       <Text>Current value: {watch('name')}</Text>
       <Text color="muted">Form is dirty: {formState.isDirty ? 'Yes' : 'No'}</Text>
@@ -406,10 +406,10 @@ function MyForm() {
       onSubmit={handleSubmit}
     >
       <FormField name="email" label="Email">
-        <TextField />
+        <TextInput />
       </FormField>
       <FormField name="password" label="Password">
-        <PasswordField />
+        <PasswordInput />
       </FormField>
       <FormButtons>
         <FormSubmitButton>Submit</FormSubmitButton>
@@ -431,10 +431,10 @@ function EditUserForm({ user }) {
       onSubmit={handleSubmit}
     >
       <FormField name="name" label="Name">
-        <TextField />
+        <TextInput />
       </FormField>
       <FormField name="email" label="Email">
-        <TextField />
+        <TextInput />
       </FormField>
       <FormButtons>
         <FormSubmitButton>Save</FormSubmitButton>
@@ -451,7 +451,7 @@ Use `preventSubmit` to stop the form from submitting when the user presses Enter
 ```jsx
 <Form preventSubmit onSubmit={handleSubmit}>
   <FormField name="search" label="Search">
-    <TextField />
+    <TextInput />
   </FormField>
   <FormButtons>
     <FormSubmitButton>Search</FormSubmitButton>

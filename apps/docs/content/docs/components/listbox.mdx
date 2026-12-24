@@ -3,7 +3,7 @@ title: Listbox
 description: "Select one or more options from a list that stays visible."
 ---
 
-import { Example, Listbox, ListboxItem } from '../../../mdx-components';
+import { Box, Example, Listbox, ListboxItem } from '../../../mdx-components';
 
 Use `Listbox` to choose from visible options. For styled rows without selection, use [ItemGroup and Item](/docs/components/item#group).
 
@@ -12,11 +12,13 @@ Use `Listbox` to choose from visible options. For styled rows without selection,
 `value` holds one option value or `null`. The arrow keys move focus and select the next enabled option. Set `activation="manual"` to wait for Enter or Space. Pass `deselectable` to allow pressing the selected item again to clear it.
 
 <Example>
-  <Listbox aria-label="Fruit" defaultValue="apple">
-    <ListboxItem value="apple">Apple</ListboxItem>
-    <ListboxItem value="banana">Banana</ListboxItem>
-    <ListboxItem value="cherry" disabled>Cherry</ListboxItem>
-  </Listbox>
+  <Box width="300px" maxWidth="100%">
+    <Listbox aria-label="Fruit" defaultValue="apple">
+      <ListboxItem value="apple">Apple</ListboxItem>
+      <ListboxItem value="banana">Banana</ListboxItem>
+      <ListboxItem value="cherry" disabled>Cherry</ListboxItem>
+    </Listbox>
+  </Box>
 
   ```jsx
   <Listbox aria-label="Fruit" defaultValue="apple">
@@ -32,16 +34,18 @@ Use `Listbox` to choose from visible options. For styled rows without selection,
 With `multiple`, `value` is an array. Arrow keys move focus and Space toggles the focused option. Hold Shift and use the arrow keys to extend a selection.
 
 <Example>
-  <Listbox
-    aria-label="Notifications"
-    multiple
-    defaultValue={['mentions']}
-    items={[
-      { value: 'comments', label: 'Comments' },
-      { value: 'mentions', label: 'Mentions' },
-      { value: 'replies', label: 'Replies' },
-    ]}
-  />
+  <Box width="300px" maxWidth="100%">
+    <Listbox
+      aria-label="Notifications"
+      multiple
+      defaultValue={['mentions']}
+      items={[
+        { value: 'comments', label: 'Comments' },
+        { value: 'mentions', label: 'Mentions' },
+        { value: 'replies', label: 'Replies' },
+      ]}
+    />
+  </Box>
 
   ```jsx
   <Listbox

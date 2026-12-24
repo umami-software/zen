@@ -63,13 +63,13 @@ import {
   MenuSeparator,
   MenuTrigger,
   Meter,
-  PasswordField,
+  PasswordInput,
   Progress,
   ProgressCircle,
   Radio,
   RadioGroup,
   Row,
-  SearchField,
+  SearchInput,
   Select,
   SelectContent,
   SelectItem,
@@ -94,7 +94,7 @@ import {
   Tag,
   TagGroup,
   Text,
-  TextField,
+  TextInput,
   Toggle,
   useToast,
 } from '@umami/react-zen';
@@ -737,9 +737,9 @@ export function PlaygroundExample() {
             <Column gap="3">
               <SectionTitle>FORM FIELDS</SectionTitle>
               <Grid columns={{ base: '1', xl: '2' }} gap="4">
-                <TextField label="Name" placeholder="Ada Lovelace" />
-                <PasswordField label="Password" defaultValue="password" />
-                <SearchField label="Search" placeholder="Search components..." />
+                <TextInput label="Name" placeholder="Ada Lovelace" />
+                <PasswordInput label="Password" defaultValue="password" />
+                <SearchInput label="Search" placeholder="Search components..." />
                 <Field>
                   <FieldLabel htmlFor="playground-role">Role</FieldLabel>
                   <Select items={roles} defaultValue="designer">
@@ -771,7 +771,7 @@ export function PlaygroundExample() {
                     </ComboboxContent>
                   </Combobox>
                 </Field>
-                <TextField label="Read only" value="Locked value" readOnly />
+                <TextInput label="Read only" value="Locked value" readOnly />
               </Grid>
             </Column>
 

@@ -9,7 +9,7 @@ import {
   InputGroupInput,
 } from '@/components/ui/input-group';
 
-export interface SearchFieldProps
+export interface SearchInputProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'onSearch' | 'children'> {
   label?: ReactNode;
   description?: ReactNode;
@@ -22,7 +22,7 @@ export interface SearchFieldProps
   onSearch?: (value: string) => void;
 }
 
-export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(function SearchField(
+export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(function SearchInput(
   {
     label,
     description,
@@ -125,7 +125,7 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(functi
         return (
           <InputGroup
             role="search"
-            data-slot="search-field"
+            data-slot="search-input"
             data-disabled={fieldControl.disabled ? 'true' : undefined}
             className={className}
           >

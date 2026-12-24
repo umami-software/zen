@@ -1,5 +1,5 @@
 'use client';
-import { Form, FormButtons, FormField, FormSubmitButton, TextField } from '@umami/react-zen';
+import { Form, FormButtons, FormField, FormSubmitButton, TextInput } from '@umami/react-zen';
 
 export function FormLoadingExample() {
   const handleSubmit = async (values: any) => {
@@ -11,7 +11,7 @@ export function FormLoadingExample() {
   return (
     <Form defaultValues={{ name: '' }} onSubmit={handleSubmit}>
       <FormField name="name" label="Name" rules={{ required: 'Name is required' }}>
-        <TextField />
+        <TextInput />
       </FormField>
       <FormButtons>
         <FormSubmitButton>Save</FormSubmitButton>

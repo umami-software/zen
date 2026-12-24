@@ -9,7 +9,7 @@ import {
   FormResetButton,
   FormSubmitButton,
   Row,
-  TextField,
+  TextInput,
 } from '@umami/react-zen';
 
 const defaultValues = { items: [{ name: 'Item 1' }] };
@@ -31,7 +31,7 @@ export function FormFieldArrayExample() {
                     <FormController control={control} name={`items.${index}.name`}>
                       {({ field }) => {
                         return (
-                          <TextField
+                          <TextInput
                             name={field.name}
                             value={field.value}
                             onValueChange={field.onChange}

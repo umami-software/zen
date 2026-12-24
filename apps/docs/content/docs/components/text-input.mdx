@@ -1,19 +1,19 @@
 ---
-title: Text Field
-description: "A text field allows a user to enter a plain text value with a keyboard."
+title: Text Input
+description: "Enter single-line or multiline text with an optional label, description and copy button."
 ---
 
-import { Box, Column, Example, TextField } from '../../../mdx-components';
+import { Box, Column, Example, TextInput } from '../../../mdx-components';
 
-A text field allows a user to enter a plain text value with a keyboard.
+Use `TextInput` for a labeled text control with optional copy and multiline support. Use `Input` for a plain native input with Zen styling.
 
 <Example>
   <Box width="300px" maxWidth="100%">
-    <TextField />
+    <TextInput />
   </Box>
 
   ```jsx
-  <TextField />
+  <TextInput />
   ```
 </Example>
 
@@ -21,11 +21,11 @@ A text field allows a user to enter a plain text value with a keyboard.
 
 <Example>
   <Box width="300px" maxWidth="100%">
-    <TextField placeholder="Enter some text" />
+    <TextInput placeholder="Enter some text" />
   </Box>
 
   ```jsx
-  <TextField placeholder="Enter some text" />
+  <TextInput placeholder="Enter some text" />
   ```
 </Example>
 
@@ -33,11 +33,11 @@ A text field allows a user to enter a plain text value with a keyboard.
 
 <Example>
   <Box width="300px" maxWidth="100%">
-    <TextField defaultValue="Disabled" disabled />
+    <TextInput defaultValue="Disabled" disabled />
   </Box>
 
   ```jsx
-  <TextField defaultValue="Disabled" disabled />
+  <TextInput defaultValue="Disabled" disabled />
   ```
 </Example>
 
@@ -45,11 +45,11 @@ A text field allows a user to enter a plain text value with a keyboard.
 
 <Example>
   <Box width="300px" maxWidth="100%">
-    <TextField defaultValue="Read only" readOnly />
+    <TextInput defaultValue="Read only" readOnly />
   </Box>
 
   ```jsx
-  <TextField defaultValue="Read only" readOnly />
+  <TextInput defaultValue="Read only" readOnly />
   ```
 </Example>
 
@@ -57,19 +57,19 @@ A text field allows a user to enter a plain text value with a keyboard.
 
 <Example>
   <Box width="300px" maxWidth="100%">
-    <TextField placeholder="Enter some text." asTextArea />
+    <TextInput placeholder="Enter some text." asTextArea />
   </Box>
 
   ```jsx
-  <TextField placeholder="Enter some text." asTextArea />
+  <TextInput placeholder="Enter some text." asTextArea />
   ```
 </Example>
 
 ## Copy button
 
 <Example>
-  <TextField placeholder="Enter some text." defaultValue="Text" style={{ width: 200 }} allowCopy />
-  <TextField
+  <TextInput placeholder="Enter some text." defaultValue="Text" style={{ width: 200 }} allowCopy />
+  <TextInput
     placeholder="Enter some text."
     defaultValue="Text"
     style={{ width: 200 }}
@@ -78,8 +78,8 @@ A text field allows a user to enter a plain text value with a keyboard.
   />
 
   ```jsx
-  <TextField defaultValue="Text" allowCopy />
-  <TextField defaultValue="Text" asTextArea allowCopy />
+  <TextInput defaultValue="Text" allowCopy />
+  <TextInput defaultValue="Text" asTextArea allowCopy />
   ```
 </Example>
 
@@ -87,12 +87,12 @@ A text field allows a user to enter a plain text value with a keyboard.
 
 <Example>
   <Column gap width="300px" maxWidth="100%">
-    <TextField placeholder="Enter some text." variant="quiet" style={{ fontSize: '2rem' }} />
-    <TextField placeholder="Enter some text." variant="quiet" />
+    <TextInput placeholder="Enter some text." variant="quiet" style={{ fontSize: '2rem' }} />
+    <TextInput placeholder="Enter some text." variant="quiet" />
   </Column>
 
   ```jsx
-  <TextField placeholder="Enter some text." variant="quiet" />
+  <TextInput placeholder="Enter some text." variant="quiet" />
   ```
 </Example>
 
@@ -100,7 +100,7 @@ A text field allows a user to enter a plain text value with a keyboard.
 
 <Example>
   <Box width="300px" maxWidth="100%">
-    <TextField
+    <TextInput
       label="Email"
       placeholder="ada@example.com"
       description="We will never share your address."
@@ -108,7 +108,7 @@ A text field allows a user to enter a plain text value with a keyboard.
   </Box>
 
   ```jsx
-  <TextField
+  <TextInput
     label="Email"
     placeholder="ada@example.com"
     description="We will never share your address."
@@ -118,11 +118,11 @@ A text field allows a user to enter a plain text value with a keyboard.
 
 <Example>
   <Box width="300px" maxWidth="100%">
-    <TextField label="Email" defaultValue="not-an-email" error="Enter a valid email address." />
+    <TextInput label="Email" defaultValue="not-an-email" error="Enter a valid email address." />
   </Box>
 
   ```jsx
-  <TextField label="Email" defaultValue="not-an-email" error="Enter a valid email address." />
+  <TextInput label="Email" defaultValue="not-an-email" error="Enter a valid email address." />
   ```
 </Example>
 
@@ -133,7 +133,7 @@ A text field allows a user to enter a plain text value with a keyboard.
 ```jsx
 const [value, setValue] = useState('');
 
-<TextField label="Name" value={value} onValueChange={setValue} />
+<TextInput label="Name" value={value} onValueChange={setValue} />
 ```
 
 ## Component props

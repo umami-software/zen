@@ -1,28 +1,27 @@
 ---
-title: Number Field
-description: "A number field allows a user to enter a numeric value with stepper buttons for incrementing and decrementing."
+title: Number Input
+description: "Enter a number by typing or using the increment and decrement buttons."
 ---
 
-import { Box, Example, NumberField } from '../../../mdx-components';
+import { Box, Example, NumberInput } from '../../../mdx-components';
 
-A number field allows a user to enter a numeric value with stepper buttons for incrementing and
-decrementing. It is built on UI SDK's `NumberInput`.
+Use `NumberInput` to enter a number by typing or using the increment and decrement buttons.
 
 <Example>
-  <Box width="200px"><NumberField label="Quantity" defaultValue={1} /></Box>
+  <Box width="200px"><NumberInput label="Quantity" defaultValue={1} /></Box>
 
   ```jsx
-  <NumberField label="Quantity" defaultValue={1} />
+  <NumberInput label="Quantity" defaultValue={1} />
   ```
 </Example>
 
 ## Min, max, and step
 
 <Example>
-  <Box width="200px"><NumberField label="Percent" defaultValue={50} min={0} max={100} step={10} /></Box>
+  <Box width="200px"><NumberInput label="Percent" defaultValue={50} min={0} max={100} step={10} /></Box>
 
   ```jsx
-  <NumberField label="Percent" defaultValue={50} min={0} max={100} step={10} />
+  <NumberInput label="Percent" defaultValue={50} min={0} max={100} step={10} />
   ```
 </Example>
 
@@ -31,10 +30,10 @@ decrementing. It is built on UI SDK's `NumberInput`.
 Values are formatted with `Intl.NumberFormat` using the `format` prop.
 
 <Example>
-  <Box width="200px"><NumberField label="Price" defaultValue={25} format={{ style: 'currency', currency: 'USD' }} /></Box>
+  <Box width="200px"><NumberInput label="Price" defaultValue={25} format={{ style: 'currency', currency: 'USD' }} /></Box>
 
   ```jsx
-  <NumberField
+  <NumberInput
     label="Price"
     defaultValue={25}
     format={{ style: 'currency', currency: 'USD' }}
@@ -45,10 +44,10 @@ Values are formatted with `Intl.NumberFormat` using the `format` prop.
 ## Disabled
 
 <Example>
-  <Box width="200px"><NumberField label="Quantity" defaultValue={1} disabled /></Box>
+  <Box width="200px"><NumberInput label="Quantity" defaultValue={1} disabled /></Box>
 
   ```jsx
-  <NumberField label="Quantity" defaultValue={1} disabled />
+  <NumberInput label="Quantity" defaultValue={1} disabled />
   ```
 </Example>
 
@@ -57,7 +56,7 @@ Values are formatted with `Intl.NumberFormat` using the `format` prop.
 ```jsx
 const [value, setValue] = useState(1);
 
-<NumberField label="Quantity" value={value} onValueChange={setValue} />
+<NumberInput label="Quantity" value={value} onValueChange={setValue} />
 ```
 
 ## Component props

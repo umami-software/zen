@@ -18,7 +18,7 @@ If you import `@umami/react-zen/styles.full.css`, keep that single import. For T
 
 ## Component names
 
-Update named imports and JSX together. The previous names below remain available as deprecated aliases in 2.0. They use the same implementations and props as the new names.
+Update named imports and JSX together. The previous names in this first table remain available as deprecated aliases in 2.0. They use the same implementations and props as the new names.
 
 | Previous name | Preferred name |
 | --- | --- |
@@ -34,6 +34,19 @@ Update named imports and JSX together. The previous names below remain available
 | `PaginationContent` | `PaginationList` |
 
 Use `SelectGroupLabel` and `ComboboxGroupLabel` for headings inside option groups. Keep using `FieldLabel` for the field itself.
+
+### Inputs
+
+Rename these imports, JSX tags and prop types together. The old input names have no aliases in 2.0. The props and ref targets stay the same.
+
+| 1.x | 2.0 | Wrapper selector |
+| --- | --- | --- |
+| `TextField`, `TextFieldProps` | `TextInput`, `TextInputProps` | `[data-slot="text-input"]` |
+| `PasswordField`, `PasswordFieldProps` | `PasswordInput`, `PasswordInputProps` | `[data-slot="password-input"]` |
+| `SearchField`, `SearchFieldProps` | `SearchInput`, `SearchInputProps` | `[data-slot="search-input"]` |
+| `NumberField`, `NumberFieldProps` | `NumberInput`, `NumberInputProps` | `[data-zen="number-input"]` |
+
+The stepper buttons now use `data-zen="number-input-decrement"` and `data-zen="number-input-increment"`. Keep `Input` for the basic native control. `Field`, `FieldLabel`, `FormField` and `FormFieldArray` keep their names.
 
 ### Menus
 
@@ -198,7 +211,7 @@ For free text, replace `Autocomplete.mode` with `inlineComplete` and `filter`. T
 <ComboboxChip key={city.id} value={city}>{city.name}</ComboboxChip>
 ```
 
-`SearchSelect` keeps `onSearch`, cached labels and ordered ID arrays. Its badge buttons now sit beside the trigger. Avoid selectors that assume buttons are nested. Keep `SelectTrigger` inside `FormField`'s `Select` so the label and invalid-field focus target the visible control. Use `NumberField.inputRef` to focus the input and `ref` for the wrapper. Use `null` for an empty number.
+`SearchSelect` keeps `onSearch`, cached labels and ordered ID arrays. Its badge buttons now sit beside the trigger. Avoid selectors that assume buttons are nested. Keep `SelectTrigger` inside `FormField`'s `Select` so the label and invalid-field focus target the visible control. Use `NumberInput.inputRef` to focus the input and `ref` for the wrapper. Use `null` for an empty number.
 
 ### Lists
 

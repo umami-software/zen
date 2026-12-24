@@ -1,6 +1,6 @@
 'use client';
 
-import { Column, DatePicker, TextField } from '@umami/react-zen';
+import { Column, DatePicker, TextInput } from '@umami/react-zen';
 import { useState } from 'react';
 
 export function DatePickerExample() {
@@ -9,7 +9,7 @@ export function DatePickerExample() {
   return (
     <Column width="300px" gap>
       <DatePicker label="Date" value={date} onValueChange={setDate} />
-      <TextField
+      <TextInput
         label="Selected"
         value={date ? date.toDateString() : 'No date selected'}
         readOnly

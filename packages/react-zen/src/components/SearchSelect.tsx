@@ -1,4 +1,4 @@
-import { ComboboxInput as SearchInput } from '@ui-sdk/react/combobox';
+import { ComboboxInput } from '@ui-sdk/react/combobox';
 import { XIcon } from 'lucide-react';
 import {
   type ComponentProps,
@@ -13,7 +13,7 @@ import {
 } from 'react';
 import { useControllableState } from '@/components/hooks/useControllableState';
 import { assignRef, FieldAdapter, FieldWiringReset } from '@/components/lib/field';
-import { SearchField } from '@/components/SearchField';
+import { SearchInput } from '@/components/SearchInput';
 import { Button } from '@/components/ui/button';
 import {
   Combobox,
@@ -427,11 +427,11 @@ export function SearchSelect(props: SearchSelectProps) {
               className={cn('min-w-(--anchor-width)', contentProps?.className)}
             >
               <FieldWiringReset>
-                <SearchInput
+                <ComboboxInput
                   autoFocus
                   aria-label={searchPlaceholder}
                   render={
-                    <SearchField
+                    <SearchInput
                       className="rounded-none border-0 border-b border-b-input! bg-transparent shadow-none has-[:is(input,textarea):focus-visible]:ring-0 dark:bg-transparent"
                       placeholder={searchPlaceholder}
                       onValueChange={nextSearch => nextSearch === '' && handleSearch('')}
