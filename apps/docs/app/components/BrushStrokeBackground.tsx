@@ -12,14 +12,21 @@ interface Rect {
   bottom: number;
 }
 
+// One pull of the brush. Lengths are in brush widths and angles in radians.
+interface Leg {
+  length: number;
+  curve: number; // how far the heading swings over the leg
+  pivot?: number; // sharp turn on the spot before the leg begins
+}
+
 interface Stroke {
   // Spine in CSS pixels, relative to the viewport centre so it tracks the hero on resize
   spine: Point[];
   centroid: Point;
+  gesture: number; // index into GESTURES
+  pressure: number[]; // brush width at each spine point, as a multiple of halfWidth
   halfWidth: number;
   length: number;
-  turnAt: number; // 0..1 along the stroke, or -1 for a plain sweep
-  taper: number; // width left at the tail, 0..1
   drySide: number; // which edge of the brush runs dry: -1 or 1
   dryEdge: number; // how dry that edge is, from 0 (fully inked)
   dryStart: number; // 0..1 along the stroke where the ink begins to run out
@@ -31,7 +38,7 @@ interface Stroke {
 }
 
 const SLOTS = 4;
-const SAMPLES = 160;
+const SAMPLES = 240;
 const VERTEX_COUNT = (SAMPLES + 1) * 2;
 const FLOATS_PER_VERTEX = 4; // x, y, distance along the stroke, position across it
 const EDGE_PAD = 1.08; // ribbon overhang that leaves room for ragged edges
@@ -117,6 +124,8 @@ void main() {
   float patchy = noise(vec2(along * 0.45, u_seed * 1.3));
   dry += u_dryEdge * smoothstep(0.1, 1.0, side) * smoothstep(0.15, 0.75, patchy + t * 0.4);
 
+  dry += 0.55 * u_dryEdge * smoothstep(0.55, 0.9, noise(vec2(along * 0.28, u_seed * 2.9)));
+
   dry += 1.3 * smoothstep(u_dryStart, 1.0, t + side * 0.1 + (bristle - 0.5) * 0.12);
   dry += 1.3 * (1.0 - smoothstep(0.0, 0.16, along - bristle * 0.14));
   dry += 1.3 * smoothstep(-0.9, 0.0, along - u_head / u_halfWidth + bristle * 0.5);
@@ -151,30 +160,104 @@ const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 
 const range = (min: number, max: number) => min + Math.random() * (max - min);
 const randomSign = () => (Math.random() < 0.5 ? -1 : 1);
 
-// Directions a calligrapher pulls the brush (y points down): across, rising, down, and
-// the two falling diagonals
-const HEADINGS = [-0.12, -0.6, Math.PI / 2, 2.3, 0.75];
+// Strokes are built from a few calligraphic gestures, mirrored at random
+const GESTURES: Array<() => Leg[]> = [
+  // Broad arc
+  () => [{ length: range(5.5, 8), curve: range(1.3, 2.3) }],
+  // S-curve
+  () => [
+    { length: range(3, 4.5), curve: range(1.3, 2.2) },
+    { length: range(3.5, 5), curve: -range(1.5, 2.5) },
+  ],
+  // Long sweep that doubles back, then rolls over into a second sweep
+  () => [
+    { length: range(3.5, 5), curve: range(0.3, 0.8) },
+    { length: range(1.8, 2.6), curve: range(0.2, 0.5), pivot: -range(2.3, 2.7) },
+    { length: range(3.5, 5), curve: range(0.8, 1.4), pivot: range(1.2, 1.8) },
+  ],
+  // Zig-zag
+  () => {
+    const count = Math.random() < 0.5 ? 3 : 4;
+    return Array.from({ length: count }, (_, i) => {
+      const side = i % 2 ? 1 : -1;
+      return {
+        length: range(1.8, 3.2) * (i === count - 1 ? 1.4 : 1),
+        curve: range(0.2, 0.8) * side,
+        pivot: i ? range(1.7, 2.5) * side : 0,
+      };
+    });
+  },
+  // Open circle
+  () => [{ length: range(8.5, 11), curve: range(4.3, 5.3) }],
+  // Short bar, turned down into a curling tail
+  () => [
+    { length: range(2, 3), curve: -range(0.2, 0.5) },
+    { length: range(4, 5.5), curve: range(1, 1.8), pivot: range(1.4, 2.1) },
+  ],
+  // Long curve finished with a hook
+  () => [
+    { length: range(4.5, 6), curve: range(0.9, 1.6) },
+    { length: range(1.6, 2.4), curve: -range(0.4, 0.9), pivot: -range(1.7, 2.3) },
+  ],
+];
 
-function createStroke(width: number, height: number, scale: number): Stroke {
-  const brush = clamp(Math.min(width, height) * range(0.11, 0.25), 50, 210) * scale;
-  const folded = Math.random() < 0.25;
-  const length = brush * (folded ? range(5, 7.5) : range(4, 8));
-  const turnAt = folded ? range(0.35, 0.55) : -1;
-  const turn = folded ? range(1.3, 2.5) * randomSign() : 0;
-  const turnSpan = (brush * 0.35) / length;
-  const bend = range(0.15, 0.8) * randomSign();
-  const heading = HEADINGS[Math.floor(Math.random() * HEADINGS.length)] + range(-0.2, 0.2);
+const PIVOT_LENGTH = 0.7;
+
+// Smoothly interpolates between [position, value] knots
+function interpolate(knots: Array<[number, number]>, at: number): number {
+  const next = knots.findIndex(knot => knot[0] >= at);
+  if (next < 0) return knots[knots.length - 1][1];
+  if (next === 0) return knots[0][1];
+  const [a, from] = knots[next - 1];
+  const [b, to] = knots[next];
+  return from + (to - from) * smoothstep(a, b, at);
+}
+
+function createStroke(width: number, height: number, gesture: number, scale: number): Stroke {
+  const legs = GESTURES[gesture]();
+  const mirror = randomSign();
+  const seed = range(10, 200);
+
+  // Lay the legs end to end, in brush widths, noting where to turn and how hard to press
+  const turns: Array<{ from: number; to: number; angle: number }> = [];
+  const pivots: number[] = [];
+  const knots: Array<[number, number]> = [[0, range(0.75, 1.05)]];
+  let total = 0;
+  // Alternate between leaning on the brush and easing off, so legs swell and thin out
+  let heavy = Math.random() < 0.5;
+  for (const leg of legs) {
+    if (leg.pivot) {
+      turns.push({ from: total, to: total + PIVOT_LENGTH, angle: leg.pivot * mirror });
+      pivots.push(total + PIVOT_LENGTH / 2);
+      knots.push([total + PIVOT_LENGTH / 2, range(0.8, 1.2)]);
+      total += PIVOT_LENGTH;
+    }
+    turns.push({ from: total, to: total + leg.length, angle: leg.curve * mirror });
+    knots.push([
+      total + leg.length * range(0.35, 0.65),
+      heavy ? range(1.05, 1.35) : range(0.5, 0.8),
+    ]);
+    heavy = !heavy;
+    total += leg.length;
+  }
+  knots.push([total, range(0.3, 0.75)]);
+
+  // Longer gestures use a finer brush
+  const brush =
+    clamp(Math.min(width, height) * range(0.13, 0.25) * Math.sqrt(6 / total), 40, 210) * scale;
+  const length = brush * total;
 
   // Walk the path one step at a time, steering as we go
+  const heading = Math.random() * Math.PI * 2;
   const step = length / SAMPLES;
   const spine: Point[] = [{ x: 0, y: 0 }];
   const centroid = { x: 0, y: 0 };
   for (let i = 1; i <= SAMPLES; i++) {
-    const t = (i - 0.5) / SAMPLES;
-    const angle =
-      heading +
-      bend * (t - 0.5) +
-      (folded ? turn * smoothstep(turnAt - turnSpan, turnAt + turnSpan, t) : 0);
+    const at = ((i - 0.5) / SAMPLES) * total;
+    let angle = heading;
+    for (const turn of turns) {
+      angle += turn.angle * clamp((at - turn.from) / (turn.to - turn.from), 0, 1);
+    }
     const prev = spine[i - 1];
     const next = { x: prev.x + Math.cos(angle) * step, y: prev.y + Math.sin(angle) * step };
     spine.push(next);
@@ -182,35 +265,54 @@ function createStroke(width: number, height: number, scale: number): Stroke {
     centroid.y += next.y / SAMPLES;
   }
 
-  // Strokes may run off the page, but stay mostly on it
   const target = { x: range(-0.45, 0.45) * width, y: range(-0.42, 0.42) * height };
   for (const point of spine) {
     point.x += target.x - centroid.x;
     point.y += target.y - centroid.y;
   }
 
+  // Pivots are lumpy: bristles bunch up and splay rather than sweep a clean arc
+  const pressure = spine.map((_, i) => {
+    const at = (i / SAMPLES) * total;
+    return pivots.reduce(
+      (press, pivot) => {
+        const away = (at - pivot) * 2;
+        return press + Math.exp(-(away ** 2)) * 0.13 * Math.sin(away * 7 + seed);
+      },
+      interpolate(knots, at),
+    );
+  });
+
   return {
+    gesture,
     spine,
     centroid: target,
+    pressure,
     halfWidth: brush / 2,
     length,
-    turnAt,
-    taper: range(0.45, 0.9),
     drySide: randomSign(),
     dryEdge: range(0.5, 1.1),
-    dryStart: range(0.2, 0.55),
-    seed: range(10, 200),
+    dryStart: range(0.35, 0.7),
+    seed,
     start: 0,
-    paint: range(1.1, 1.9),
+    paint: range(1.2, 1.8) * Math.sqrt(total / 6),
     hold: range(5, 9),
     fade: range(2, 3.5),
   };
 }
 
+// Strokes may run off the page, but not so far that their shape is lost
+function isVisible(stroke: Stroke, width: number, height: number): boolean {
+  const inside = stroke.spine.filter(
+    ({ x, y }) => Math.abs(x) < width / 2 && Math.abs(y) < height / 2,
+  );
+  return inside.length > stroke.spine.length * 0.75;
+}
+
 function isClear(stroke: Stroke, blocked: Rect[]): boolean {
-  const reach = stroke.halfWidth * EDGE_PAD + TEXT_MARGIN;
   return blocked.every(rect =>
-    stroke.spine.every(({ x, y }) => {
+    stroke.spine.every(({ x, y }, i) => {
+      const reach = stroke.halfWidth * stroke.pressure[i] * EDGE_PAD + TEXT_MARGIN;
       const dx = Math.max(rect.left - x, 0, x - rect.right);
       const dy = Math.max(rect.top - y, 0, y - rect.bottom);
       return dx * dx + dy * dy > reach * reach;
@@ -226,13 +328,16 @@ function placeStroke(
   others: Stroke[],
   start: number,
 ): Stroke | null {
+  // Never show the same gesture twice at once
+  const gestures = GESTURES.map((_, i) => i).filter(i => others.every(o => o.gesture !== i));
   let best: Stroke | null = null;
   let bestSpace = -1;
   let found = 0;
 
   for (let attempt = 0; attempt < 240 && found < 8; attempt++) {
-    const stroke = createStroke(width, height, 1 - 0.5 * (attempt / 240));
-    if (!isClear(stroke, blocked)) continue;
+    const gesture = gestures[Math.floor(Math.random() * gestures.length)];
+    const stroke = createStroke(width, height, gesture, 1 - 0.5 * (attempt / 240));
+    if (!isVisible(stroke, width, height) || !isClear(stroke, blocked)) continue;
     found++;
     const space = Math.min(
       ...others.map(other =>
@@ -254,7 +359,7 @@ function placeStroke(
 }
 
 function buildRibbon(stroke: Stroke): Float32Array {
-  const { spine, halfWidth, length, turnAt, taper } = stroke;
+  const { spine, pressure, halfWidth, length } = stroke;
   const data = new Float32Array(VERTEX_COUNT * FLOATS_PER_VERTEX);
   let o = 0;
 
@@ -266,16 +371,9 @@ function buildRibbon(stroke: Stroke): Float32Array {
     const nx = -(next.y - prev.y) / len;
     const ny = (next.x - prev.x) / len;
 
-    // Rounded touch-down, extra weight where the brush turns, then it lifts away.
-    // The turn is lumpy: bristles bunch up and splay rather than sweep a clean arc.
+    // Rounded touch-down
     const entry = 1 - (1 - clamp((t * length) / (halfWidth * 0.9), 0, 1)) ** 2;
-    const fromTurn = ((t - turnAt) * length) / halfWidth;
-    const press =
-      turnAt < 0
-        ? 0
-        : Math.exp(-(fromTurn ** 2)) * (0.1 + 0.16 * Math.sin(fromTurn * 7 + stroke.seed));
-    const lift = 1 - (1 - taper) * smoothstep(0.35, 1, t);
-    const reach = halfWidth * (0.6 + 0.4 * entry) * (lift + press);
+    const reach = halfWidth * (0.6 + 0.4 * entry) * pressure[i];
 
     for (const side of [-EDGE_PAD, EDGE_PAD]) {
       data[o++] = spine[i].x + nx * reach * side;
