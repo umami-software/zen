@@ -16,6 +16,60 @@ If you import `@umami/react-zen/styles.full.css`, keep that single import. For T
 @import "@umami/react-zen/styles.css";
 ```
 
+## Component names
+
+Update named imports and JSX together. The previous names below remain available as deprecated aliases in 2.0. They use the same implementations and props as the new names.
+
+| Previous name | Preferred name |
+| --- | --- |
+| `AccordionContent`, `CollapsibleContent` | `AccordionPanel`, `CollapsiblePanel` |
+| `TabsTrigger`, `TabsContent` | `TabsTab`, `TabsPanel` |
+| `RadioGroupItem` | `Radio` inside `RadioGroup` |
+| `DialogOverlay`, `AlertDialogOverlay`, `DrawerOverlay` | `DialogBackdrop`, `AlertDialogBackdrop`, `DrawerBackdrop` |
+| `DrawerSwipeHandle` | `DrawerHandle` |
+| `ScrollBar` | `ScrollAreaScrollbar` |
+| `SelectLabel`, `ComboboxLabel`, `MenubarLabel` | `SelectGroupLabel`, `ComboboxGroupLabel`, `MenubarGroupLabel` |
+| `SelectScrollUpButton`, `SelectScrollDownButton` | `SelectScrollUpArrow`, `SelectScrollDownArrow` |
+| `InputOTP`, `InputOTPGroup`, `InputOTPSlot`, `InputOTPSeparator` | `OTPInput`, `OTPInputGroup`, `OTPInputSlot`, `OTPInputSeparator` |
+| `PaginationContent` | `PaginationList` |
+
+Use `SelectGroupLabel` and `ComboboxGroupLabel` for headings inside option groups. Keep using `FieldLabel` for the field itself.
+
+### Menus
+
+Replace both `DropdownMenu` and `ContextMenu` with `Menu`. Use `MenuTrigger` for a button and `MenuContextTrigger` for a right-click or long press. Replace both `DropdownMenuLabel` and `ContextMenuLabel` with `MenuGroupLabel` inside a group. For the remaining parts, change the prefix to `Menu`, keeping the suffix. For example, `DropdownMenuItem` and `ContextMenuItem` both become `MenuItem`. Merge duplicate imports.
+
+```tsx
+<Menu>
+  <MenuContextTrigger tabIndex={0}>Right-click here</MenuContextTrigger>
+  <MenuContent>
+    <MenuGroup>
+      <MenuGroupLabel>Document</MenuGroupLabel>
+      <MenuItem onSelect={rename}>Rename</MenuItem>
+    </MenuGroup>
+  </MenuContent>
+</Menu>
+```
+
+### Sheets and drawers
+
+Use `Drawer` for both fixed and swipeable panels. Change the `Sheet` prefix to `Drawer` on each part. Move `side` and `showCloseButton` from `SheetContent` to the root. The old Sheet defaults correspond to a right-hand drawer with swiping disabled and a close button.
+
+```tsx
+<Drawer side="right" swipeable={false} showCloseButton>
+  <DrawerTrigger>Edit</DrawerTrigger>
+  <DrawerContent>
+    <DrawerHeader>
+      <DrawerTitle>Edit profile</DrawerTitle>
+    </DrawerHeader>
+  </DrawerContent>
+</Drawer>
+```
+
+By default, `Drawer` opens from the bottom, allows swiping and hides both the handle and the close button. Replace `showSwipeHandle` with `showHandle` and `swipeDirection` with `side`. Use `top` for `up`, `bottom` for `down`, and keep `left` and `right`. The new props take precedence. With `swipeable={false}`, Zen hides the handle and uses the pointer driver to disable dragging on touch screens too.
+
+The `Sheet*` exports and old Drawer props are deprecated. Existing Sheet markup now renders Drawer parts, so check custom CSS, render callbacks and controllers that rely on Dialog-specific behavior.
+
 ## Buttons and composition
 
 Remove `nativeButton`. Use a button for an action and an anchor or router link for navigation. Specify `type="submit"` for form submissions. Use `render` to compose triggers into one interactive element.
@@ -38,7 +92,7 @@ On styled parts, pass a string to `className`, an object to `style` and ordinary
 <TabsTrigger value="docs" className={state => state.active ? "font-bold" : ""}>Docs</TabsTrigger>
 
 // 2.0
-<TabsTrigger value="docs" className="data-selected:font-bold">Docs</TabsTrigger>
+<TabsTab value="docs" className="data-selected:font-bold">Docs</TabsTab>
 <Button render={props => <button {...props} data-track="save" />}>Save</Button>
 ```
 
@@ -55,8 +109,8 @@ Give each trigger and matching panel the same **explicit string** ID. Convert nu
 
 // 2.0
 <Tabs defaultValue="home" activation="manual">
-  <TabsList><TabsTrigger value="home">Home</TabsTrigger></TabsList>
-  <TabsContent value="home">Welcome</TabsContent>
+  <TabsList><TabsTab value="home">Home</TabsTab></TabsList>
+  <TabsPanel value="home">Welcome</TabsPanel>
 </Tabs>
 ```
 
@@ -94,9 +148,9 @@ Use controlled state in place of `actionsRef.current.close()`. Where a change ca
 </Dialog>
 ```
 
-Call `setOpen(false)` after saving. Use the same element or function pattern for `finalFocus`. In menus, change `closeOnClick={false}` to `closeOnSelect={false}` on items. Use `loop` where you previously set `loopFocus`. Zen retains `Drawer.swipeDirection` and `SheetContent.side`.
+Call `setOpen(false)` after saving. Use the same element or function pattern for `finalFocus`. In menus, change `closeOnClick={false}` to `closeOnSelect={false}` on items. Use `loop` where you previously set `loopFocus`.
 
-Move `openOnHover` from `PopoverTrigger` to `Popover` and `disabled` from `ContextMenu` to `ContextMenuTrigger`. Move per-trigger tooltip and hover card delays to the root. Shared tooltip delays default to zero milliseconds. The SDK groups nearby tooltips automatically, so remove the provider's `timeout` setting.
+Move `openOnHover` from `PopoverTrigger` to `Popover` and `disabled` from `ContextMenu` to `MenuContextTrigger`. Move per-trigger tooltip and hover card delays to the root. Shared tooltip delays default to zero milliseconds. The SDK groups nearby tooltips automatically, so remove the provider's `timeout` setting.
 
 ```tsx
 // 1.x
@@ -148,7 +202,7 @@ For free text, replace `Autocomplete.mode` with `inlineComplete` and `filter`. T
 
 ## Custom CSS and test selectors
 
-Zen component names such as `TabsTrigger`, `TabsContent` and `NumberField` stay the same. UI SDK supplies `data-slot` for its parts. Prefer accessible role and name queries in tests. When you need selectors, use the rendered attributes.
+UI SDK supplies `data-slot` for its parts. Prefer accessible role and name queries in tests. When you need selectors, use the rendered attributes.
 
 | Target | 2.0 selector |
 | --- | --- |
@@ -156,7 +210,7 @@ Zen component names such as `TabsTrigger`, `TabsContent` and `NumberField` stay 
 | Pressed toggle group item | `[data-slot="toggle"][data-pressed]` |
 | Dropdown, context or menubar item | `[data-slot="menu-item"]` |
 | Dialog backdrop and content | `[data-slot="dialog-backdrop"]` and `[data-slot="dialog-content"]` |
-| Sheet content | `[data-zen="sheet-content"]` |
+| Drawer content, including deprecated Sheet content | `[data-slot="drawer-content"]` |
 | Number input | `[data-slot="number-input-control"]` |
 | SearchSelect badges | `[data-slot="search-select-badge"]` |
 

@@ -50,7 +50,7 @@ function TabsList({
   )
 }
 
-function TabsTrigger({ className, ...props }: PartProps<typeof SDK.TabsTab>) {
+function TabsTab({ className, ...props }: PartProps<typeof SDK.TabsTab>) {
   return (
     <SDK.TabsTab
       className={cn(
@@ -65,7 +65,7 @@ function TabsTrigger({ className, ...props }: PartProps<typeof SDK.TabsTab>) {
   )
 }
 
-function TabsContent({ className, ...props }: PartProps<typeof SDK.TabsPanel>) {
+function TabsPanel({ className, ...props }: PartProps<typeof SDK.TabsPanel>) {
   return (
     <SDK.TabsPanel
       className={cn("flex-1 text-sm outline-none", className)}
@@ -74,4 +74,9 @@ function TabsContent({ className, ...props }: PartProps<typeof SDK.TabsPanel>) {
   )
 }
 
-export { Tabs, TabsList, TabsTrigger, TabsContent, tabsListVariants }
+export { Tabs, TabsList, TabsTab, TabsPanel, tabsListVariants }
+
+/** @deprecated Use TabsTab instead. */
+export const TabsTrigger = TabsTab
+/** @deprecated Use TabsPanel instead. */
+export const TabsContent = TabsPanel

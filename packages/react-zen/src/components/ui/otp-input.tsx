@@ -1,19 +1,19 @@
 "use client"
 
 import { cn } from "cn"
-import { OTPInput, OTPInputContext } from "input-otp"
+import { OTPInputContext, OTPInput as OTPInputPrimitive } from "input-otp"
 import { MinusIcon } from "lucide-react"
 import * as React from "react"
 
-function InputOTP({
+function OTPInput({
   className,
   containerClassName,
   ...props
-}: React.ComponentProps<typeof OTPInput> & {
+}: React.ComponentProps<typeof OTPInputPrimitive> & {
   containerClassName?: string
 }) {
   return (
-    <OTPInput
+    <OTPInputPrimitive
       data-slot="input-otp"
       containerClassName={cn(
         "cn-input-otp flex items-center has-disabled:opacity-50",
@@ -26,7 +26,7 @@ function InputOTP({
   )
 }
 
-function InputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
+function OTPInputGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="input-otp-group"
@@ -39,7 +39,7 @@ function InputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-function InputOTPSlot({
+function OTPInputSlot({
   index,
   className,
   ...props
@@ -69,7 +69,7 @@ function InputOTPSlot({
   )
 }
 
-function InputOTPSeparator({ ...props }: React.ComponentProps<"div">) {
+function OTPInputSeparator({ ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="input-otp-separator"
@@ -82,4 +82,13 @@ function InputOTPSeparator({ ...props }: React.ComponentProps<"div">) {
   )
 }
 
-export { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator }
+export { OTPInput, OTPInputGroup, OTPInputSlot, OTPInputSeparator }
+
+/** @deprecated Use OTPInput instead. */
+export const InputOTP = OTPInput
+/** @deprecated Use OTPInputGroup instead. */
+export const InputOTPGroup = OTPInputGroup
+/** @deprecated Use OTPInputSlot instead. */
+export const InputOTPSlot = OTPInputSlot
+/** @deprecated Use OTPInputSeparator instead. */
+export const InputOTPSeparator = OTPInputSeparator

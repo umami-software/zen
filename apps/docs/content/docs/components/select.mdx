@@ -3,7 +3,7 @@ title: Select
 description: "Displays a list of options for the user to pick from, triggered by a button."
 ---
 
-import { Box, Example, Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue, SelectValueExample } from '../../../mdx-components';
+import { Box, Example, Select, SelectContent, SelectGroup, SelectItem, SelectGroupLabel, SelectSeparator, SelectTrigger, SelectValue, SelectValueExample } from '../../../mdx-components';
 
 Displays a list of options for the user to pick from, triggered by a button. Pass `items` to
 `Select`, a map of value to label, so `SelectValue` can show the label of the selected value.
@@ -42,7 +42,7 @@ Displays a list of options for the user to pick from, triggered by a button. Pas
 
 ## Groups
 
-Group items with `SelectGroup` and `SelectLabel`, and divide groups with `SelectSeparator`.
+Group items with `SelectGroup` and `SelectGroupLabel`, and divide groups with `SelectSeparator`.
 
 <Example>
   <Box width="192px">
@@ -52,13 +52,13 @@ Group items with `SelectGroup` and `SelectLabel`, and divide groups with `Select
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>
-          <SelectLabel>Fruits</SelectLabel>
+          <SelectGroupLabel>Fruits</SelectGroupLabel>
           <SelectItem value="apple">Apple</SelectItem>
           <SelectItem value="banana">Banana</SelectItem>
         </SelectGroup>
         <SelectSeparator />
         <SelectGroup>
-          <SelectLabel>Vegetables</SelectLabel>
+          <SelectGroupLabel>Vegetables</SelectGroupLabel>
           <SelectItem value="carrot">Carrot</SelectItem>
           <SelectItem value="broccoli">Broccoli</SelectItem>
         </SelectGroup>
@@ -73,13 +73,13 @@ Group items with `SelectGroup` and `SelectLabel`, and divide groups with `Select
     </SelectTrigger>
     <SelectContent>
       <SelectGroup>
-        <SelectLabel>Fruits</SelectLabel>
+        <SelectGroupLabel>Fruits</SelectGroupLabel>
         <SelectItem value="apple">Apple</SelectItem>
         <SelectItem value="banana">Banana</SelectItem>
       </SelectGroup>
       <SelectSeparator />
       <SelectGroup>
-        <SelectLabel>Vegetables</SelectLabel>
+        <SelectGroupLabel>Vegetables</SelectGroupLabel>
         <SelectItem value="carrot">Carrot</SelectItem>
         <SelectItem value="broccoli">Broccoli</SelectItem>
       </SelectGroup>
@@ -270,6 +270,6 @@ To filter the options as the user types, use [Combobox](/docs/components/combobo
 <PropertiesTable>
   <PropertiesTable.Row name="SelectItem" type="UI SDK SelectItem">An option. `value` is required; `disabled` disables it</PropertiesTable.Row>
   <PropertiesTable.Row name="SelectGroup" type="UI SDK SelectGroup">Groups related items</PropertiesTable.Row>
-  <PropertiesTable.Row name="SelectLabel" type="UI SDK SelectGroupLabel">Heading for a group</PropertiesTable.Row>
+  <PropertiesTable.Row name="SelectGroupLabel" type="UI SDK SelectGroupLabel">Heading for a group</PropertiesTable.Row>
   <PropertiesTable.Row name="SelectSeparator" type="UI SDK SelectSeparator">Divider between groups</PropertiesTable.Row>
 </PropertiesTable>

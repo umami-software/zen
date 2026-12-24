@@ -1,4 +1,4 @@
-import { Combobox, SearchSelect, Select, TabsTrigger } from '../index';
+import { Combobox, SearchSelect, Select, TabsTab } from '../index';
 
 const cities = [{ id: 'fr', name: 'Paris' }];
 export const selections = (
@@ -37,6 +37,6 @@ export const selections = (
     {/* @ts-expect-error multiple selection requires an array callback */}
     <SearchSelect multiple items={cities} onValueChange={(id: string) => id.toUpperCase()} />
     {/* @ts-expect-error tab IDs must be explicit */}
-    <TabsTrigger>Missing</TabsTrigger>
+    <TabsTab>Missing</TabsTab>
   </>
 );

@@ -16,7 +16,7 @@ function AlertDialogTrigger({
   return <SDK.AlertDialogTrigger {...props} />
 }
 
-function AlertDialogOverlay({
+function AlertDialogBackdrop({
   className,
   ...props
 }: PartProps<typeof SDK.AlertDialogBackdrop>) {
@@ -40,7 +40,7 @@ function AlertDialogContent({
 }) {
   return (
     <>
-      <AlertDialogOverlay />
+      <AlertDialogBackdrop />
       <SDK.AlertDialogContent
         data-size={size}
         className={cn(
@@ -169,7 +169,10 @@ export {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogMedia,
-  AlertDialogOverlay,
+  AlertDialogBackdrop,
   AlertDialogTitle,
   AlertDialogTrigger,
 }
+
+/** @deprecated Use AlertDialogBackdrop instead. */
+export const AlertDialogOverlay = AlertDialogBackdrop

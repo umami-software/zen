@@ -5,19 +5,19 @@ import { CheckIcon } from "lucide-react"
 import type * as React from "react"
 import type { PartProps } from "@/components/lib/parts"
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuSeparator,
-  DropdownMenuShortcut,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+  Menu,
+  MenuContent,
+  MenuGroup,
+  MenuGroupLabel,
+  MenuItem,
+  MenuRadioGroup,
+  MenuSeparator,
+  MenuShortcut,
+  MenuSub,
+  MenuSubContent,
+  MenuSubTrigger,
+  MenuTrigger,
+} from "@/components/ui/menu"
 
 function Menubar({ className, ...props }: PartProps<typeof SDKMenubar>) {
   return (
@@ -31,22 +31,20 @@ function Menubar({ className, ...props }: PartProps<typeof SDKMenubar>) {
   )
 }
 
-function MenubarMenu({ ...props }: React.ComponentProps<typeof DropdownMenu>) {
-  return <DropdownMenu {...props} />
+function MenubarMenu({ ...props }: React.ComponentProps<typeof Menu>) {
+  return <Menu {...props} />
 }
 
-function MenubarGroup({
-  ...props
-}: React.ComponentProps<typeof DropdownMenuGroup>) {
-  return <DropdownMenuGroup data-zen="menubar-group" {...props} />
+function MenubarGroup({ ...props }: React.ComponentProps<typeof MenuGroup>) {
+  return <MenuGroup data-zen="menubar-group" {...props} />
 }
 
 function MenubarTrigger({
   className,
   ...props
-}: React.ComponentProps<typeof DropdownMenuTrigger>) {
+}: React.ComponentProps<typeof MenuTrigger>) {
   return (
-    <DropdownMenuTrigger
+    <MenuTrigger
       data-zen="menubar-trigger"
       className={cn(
         "flex items-center rounded-sm px-2 py-1 text-sm font-medium outline-hidden select-none hover:bg-muted aria-expanded:bg-muted",
@@ -63,9 +61,9 @@ function MenubarContent({
   alignOffset = -4,
   sideOffset = 8,
   ...props
-}: React.ComponentProps<typeof DropdownMenuContent>) {
+}: React.ComponentProps<typeof MenuContent>) {
   return (
-    <DropdownMenuContent
+    <MenuContent
       data-zen="menubar-content"
       align={align}
       alignOffset={alignOffset}
@@ -84,9 +82,9 @@ function MenubarItem({
   inset,
   variant = "default",
   ...props
-}: React.ComponentProps<typeof DropdownMenuItem>) {
+}: React.ComponentProps<typeof MenuItem>) {
   return (
-    <DropdownMenuItem
+    <MenuItem
       data-zen="menubar-item"
       data-inset={inset}
       data-variant={variant}
@@ -130,8 +128,8 @@ function MenubarCheckboxItem({
 
 function MenubarRadioGroup({
   ...props
-}: React.ComponentProps<typeof DropdownMenuRadioGroup>) {
-  return <DropdownMenuRadioGroup data-zen="menubar-radio-group" {...props} />
+}: React.ComponentProps<typeof MenuRadioGroup>) {
+  return <MenuRadioGroup data-zen="menubar-radio-group" {...props} />
 }
 
 function MenubarRadioItem({
@@ -161,15 +159,15 @@ function MenubarRadioItem({
   )
 }
 
-function MenubarLabel({
+function MenubarGroupLabel({
   className,
   inset,
   ...props
-}: React.ComponentProps<typeof DropdownMenuLabel> & {
+}: React.ComponentProps<typeof MenuGroupLabel> & {
   inset?: boolean
 }) {
   return (
-    <DropdownMenuLabel
+    <MenuGroupLabel
       data-zen="menubar-label"
       data-inset={inset}
       className={cn(
@@ -184,9 +182,9 @@ function MenubarLabel({
 function MenubarSeparator({
   className,
   ...props
-}: React.ComponentProps<typeof DropdownMenuSeparator>) {
+}: React.ComponentProps<typeof MenuSeparator>) {
   return (
-    <DropdownMenuSeparator
+    <MenuSeparator
       data-zen="menubar-separator"
       className={cn("-mx-1 my-1 h-px bg-border", className)}
       {...props}
@@ -197,9 +195,9 @@ function MenubarSeparator({
 function MenubarShortcut({
   className,
   ...props
-}: React.ComponentProps<typeof DropdownMenuShortcut>) {
+}: React.ComponentProps<typeof MenuShortcut>) {
   return (
-    <DropdownMenuShortcut
+    <MenuShortcut
       data-zen="menubar-shortcut"
       className={cn(
         "ml-auto text-xs tracking-widest text-muted-foreground group-focus/menubar-item:text-accent-foreground",
@@ -210,21 +208,19 @@ function MenubarShortcut({
   )
 }
 
-function MenubarSub({
-  ...props
-}: React.ComponentProps<typeof DropdownMenuSub>) {
-  return <DropdownMenuSub {...props} />
+function MenubarSub({ ...props }: React.ComponentProps<typeof MenuSub>) {
+  return <MenuSub {...props} />
 }
 
 function MenubarSubTrigger({
   className,
   inset,
   ...props
-}: React.ComponentProps<typeof DropdownMenuSubTrigger> & {
+}: React.ComponentProps<typeof MenuSubTrigger> & {
   inset?: boolean
 }) {
   return (
-    <DropdownMenuSubTrigger
+    <MenuSubTrigger
       data-zen="menubar-sub-trigger"
       data-inset={inset}
       className={cn(
@@ -239,9 +235,9 @@ function MenubarSubTrigger({
 function MenubarSubContent({
   className,
   ...props
-}: React.ComponentProps<typeof DropdownMenuSubContent>) {
+}: React.ComponentProps<typeof MenuSubContent>) {
   return (
-    <DropdownMenuSubContent
+    <MenuSubContent
       data-zen="menubar-sub-content"
       className={cn(
         "min-w-32 rounded-md bg-popover p-1 text-popover-foreground shadow-lg ring-1 ring-foreground/10 duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-ending-style:animate-out data-ending-style:fade-out-0 data-ending-style:zoom-out-95",
@@ -259,7 +255,7 @@ export {
   MenubarContent,
   MenubarGroup,
   MenubarSeparator,
-  MenubarLabel,
+  MenubarGroupLabel,
   MenubarItem,
   MenubarShortcut,
   MenubarCheckboxItem,
@@ -269,3 +265,6 @@ export {
   MenubarSubTrigger,
   MenubarSubContent,
 }
+
+/** @deprecated Use MenubarGroupLabel instead. */
+export const MenubarLabel = MenubarGroupLabel

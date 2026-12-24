@@ -98,14 +98,14 @@ function SelectContent({
       )}
       {...props}
     >
-      <SelectScrollUpButton />
+      <SelectScrollUpArrow />
       <SDK.SelectList>{children}</SDK.SelectList>
-      <SelectScrollDownButton />
+      <SelectScrollDownArrow />
     </SDK.SelectContent>
   )
 }
 
-function SelectLabel({
+function SelectGroupLabel({
   className,
   ...props
 }: PartProps<typeof SDK.SelectGroupLabel>) {
@@ -156,7 +156,7 @@ function SelectSeparator({
   )
 }
 
-function SelectScrollUpButton({
+function SelectScrollUpArrow({
   className,
   ...props
 }: PartProps<typeof SDK.SelectScrollUpArrow>) {
@@ -173,7 +173,7 @@ function SelectScrollUpButton({
   )
 }
 
-function SelectScrollDownButton({
+function SelectScrollDownArrow({
   className,
   ...props
 }: PartProps<typeof SDK.SelectScrollDownArrow>) {
@@ -195,10 +195,17 @@ export {
   SelectContent,
   SelectGroup,
   SelectItem,
-  SelectLabel,
-  SelectScrollDownButton,
-  SelectScrollUpButton,
+  SelectGroupLabel,
+  SelectScrollDownArrow,
+  SelectScrollUpArrow,
   SelectSeparator,
   SelectTrigger,
   SelectValue,
 }
+
+/** @deprecated Use SelectGroupLabel instead. */
+export const SelectLabel = SelectGroupLabel
+/** @deprecated Use SelectScrollUpArrow instead. */
+export const SelectScrollUpButton = SelectScrollUpArrow
+/** @deprecated Use SelectScrollDownArrow instead. */
+export const SelectScrollDownButton = SelectScrollDownArrow

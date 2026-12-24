@@ -8,7 +8,7 @@ function RadioGroup({ className, ...props }: PartProps<typeof SDK.RadioGroup>) {
   )
 }
 
-function RadioGroupItem({ className, ...props }: PartProps<typeof SDK.Radio>) {
+function Radio({ className, ...props }: PartProps<typeof SDK.Radio>) {
   return (
     <SDK.Radio
       className={cn(
@@ -24,4 +24,7 @@ function RadioGroupItem({ className, ...props }: PartProps<typeof SDK.Radio>) {
   )
 }
 
-export { RadioGroup, RadioGroupItem }
+export { RadioGroup, Radio }
+
+/** @deprecated Use Radio instead. */
+export const RadioGroupItem = Radio

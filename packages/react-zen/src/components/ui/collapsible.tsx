@@ -11,10 +11,13 @@ function CollapsibleTrigger({
   return <SDK.CollapsibleTrigger {...props} />
 }
 
-function CollapsibleContent({
+function CollapsiblePanel({
   ...props
 }: PartProps<typeof SDK.CollapsiblePanel>) {
   return <SDK.CollapsiblePanel {...props} />
 }
 
-export { Collapsible, CollapsibleTrigger, CollapsibleContent }
+export { Collapsible, CollapsibleTrigger, CollapsiblePanel }
+
+/** @deprecated Use CollapsiblePanel instead. */
+export const CollapsibleContent = CollapsiblePanel

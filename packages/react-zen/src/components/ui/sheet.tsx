@@ -1,130 +1,82 @@
-import * as SDK from "@ui-sdk/react/dialog"
-import { cn } from "cn"
-import { XIcon } from "lucide-react"
-import type * as React from "react"
-import type { PartProps } from "@/components/lib/parts"
-import { Button } from "@/components/ui/button"
+import type { DrawerProps } from "@ui-sdk/react/drawer"
+import * as React from "react"
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/components/ui/drawer"
 
-function Sheet({ ...props }: PartProps<typeof SDK.Dialog>) {
-  return <SDK.Dialog {...props} />
-}
-
-function SheetTrigger({ ...props }: PartProps<typeof SDK.DialogTrigger>) {
-  return <SDK.DialogTrigger {...props} />
-}
-
-function SheetClose({ ...props }: PartProps<typeof SDK.DialogClose>) {
-  return <SDK.DialogClose {...props} />
-}
-
-function SheetOverlay({
-  className,
-  ...props
-}: PartProps<typeof SDK.DialogBackdrop>) {
-  return (
-    <SDK.DialogBackdrop
-      className={cn(
-        "fixed inset-0 z-50 bg-black/10 transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0 supports-backdrop-filter:backdrop-blur-xs",
-        className
-      )}
-      {...props}
-    />
-  )
-}
-
-function SheetContent({
-  className,
-  children,
-  side = "right",
-  showCloseButton = true,
-  ...props
-}: PartProps<typeof SDK.DialogContent> & {
+type SheetOptions = {
   side?: "top" | "right" | "bottom" | "left"
   showCloseButton?: boolean
-}) {
+}
+
+// Legacy SheetContent owns options that Drawer needs on the root.
+const SheetOptionsContext = React.createContext<React.Dispatch<
+  React.SetStateAction<SheetOptions>
+> | null>(null)
+
+/** @deprecated Use Drawer with side="right" swipeable={false} showCloseButton. */
+function Sheet({ children, ...props }: Omit<DrawerProps, "side">) {
+  // Read direct children for server rendering. The effect also covers wrapped
+  // content and changes to the options after mount.
+  const [options, setOptions] = React.useState<SheetOptions>(() => {
+    const content = React.Children.toArray(children).find(
+      (child) => React.isValidElement(child) && child.type === SheetContent
+    )
+    if (!React.isValidElement<SheetOptions>(content)) return {}
+    return {
+      side: content.props.side,
+      showCloseButton: content.props.showCloseButton,
+    }
+  })
   return (
-    <>
-      <SheetOverlay />
-      <SDK.DialogContent
-        data-side={side}
-        data-zen="sheet-content"
-        className={cn(
-          "fixed z-50 flex flex-col gap-4 bg-popover bg-clip-padding text-sm text-popover-foreground shadow-lg transition duration-200 ease-in-out data-ending-style:opacity-0 data-starting-style:opacity-0 data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:border-t data-[side=bottom]:data-ending-style:translate-y-[2.5rem] data-[side=bottom]:data-starting-style:translate-y-[2.5rem] data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=left]:data-ending-style:translate-x-[-2.5rem] data-[side=left]:data-starting-style:translate-x-[-2.5rem] data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:border-l data-[side=right]:data-ending-style:translate-x-[2.5rem] data-[side=right]:data-starting-style:translate-x-[2.5rem] data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:border-b data-[side=top]:data-ending-style:translate-y-[-2.5rem] data-[side=top]:data-starting-style:translate-y-[-2.5rem] data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm",
-          className
-        )}
+    <SheetOptionsContext.Provider value={setOptions}>
+      <Drawer
         {...props}
+        side={options.side ?? "right"}
+        swipeable={false}
+        showCloseButton={options.showCloseButton ?? true}
       >
         {children}
-        {showCloseButton && (
-          <SDK.DialogClose
-            render={
-              <Button
-                variant="ghost"
-                className="absolute top-4 right-4"
-                size="icon-sm"
-              />
-            }
-          >
-            <XIcon />
-            <span className="sr-only">Close</span>
-          </SDK.DialogClose>
-        )}
-      </SDK.DialogContent>
-    </>
+      </Drawer>
+    </SheetOptionsContext.Provider>
   )
 }
 
-function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="sheet-header"
-      className={cn("flex flex-col gap-1.5 p-4", className)}
-      {...props}
-    />
-  )
-}
-
-function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="sheet-footer"
-      className={cn("mt-auto flex flex-col gap-2 p-4", className)}
-      {...props}
-    />
-  )
-}
-
-function SheetTitle({
-  className,
+/** @deprecated Use DrawerContent and move side and showCloseButton to Drawer. */
+function SheetContent({
+  side,
+  showCloseButton,
   ...props
-}: PartProps<typeof SDK.DialogTitle>) {
-  return (
-    <SDK.DialogTitle
-      className={cn("font-medium text-foreground", className)}
-      {...props}
-    />
-  )
+}: React.ComponentProps<typeof DrawerContent> & SheetOptions) {
+  const setOptions = React.useContext(SheetOptionsContext)
+  React.useLayoutEffect(() => {
+    setOptions?.((prev) =>
+      prev.side === side && prev.showCloseButton === showCloseButton
+        ? prev
+        : { side, showCloseButton }
+    )
+  }, [setOptions, side, showCloseButton])
+  return <DrawerContent data-zen="sheet-content" {...props} />
 }
 
-function SheetDescription({
-  className,
-  ...props
-}: PartProps<typeof SDK.DialogDescription>) {
-  return (
-    <SDK.DialogDescription
-      className={cn("text-sm text-muted-foreground", className)}
-      {...props}
-    />
-  )
-}
+export { Sheet, SheetContent }
 
-export {
-  Sheet,
-  SheetTrigger,
-  SheetClose,
-  SheetContent,
-  SheetHeader,
-  SheetFooter,
-  SheetTitle,
-  SheetDescription,
-}
+/** @deprecated Use DrawerTrigger instead. */
+export const SheetTrigger = DrawerTrigger
+/** @deprecated Use DrawerClose instead. */
+export const SheetClose = DrawerClose
+/** @deprecated Use DrawerHeader instead. */
+export const SheetHeader = DrawerHeader
+/** @deprecated Use DrawerFooter instead. */
+export const SheetFooter = DrawerFooter
+/** @deprecated Use DrawerTitle instead. */
+export const SheetTitle = DrawerTitle
+/** @deprecated Use DrawerDescription instead. */
+export const SheetDescription = DrawerDescription

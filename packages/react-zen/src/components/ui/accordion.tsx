@@ -52,7 +52,7 @@ function AccordionTrigger({
   )
 }
 
-function AccordionContent({
+function AccordionPanel({
   className,
   children,
   ...props
@@ -74,4 +74,7 @@ function AccordionContent({
   )
 }
 
-export { Accordion, AccordionItem, AccordionTrigger, AccordionContent }
+export { Accordion, AccordionItem, AccordionTrigger, AccordionPanel }
+
+/** @deprecated Use AccordionPanel instead. */
+export const AccordionContent = AccordionPanel

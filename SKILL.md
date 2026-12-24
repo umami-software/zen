@@ -269,7 +269,7 @@ Checkbox and Switch take no label children. Pair them with `Field` + `FieldLabel
 
 <RadioGroup value={size} onValueChange={setSize}>
   <Field orientation="horizontal">
-    <RadioGroupItem value="sm" id="size-sm" />
+    <Radio value="sm" id="size-sm" />
     <FieldLabel htmlFor="size-sm">Small</FieldLabel>
   </Field>
 </RadioGroup>
@@ -349,14 +349,14 @@ All overlays are Zen parts. Triggers use UI SDK's `render` prop to render your o
   </DialogContent>
 </Dialog>
 
-<DropdownMenu>
-  <DropdownMenuTrigger render={<Button variant="outline" />}>Options</DropdownMenuTrigger>
-  <DropdownMenuContent>
-    <DropdownMenuItem onClick={edit}>Edit</DropdownMenuItem>
-    <DropdownMenuSeparator />
-    <DropdownMenuItem variant="destructive" onClick={remove}>Delete</DropdownMenuItem>
-  </DropdownMenuContent>
-</DropdownMenu>
+<Menu>
+  <MenuTrigger render={<Button variant="outline" />}>Options</MenuTrigger>
+  <MenuContent>
+    <MenuItem onClick={edit}>Edit</MenuItem>
+    <MenuSeparator />
+    <MenuItem variant="destructive" onClick={remove}>Delete</MenuItem>
+  </MenuContent>
+</Menu>
 
 <Tooltip>
   <TooltipTrigger render={<Button variant="outline" />}>Hover me</TooltipTrigger>
@@ -370,15 +370,29 @@ All overlays are Zen parts. Triggers use UI SDK's `render` prop to render your o
 
 <Tabs defaultValue="account">
   <TabsList>
-    <TabsTrigger value="account">Account</TabsTrigger>
-    <TabsTrigger value="password">Password</TabsTrigger>
+    <TabsTab value="account">Account</TabsTab>
+    <TabsTab value="password">Password</TabsTab>
   </TabsList>
-  <TabsContent value="account">…</TabsContent>
-  <TabsContent value="password">…</TabsContent>
+  <TabsPanel value="account">…</TabsPanel>
+  <TabsPanel value="password">…</TabsPanel>
 </Tabs>
 ```
 
-Also available: `AlertDialog`, `Sheet`, `Drawer`, `HoverCard`, `ContextMenu`, `Menubar`, `Command`.
+For a context menu, replace `MenuTrigger` with `MenuContextTrigger` and keep the same `MenuContent` and items.
+
+Use `Drawer` for panels that open from an edge. Set `side`, `swipeable`, `showHandle` and `showCloseButton` on the root. The default is a swipeable bottom panel. For a fixed side panel, use the following pattern.
+
+```tsx
+<Drawer side="right" swipeable={false} showCloseButton>
+  <DrawerTrigger render={<Button />}>Filters</DrawerTrigger>
+  <DrawerContent>
+    <DrawerHeader><DrawerTitle>Filters</DrawerTitle></DrawerHeader>
+    {/* Filter controls */}
+  </DrawerContent>
+</Drawer>
+```
+
+Other overlays include `AlertDialog`, `HoverCard`, `Menubar` and `Command`.
 
 ### ConfirmationDialog
 
@@ -497,7 +511,7 @@ loading placeholder.
 
 ## Sidebar
 
-The Zen Sidebar. Collapses off canvas or to icons on desktop, renders as a `Sheet` below `md`,
+The Zen Sidebar. Collapses off canvas or to icons on desktop, renders as a non-swipeable `Drawer` below `md`,
 and toggles with Cmd/Ctrl+B.
 
 ```tsx
@@ -601,7 +615,7 @@ type TextColor = TextProps['color'];
 3. **Use responsive props** for mobile-first responsive design.
 4. **Use FormField** for form inputs to get labels, descriptions and error handling.
 5. **Use Row/Column** for simple layouts, Flexbox for complex ones.
-6. **Use explicit string values** on TabsTrigger and TabsContent. Set defaultValue on Tabs.
+6. **Use explicit string values** on TabsTab and TabsPanel. Set defaultValue on Tabs.
 
 ## Component Reference
 
@@ -611,10 +625,10 @@ type TextColor = TextProps['color'];
 | Buttons | Button, ButtonGroup, LoadingButton, CopyButton, ThemeButton, Toggle, ToggleGroup, Toolbar |
 | Typography | Text, Heading, Code, Blockquote, Label, Kbd |
 | Forms | Form, FormField, FormFieldArray, FormController, FormButtons, FormSubmitButton, FormResetButton, Field |
-| Inputs | TextField, PasswordField, SearchField, NumberField, DatePicker, Input, InputGroup, Textarea, InputOTP, Checkbox, CheckboxGroup, RadioGroup, Switch, Slider |
+| Inputs | TextField, PasswordField, SearchField, NumberField, DatePicker, Input, InputGroup, Textarea, OTPInput, Checkbox, CheckboxGroup, RadioGroup, Radio, Switch, Slider |
 | Selection | Select, Combobox, Autocomplete, Command, List, TagGroup |
 | Feedback | Alert, Badge, Empty, Toast, Loading, Spinner, Skeleton, Progress, ProgressCircle, Meter, StatusLight |
-| Overlays | Dialog, AlertDialog, ConfirmationDialog, Sheet, Drawer, Popover, HoverCard, Tooltip, FloatingTooltip, DropdownMenu, ContextMenu, Menubar |
+| Overlays | Dialog, AlertDialog, ConfirmationDialog, Drawer, Popover, HoverCard, Tooltip, FloatingTooltip, Menu, Menubar |
 | Data | Table, DataTable, DataCard, Card, Chart, Item, Breadcrumb, Pagination, Carousel, Calendar, Accordion, Collapsible, Tabs |
 | Media | Image, Icon, Avatar |
 | Theme | ZenProvider, ThemeButton, ThemeSwitcher, useTheme |

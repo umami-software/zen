@@ -35,7 +35,7 @@ export { FormFieldArrayExample } from './FormFieldArrayExample';
 export { FormInputsExample } from './FormInputsExample';
 export { FormLoadingExample } from './FormLoadingExample';
 export { FormValidationExample } from './FormValidationExample';
-export { InputOTPExample } from './InputOTPExample';
+export { OTPInputExample } from './OTPInputExample';
 export { PaginationExample } from './PaginationExample';
 export { PaletteSwatchesExample } from './PaletteSwatchesExample';
 export { PlaygroundExample } from './PlaygroundExample';
@@ -46,7 +46,6 @@ export {
   SearchSelectServerExample,
 } from './SearchSelectExample';
 export { SelectValueExample } from './SelectValueExample';
-export { SheetExample } from './SheetExample';
 export {
   SidebarControlledExample,
   SidebarExample,

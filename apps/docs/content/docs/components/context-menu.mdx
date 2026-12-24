@@ -4,158 +4,157 @@ description: "Displays a menu of actions at the pointer when the user right clic
 ---
 
 import {
-  ContextMenu,
-  ContextMenuCheckboxItem,
-  ContextMenuContent,
-  ContextMenuGroup,
-  ContextMenuItem,
-  ContextMenuLabel,
-  ContextMenuRadioGroup,
-  ContextMenuRadioItem,
-  ContextMenuSeparator,
-  ContextMenuShortcut,
-  ContextMenuSub,
-  ContextMenuSubContent,
-  ContextMenuSubTrigger,
-  ContextMenuTrigger,
+  Menu,
+  MenuCheckboxItem,
+  MenuContent,
+  MenuGroup,
+  MenuItem,
+  MenuGroupLabel,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSeparator,
+  MenuShortcut,
+  MenuSub,
+  MenuSubContent,
+  MenuSubTrigger,
+  MenuContextTrigger,
   Example,
   Row,
   Text,
 } from '../../../mdx-components';
 
-Displays a menu of actions at the pointer when the user right clicks an area, or long presses it on
-touch devices. It uses the same items as `DropdownMenu`.
+Use `MenuContextTrigger` inside [Menu](/docs/components/menu) to open actions at the pointer on right-click or long press. Set `tabIndex={0}` on the trigger so keyboard users can focus it and press Shift+F10.
 
 <Example>
-  <ContextMenu>
-    <ContextMenuTrigger>
+  <Menu>
+    <MenuContextTrigger tabIndex={0}>
       <Row width="300px" height="150px" alignItems="center" justifyContent="center" border borderRadius="md" style={{ borderStyle: 'dashed' }}>
         <Text size="sm">Right click here</Text>
       </Row>
-    </ContextMenuTrigger>
-    <ContextMenuContent>
-      <ContextMenuGroup>
-        <ContextMenuItem>
+    </MenuContextTrigger>
+    <MenuContent>
+      <MenuGroup>
+        <MenuItem>
           Back
-          <ContextMenuShortcut>⌘[</ContextMenuShortcut>
-        </ContextMenuItem>
-        <ContextMenuItem disabled>
+          <MenuShortcut>⌘[</MenuShortcut>
+        </MenuItem>
+        <MenuItem disabled>
           Forward
-          <ContextMenuShortcut>⌘]</ContextMenuShortcut>
-        </ContextMenuItem>
-        <ContextMenuItem>
+          <MenuShortcut>⌘]</MenuShortcut>
+        </MenuItem>
+        <MenuItem>
           Reload
-          <ContextMenuShortcut>⌘R</ContextMenuShortcut>
-        </ContextMenuItem>
-        <ContextMenuSub>
-          <ContextMenuSubTrigger>More tools</ContextMenuSubTrigger>
-          <ContextMenuSubContent>
-            <ContextMenuItem>Save page...</ContextMenuItem>
-            <ContextMenuItem>Create shortcut...</ContextMenuItem>
-            <ContextMenuSeparator />
-            <ContextMenuItem>Developer tools</ContextMenuItem>
-          </ContextMenuSubContent>
-        </ContextMenuSub>
-      </ContextMenuGroup>
-      <ContextMenuSeparator />
-      <ContextMenuGroup>
-        <ContextMenuCheckboxItem defaultChecked>Show bookmarks</ContextMenuCheckboxItem>
-        <ContextMenuCheckboxItem>Show full URLs</ContextMenuCheckboxItem>
-      </ContextMenuGroup>
-      <ContextMenuSeparator />
-      <ContextMenuGroup>
-        <ContextMenuLabel>People</ContextMenuLabel>
-        <ContextMenuRadioGroup defaultValue="pedro">
-          <ContextMenuRadioItem value="pedro">Pedro Duarte</ContextMenuRadioItem>
-          <ContextMenuRadioItem value="colm">Colm Tuite</ContextMenuRadioItem>
-        </ContextMenuRadioGroup>
-      </ContextMenuGroup>
-      <ContextMenuSeparator />
-      <ContextMenuGroup>
-        <ContextMenuItem variant="destructive">Delete</ContextMenuItem>
-      </ContextMenuGroup>
-    </ContextMenuContent>
-  </ContextMenu>
+          <MenuShortcut>⌘R</MenuShortcut>
+        </MenuItem>
+        <MenuSub>
+          <MenuSubTrigger>More tools</MenuSubTrigger>
+          <MenuSubContent>
+            <MenuItem>Save page...</MenuItem>
+            <MenuItem>Create shortcut...</MenuItem>
+            <MenuSeparator />
+            <MenuItem>Developer tools</MenuItem>
+          </MenuSubContent>
+        </MenuSub>
+      </MenuGroup>
+      <MenuSeparator />
+      <MenuGroup>
+        <MenuCheckboxItem defaultChecked>Show bookmarks</MenuCheckboxItem>
+        <MenuCheckboxItem>Show full URLs</MenuCheckboxItem>
+      </MenuGroup>
+      <MenuSeparator />
+      <MenuGroup>
+        <MenuGroupLabel>People</MenuGroupLabel>
+        <MenuRadioGroup defaultValue="pedro">
+          <MenuRadioItem value="pedro">Pedro Duarte</MenuRadioItem>
+          <MenuRadioItem value="colm">Colm Tuite</MenuRadioItem>
+        </MenuRadioGroup>
+      </MenuGroup>
+      <MenuSeparator />
+      <MenuGroup>
+        <MenuItem variant="destructive">Delete</MenuItem>
+      </MenuGroup>
+    </MenuContent>
+  </Menu>
 
   ```jsx
-  <ContextMenu>
-    <ContextMenuTrigger>
+  <Menu>
+    <MenuContextTrigger tabIndex={0}>
       <Row width="300px" height="150px" alignItems="center" justifyContent="center" border borderRadius="md" style={{ borderStyle: 'dashed' }}>
         <Text size="sm">Right click here</Text>
       </Row>
-    </ContextMenuTrigger>
-    <ContextMenuContent>
-      <ContextMenuGroup>
-        <ContextMenuItem>
+    </MenuContextTrigger>
+    <MenuContent>
+      <MenuGroup>
+        <MenuItem>
           Back
-          <ContextMenuShortcut>⌘[</ContextMenuShortcut>
-        </ContextMenuItem>
-        <ContextMenuItem disabled>
+          <MenuShortcut>⌘[</MenuShortcut>
+        </MenuItem>
+        <MenuItem disabled>
           Forward
-          <ContextMenuShortcut>⌘]</ContextMenuShortcut>
-        </ContextMenuItem>
-        <ContextMenuItem>
+          <MenuShortcut>⌘]</MenuShortcut>
+        </MenuItem>
+        <MenuItem>
           Reload
-          <ContextMenuShortcut>⌘R</ContextMenuShortcut>
-        </ContextMenuItem>
-        <ContextMenuSub>
-          <ContextMenuSubTrigger>More tools</ContextMenuSubTrigger>
-          <ContextMenuSubContent>
-            <ContextMenuItem>Save page...</ContextMenuItem>
-            <ContextMenuItem>Create shortcut...</ContextMenuItem>
-            <ContextMenuSeparator />
-            <ContextMenuItem>Developer tools</ContextMenuItem>
-          </ContextMenuSubContent>
-        </ContextMenuSub>
-      </ContextMenuGroup>
-      <ContextMenuSeparator />
-      <ContextMenuGroup>
-        <ContextMenuCheckboxItem defaultChecked>Show bookmarks</ContextMenuCheckboxItem>
-        <ContextMenuCheckboxItem>Show full URLs</ContextMenuCheckboxItem>
-      </ContextMenuGroup>
-      <ContextMenuSeparator />
-      <ContextMenuGroup>
-        <ContextMenuLabel>People</ContextMenuLabel>
-        <ContextMenuRadioGroup defaultValue="pedro">
-          <ContextMenuRadioItem value="pedro">Pedro Duarte</ContextMenuRadioItem>
-          <ContextMenuRadioItem value="colm">Colm Tuite</ContextMenuRadioItem>
-        </ContextMenuRadioGroup>
-      </ContextMenuGroup>
-      <ContextMenuSeparator />
-      <ContextMenuGroup>
-        <ContextMenuItem variant="destructive">Delete</ContextMenuItem>
-      </ContextMenuGroup>
-    </ContextMenuContent>
-  </ContextMenu>
+          <MenuShortcut>⌘R</MenuShortcut>
+        </MenuItem>
+        <MenuSub>
+          <MenuSubTrigger>More tools</MenuSubTrigger>
+          <MenuSubContent>
+            <MenuItem>Save page...</MenuItem>
+            <MenuItem>Create shortcut...</MenuItem>
+            <MenuSeparator />
+            <MenuItem>Developer tools</MenuItem>
+          </MenuSubContent>
+        </MenuSub>
+      </MenuGroup>
+      <MenuSeparator />
+      <MenuGroup>
+        <MenuCheckboxItem defaultChecked>Show bookmarks</MenuCheckboxItem>
+        <MenuCheckboxItem>Show full URLs</MenuCheckboxItem>
+      </MenuGroup>
+      <MenuSeparator />
+      <MenuGroup>
+        <MenuGroupLabel>People</MenuGroupLabel>
+        <MenuRadioGroup defaultValue="pedro">
+          <MenuRadioItem value="pedro">Pedro Duarte</MenuRadioItem>
+          <MenuRadioItem value="colm">Colm Tuite</MenuRadioItem>
+        </MenuRadioGroup>
+      </MenuGroup>
+      <MenuSeparator />
+      <MenuGroup>
+        <MenuItem variant="destructive">Delete</MenuItem>
+      </MenuGroup>
+    </MenuContent>
+  </Menu>
   ```
 </Example>
 
 ## Parts
 
-- `ContextMenu` is the root. `ContextMenuTrigger` is the area that opens the menu.
-- `ContextMenuContent` is the popup.
-- `ContextMenuItem` is an action. Set `variant="destructive"` for dangerous actions and `inset` to align it with checkbox and radio items.
-- `ContextMenuCheckboxItem`, `ContextMenuRadioGroup` and `ContextMenuRadioItem` hold a selected state.
-- `ContextMenuGroup` groups items. `ContextMenuLabel` labels a group and must be inside one.
-- `ContextMenuSub`, `ContextMenuSubTrigger` and `ContextMenuSubContent` build a submenu.
-- `ContextMenuSeparator` and `ContextMenuShortcut` add a divider and a shortcut hint.
+- `Menu` is the root. `MenuContextTrigger` is the area that opens the menu.
+- `MenuContent` is the popup.
+- `MenuItem` is an action. Set `variant="destructive"` for dangerous actions and `inset` to align it with checkbox and radio items.
+- `MenuCheckboxItem`, `MenuRadioGroup` and `MenuRadioItem` hold a selected state.
+- `MenuGroup` groups items. `MenuGroupLabel` labels a group and must be inside one.
+- `MenuSub`, `MenuSubTrigger` and `MenuSubContent` build a submenu.
+- `MenuSeparator` and `MenuShortcut` add a divider and a shortcut hint.
 
 ## Component props
 
-### ContextMenu
+### Menu
 
 <PropertiesTable>
   <PropertiesTable.Row name="open" type="boolean">Controlled open state</PropertiesTable.Row>
   <PropertiesTable.Row name="onOpenChange" type="(open, eventDetails) => void">Called when the menu opens or closes</PropertiesTable.Row>
 </PropertiesTable>
 
-### ContextMenuTrigger
+### MenuContextTrigger
 
 <PropertiesTable>
   <PropertiesTable.Row name="disabled" type="boolean">Prevents the menu from opening</PropertiesTable.Row>
 </PropertiesTable>
 
-### ContextMenuItem
+### MenuItem
 
 <PropertiesTable>
   <PropertiesTable.Row name="onClick" type="(event) => void">Called when the item is chosen</PropertiesTable.Row>
@@ -165,7 +164,7 @@ touch devices. It uses the same items as `DropdownMenu`.
   <PropertiesTable.Row name="closeOnSelect" type="boolean">Closes the menu when the item is chosen (default: true)</PropertiesTable.Row>
 </PropertiesTable>
 
-### ContextMenuCheckboxItem
+### MenuCheckboxItem
 
 <PropertiesTable>
   <PropertiesTable.Row name="checked" type="boolean">Controlled checked state</PropertiesTable.Row>
@@ -173,7 +172,7 @@ touch devices. It uses the same items as `DropdownMenu`.
   <PropertiesTable.Row name="onCheckedChange" type="(checked, eventDetails) => void">Called when the item is toggled</PropertiesTable.Row>
 </PropertiesTable>
 
-### ContextMenuRadioGroup
+### MenuRadioGroup
 
 <PropertiesTable>
   <PropertiesTable.Row name="value" type="any">The selected item (controlled)</PropertiesTable.Row>

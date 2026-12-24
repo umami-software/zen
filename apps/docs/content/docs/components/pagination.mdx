@@ -3,7 +3,7 @@ title: Pagination
 description: "Pagination with page navigation, next and previous links."
 ---
 
-import { Example, Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious, PaginationExample } from '../../../mdx-components';
+import { Example, Pagination, PaginationList, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious, PaginationExample } from '../../../mdx-components';
 
 Pagination with page navigation, next and previous links. The parts are presentational: you render
 the links and decide which page each one points to. `PaginationLink` renders an `a` styled as a
@@ -11,7 +11,7 @@ the links and decide which page each one points to. `PaginationLink` renders an 
 
 <Example>
   <Pagination>
-    <PaginationContent>
+    <PaginationList>
       <PaginationItem>
         <PaginationPrevious href="#" />
       </PaginationItem>
@@ -32,12 +32,12 @@ the links and decide which page each one points to. `PaginationLink` renders an 
       <PaginationItem>
         <PaginationNext href="#" />
       </PaginationItem>
-    </PaginationContent>
+    </PaginationList>
   </Pagination>
 
   ```jsx
   <Pagination>
-    <PaginationContent>
+    <PaginationList>
       <PaginationItem>
         <PaginationPrevious href="#" />
       </PaginationItem>
@@ -58,7 +58,7 @@ the links and decide which page each one points to. `PaginationLink` renders an 
       <PaginationItem>
         <PaginationNext href="#" />
       </PaginationItem>
-    </PaginationContent>
+    </PaginationList>
   </Pagination>
   ```
 </Example>
@@ -80,7 +80,7 @@ also disables Previous and Next at the ends.
   };
 
   <Pagination>
-    <PaginationContent>
+    <PaginationList>
       <PaginationItem>
         <PaginationPrevious
           href="#"
@@ -110,7 +110,7 @@ also disables Previous and Next at the ends.
           className={page === pageCount ? 'pointer-events-none opacity-50' : undefined}
         />
       </PaginationItem>
-    </PaginationContent>
+    </PaginationList>
   </Pagination>
   ```
 </Example>
@@ -132,7 +132,7 @@ page as `href`.
 
 <PropertiesTable>
   <PropertiesTable.Row name="Pagination" type="nav">Root navigation landmark</PropertiesTable.Row>
-  <PropertiesTable.Row name="PaginationContent" type="ul">The list of items</PropertiesTable.Row>
+  <PropertiesTable.Row name="PaginationList" type="ul">The list of items</PropertiesTable.Row>
   <PropertiesTable.Row name="PaginationItem" type="li">Wraps one link or ellipsis</PropertiesTable.Row>
   <PropertiesTable.Row name="PaginationLink" type="a">A page link. `isActive` marks the current page; `size` takes `Button` sizes (default: `"icon"`)</PropertiesTable.Row>
   <PropertiesTable.Row name="PaginationPrevious" type="a">Previous link. `text` changes the label (default: `"Previous"`)</PropertiesTable.Row>

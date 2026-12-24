@@ -14,7 +14,7 @@ import { SearchField } from '@/components/SearchField';
 import { SearchSelect } from '@/components/SearchSelect';
 import { TextField } from '@/components/TextField';
 import { Checkbox } from '@/components/ui/checkbox';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Radio, RadioGroup } from '@/components/ui/radio-group';
 import {
   Select,
   SelectContent,
@@ -222,7 +222,7 @@ describe('field wiring contract inside FormField', () => {
       name: 'RadioGroup',
       element: (
         <RadioGroup>
-          <RadioGroupItem value="a" />
+          <Radio value="a" />
         </RadioGroup>
       ),
       controlPattern: /<div[^>]*data-slot="radio-group"[^>]*>/,

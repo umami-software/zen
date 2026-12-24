@@ -8,12 +8,12 @@ import {
   ButtonGroup,
   ButtonGroupSeparator,
   ButtonGroupText,
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
+  Menu,
+  MenuContent,
+  MenuGroup,
+  MenuItem,
+  MenuSeparator,
+  MenuTrigger,
   Example,
   Input,
   Label,
@@ -36,22 +36,22 @@ A container that groups related buttons together with consistent styling. Label 
     </ButtonGroup>
     <ButtonGroup>
       <Button variant="outline">Snooze</Button>
-      <DropdownMenu>
-        <DropdownMenuTrigger render={<Button variant="outline" size="icon" aria-label="More options" />}>
+      <Menu>
+        <MenuTrigger render={<Button variant="outline" size="icon" aria-label="More options" />}>
           <Lucide.MoreHorizontal />
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <DropdownMenuGroup>
-            <DropdownMenuItem>Mark as read</DropdownMenuItem>
-            <DropdownMenuItem>Archive</DropdownMenuItem>
-          </DropdownMenuGroup>
-          <DropdownMenuSeparator />
-          <DropdownMenuGroup>
-            <DropdownMenuItem>Add to calendar</DropdownMenuItem>
-            <DropdownMenuItem variant="destructive">Trash</DropdownMenuItem>
-          </DropdownMenuGroup>
-        </DropdownMenuContent>
-      </DropdownMenu>
+        </MenuTrigger>
+        <MenuContent align="end">
+          <MenuGroup>
+            <MenuItem>Mark as read</MenuItem>
+            <MenuItem>Archive</MenuItem>
+          </MenuGroup>
+          <MenuSeparator />
+          <MenuGroup>
+            <MenuItem>Add to calendar</MenuItem>
+            <MenuItem variant="destructive">Trash</MenuItem>
+          </MenuGroup>
+        </MenuContent>
+      </Menu>
     </ButtonGroup>
   </ButtonGroup>
 
@@ -68,22 +68,22 @@ A container that groups related buttons together with consistent styling. Label 
     </ButtonGroup>
     <ButtonGroup>
       <Button variant="outline">Snooze</Button>
-      <DropdownMenu>
-        <DropdownMenuTrigger render={<Button variant="outline" size="icon" aria-label="More options" />}>
+      <Menu>
+        <MenuTrigger render={<Button variant="outline" size="icon" aria-label="More options" />}>
           <Lucide.MoreHorizontal />
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <DropdownMenuGroup>
-            <DropdownMenuItem>Mark as read</DropdownMenuItem>
-            <DropdownMenuItem>Archive</DropdownMenuItem>
-          </DropdownMenuGroup>
-          <DropdownMenuSeparator />
-          <DropdownMenuGroup>
-            <DropdownMenuItem>Add to calendar</DropdownMenuItem>
-            <DropdownMenuItem variant="destructive">Trash</DropdownMenuItem>
-          </DropdownMenuGroup>
-        </DropdownMenuContent>
-      </DropdownMenu>
+        </MenuTrigger>
+        <MenuContent align="end">
+          <MenuGroup>
+            <MenuItem>Mark as read</MenuItem>
+            <MenuItem>Archive</MenuItem>
+          </MenuGroup>
+          <MenuSeparator />
+          <MenuGroup>
+            <MenuItem>Add to calendar</MenuItem>
+            <MenuItem variant="destructive">Trash</MenuItem>
+          </MenuGroup>
+        </MenuContent>
+      </Menu>
     </ButtonGroup>
   </ButtonGroup>
   ```

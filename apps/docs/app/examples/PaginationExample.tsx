@@ -3,10 +3,10 @@
 import {
   Column,
   Pagination,
-  PaginationContent,
   PaginationEllipsis,
   PaginationItem,
   PaginationLink,
+  PaginationList,
   PaginationNext,
   PaginationPrevious,
   Text,
@@ -40,7 +40,7 @@ export function PaginationExample() {
   return (
     <Column gap="3" alignItems="center">
       <Pagination>
-        <PaginationContent>
+        <PaginationList>
           <PaginationItem>
             <PaginationPrevious
               href="#"
@@ -71,7 +71,7 @@ export function PaginationExample() {
               className={page === PAGE_COUNT ? 'pointer-events-none opacity-50' : undefined}
             />
           </PaginationItem>
-        </PaginationContent>
+        </PaginationList>
       </Pagination>
       <Text size="sm" color="muted">
         Page {page} of {PAGE_COUNT}

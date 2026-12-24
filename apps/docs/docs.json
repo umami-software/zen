@@ -6,6 +6,11 @@
 	"favicon": "/favicon.ico",
 	"search": { "provider": "pagefind" },
 	"appearance": { "default": "system" },
+	"redirects": [
+		{ "source": "/docs/components/sheet", "destination": "/docs/components/drawer" },
+		{ "source": "/docs/components/dropdown-menu", "destination": "/docs/components/menu" },
+		{ "source": "/docs/components/input-otp", "destination": "/docs/components/otp-input" }
+	],
 	"pages": [{
 		"path": "/",
 		"page": "home"
@@ -123,8 +128,8 @@
 				"components/input-group",
 				"components/number-field",
 				{
-					"page": "components/input-otp",
-					"title": "Input OTP"
+					"page": "components/otp-input",
+					"title": "OTP Input"
 				},
 				"components/password-field",
 				"components/radio-group",
@@ -147,7 +152,7 @@
 				"components/command",
 				"components/context-menu",
 				"components/loading-button",
-				"components/dropdown-menu",
+				"components/menu",
 				"components/menubar",
 				"components/navbar",
 				"components/pagination",
@@ -173,7 +178,6 @@
 				"components/hover-card",
 				"components/progress",
 				"components/progress-circle",
-				"components/sheet",
 				"components/skeleton",
 				"components/status-light",
 				"components/toast",

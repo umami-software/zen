@@ -2,7 +2,7 @@
 
 import {
   Collapsible,
-  CollapsibleContent,
+  CollapsiblePanel,
   CollapsibleTrigger,
   Field,
   FieldLabel,
@@ -129,7 +129,7 @@ function DemoSidebar({
                   <span>Settings</span>
                   <ChevronRight className="ml-auto transition-transform group-data-panel-open/menu-button:rotate-90" />
                 </CollapsibleTrigger>
-                <CollapsibleContent>
+                <CollapsiblePanel>
                   <SidebarMenuSub>
                     {settingsItems.map(title => (
                       <SidebarMenuSubItem key={title}>
@@ -143,7 +143,7 @@ function DemoSidebar({
                       </SidebarMenuSubItem>
                     ))}
                   </SidebarMenuSub>
-                </CollapsibleContent>
+                </CollapsiblePanel>
               </Collapsible>
             </SidebarMenu>
           </SidebarGroupContent>

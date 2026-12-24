@@ -3,7 +3,7 @@ title: Data Table
 description: "A declarative table component for displaying structured data with minimal configuration."
 ---
 
-import { Button, DataColumn, DataTable, DataTableCustomCardExample, DataTableFilterExample, DataTablePaginationExample, DataTableSortingExample, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, Example, Lucide } from '../../../mdx-components';
+import { Button, DataColumn, DataTable, DataTableCustomCardExample, DataTableFilterExample, DataTablePaginationExample, DataTableSortingExample, Menu, MenuContent, MenuItem, MenuTrigger, Example, Lucide } from '../../../mdx-components';
 
 A declarative table component for displaying structured data with minimal configuration. Define columns and pass data to quickly render formatted tables. Ideal for admin panels, lists, and data-heavy interfaces. It is built on [TanStack Table](https://tanstack.com/table) and the Zen `Table` parts, and supports sorting, filtering, pagination and row selection.
 
@@ -48,15 +48,15 @@ Pass a function as the `DataColumn` child to render a cell from its row.
       {row => <a href={`mailto:${row.email}`}>{row.email}</a>}
     </DataColumn>
     <DataColumn id="actions" label="" align="end" width="60px">
-      <DropdownMenu>
-        <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Actions" />}>
+      <Menu>
+        <MenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Actions" />}>
           <Lucide.Ellipsis />
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <DropdownMenuItem>Send email</DropdownMenuItem>
-          <DropdownMenuItem>Call phone</DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+        </MenuTrigger>
+        <MenuContent align="end">
+          <MenuItem>Send email</MenuItem>
+          <MenuItem>Call phone</MenuItem>
+        </MenuContent>
+      </Menu>
     </DataColumn>
   </DataTable>
 
@@ -67,15 +67,15 @@ Pass a function as the `DataColumn` child to render a cell from its row.
       {row => <a href={`mailto:${row.email}`}>{row.email}</a>}
     </DataColumn>
     <DataColumn id="actions" label="" align="end" width="60px">
-      <DropdownMenu>
-        <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Actions" />}>
+      <Menu>
+        <MenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Actions" />}>
           <Lucide.Ellipsis />
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <DropdownMenuItem>Send email</DropdownMenuItem>
-          <DropdownMenuItem>Call phone</DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+        </MenuTrigger>
+        <MenuContent align="end">
+          <MenuItem>Send email</MenuItem>
+          <MenuItem>Call phone</MenuItem>
+        </MenuContent>
+      </Menu>
     </DataColumn>
   </DataTable>
   ```

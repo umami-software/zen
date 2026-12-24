@@ -244,7 +244,7 @@ function ComboboxGroup({
   return <SDK.ComboboxGroup className={cn(className)} {...props} />
 }
 
-function ComboboxLabel({
+function ComboboxGroupLabel({
   className,
   ...props
 }: PartProps<typeof SDK.ComboboxGroupLabel>) {
@@ -370,7 +370,7 @@ export {
   ComboboxList,
   ComboboxItem,
   ComboboxGroup,
-  ComboboxLabel,
+  ComboboxGroupLabel,
   ComboboxCollection,
   ComboboxEmpty,
   ComboboxSeparator,
@@ -381,3 +381,6 @@ export {
   ComboboxValue,
   useComboboxAnchor,
 }
+
+/** @deprecated Use ComboboxGroupLabel instead. */
+export const ComboboxLabel = ComboboxGroupLabel

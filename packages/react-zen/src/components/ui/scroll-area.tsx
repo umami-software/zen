@@ -13,13 +13,13 @@ function ScrollArea({
       <SDK.ScrollAreaViewport className="size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1">
         <SDK.ScrollAreaContent>{children}</SDK.ScrollAreaContent>
       </SDK.ScrollAreaViewport>
-      <ScrollBar />
+      <ScrollAreaScrollbar />
       <SDK.ScrollAreaCorner />
     </SDK.ScrollArea>
   )
 }
 
-function ScrollBar({
+function ScrollAreaScrollbar({
   className,
   orientation = "vertical",
   ...props
@@ -39,4 +39,7 @@ function ScrollBar({
   )
 }
 
-export { ScrollArea, ScrollBar }
+export { ScrollArea, ScrollAreaScrollbar }
+
+/** @deprecated Use ScrollAreaScrollbar instead. */
+export const ScrollBar = ScrollAreaScrollbar

@@ -10,8 +10,8 @@ import {
   List,
   ListItem,
   PasswordField,
+  Radio,
   RadioGroup,
-  RadioGroupItem,
   Row,
   SearchField,
   Select,
@@ -86,7 +86,7 @@ export function FormInputsExample() {
         <RadioGroup>
           {options.map(option => (
             <Row key={option.value} alignItems="center" gap="2">
-              <RadioGroupItem id={`radio-${option.value}`} value={option.value} />
+              <Radio id={`radio-${option.value}`} value={option.value} />
               <Label htmlFor={`radio-${option.value}`}>{option.label}</Label>
             </Row>
           ))}

@@ -3,7 +3,7 @@ title: Scroll Area
 description: "Augments native scroll functionality for custom, cross-browser styling."
 ---
 
-import { Box, Column, Example, Row, ScrollArea, ScrollBar, Separator, Text } from '../../../mdx-components';
+import { Box, Column, Example, Row, ScrollArea, ScrollAreaScrollbar, Separator, Text } from '../../../mdx-components';
 
 Augments native scroll functionality for custom, cross-browser styling. Give the `ScrollArea` a
 fixed height (or width) and its content scrolls inside it with a styled scrollbar.
@@ -42,7 +42,7 @@ fixed height (or width) and its content scrolls inside it with a styled scrollba
 
 ## Horizontal
 
-`ScrollArea` renders a vertical scrollbar. Add a `ScrollBar` with `orientation="horizontal"` to
+`ScrollArea` renders a vertical scrollbar. Add a `ScrollAreaScrollbar` with `orientation="horizontal"` to
 scroll sideways.
 
 <Example>
@@ -58,7 +58,7 @@ scroll sideways.
           </Box>
         ))}
       </Row>
-      <ScrollBar orientation="horizontal" />
+      <ScrollAreaScrollbar orientation="horizontal" />
     </ScrollArea>
   </Box>
 
@@ -75,7 +75,7 @@ scroll sideways.
           </Box>
         ))}
       </Row>
-      <ScrollBar orientation="horizontal" />
+      <ScrollAreaScrollbar orientation="horizontal" />
     </ScrollArea>
   </Box>
   ```
@@ -85,10 +85,10 @@ scroll sideways.
 
 ### ScrollArea
 
-The UI SDK `ScrollArea.Root`, with the viewport, a vertical `ScrollBar` and the corner built in.
+The UI SDK `ScrollArea.Root`, with the viewport, a vertical `ScrollAreaScrollbar` and the corner built in.
 Set its size with `className` or a sized parent.
 
-### ScrollBar
+### ScrollAreaScrollbar
 
 <PropertiesTable>
   <PropertiesTable.Row name="orientation" type="string">"vertical" | "horizontal" (default: "vertical")</PropertiesTable.Row>

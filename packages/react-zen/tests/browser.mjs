@@ -78,9 +78,9 @@ try {
   await page.getByText('Action').waitFor({ state: 'detached' });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await fixture(`<Z.Button render={<a href="#target"/>}>Link</Z.Button>
-    <Z.Tabs defaultValue="a"><Z.TabsList><Z.TabsTrigger value="a">First</Z.TabsTrigger>
-    <Z.TabsTrigger disabled value="b">Skip</Z.TabsTrigger><Z.TabsTrigger value="c">Last</Z.TabsTrigger></Z.TabsList>
-    <Z.TabsContent value="a">Alpha</Z.TabsContent><Z.TabsContent value="c">Gamma</Z.TabsContent></Z.Tabs>
+    <Z.Tabs defaultValue="a"><Z.TabsList><Z.TabsTab value="a">First</Z.TabsTab>
+    <Z.TabsTab disabled value="b">Skip</Z.TabsTab><Z.TabsTab value="c">Last</Z.TabsTab></Z.TabsList>
+    <Z.TabsPanel value="a">Alpha</Z.TabsPanel><Z.TabsPanel value="c">Gamma</Z.TabsPanel></Z.Tabs>
     <Z.Dialog><Z.DialogTrigger render={<Z.Button/>}>Open</Z.DialogTrigger><Z.DialogContent showCloseButton>
       <Z.DialogTitle>Choose</Z.DialogTitle>
       <Z.Select name="city"><Z.SelectTrigger><Z.SelectValue placeholder="City"/></Z.SelectTrigger>
@@ -111,9 +111,9 @@ try {
   assert.equal(await page.locator('button:focus').innerText(), 'Open');
   await fixture(`<Z.Dialog><Z.DialogTrigger render={<Z.Button/>}>Edit</Z.DialogTrigger>
   <Z.DialogContent><Z.DialogTitle>Edit</Z.DialogTitle>
-    <Z.DropdownMenu><Z.DropdownMenuTrigger render={<Z.Button/>}>Actions</Z.DropdownMenuTrigger>
-      <Z.DropdownMenuContent><Z.DropdownMenuItem onClick={()=>toast('Saved',{actions:['Undo'],duration:0})}>Save</Z.DropdownMenuItem></Z.DropdownMenuContent>
-    </Z.DropdownMenu>
+    <Z.Menu><Z.MenuTrigger render={<Z.Button/>}>Actions</Z.MenuTrigger>
+      <Z.MenuContent><Z.MenuItem onClick={()=>toast('Saved',{actions:['Undo'],duration:0})}>Save</Z.MenuItem></Z.MenuContent>
+    </Z.Menu>
   </Z.DialogContent></Z.Dialog>
   <Z.ConfirmationDialog title="Really?" value="yes" trigger={<Z.Button>Delete</Z.Button>}
     onConfirm={async()=>{if(!window.attempts){window.attempts=1;throw Error('Retry')}}}/>`);
@@ -175,14 +175,18 @@ try {
     ],
   );
   await fixture(`
-    <Z.Accordion><Z.AccordionItem value="one"><Z.AccordionTrigger>More</Z.AccordionTrigger><Z.AccordionContent>Details</Z.AccordionContent></Z.AccordionItem></Z.Accordion>
+    <Z.Accordion><Z.AccordionItem value="one"><Z.AccordionTrigger>More</Z.AccordionTrigger><Z.AccordionPanel>Details</Z.AccordionPanel></Z.AccordionItem></Z.Accordion>
     <Z.ToggleGroup defaultValue={['a']}><Z.ToggleGroupItem value="a">Left</Z.ToggleGroupItem><Z.ToggleGroupItem value="b">Right</Z.ToggleGroupItem></Z.ToggleGroup>
     <Z.Checkbox indeterminate aria-label="Mixed"/>
     <Z.Slider defaultValue={[2,7]} max={10} />
     <Z.Autocomplete items={['Alpha','Beta']} placeholder="Suggest" showClear/>
-    <Z.ContextMenu><Z.ContextMenuTrigger>Context</Z.ContextMenuTrigger><Z.ContextMenuContent><Z.ContextMenuCheckboxItem>Active</Z.ContextMenuCheckboxItem></Z.ContextMenuContent></Z.ContextMenu>
+    <Z.Menu>
+      <Z.MenuTrigger style={{width: 220}}>Actions</Z.MenuTrigger>
+      <Z.MenuContextTrigger tabIndex={0}>Context</Z.MenuContextTrigger>
+      <Z.MenuContent><Z.MenuCheckboxItem>Active</Z.MenuCheckboxItem></Z.MenuContent>
+    </Z.Menu>
     <Z.Tooltip><Z.TooltipTrigger render={<Z.Button/>}>Hint</Z.TooltipTrigger><Z.TooltipContent>Helpful</Z.TooltipContent></Z.Tooltip>
-    <Z.Drawer showSwipeHandle><Z.DrawerTrigger>Slide</Z.DrawerTrigger><Z.DrawerContent><Z.DrawerTitle>Sliding</Z.DrawerTitle><Z.DrawerClose>Done</Z.DrawerClose></Z.DrawerContent></Z.Drawer>`);
+    <Z.Drawer side="right" showCloseButton swipeable={false}><Z.DrawerTrigger>Slide</Z.DrawerTrigger><Z.DrawerContent><Z.DrawerTitle>Sliding</Z.DrawerTitle></Z.DrawerContent></Z.Drawer>`);
   await click('More');
   await page.getByText('Details').waitFor();
   await click('More');
@@ -205,13 +209,28 @@ try {
   assert.equal(await suggest.inputValue(), '');
   await key('Escape');
   await page.getByText('Context', { exact: true }).click({ button: 'right' });
+  const menu = page.getByRole('menu');
+  await menu.waitFor();
+  assert.equal(await menu.getAttribute('data-side'), 'right');
+  assert.equal(await menu.evaluate(el => el.offsetWidth), 144);
   await page.getByRole('menuitemcheckbox').click();
+  await key('Escape');
+  await menu.waitFor({ state: 'hidden' });
+  await click('Actions');
+  await menu.waitFor();
+  assert.equal(await menu.getAttribute('data-side'), 'bottom');
+  assert.equal(await menu.evaluate(el => el.offsetWidth), 220);
   await key('Escape');
   await page.getByRole('button', { name: 'Hint' }).hover();
   await page.getByRole('tooltip').waitFor();
   await click('Slide');
-  await page.getByRole('dialog', { name: 'Sliding' }).waitFor();
-  await click('Done');
+  const sliding = page.getByRole('dialog', { name: 'Sliding' });
+  await sliding.waitFor();
+  assert.equal(await sliding.getAttribute('data-side'), 'right');
+  await sliding.getByRole('button', { name: 'Close' }).click();
+  await sliding.waitFor({ state: 'hidden' });
+  await page.waitForSelector('button:focus');
+  assert.equal(await page.locator('button:focus').innerText(), 'Slide');
 
   const example = async (name, file = name) =>
     fixture(
@@ -247,8 +266,13 @@ try {
   await page.setViewportSize({ width: 390, height: 820 });
   await page.locator('[data-state=collapsed]').first().waitFor({ state: 'detached' });
   await click('Toggle Sidebar');
-  await page.getByRole('dialog', { name: 'Sidebar' }).waitFor();
+  const sidebar = page.getByRole('dialog', { name: 'Sidebar' });
+  await sidebar.waitFor();
+  assert.equal(await sidebar.getAttribute('data-side'), 'left');
+  assert.equal(await sidebar.getAttribute('data-drawer-no-drag'), '');
+  assert.equal(await sidebar.evaluate(el => el.offsetWidth), 288);
   await key('Escape');
+  await sidebar.waitFor({ state: 'hidden' });
   await page.setViewportSize({ width: 1200, height: 850 });
   for (const [name, file] of [
     ['SearchSelect'],
@@ -256,7 +280,7 @@ try {
     ['DataTableSorting', 'DataTable'],
     ['ThemeButton'],
     ['Toast'],
-    ['InputOTP'],
+    ['OTPInput'],
     ['CarouselApi', 'Carousel'],
     ['Calendar'],
     ['DatePicker'],
@@ -267,10 +291,10 @@ try {
   }
   await fixture(`
    <Z.Tabs orientation="vertical" defaultValue="1" activation="manual"><Z.TabsList variant="line">
-    <Z.TabsTrigger value="1">January</Z.TabsTrigger><Z.TabsTrigger value="2">February</Z.TabsTrigger></Z.TabsList>
-    <Z.TabsContent value="1">Winter</Z.TabsContent><Z.TabsContent value="2">Next</Z.TabsContent>
+    <Z.TabsTab value="1">January</Z.TabsTab><Z.TabsTab value="2">February</Z.TabsTab></Z.TabsList>
+    <Z.TabsPanel value="1">Winter</Z.TabsPanel><Z.TabsPanel value="2">Next</Z.TabsPanel>
    </Z.Tabs>
-   <Z.Collapsible><Z.CollapsibleTrigger>Expand</Z.CollapsibleTrigger><Z.CollapsibleContent>Expanded</Z.CollapsibleContent></Z.Collapsible>
+   <Z.Collapsible><Z.CollapsibleTrigger>Expand</Z.CollapsibleTrigger><Z.CollapsiblePanel>Expanded</Z.CollapsiblePanel></Z.Collapsible>
    <Z.Avatar><Z.AvatarFallback>AB</Z.AvatarFallback></Z.Avatar>
    <Z.Separator orientation="vertical"/>
    <Z.Progress value={24}/><Z.ProgressCircle value={null}/><Z.Meter value={3} max={10}/>
@@ -329,7 +353,7 @@ try {
   await page.getByRole('option', { name: 'France' }).click();
   await click('Apply');
   await page.waitForFunction(() => window.saved?.city === 'fr');
-  await example('InputOTP');
+  await example('OTPInput');
   await page.locator('input').fill('123456');
   await page.getByText('You entered: 123456').waitFor();
   await example('CarouselApi', 'Carousel');
@@ -388,12 +412,12 @@ try {
       el => !['hidden', 'clip'].includes(getComputedStyle(el).overflowY),
     ),
   );
-  await fixture(`<Z.DropdownMenu><Z.DropdownMenuTrigger style={{position:"fixed",bottom:4,right:4}}>Choices</Z.DropdownMenuTrigger>
-    <Z.DropdownMenuContent><Z.DropdownMenuItem>About</Z.DropdownMenuItem>
-    <Z.DropdownMenuSub><Z.DropdownMenuSubTrigger>Tools</Z.DropdownMenuSubTrigger>
-    <Z.DropdownMenuSubContent><Z.DropdownMenuItem>Inspect</Z.DropdownMenuItem></Z.DropdownMenuSubContent></Z.DropdownMenuSub>
-    <Z.DropdownMenuRadioGroup defaultValue="a"><Z.DropdownMenuRadioItem value="a">Always</Z.DropdownMenuRadioItem><Z.DropdownMenuRadioItem value="b" closeOnSelect={false}>Sometimes</Z.DropdownMenuRadioItem></Z.DropdownMenuRadioGroup>
-    </Z.DropdownMenuContent></Z.DropdownMenu>`);
+  await fixture(`<Z.Menu><Z.MenuTrigger style={{position:"fixed",bottom:4,right:4}}>Choices</Z.MenuTrigger>
+    <Z.MenuContent><Z.MenuItem>About</Z.MenuItem>
+    <Z.MenuSub><Z.MenuSubTrigger>Tools</Z.MenuSubTrigger>
+    <Z.MenuSubContent><Z.MenuItem>Inspect</Z.MenuItem></Z.MenuSubContent></Z.MenuSub>
+    <Z.MenuRadioGroup defaultValue="a"><Z.MenuRadioItem value="a">Always</Z.MenuRadioItem><Z.MenuRadioItem value="b" closeOnSelect={false}>Sometimes</Z.MenuRadioItem></Z.MenuRadioGroup>
+    </Z.MenuContent></Z.Menu>`);
   await page.getByRole('button', { name: 'Choices' }).press('ArrowDown');
   await page.getByRole('menuitem', { name: 'About' }).waitFor();
   await key('t');
@@ -414,15 +438,15 @@ try {
   await key('Escape');
   await fixture(`<form>
   <Z.CheckboxGroup name="group" defaultValue={['x']}><Z.Checkbox value="x" aria-label="X"/><Z.Checkbox value="y" aria-label="Y"/></Z.CheckboxGroup>
-  <Z.RadioGroup name="radio" defaultValue="one"><Z.RadioGroupItem value="one" aria-label="One"/><Z.RadioGroupItem value="two" aria-label="Two"/></Z.RadioGroup>
+  <Z.RadioGroup name="radio" defaultValue="one"><Z.Radio value="one" aria-label="One"/><Z.Radio value="two" aria-label="Two"/></Z.RadioGroup>
   <Z.Switch readOnly name="locked" defaultChecked aria-label="Locked"/>
   <Z.NumberField min={0} max={10} name="num" label="Number" defaultValue={1}/>
   <Z.Select multiple name="flavor" defaultValue={['a']} items={[{value:'a',label:'Apple'},{value:'b',label:'Berry'},{value:'c',label:'Citrus',disabled:true}]}>
   <Z.SelectTrigger><Z.SelectValue/></Z.SelectTrigger>
-  <Z.SelectContent><Z.SelectGroup><Z.SelectLabel>Flavors</Z.SelectLabel><Z.SelectItem value="a">Apple</Z.SelectItem><Z.SelectItem value="b">Berry</Z.SelectItem><Z.SelectItem disabled value="c">Citrus</Z.SelectItem></Z.SelectGroup></Z.SelectContent>
+  <Z.SelectContent><Z.SelectGroup><Z.SelectGroupLabel>Flavors</Z.SelectGroupLabel><Z.SelectItem value="a">Apple</Z.SelectItem><Z.SelectItem value="b">Berry</Z.SelectItem><Z.SelectItem disabled value="c">Citrus</Z.SelectItem></Z.SelectGroup></Z.SelectContent>
   </Z.Select>
   </form>
-  <Z.Drawer showSwipeHandle><Z.DrawerTrigger>Drag</Z.DrawerTrigger><Z.DrawerContent style={{height:240}}><Z.DrawerTitle>Drag down</Z.DrawerTitle></Z.DrawerContent></Z.Drawer>`);
+  <Z.Drawer showHandle><Z.DrawerTrigger>Drag</Z.DrawerTrigger><Z.DrawerContent style={{height:240}}><Z.DrawerTitle>Drag down</Z.DrawerTitle></Z.DrawerContent></Z.Drawer>`);
   await page.getByRole('checkbox', { name: 'Y' }).press('Space');
   await page.getByRole('radio', { name: 'One' }).press('ArrowRight');
   await page.getByRole('switch').press('Space');
@@ -458,6 +482,37 @@ try {
   await page.mouse.move(box.x + box.width / 2, box.y + 204, { steps: 10 });
   await page.mouse.up();
   await page.getByRole('dialog').waitFor({ state: 'hidden' });
+
+  await fixture(`<Z.Drawer swipeable={false} showHandle driver="scroll-snap">
+    <Z.DrawerTrigger>Fixed panel</Z.DrawerTrigger>
+    <Z.DrawerContent style={{height:240}}><Z.DrawerTitle>Fixed</Z.DrawerTitle>
+      <Z.DrawerClose>Done</Z.DrawerClose>
+    </Z.DrawerContent>
+  </Z.Drawer>
+  <Z.Sheet><Z.SheetTrigger>Legacy</Z.SheetTrigger>
+    <Z.SheetContent side="left"><Z.SheetTitle>Legacy panel</Z.SheetTitle></Z.SheetContent>
+  </Z.Sheet>`);
+  await click('Fixed panel');
+  const fixed = page.getByRole('dialog', { name: 'Fixed' });
+  await fixed.hover();
+  assert.equal(await fixed.getAttribute('data-driver'), 'pointer');
+  assert.equal(await handle.count(), 0);
+  const start = await fixed.boundingBox();
+  await page.mouse.move(start.x + 60, start.y + 20);
+  await page.mouse.down();
+  await page.mouse.move(start.x + 60, start.y + 220, { steps: 10 });
+  assert.equal(await fixed.getAttribute('data-dragging'), null);
+  assert.equal((await fixed.boundingBox()).y, start.y);
+  await page.mouse.up();
+  await click('Done');
+  await fixed.waitFor({ state: 'hidden' });
+  await click('Legacy');
+  const legacy = page.getByRole('dialog', { name: 'Legacy panel' });
+  await legacy.waitFor();
+  assert.equal(await legacy.getAttribute('data-side'), 'left');
+  assert.equal(await legacy.getAttribute('data-drawer-no-drag'), '');
+  await legacy.getByRole('button', { name: 'Close' }).click();
+  await legacy.waitFor({ state: 'hidden' });
 
   // Field layout must preserve both anchor-sized and content-sized popups.
   await fixture(`<div style={{width:300, margin:'24px auto'}}>

@@ -1,0 +1,320 @@
+---
+title: Menu
+description: "Open a menu of actions or options from a button or a context area."
+---
+
+import {
+  Button,
+  Menu,
+  MenuCheckboxItem,
+  MenuContent,
+  MenuGroup,
+  MenuItem,
+  MenuGroupLabel,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSeparator,
+  MenuShortcut,
+  MenuSub,
+  MenuSubContent,
+  MenuSubTrigger,
+  MenuTrigger,
+  Example,
+  Lucide,
+} from '../../../mdx-components';
+
+Use `MenuTrigger` for a button or `MenuContextTrigger` for a [context menu](/docs/components/context-menu). Both use the same `MenuContent` and items.
+
+<Example>
+  <Menu>
+    <MenuTrigger render={<Button variant="outline" />}>Open</MenuTrigger>
+    <MenuContent>
+      <MenuGroup>
+        <MenuGroupLabel>My account</MenuGroupLabel>
+        <MenuItem>
+          Profile
+          <MenuShortcut>⇧⌘P</MenuShortcut>
+        </MenuItem>
+        <MenuItem>
+          Billing
+          <MenuShortcut>⌘B</MenuShortcut>
+        </MenuItem>
+        <MenuItem>
+          Settings
+          <MenuShortcut>⌘S</MenuShortcut>
+        </MenuItem>
+      </MenuGroup>
+      <MenuSeparator />
+      <MenuGroup>
+        <MenuItem>Team</MenuItem>
+        <MenuSub>
+          <MenuSubTrigger>Invite users</MenuSubTrigger>
+          <MenuSubContent>
+            <MenuItem>Email</MenuItem>
+            <MenuItem>Message</MenuItem>
+            <MenuSeparator />
+            <MenuItem>More...</MenuItem>
+          </MenuSubContent>
+        </MenuSub>
+        <MenuItem disabled>API</MenuItem>
+      </MenuGroup>
+      <MenuSeparator />
+      <MenuGroup>
+        <MenuItem>
+          Log out
+          <MenuShortcut>⇧⌘Q</MenuShortcut>
+        </MenuItem>
+      </MenuGroup>
+    </MenuContent>
+  </Menu>
+
+  ```jsx
+  <Menu>
+    <MenuTrigger render={<Button variant="outline" />}>Open</MenuTrigger>
+    <MenuContent>
+      <MenuGroup>
+        <MenuGroupLabel>My account</MenuGroupLabel>
+        <MenuItem>
+          Profile
+          <MenuShortcut>⇧⌘P</MenuShortcut>
+        </MenuItem>
+        <MenuItem>
+          Billing
+          <MenuShortcut>⌘B</MenuShortcut>
+        </MenuItem>
+        <MenuItem>
+          Settings
+          <MenuShortcut>⌘S</MenuShortcut>
+        </MenuItem>
+      </MenuGroup>
+      <MenuSeparator />
+      <MenuGroup>
+        <MenuItem>Team</MenuItem>
+        <MenuSub>
+          <MenuSubTrigger>Invite users</MenuSubTrigger>
+          <MenuSubContent>
+            <MenuItem>Email</MenuItem>
+            <MenuItem>Message</MenuItem>
+            <MenuSeparator />
+            <MenuItem>More...</MenuItem>
+          </MenuSubContent>
+        </MenuSub>
+        <MenuItem disabled>API</MenuItem>
+      </MenuGroup>
+      <MenuSeparator />
+      <MenuGroup>
+        <MenuItem>
+          Log out
+          <MenuShortcut>⇧⌘Q</MenuShortcut>
+        </MenuItem>
+      </MenuGroup>
+    </MenuContent>
+  </Menu>
+  ```
+</Example>
+
+`MenuGroupLabel` must be placed inside a `MenuGroup` (or a `MenuRadioGroup`).
+
+## Icons and destructive items
+
+Put an svg before the label. Set `variant="destructive"` on items that delete or remove things.
+
+<Example>
+  <Menu>
+    <MenuTrigger render={<Button variant="outline" size="icon" aria-label="More actions" />}>
+      <Lucide.MoreHorizontal />
+    </MenuTrigger>
+    <MenuContent align="end">
+      <MenuGroup>
+        <MenuItem>
+          <Lucide.Pencil />
+          Edit
+        </MenuItem>
+        <MenuItem>
+          <Lucide.Copy />
+          Duplicate
+        </MenuItem>
+        <MenuItem>
+          <Lucide.Share />
+          Share
+        </MenuItem>
+      </MenuGroup>
+      <MenuSeparator />
+      <MenuGroup>
+        <MenuItem variant="destructive">
+          <Lucide.Trash />
+          Delete
+        </MenuItem>
+      </MenuGroup>
+    </MenuContent>
+  </Menu>
+
+  ```jsx
+  <Menu>
+    <MenuTrigger render={<Button variant="outline" size="icon" aria-label="More actions" />}>
+      <Lucide.MoreHorizontal />
+    </MenuTrigger>
+    <MenuContent align="end">
+      <MenuGroup>
+        <MenuItem>
+          <Lucide.Pencil />
+          Edit
+        </MenuItem>
+        <MenuItem>
+          <Lucide.Copy />
+          Duplicate
+        </MenuItem>
+        <MenuItem>
+          <Lucide.Share />
+          Share
+        </MenuItem>
+      </MenuGroup>
+      <MenuSeparator />
+      <MenuGroup>
+        <MenuItem variant="destructive">
+          <Lucide.Trash />
+          Delete
+        </MenuItem>
+      </MenuGroup>
+    </MenuContent>
+  </Menu>
+  ```
+</Example>
+
+## Checkboxes
+
+`MenuCheckboxItem` toggles a setting. Control it with `checked` and `onCheckedChange`, or
+use `defaultChecked`.
+
+<Example>
+  <Menu>
+    <MenuTrigger render={<Button variant="outline" />}>View</MenuTrigger>
+    <MenuContent>
+      <MenuGroup>
+        <MenuGroupLabel>Appearance</MenuGroupLabel>
+        <MenuCheckboxItem defaultChecked>Status bar</MenuCheckboxItem>
+        <MenuCheckboxItem disabled>Activity bar</MenuCheckboxItem>
+        <MenuCheckboxItem>Panel</MenuCheckboxItem>
+      </MenuGroup>
+    </MenuContent>
+  </Menu>
+
+  ```jsx
+  <Menu>
+    <MenuTrigger render={<Button variant="outline" />}>View</MenuTrigger>
+    <MenuContent>
+      <MenuGroup>
+        <MenuGroupLabel>Appearance</MenuGroupLabel>
+        <MenuCheckboxItem defaultChecked>Status bar</MenuCheckboxItem>
+        <MenuCheckboxItem disabled>Activity bar</MenuCheckboxItem>
+        <MenuCheckboxItem>Panel</MenuCheckboxItem>
+      </MenuGroup>
+    </MenuContent>
+  </Menu>
+  ```
+</Example>
+
+## Radio group
+
+`MenuRadioGroup` selects one value. Control it with `value` and `onValueChange`, or use
+`defaultValue`.
+
+<Example>
+  <Menu>
+    <MenuTrigger render={<Button variant="outline" />}>Panel position</MenuTrigger>
+    <MenuContent>
+      <MenuGroup>
+        <MenuGroupLabel>Panel position</MenuGroupLabel>
+        <MenuRadioGroup defaultValue="bottom">
+          <MenuRadioItem value="top">Top</MenuRadioItem>
+          <MenuRadioItem value="bottom">Bottom</MenuRadioItem>
+          <MenuRadioItem value="right">Right</MenuRadioItem>
+        </MenuRadioGroup>
+      </MenuGroup>
+    </MenuContent>
+  </Menu>
+
+  ```jsx
+  <Menu>
+    <MenuTrigger render={<Button variant="outline" />}>Panel position</MenuTrigger>
+    <MenuContent>
+      <MenuGroup>
+        <MenuGroupLabel>Panel position</MenuGroupLabel>
+        <MenuRadioGroup defaultValue="bottom">
+          <MenuRadioItem value="top">Top</MenuRadioItem>
+          <MenuRadioItem value="bottom">Bottom</MenuRadioItem>
+          <MenuRadioItem value="right">Right</MenuRadioItem>
+        </MenuRadioGroup>
+      </MenuGroup>
+    </MenuContent>
+  </Menu>
+  ```
+</Example>
+
+## Links
+
+Use `render` to make an item a link or a router link.
+
+```jsx
+<MenuItem render={<a href="/settings" />}>Settings</MenuItem>
+<MenuItem render={<Link to="/profile" />}>Profile</MenuItem>
+```
+
+## Parts
+
+- `Menu` is the root. `MenuTrigger` opens it; use `render={<Button />}` to style it.
+- `MenuContent` is the popup.
+- `MenuItem` is an action. Handle it with `onClick`.
+- `MenuCheckboxItem`, `MenuRadioGroup` and `MenuRadioItem` hold a selected state.
+- `MenuGroup` groups items, and `MenuGroupLabel` labels a group.
+- `MenuSub`, `MenuSubTrigger` and `MenuSubContent` build a submenu.
+- `MenuSeparator` divides groups, and `MenuShortcut` shows a shortcut hint.
+
+## Component props
+
+### Menu
+
+<PropertiesTable>
+  <PropertiesTable.Row name="open" type="boolean">Controlled open state</PropertiesTable.Row>
+  <PropertiesTable.Row name="defaultOpen" type="boolean">Initial open state when uncontrolled (default: false)</PropertiesTable.Row>
+  <PropertiesTable.Row name="onOpenChange" type="(open, eventDetails) => void">Called when the menu opens or closes</PropertiesTable.Row>
+  <PropertiesTable.Row name="modal" type="boolean">Locks page scroll and outside pointer events while open (default: true)</PropertiesTable.Row>
+</PropertiesTable>
+
+### MenuContent
+
+The defaults below apply to `MenuTrigger`. A `MenuContextTrigger` opens the menu to the right of the pointer with `sideOffset={0}` and `alignOffset={4}`. Pass placement props to override either set of defaults.
+
+<PropertiesTable>
+  <PropertiesTable.Row name="side" type="string">"top" | "bottom" | "left" | "right" | "start" | "end" (default: "bottom")</PropertiesTable.Row>
+  <PropertiesTable.Row name="align" type="string">"start" | "center" | "end" (default: "start")</PropertiesTable.Row>
+  <PropertiesTable.Row name="sideOffset" type="number">Distance from the trigger in pixels (default: 4)</PropertiesTable.Row>
+  <PropertiesTable.Row name="alignOffset" type="number">Offset along the alignment axis in pixels (default: 0)</PropertiesTable.Row>
+</PropertiesTable>
+
+### MenuItem
+
+<PropertiesTable>
+  <PropertiesTable.Row name="onClick" type="(event) => void">Called when the item is chosen</PropertiesTable.Row>
+  <PropertiesTable.Row name="variant" type="string">"default" | "destructive" (default: "default")</PropertiesTable.Row>
+  <PropertiesTable.Row name="inset" type="boolean">Adds left padding to line up with checkbox and radio items</PropertiesTable.Row>
+  <PropertiesTable.Row name="disabled" type="boolean">Disables the item</PropertiesTable.Row>
+  <PropertiesTable.Row name="closeOnSelect" type="boolean">Closes the menu when the item is chosen (default: true)</PropertiesTable.Row>
+  <PropertiesTable.Row name="render" type="ReactElement | function">Replaces the rendered element, e.g. a link</PropertiesTable.Row>
+</PropertiesTable>
+
+### MenuCheckboxItem
+
+<PropertiesTable>
+  <PropertiesTable.Row name="checked" type="boolean">Controlled checked state</PropertiesTable.Row>
+  <PropertiesTable.Row name="defaultChecked" type="boolean">Initial checked state when uncontrolled</PropertiesTable.Row>
+  <PropertiesTable.Row name="onCheckedChange" type="(checked, eventDetails) => void">Called when the item is toggled</PropertiesTable.Row>
+</PropertiesTable>
+
+### MenuRadioGroup
+
+<PropertiesTable>
+  <PropertiesTable.Row name="value" type="any">The selected item (controlled)</PropertiesTable.Row>
+  <PropertiesTable.Row name="defaultValue" type="any">The initially selected item (uncontrolled)</PropertiesTable.Row>
+  <PropertiesTable.Row name="onValueChange" type="(value, eventDetails) => void">Called when the selection changes</PropertiesTable.Row>
+</PropertiesTable>

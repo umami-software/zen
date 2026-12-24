@@ -1,0 +1,146 @@
+---
+title: OTP Input
+description: "Accessible one-time password component with copy paste functionality."
+---
+
+import { Example, OTPInput, OTPInputGroup, OTPInputSeparator, OTPInputSlot } from '../../../mdx-components';
+import { OTPInputExample } from '../../../app/examples/OTPInputExample';
+
+Accessible one-time password component with copy paste functionality, built on
+[input-otp](https://github.com/guilhermerodz/input-otp). Set the number of characters with
+`maxLength` and render one `OTPInputSlot` per character.
+
+<Example>
+  <OTPInput maxLength={6}>
+    <OTPInputGroup>
+      <OTPInputSlot index={0} />
+      <OTPInputSlot index={1} />
+      <OTPInputSlot index={2} />
+    </OTPInputGroup>
+    <OTPInputSeparator />
+    <OTPInputGroup>
+      <OTPInputSlot index={3} />
+      <OTPInputSlot index={4} />
+      <OTPInputSlot index={5} />
+    </OTPInputGroup>
+  </OTPInput>
+
+  ```jsx
+  <OTPInput maxLength={6}>
+    <OTPInputGroup>
+      <OTPInputSlot index={0} />
+      <OTPInputSlot index={1} />
+      <OTPInputSlot index={2} />
+    </OTPInputGroup>
+    <OTPInputSeparator />
+    <OTPInputGroup>
+      <OTPInputSlot index={3} />
+      <OTPInputSlot index={4} />
+      <OTPInputSlot index={5} />
+    </OTPInputGroup>
+  </OTPInput>
+  ```
+</Example>
+
+## Pattern
+
+`pattern` restricts the accepted characters. The `input-otp` package exports
+`REGEXP_ONLY_DIGITS`, `REGEXP_ONLY_CHARS` and `REGEXP_ONLY_DIGITS_AND_CHARS`.
+
+<Example>
+  <OTPInput maxLength={4} pattern="^\d+$">
+    <OTPInputGroup>
+      <OTPInputSlot index={0} />
+      <OTPInputSlot index={1} />
+      <OTPInputSlot index={2} />
+      <OTPInputSlot index={3} />
+    </OTPInputGroup>
+  </OTPInput>
+
+  ```jsx
+  <OTPInput maxLength={4} pattern="^\d+$">
+    <OTPInputGroup>
+      <OTPInputSlot index={0} />
+      <OTPInputSlot index={1} />
+      <OTPInputSlot index={2} />
+      <OTPInputSlot index={3} />
+    </OTPInputGroup>
+  </OTPInput>
+  ```
+</Example>
+
+## Disabled
+
+<Example>
+  <OTPInput maxLength={6} disabled>
+    <OTPInputGroup>
+      <OTPInputSlot index={0} />
+      <OTPInputSlot index={1} />
+      <OTPInputSlot index={2} />
+      <OTPInputSlot index={3} />
+      <OTPInputSlot index={4} />
+      <OTPInputSlot index={5} />
+    </OTPInputGroup>
+  </OTPInput>
+
+  ```jsx
+  <OTPInput maxLength={6} disabled>
+    <OTPInputGroup>
+      <OTPInputSlot index={0} />
+      <OTPInputSlot index={1} />
+      <OTPInputSlot index={2} />
+      <OTPInputSlot index={3} />
+      <OTPInputSlot index={4} />
+      <OTPInputSlot index={5} />
+    </OTPInputGroup>
+  </OTPInput>
+  ```
+</Example>
+
+## Controlled
+
+`onChange` receives the new string value. `onComplete` fires once every slot is filled.
+
+<Example>
+  <OTPInputExample />
+
+  ```jsx
+  const [value, setValue] = useState('');
+
+  <OTPInput maxLength={6} value={value} onChange={setValue}>
+    <OTPInputGroup>
+      <OTPInputSlot index={0} />
+      <OTPInputSlot index={1} />
+      <OTPInputSlot index={2} />
+      <OTPInputSlot index={3} />
+      <OTPInputSlot index={4} />
+      <OTPInputSlot index={5} />
+    </OTPInputGroup>
+  </OTPInput>
+  <Text size="sm" color="muted">
+    {value === '' ? 'Enter your one-time password.' : `You entered: ${value}`}
+  </Text>
+  ```
+</Example>
+
+## Parts
+
+### OTPInput
+
+<PropertiesTable>
+  <PropertiesTable.Row name="maxLength" type="number">Number of characters (required)</PropertiesTable.Row>
+  <PropertiesTable.Row name="value" type="string">Controlled value</PropertiesTable.Row>
+  <PropertiesTable.Row name="onChange" type="(value: string) => void">Called with the new value</PropertiesTable.Row>
+  <PropertiesTable.Row name="onComplete" type="(value: string) => void">Called when every slot is filled</PropertiesTable.Row>
+  <PropertiesTable.Row name="pattern" type="string">Regular expression the characters must match</PropertiesTable.Row>
+  <PropertiesTable.Row name="disabled" type="boolean">Disables the input</PropertiesTable.Row>
+  <PropertiesTable.Row name="containerClassName" type="string">Classes for the wrapping container</PropertiesTable.Row>
+</PropertiesTable>
+
+### Other parts
+
+<PropertiesTable>
+  <PropertiesTable.Row name="OTPInputGroup" type="div">Groups adjacent slots into one bordered block</PropertiesTable.Row>
+  <PropertiesTable.Row name="OTPInputSlot" type="div">One character. `index` is its position, starting at 0 (required)</PropertiesTable.Row>
+  <PropertiesTable.Row name="OTPInputSeparator" type="div">A dash between groups</PropertiesTable.Row>
+</PropertiesTable>

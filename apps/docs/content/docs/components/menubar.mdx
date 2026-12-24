@@ -10,7 +10,7 @@ import {
   MenubarContent,
   MenubarGroup,
   MenubarItem,
-  MenubarLabel,
+  MenubarGroupLabel,
   MenubarMenu,
   MenubarRadioGroup,
   MenubarRadioItem,
@@ -24,7 +24,7 @@ import {
 
 A horizontal row of menus, like the menu bar at the top of a desktop application. Once one menu is
 open, hovering or using the arrow keys moves between menus. Each menu uses the same items as
-`DropdownMenu`.
+`Menu`.
 
 <Example>
   <Menubar>
@@ -98,7 +98,7 @@ open, hovering or using the arrow keys moves between menus. Each menu uses the s
       <MenubarTrigger>Profiles</MenubarTrigger>
       <MenubarContent>
         <MenubarGroup>
-          <MenubarLabel inset>Switch profile</MenubarLabel>
+          <MenubarGroupLabel inset>Switch profile</MenubarGroupLabel>
           <MenubarRadioGroup defaultValue="benoit">
             <MenubarRadioItem value="andy">Andy</MenubarRadioItem>
             <MenubarRadioItem value="benoit">Benoit</MenubarRadioItem>
@@ -185,7 +185,7 @@ open, hovering or using the arrow keys moves between menus. Each menu uses the s
       <MenubarTrigger>Profiles</MenubarTrigger>
       <MenubarContent>
         <MenubarGroup>
-          <MenubarLabel inset>Switch profile</MenubarLabel>
+          <MenubarGroupLabel inset>Switch profile</MenubarGroupLabel>
           <MenubarRadioGroup defaultValue="benoit">
             <MenubarRadioItem value="andy">Andy</MenubarRadioItem>
             <MenubarRadioItem value="benoit">Benoit</MenubarRadioItem>
@@ -207,11 +207,11 @@ open, hovering or using the arrow keys moves between menus. Each menu uses the s
 - `Menubar` is the root bar. `MenubarMenu` is one menu in it.
 - `MenubarTrigger` is the button that opens a menu. `MenubarContent` is the popup.
 - `MenubarItem`, `MenubarCheckboxItem`, `MenubarRadioGroup` and `MenubarRadioItem` are the items. Set `inset` to line plain items up with checkbox and radio items.
-- `MenubarGroup` and `MenubarLabel` group and label items. A label must be inside a group.
+- `MenubarGroup` and `MenubarGroupLabel` group and label items. A label must be inside a group.
 - `MenubarSub`, `MenubarSubTrigger` and `MenubarSubContent` build a submenu.
 - `MenubarSeparator` and `MenubarShortcut` add a divider and a shortcut hint.
 
-The item props are the same as for [Dropdown Menu](/docs/components/dropdown-menu).
+The item props are the same as for [Menu](/docs/components/menu).
 
 ## Component props
 

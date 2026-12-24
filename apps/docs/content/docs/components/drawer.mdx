@@ -1,6 +1,6 @@
 ---
 title: Drawer
-description: "A panel that slides in from an edge of the screen and can be swiped away."
+description: "An edge panel with optional swipe gestures, a close button and snap points."
 ---
 
 import {
@@ -15,15 +15,17 @@ import {
   DrawerTitle,
   DrawerTrigger,
   Example,
+  Field,
+  FieldGroup,
+  FieldLabel,
+  Input,
   Text,
 } from '../../../mdx-components';
 
-A panel that slides in from an edge of the screen and can be swiped away, built on the UI SDK
-`Drawer`. It opens from the bottom by default, and supports side drawers and snap points. For a
-non-swipeable side panel, use `Sheet`.
+`Drawer` opens from the bottom by default. Use `side` to change the edge and `swipeable={false}` for a fixed panel.
 
 <Example>
-  <Drawer showSwipeHandle>
+  <Drawer showHandle>
     <DrawerTrigger render={<Button variant="outline" />}>Open drawer</DrawerTrigger>
     <DrawerContent>
       <DrawerHeader>
@@ -42,7 +44,7 @@ non-swipeable side panel, use `Sheet`.
   </Drawer>
 
   ```jsx
-  <Drawer showSwipeHandle>
+  <Drawer showHandle>
     <DrawerTrigger render={<Button variant="outline" />}>Open drawer</DrawerTrigger>
     <DrawerContent>
       <DrawerHeader>
@@ -62,13 +64,74 @@ non-swipeable side panel, use `Sheet`.
   ```
 </Example>
 
-## Direction
+## Fixed panels
 
-`swipeDirection` sets the edge the drawer is attached to and the direction it is swiped to close:
-`down` (bottom, the default), `up` (top), `left` or `right`.
+Use `swipeable={false}` to disable dragging and hide the handle. Add `showCloseButton` for a close button in the top-right corner. Escape and outside clicks still work by default.
+
+<Example>
+  <Drawer side="right" swipeable={false} showCloseButton>
+    <DrawerTrigger render={<Button variant="outline" />}>Edit profile</DrawerTrigger>
+    <DrawerContent>
+      <DrawerHeader>
+        <DrawerTitle>Edit profile</DrawerTitle>
+        <DrawerDescription>
+          Update your name and username.
+        </DrawerDescription>
+      </DrawerHeader>
+      <FieldGroup className="px-4">
+        <Field>
+          <FieldLabel htmlFor="drawer-name">Name</FieldLabel>
+          <Input id="drawer-name" defaultValue="Jane Doe" />
+        </Field>
+        <Field>
+          <FieldLabel htmlFor="drawer-username">Username</FieldLabel>
+          <Input id="drawer-username" defaultValue="@janedoe" />
+        </Field>
+      </FieldGroup>
+      <DrawerFooter>
+        <DrawerClose render={<Button />}>Done</DrawerClose>
+        <DrawerClose render={<Button variant="outline" />}>Cancel</DrawerClose>
+      </DrawerFooter>
+    </DrawerContent>
+  </Drawer>
+
+  ```jsx
+  <Drawer side="right" swipeable={false} showCloseButton>
+    <DrawerTrigger render={<Button variant="outline" />}>Edit profile</DrawerTrigger>
+    <DrawerContent>
+      <DrawerHeader>
+        <DrawerTitle>Edit profile</DrawerTitle>
+        <DrawerDescription>
+          Update your name and username.
+        </DrawerDescription>
+      </DrawerHeader>
+      <FieldGroup className="px-4">
+        <Field>
+          <FieldLabel htmlFor="drawer-name">Name</FieldLabel>
+          <Input id="drawer-name" defaultValue="Jane Doe" />
+        </Field>
+        <Field>
+          <FieldLabel htmlFor="drawer-username">Username</FieldLabel>
+          <Input id="drawer-username" defaultValue="@janedoe" />
+        </Field>
+      </FieldGroup>
+      <DrawerFooter>
+        <DrawerClose render={<Button />}>Done</DrawerClose>
+        <DrawerClose render={<Button variant="outline" />}>Cancel</DrawerClose>
+      </DrawerFooter>
+    </DrawerContent>
+  </Drawer>
+  ```
+</Example>
+
+A fixed left or right panel uses three quarters of the viewport width, capped at `max-w-sm` from the `sm` breakpoint. Override the cap with a class like `data-[side=right]:sm:max-w-lg` on `DrawerContent`.
+
+## Side
+
+Set `side` on `Drawer` to `top`, `right`, `bottom` or `left`. The logical edges `start` and `end` follow the writing direction.
 
 <Example direction="row">
-  <Drawer swipeDirection="right">
+  <Drawer side="right">
     <DrawerTrigger render={<Button variant="outline" />}>Right</DrawerTrigger>
     <DrawerContent>
       <DrawerHeader>
@@ -80,7 +143,7 @@ non-swipeable side panel, use `Sheet`.
       </DrawerFooter>
     </DrawerContent>
   </Drawer>
-  <Drawer swipeDirection="left">
+  <Drawer side="left">
     <DrawerTrigger render={<Button variant="outline" />}>Left</DrawerTrigger>
     <DrawerContent>
       <DrawerHeader>
@@ -92,7 +155,7 @@ non-swipeable side panel, use `Sheet`.
       </DrawerFooter>
     </DrawerContent>
   </Drawer>
-  <Drawer swipeDirection="up">
+  <Drawer side="top">
     <DrawerTrigger render={<Button variant="outline" />}>Top</DrawerTrigger>
     <DrawerContent>
       <DrawerHeader>
@@ -106,7 +169,7 @@ non-swipeable side panel, use `Sheet`.
   </Drawer>
 
   ```jsx
-  <Drawer swipeDirection="right">
+  <Drawer side="right">
     <DrawerTrigger render={<Button variant="outline" />}>Right</DrawerTrigger>
     <DrawerContent>
       <DrawerHeader>
@@ -118,7 +181,7 @@ non-swipeable side panel, use `Sheet`.
       </DrawerFooter>
     </DrawerContent>
   </Drawer>
-  <Drawer swipeDirection="left">
+  <Drawer side="left">
     <DrawerTrigger render={<Button variant="outline" />}>Left</DrawerTrigger>
     <DrawerContent>
       <DrawerHeader>
@@ -130,7 +193,7 @@ non-swipeable side panel, use `Sheet`.
       </DrawerFooter>
     </DrawerContent>
   </Drawer>
-  <Drawer swipeDirection="up">
+  <Drawer side="top">
     <DrawerTrigger render={<Button variant="outline" />}>Top</DrawerTrigger>
     <DrawerContent>
       <DrawerHeader>
@@ -151,7 +214,7 @@ non-swipeable side panel, use `Sheet`.
 the viewport height, larger numbers are pixels, and strings accept `px` or `rem`.
 
 <Example>
-  <Drawer snapPoints={[0.5, 1]} defaultSnapPoint={0.5} showSwipeHandle>
+  <Drawer snapPoints={[0.5, 1]} defaultSnapPoint={0.5} showHandle>
     <DrawerTrigger render={<Button variant="outline" />}>Open snap drawer</DrawerTrigger>
     <DrawerContent>
       <DrawerHeader>
@@ -165,7 +228,7 @@ the viewport height, larger numbers are pixels, and strings accept `px` or `rem`
   </Drawer>
 
   ```jsx
-  <Drawer snapPoints={[0.5, 1]} defaultSnapPoint={0.5} showSwipeHandle>
+  <Drawer snapPoints={[0.5, 1]} defaultSnapPoint={0.5} showHandle>
     <DrawerTrigger render={<Button variant="outline" />}>Open snap drawer</DrawerTrigger>
     <DrawerContent>
       <DrawerHeader>
@@ -186,6 +249,7 @@ the viewport height, larger numbers are pixels, and strings accept `px` or `rem`
 - `DrawerTrigger` opens the drawer. Use `render={<Button />}` to style it.
 - `DrawerContent` is the popup, displayed in the browser top layer with a backdrop (when `modal`).
 - `DrawerHeader`, `DrawerTitle` and `DrawerDescription` make up the header. Always include a `DrawerTitle`.
+- `DrawerHandle` lets users drag the panel or use the keyboard to change snap points. `showHandle` adds one automatically.
 - `DrawerFooter` lays out the actions at the bottom.
 - `DrawerClose` closes the drawer. It also accepts `render`.
 
@@ -197,8 +261,10 @@ the viewport height, larger numbers are pixels, and strings accept `px` or `rem`
   <PropertiesTable.Row name="open" type="boolean">Controlled open state</PropertiesTable.Row>
   <PropertiesTable.Row name="defaultOpen" type="boolean">Initial open state when uncontrolled (default: false)</PropertiesTable.Row>
   <PropertiesTable.Row name="onOpenChange" type="(open, eventDetails) => void">Called when the drawer opens or closes</PropertiesTable.Row>
-  <PropertiesTable.Row name="swipeDirection" type="string">"down" | "up" | "left" | "right" (default: "down")</PropertiesTable.Row>
-  <PropertiesTable.Row name="showSwipeHandle" type="boolean">Shows a drag handle at the edge of the drawer (default: false)</PropertiesTable.Row>
+  <PropertiesTable.Row name="side" type="string">"bottom" (default), "top", "left", "right", "start" or "end"</PropertiesTable.Row>
+  <PropertiesTable.Row name="swipeable" type="boolean">Allows dragging and swiping to close (default true)</PropertiesTable.Row>
+  <PropertiesTable.Row name="showHandle" type="boolean">Adds a handle when swipeable (default false)</PropertiesTable.Row>
+  <PropertiesTable.Row name="showCloseButton" type="boolean">Adds a close button in the top-right corner (default false)</PropertiesTable.Row>
   <PropertiesTable.Row name="modal" type="boolean | 'trap-focus'">Traps focus, locks scrolling and shows the backdrop (default: true)</PropertiesTable.Row>
   <PropertiesTable.Row name="closeOnOutsidePress" type="boolean">Allows closing the drawer by clicking outside (default: true)</PropertiesTable.Row>
   <PropertiesTable.Row name="snapPoints" type="(number | string)[]">Heights a vertical drawer can rest at</PropertiesTable.Row>

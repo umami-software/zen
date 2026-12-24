@@ -3,7 +3,7 @@ title: Collapsible
 description: "An interactive component which expands and collapses a panel."
 ---
 
-import { Box, Button, Collapsible, CollapsibleContent, CollapsibleTrigger, Column, Example, Lucide, Row, Text } from '../../../mdx-components';
+import { Box, Button, Collapsible, CollapsiblePanel, CollapsibleTrigger, Column, Example, Lucide, Row, Text } from '../../../mdx-components';
 
 An interactive component which expands and collapses a panel.
 
@@ -20,7 +20,7 @@ An interactive component which expands and collapses a panel.
         <Box border borderRadius="md" paddingX="4" paddingY="2">
           <Text size="sm">Status: Shipped</Text>
         </Box>
-        <CollapsibleContent>
+        <CollapsiblePanel>
           <Column gap="2">
             <Box border borderRadius="md" paddingX="4" paddingY="2">
               <Text size="sm">Shipping address: 100 Market St, San Francisco</Text>
@@ -29,7 +29,7 @@ An interactive component which expands and collapses a panel.
               <Text size="sm">Items: 2x Studio Headphones</Text>
             </Box>
           </Column>
-        </CollapsibleContent>
+        </CollapsiblePanel>
       </Column>
     </Collapsible>
   </Box>
@@ -46,7 +46,7 @@ An interactive component which expands and collapses a panel.
       <Box border borderRadius="md" paddingX="4" paddingY="2">
         <Text size="sm">Status: Shipped</Text>
       </Box>
-      <CollapsibleContent>
+      <CollapsiblePanel>
         <Column gap="2">
           <Box border borderRadius="md" paddingX="4" paddingY="2">
             <Text size="sm">Shipping address: 100 Market St, San Francisco</Text>
@@ -55,7 +55,7 @@ An interactive component which expands and collapses a panel.
             <Text size="sm">Items: 2x Studio Headphones</Text>
           </Box>
         </Column>
-      </CollapsibleContent>
+      </CollapsiblePanel>
     </Column>
   </Collapsible>
   ```
@@ -70,11 +70,11 @@ An interactive component which expands and collapses a panel.
         Advanced settings
         <Lucide.ChevronDown data-icon="inline-end" />
       </CollapsibleTrigger>
-      <CollapsibleContent>
+      <CollapsiblePanel>
         <Box paddingY="3">
           <Text size="sm" color="muted">These settings start out visible.</Text>
         </Box>
-      </CollapsibleContent>
+      </CollapsiblePanel>
     </Collapsible>
   </Box>
 
@@ -84,11 +84,11 @@ An interactive component which expands and collapses a panel.
       Advanced settings
       <Lucide.ChevronDown data-icon="inline-end" />
     </CollapsibleTrigger>
-    <CollapsibleContent>
+    <CollapsiblePanel>
       <Box paddingY="3">
         <Text size="sm" color="muted">These settings start out visible.</Text>
       </Box>
-    </CollapsibleContent>
+    </CollapsiblePanel>
   </Collapsible>
   ```
 </Example>
@@ -100,7 +100,7 @@ const [open, setOpen] = useState(false);
 
 <Collapsible open={open} onOpenChange={setOpen}>
   <CollapsibleTrigger render={<Button variant="outline" />}>Toggle</CollapsibleTrigger>
-  <CollapsibleContent>...</CollapsibleContent>
+  <CollapsiblePanel>...</CollapsiblePanel>
 </Collapsible>
 ```
 
@@ -108,7 +108,7 @@ const [open, setOpen] = useState(false);
 
 - `Collapsible` is the root. It holds the open state.
 - `CollapsibleTrigger` toggles the panel. Use `render={<Button />}` to style it.
-- `CollapsibleContent` is the panel that is shown and hidden.
+- `CollapsiblePanel` is the panel that is shown and hidden.
 
 ## Component props
 
@@ -121,7 +121,7 @@ const [open, setOpen] = useState(false);
   <PropertiesTable.Row name="disabled" type="boolean">Disables the trigger</PropertiesTable.Row>
 </PropertiesTable>
 
-### CollapsibleContent
+### CollapsiblePanel
 
 <PropertiesTable>
   <PropertiesTable.Row name="keepMounted" type="boolean">Keeps the content in the DOM while closed (default: false)</PropertiesTable.Row>

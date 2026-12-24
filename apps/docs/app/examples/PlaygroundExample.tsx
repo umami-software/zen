@@ -2,8 +2,8 @@
 
 import {
   Accordion,
-  AccordionContent,
   AccordionItem,
+  AccordionPanel,
   AccordionTrigger,
   Alert,
   AlertDescription,
@@ -35,15 +35,6 @@ import {
   DataColumn,
   DataTable,
   Dots,
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
   Empty,
   EmptyContent,
   EmptyDescription,
@@ -62,12 +53,21 @@ import {
   List,
   ListItem,
   LoadingButton,
+  Menu,
+  MenuContent,
+  MenuGroup,
+  MenuGroupLabel,
+  MenuItem,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSeparator,
+  MenuTrigger,
   Meter,
   PasswordField,
   Progress,
   ProgressCircle,
+  Radio,
   RadioGroup,
-  RadioGroupItem,
   Row,
   SearchField,
   Select,
@@ -88,9 +88,9 @@ import {
   TableHeader,
   TableRow,
   Tabs,
-  TabsContent,
   TabsList,
-  TabsTrigger,
+  TabsPanel,
+  TabsTab,
   Tag,
   TagGroup,
   Text,
@@ -400,7 +400,7 @@ function VariableSection({
   return (
     <AccordionItem value={title}>
       <AccordionTrigger>{title}</AccordionTrigger>
-      <AccordionContent>
+      <AccordionPanel>
         <Column gap="3" paddingX="1" paddingY="2">
           {variables.map(variable => (
             <VariableInput
@@ -411,7 +411,7 @@ function VariableSection({
             />
           ))}
         </Column>
-      </AccordionContent>
+      </AccordionPanel>
     </AccordionItem>
   );
 }
@@ -619,21 +619,21 @@ export function PlaygroundExample() {
                 </Row>
                 <Tabs defaultValue="preview">
                   <TabsList>
-                    <TabsTrigger value="preview">Preview</TabsTrigger>
-                    <TabsTrigger value="tokens">Tokens</TabsTrigger>
-                    <TabsTrigger value="disabled" disabled>
+                    <TabsTab value="preview">Preview</TabsTab>
+                    <TabsTab value="tokens">Tokens</TabsTab>
+                    <TabsTab value="disabled" disabled>
                       Disabled
-                    </TabsTrigger>
+                    </TabsTab>
                   </TabsList>
-                  <TabsContent value="preview">
+                  <TabsPanel value="preview">
                     <Text>Components inherit the variables configured in the sidebar.</Text>
-                  </TabsContent>
-                  <TabsContent value="tokens">
+                  </TabsPanel>
+                  <TabsPanel value="tokens">
                     <Text>Token values update immediately.</Text>
-                  </TabsContent>
-                  <TabsContent value="disabled">
+                  </TabsPanel>
+                  <TabsPanel value="disabled">
                     <Text>Disabled tab content.</Text>
-                  </TabsContent>
+                  </TabsPanel>
                 </Tabs>
               </Column>
             </Column>
@@ -805,7 +805,7 @@ export function PlaygroundExample() {
                   <RadioGroup defaultValue="pro">
                     {plans.map(plan => (
                       <Field key={plan.value} orientation="horizontal">
-                        <RadioGroupItem value={plan.value} id={`playground-plan-${plan.value}`} />
+                        <Radio value={plan.value} id={`playground-plan-${plan.value}`} />
                         <FieldLabel htmlFor={`playground-plan-${plan.value}`}>
                           {plan.label}
                         </FieldLabel>
@@ -882,39 +882,39 @@ export function PlaygroundExample() {
               <SectionTitle>MENU & CALENDAR</SectionTitle>
               <Column gap="6">
                 <Row gap="3" wrap="wrap" alignItems="center">
-                  <DropdownMenu>
-                    <DropdownMenuTrigger render={<Button variant="outline" />}>
+                  <Menu>
+                    <MenuTrigger render={<Button variant="outline" />}>
                       <Layers />
                       Workspace
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent className="w-48">
-                      <DropdownMenuGroup>
-                        <DropdownMenuLabel>View</DropdownMenuLabel>
-                        <DropdownMenuRadioGroup value={menuView} onValueChange={setMenuView}>
-                          <DropdownMenuRadioItem value="overview">
+                    </MenuTrigger>
+                    <MenuContent className="w-48">
+                      <MenuGroup>
+                        <MenuGroupLabel>View</MenuGroupLabel>
+                        <MenuRadioGroup value={menuView} onValueChange={setMenuView}>
+                          <MenuRadioItem value="overview">
                             <Layers />
                             Overview
-                          </DropdownMenuRadioItem>
-                          <DropdownMenuRadioItem value="activity">
+                          </MenuRadioItem>
+                          <MenuRadioItem value="activity">
                             <Sparkles />
                             Activity
-                          </DropdownMenuRadioItem>
-                        </DropdownMenuRadioGroup>
-                      </DropdownMenuGroup>
-                      <DropdownMenuSeparator />
-                      <DropdownMenuGroup>
-                        <DropdownMenuItem>
+                          </MenuRadioItem>
+                        </MenuRadioGroup>
+                      </MenuGroup>
+                      <MenuSeparator />
+                      <MenuGroup>
+                        <MenuItem>
                           <Settings />
                           Settings
-                        </DropdownMenuItem>
-                        <DropdownMenuItem disabled>Disabled item</DropdownMenuItem>
-                        <DropdownMenuItem variant="destructive">
+                        </MenuItem>
+                        <MenuItem disabled>Disabled item</MenuItem>
+                        <MenuItem variant="destructive">
                           <Trash2 />
                           Delete
-                        </DropdownMenuItem>
-                      </DropdownMenuGroup>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
+                        </MenuItem>
+                      </MenuGroup>
+                    </MenuContent>
+                  </Menu>
                 </Row>
                 <Box border borderRadius="lg" width="fit">
                   <Calendar mode="single" selected={calendarValue} onSelect={setCalendarValue} />

@@ -5,7 +5,7 @@ description: "A composable, themeable and collapsible application sidebar."
 
 import { Example, SidebarControlledExample, SidebarExample, SidebarSkeletonExample, SidebarVariantsExample } from '../../../mdx-components';
 
-A composable, themeable and collapsible sidebar: built with Zen controls. It collapses off canvas or down to icons on desktop, becomes a `Sheet` on small screens, remembers its state in a cookie, and toggles with <kbd>⌘ B</kbd> / <kbd>Ctrl B</kbd>.
+A composable, themeable and collapsible sidebar: built with Zen controls. It collapses off canvas or down to icons on desktop, becomes a non-swipeable [Drawer](/docs/components/drawer) on small screens, remembers its state in a cookie, and toggles with <kbd>⌘ B</kbd> / <kbd>Ctrl B</kbd>.
 
 <Example padding="4">
   <SidebarExample />
@@ -94,7 +94,7 @@ In an application, `SidebarProvider` usually wraps the whole layout. It fills at
 
 ## Controlled
 
-Pass `open` and `onOpenChange` to `SidebarProvider` to control the desktop open state. On small screens the sidebar opens as a sheet with its own state, `openMobile`, which `useSidebar` exposes.
+Pass `open` and `onOpenChange` to `SidebarProvider` to control the desktop open state. On small screens the sidebar opens as a drawer with its own state, `openMobile`, which `useSidebar` exposes.
 
 <Example padding="4">
   <SidebarControlledExample />
@@ -157,13 +157,13 @@ Nest a `SidebarMenuSub` in a menu item for a second level. Combine it with `Coll
     <span>Settings</span>
     <ChevronRight className="ml-auto transition-transform group-data-panel-open/menu-button:rotate-90" />
   </CollapsibleTrigger>
-  <CollapsibleContent>
+  <CollapsiblePanel>
     <SidebarMenuSub>
       <SidebarMenuSubItem>
         <SidebarMenuSubButton href="/settings/general">General</SidebarMenuSubButton>
       </SidebarMenuSubItem>
     </SidebarMenuSub>
-  </CollapsibleContent>
+  </CollapsiblePanel>
 </Collapsible>
 ```
 
@@ -197,10 +197,10 @@ const { state, open, setOpen, openMobile, setOpenMobile, isMobile, toggleSidebar
   <PropertiesTable.Row name="state" type="'expanded' | 'collapsed'">The desktop state</PropertiesTable.Row>
   <PropertiesTable.Row name="open" type="boolean">Whether the desktop sidebar is open</PropertiesTable.Row>
   <PropertiesTable.Row name="setOpen" type="(open: boolean) => void">Opens or closes the desktop sidebar</PropertiesTable.Row>
-  <PropertiesTable.Row name="openMobile" type="boolean">Whether the mobile sheet is open</PropertiesTable.Row>
-  <PropertiesTable.Row name="setOpenMobile" type="(open: boolean) => void">Opens or closes the mobile sheet</PropertiesTable.Row>
+  <PropertiesTable.Row name="openMobile" type="boolean">Whether the mobile drawer is open</PropertiesTable.Row>
+  <PropertiesTable.Row name="setOpenMobile" type="(open: boolean) => void">Opens or closes the mobile drawer</PropertiesTable.Row>
   <PropertiesTable.Row name="isMobile" type="boolean">True below the `md` breakpoint (768px)</PropertiesTable.Row>
-  <PropertiesTable.Row name="toggleSidebar" type="() => void">Toggles the desktop sidebar, or the mobile sheet on small screens</PropertiesTable.Row>
+  <PropertiesTable.Row name="toggleSidebar" type="() => void">Toggles the desktop sidebar, or the mobile drawer on small screens</PropertiesTable.Row>
 </PropertiesTable>
 
 ## Theming
@@ -211,7 +211,7 @@ The sidebar has its own Zen tokens: `--sidebar`, `--sidebar-foreground`, `--side
 <SidebarProvider style={{ '--sidebar-width': '20rem', '--sidebar-width-icon': '3.5rem' }}>
 ```
 
-The defaults are `16rem` expanded, `3rem` collapsed to icons, and `18rem` for the mobile sheet. Each part sets `data-slot` and `data-sidebar` attributes for styling, and the `Sidebar` root exposes `data-state`, `data-collapsible`, `data-variant` and `data-side`.
+The defaults are `16rem` expanded, `3rem` collapsed to icons, and `18rem` for the mobile drawer. Each part sets `data-slot` and `data-sidebar` attributes for styling, and the `Sidebar` root exposes `data-state`, `data-collapsible`, `data-variant` and `data-side`.
 
 ## Component props
 
