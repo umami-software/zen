@@ -3,19 +3,19 @@ title: Checkbox
 description: "A control that allows the user to toggle between checked and not checked."
 ---
 
-import { Box, Checkbox, Example, Field, FieldContent, FieldDescription, FieldGroup, FieldLabel } from '../../../mdx-components';
+import { Box, Checkbox, Column, Example, Field, FieldContent, FieldDescription, FieldLabel } from '../../../mdx-components';
 
 A control that allows the user to toggle between checked and not checked. `Checkbox` renders only
 the box, so pair it with a `FieldLabel` (or `Label`) using `id` and `htmlFor`.
 
 <Example>
-  <Field orientation="horizontal">
+  <Field orientation="horizontal" className="w-fit">
     <Checkbox id="terms" />
     <FieldLabel htmlFor="terms">Accept terms and conditions</FieldLabel>
   </Field>
 
   ```jsx
-  <Field orientation="horizontal">
+  <Field orientation="horizontal" className="w-fit">
     <Checkbox id="terms" />
     <FieldLabel htmlFor="terms">Accept terms and conditions</FieldLabel>
   </Field>
@@ -51,7 +51,7 @@ Wrap the label and a description in `FieldContent`.
 ## States
 
 <Example>
-  <FieldGroup>
+  <Column gap="7">
     <Field orientation="horizontal">
       <Checkbox id="indeterminate" indeterminate />
       <FieldLabel htmlFor="indeterminate">Indeterminate</FieldLabel>
@@ -64,10 +64,10 @@ Wrap the label and a description in `FieldContent`.
       <Checkbox id="invalid" aria-invalid />
       <FieldLabel htmlFor="invalid">Invalid</FieldLabel>
     </Field>
-  </FieldGroup>
+  </Column>
 
   ```jsx
-  <FieldGroup>
+  <Column gap="7">
     <Field orientation="horizontal">
       <Checkbox id="indeterminate" indeterminate />
       <FieldLabel htmlFor="indeterminate">Indeterminate</FieldLabel>
@@ -80,7 +80,7 @@ Wrap the label and a description in `FieldContent`.
       <Checkbox id="invalid" aria-invalid />
       <FieldLabel htmlFor="invalid">Invalid</FieldLabel>
     </Field>
-  </FieldGroup>
+  </Column>
   ```
 </Example>
 

@@ -10,7 +10,7 @@ A checkbox group allows a user to select multiple items from a list of options. 
 label, using `Field` and `FieldLabel`.
 
 <Example>
-  <CheckboxGroup label="Notifications" defaultValue={['email']}>
+  <CheckboxGroup label="Notifications" defaultValue={['email']} className="w-fit">
     <Field orientation="horizontal">
       <Checkbox id="cg-email" value="email" />
       <FieldLabel htmlFor="cg-email">Email</FieldLabel>
@@ -26,7 +26,7 @@ label, using `Field` and `FieldLabel`.
   </CheckboxGroup>
 
   ```jsx
-  <CheckboxGroup label="Notifications" defaultValue={['email']}>
+  <CheckboxGroup label="Notifications" defaultValue={['email']} className="w-fit">
     <Field orientation="horizontal">
       <Checkbox id="cg-email" value="email" />
       <FieldLabel htmlFor="cg-email">Email</FieldLabel>
@@ -46,7 +46,7 @@ label, using `Field` and `FieldLabel`.
 ## Description
 
 <Example>
-  <CheckboxGroup label="Notifications" description="Choose how we contact you.">
+  <CheckboxGroup label="Notifications" description="Choose how we contact you." className="w-fit">
     <Field orientation="horizontal">
       <Checkbox id="cgd-email" value="email" />
       <FieldLabel htmlFor="cgd-email">Email</FieldLabel>
@@ -58,7 +58,7 @@ label, using `Field` and `FieldLabel`.
   </CheckboxGroup>
 
   ```jsx
-  <CheckboxGroup label="Notifications" description="Choose how we contact you.">
+  <CheckboxGroup label="Notifications" description="Choose how we contact you." className="w-fit">
     <Field orientation="horizontal">
       <Checkbox id="cgd-email" value="email" />
       <FieldLabel htmlFor="cgd-email">Email</FieldLabel>
@@ -74,32 +74,32 @@ label, using `Field` and `FieldLabel`.
 ## Orientation
 
 <Example>
-  <CheckboxGroup label="Toppings" orientation="horizontal">
-    <Field orientation="horizontal">
+  <CheckboxGroup label="Toppings" orientation="horizontal" className="w-fit">
+    <Field orientation="horizontal" className="w-fit">
       <Checkbox id="cg-cheese" value="cheese" />
       <FieldLabel htmlFor="cg-cheese">Cheese</FieldLabel>
     </Field>
-    <Field orientation="horizontal">
+    <Field orientation="horizontal" className="w-fit">
       <Checkbox id="cg-mushrooms" value="mushrooms" />
       <FieldLabel htmlFor="cg-mushrooms">Mushrooms</FieldLabel>
     </Field>
-    <Field orientation="horizontal">
+    <Field orientation="horizontal" className="w-fit">
       <Checkbox id="cg-peppers" value="peppers" />
       <FieldLabel htmlFor="cg-peppers">Peppers</FieldLabel>
     </Field>
   </CheckboxGroup>
 
   ```jsx
-  <CheckboxGroup label="Toppings" orientation="horizontal">
-    <Field orientation="horizontal">
+  <CheckboxGroup label="Toppings" orientation="horizontal" className="w-fit">
+    <Field orientation="horizontal" className="w-fit">
       <Checkbox id="cg-cheese" value="cheese" />
       <FieldLabel htmlFor="cg-cheese">Cheese</FieldLabel>
     </Field>
-    <Field orientation="horizontal">
+    <Field orientation="horizontal" className="w-fit">
       <Checkbox id="cg-mushrooms" value="mushrooms" />
       <FieldLabel htmlFor="cg-mushrooms">Mushrooms</FieldLabel>
     </Field>
-    <Field orientation="horizontal">
+    <Field orientation="horizontal" className="w-fit">
       <Checkbox id="cg-peppers" value="peppers" />
       <FieldLabel htmlFor="cg-peppers">Peppers</FieldLabel>
     </Field>
@@ -110,7 +110,7 @@ label, using `Field` and `FieldLabel`.
 ## Disabled
 
 <Example>
-  <CheckboxGroup label="Notifications" defaultValue={['email']} disabled>
+  <CheckboxGroup label="Notifications" defaultValue={['email']} disabled className="w-fit">
     <Field orientation="horizontal">
       <Checkbox id="cgx-email" value="email" />
       <FieldLabel htmlFor="cgx-email">Email</FieldLabel>
@@ -122,7 +122,7 @@ label, using `Field` and `FieldLabel`.
   </CheckboxGroup>
 
   ```jsx
-  <CheckboxGroup label="Notifications" defaultValue={['email']} disabled>
+  <CheckboxGroup label="Notifications" defaultValue={['email']} disabled className="w-fit">
     <Field orientation="horizontal">
       <Checkbox id="cgx-email" value="email" />
       <FieldLabel htmlFor="cgx-email">Email</FieldLabel>
