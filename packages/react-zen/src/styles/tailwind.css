@@ -12,3 +12,5 @@
 @import "../components/Spinner.css";
 
 @source "../../src/components";
+/* Include the responsive CarouselItem sizes shown in the docs. */
+@source inline("basis-1/2 lg:basis-1/3");

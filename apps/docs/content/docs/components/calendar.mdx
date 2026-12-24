@@ -5,9 +5,8 @@ description: "A calendar for picking a date, several dates or a date range."
 
 import { Calendar, CalendarExample, Example } from '../../../mdx-components';
 
-A calendar for picking a date, several dates or a date range. `Calendar` is the Zen calendar,
-built on [React DayPicker](https://daypicker.dev) v10, and accepts all of its props. For a date
-input with a popover, use `DatePicker`.
+Use `Calendar` to choose one date, multiple dates or a range. The grid supports arrow keys,
+Enter and Space. For a popup calendar, use [Date Picker](/docs/components/date-picker).
 
 <Example>
   <CalendarExample />
@@ -31,7 +30,8 @@ input with a popover, use `DatePicker`.
 ## Range
 
 Set `mode="range"` to select a start and end date. `selected` is then a `{ from, to }` object.
-Without `selected`, the calendar manages the selection itself.
+The first click starts a preview. The second commits both dates and calls `onSelect`.
+Press Escape to cancel a preview. Omit `selected` to let the calendar manage the selection.
 
 <Example>
   <Calendar mode="range" numberOfMonths={2} className="rounded-lg border" />
@@ -68,15 +68,20 @@ Use `captionLayout="dropdown"` to jump between months and years.
 
 ## Component props
 
-The most common props are listed below. See the [React DayPicker docs](https://daypicker.dev) for
-the full API.
+Dates use local calendar days. Pass a BCP 47 tag such as `locale="fr-FR"` to localize the grid.
 
 <PropertiesTable>
   <PropertiesTable.Row name="mode" type="string">"single" | "multiple" | "range". Without a mode, days can't be selected</PropertiesTable.Row>
-  <PropertiesTable.Row name="selected" type="Date | Date[] | DateRange">The selection for the current `mode` (controlled)</PropertiesTable.Row>
+  <PropertiesTable.Row name="selected" type="Date | Date[] | CalendarRange">The selection for the current `mode` (controlled)</PropertiesTable.Row>
   <PropertiesTable.Row name="onSelect" type="(selected, triggerDate, modifiers, event) => void">Called when the selection changes</PropertiesTable.Row>
-  <PropertiesTable.Row name="required" type="boolean">Prevents the selection from being cleared</PropertiesTable.Row>
-  <PropertiesTable.Row name="disabled" type="Matcher | Matcher[]">Days that can't be selected</PropertiesTable.Row>
+  <PropertiesTable.Row name="required" type="boolean">Prevents clearing a single selection or removing the last of multiple dates</PropertiesTable.Row>
+  <PropertiesTable.Row name="disabled" type="CalendarMatcher | CalendarMatcher[]">Days that can't be selected</PropertiesTable.Row>
+  <PropertiesTable.Row name="min" type="number">Minimum number of selected dates in multiple mode or nights in range mode</PropertiesTable.Row>
+  <PropertiesTable.Row name="max" type="number">Maximum number of dates or nights</PropertiesTable.Row>
+  <PropertiesTable.Row name="excludeDisabled" type="boolean">Prevents ranges crossing disabled dates</PropertiesTable.Row>
+  <PropertiesTable.Row name="onAnchorChange" type="(start: Date | undefined) => void">Reports the start of a range preview and clears it on completion or Escape</PropertiesTable.Row>
+  <PropertiesTable.Row name="month" type="Date">Controlled first month</PropertiesTable.Row>
+  <PropertiesTable.Row name="onMonthChange" type="(month: Date) => void">Requests a new first month</PropertiesTable.Row>
   <PropertiesTable.Row name="startMonth" type="Date">The earliest month that can be navigated to</PropertiesTable.Row>
   <PropertiesTable.Row name="endMonth" type="Date">The latest month that can be navigated to</PropertiesTable.Row>
   <PropertiesTable.Row name="defaultMonth" type="Date">The month shown first</PropertiesTable.Row>
@@ -84,6 +89,9 @@ the full API.
   <PropertiesTable.Row name="captionLayout" type="string">"label" | "dropdown" | "dropdown-months" | "dropdown-years" (default: "label")</PropertiesTable.Row>
   <PropertiesTable.Row name="showOutsideDays" type="boolean">Shows days from adjacent months (default: true)</PropertiesTable.Row>
   <PropertiesTable.Row name="showWeekNumber" type="boolean">Shows a week number column</PropertiesTable.Row>
-  <PropertiesTable.Row name="locale" type="Locale">The locale used for month and day names</PropertiesTable.Row>
+  <PropertiesTable.Row name="locale" type="string | { code: string }">Locale for names and the default start of the week</PropertiesTable.Row>
+  <PropertiesTable.Row name="weekStartsOn" type="number">First weekday, from Sunday (0) to Saturday (6)</PropertiesTable.Row>
+  <PropertiesTable.Row name="fixedWeeks" type="boolean">Show six rows every month</PropertiesTable.Row>
+  <PropertiesTable.Row name="renderDay" type="(state) => ReactNode">Customize cell contents using the ISO date, localized label and selection state</PropertiesTable.Row>
   <PropertiesTable.Row name="buttonVariant" type="ButtonVariant">Button variant for the navigation buttons (default: "ghost")</PropertiesTable.Row>
 </PropertiesTable>

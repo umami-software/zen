@@ -274,10 +274,15 @@ Checkbox and Switch take no label children. Pair them with `Field` + `FieldLabel
   </Field>
 </RadioGroup>
 
-<ToggleGroup value={formats} onValueChange={setFormats} multiple>
-  <ToggleGroupItem value="bold" aria-label="Bold"><Bold /></ToggleGroupItem>
-  <ToggleGroupItem value="italic" aria-label="Italic"><Italic /></ToggleGroupItem>
-</ToggleGroup>
+<SegmentedControl aria-label="View" value={view} onValueChange={setView}>
+  <SegmentedControlItem value="list">List</SegmentedControlItem>
+  <SegmentedControlItem value="grid">Grid</SegmentedControlItem>
+</SegmentedControl>
+
+<Toolbar aria-label="Formatting">
+  <Toggle aria-label="Bold"><Bold /></Toggle>
+  <Toggle aria-label="Italic"><Italic /></Toggle>
+</Toolbar>
 
 <Select value={country} onValueChange={setCountry}>
   <SelectTrigger className="w-48">
@@ -626,7 +631,7 @@ type TextColor = TextProps['color'];
 | Category | Components |
 |----------|------------|
 | Layout | Box, Flexbox, Row, Column, Grid, Container, Navbar, Sidebar, Separator, ScrollArea, Resizable, AspectRatio |
-| Buttons | Button, ButtonGroup, LoadingButton, CopyButton, ThemeButton, Toggle, ToggleGroup, Toolbar |
+| Buttons | Button, ButtonGroup, LoadingButton, CopyButton, ThemeButton, Toggle, Toolbar |
 | Typography | Text, Heading, Code, Blockquote, Label, Kbd |
 | Forms | Form, FormField, FormFieldArray, FormController, FormButtons, FormSubmitButton, FormResetButton, Field |
 | Inputs | TextInput, PasswordInput, SearchInput, NumberInput, DatePicker, DateInput, TimeInput, ColorPicker, FileInput, Rating, TokenInput, Input, InputGroup, Textarea, OTPInput, Checkbox, CheckboxGroup, RadioGroup, Radio, Switch, Slider |

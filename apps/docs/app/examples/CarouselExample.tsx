@@ -51,15 +51,12 @@ export function CarouselApiExample() {
   useEffect(() => {
     if (!api) return;
 
-    setCount(api.scrollSnapList().length);
-    setCurrent(api.selectedScrollSnap() + 1);
-
-    const onSelect = () => setCurrent(api.selectedScrollSnap() + 1);
-    api.on('select', onSelect);
-
-    return () => {
-      api.off('select', onSelect);
+    const update = () => {
+      setCount(api.getPageCount() ?? 0);
+      setCurrent(api.getPage());
     };
+    update();
+    return api.subscribe(update);
   }, [api]);
 
   return (

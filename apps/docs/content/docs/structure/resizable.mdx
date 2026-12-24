@@ -5,9 +5,8 @@ description: "Accessible resizable panel groups and layouts with keyboard suppor
 
 import { Box, Example, Flexbox, ResizableHandle, ResizablePanel, ResizablePanelGroup, Text } from '../../../mdx-components';
 
-Accessible resizable panel groups and layouts with keyboard support, built on
-[react-resizable-panels](https://github.com/bvaughn/react-resizable-panels). Drag a
-`ResizableHandle`, or focus it and use the arrow keys.
+Drag a `ResizableHandle` or focus it and use the arrow keys. Hold Shift for a larger step.
+Press Enter to toggle a collapsible panel.
 
 <Example>
   <Box width="448px" maxWidth="100%" height="200px" border borderRadius="lg" overflow="hidden">
@@ -142,14 +141,19 @@ Use `orientation="vertical"` to stack the panels.
 ## Component props
 
 Sizes accept a number of pixels (`200`) or a string with units (`"50%"`, `"12rem"`). A string
-without units is a percentage.
+without units is a percentage. Layout arrays contain percentages in panel order.
+To restore a layout across visits, give the group an `autoSaveId` and each panel a stable `id`.
 
 ### ResizablePanelGroup
 
 <PropertiesTable>
   <PropertiesTable.Row name="orientation" type="string">"horizontal" | "vertical" (default: "horizontal")</PropertiesTable.Row>
+  <PropertiesTable.Row name="layout" type="number[]">Controlled percentages in panel order</PropertiesTable.Row>
+  <PropertiesTable.Row name="defaultLayout" type="number[]">Initial layout, for example [25, 75]</PropertiesTable.Row>
+  <PropertiesTable.Row name="autoSaveId" type="string">Save and restore the layout in local storage</PropertiesTable.Row>
+  <PropertiesTable.Row name="onLayoutCommit" type="(layout, details) => void">Called after a resize, with its reason</PropertiesTable.Row>
   <PropertiesTable.Row name="onLayoutChange" type="(layout) => void">Called while panel sizes change</PropertiesTable.Row>
-  <PropertiesTable.Row name="onLayoutChanged" type="(layout, meta) => void">Called once a resize finishes</PropertiesTable.Row>
+  <PropertiesTable.Row name="onLayoutChanged" type="(layout, meta) => void">Called after a resize with the percentages and `meta.isUserInteraction`</PropertiesTable.Row>
   <PropertiesTable.Row name="disabled" type="boolean">Disables resizing</PropertiesTable.Row>
 </PropertiesTable>
 

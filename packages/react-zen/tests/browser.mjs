@@ -176,7 +176,13 @@ try {
   );
   await fixture(`
     <Z.Accordion><Z.AccordionItem value="one"><Z.AccordionTrigger>More</Z.AccordionTrigger><Z.AccordionPanel>Details</Z.AccordionPanel></Z.AccordionItem></Z.Accordion>
-    <Z.ToggleGroup defaultValue={['a']}><Z.ToggleGroupItem value="a">Left</Z.ToggleGroupItem><Z.ToggleGroupItem value="b">Right</Z.ToggleGroupItem></Z.ToggleGroup>
+    <Z.SegmentedControl aria-label="Alignment" size="sm" defaultValue="left">
+      <Z.SegmentedControlItem value="left">Left</Z.SegmentedControlItem>
+      <Z.SegmentedControlItem value="right">Right</Z.SegmentedControlItem>
+    </Z.SegmentedControl>
+    <Z.Toolbar aria-label="Formatting"><Z.ToolbarGroup>
+      <Z.Toggle size="sm">Bold</Z.Toggle><Z.Toggle size="sm">Italic</Z.Toggle>
+    </Z.ToolbarGroup></Z.Toolbar>
     <Z.Checkbox indeterminate aria-label="Mixed"/>
     <Z.Slider defaultValue={[2,7]} max={10} />
     <Z.Autocomplete items={['Alpha','Beta']} placeholder="Suggest" showClear/>
@@ -191,9 +197,25 @@ try {
   await page.getByText('Details').waitFor();
   await click('More');
   await page.getByText('Details').waitFor({ state: 'hidden' });
-  await click('Right');
-  await page.waitForSelector('[data-slot="toggle"][data-pressed]');
-  assert.equal(await page.locator('[data-slot="toggle"][data-pressed]').innerText(), 'Right');
+  const alignment = page.getByRole('radiogroup', { name: 'Alignment' });
+  const indicator = alignment.locator('[data-slot=segmented-control-indicator]');
+  assert.equal(await alignment.evaluate(el => el.offsetHeight), 32);
+  assert.equal(await indicator.count(), 1);
+  await alignment.getByRole('radio', { name: 'Right' }).click();
+  assert.equal(await alignment.getByRole('radio', { checked: true }).innerText(), 'Right');
+  await page.waitForFunction(() => {
+    const group = document.querySelector('[aria-label="Alignment"]');
+    const selected = group.querySelector('[data-checked]').getBoundingClientRect();
+    const highlight = group
+      .querySelector('[data-slot=segmented-control-indicator]')
+      .getBoundingClientRect();
+    return (
+      Math.abs(selected.left - highlight.left) < 1 && Math.abs(selected.width - highlight.width) < 1
+    );
+  });
+  await click('Bold');
+  await click('Italic');
+  assert.equal(await page.getByRole('button', { pressed: true }).count(), 2);
   assert.equal(await page.getByRole('checkbox').getAttribute('aria-checked'), 'mixed');
   const low = page.getByRole('slider').first();
   await low.press('ArrowRight');
@@ -331,7 +353,10 @@ try {
   await page.mouse.move(0, 0);
   await key('Escape');
   await page.getByText('Select date').click();
-  await page.locator('[role=grid] button').first().click();
+  await page
+    .locator('[role=gridcell]:not([aria-disabled=true]):not([data-outside])')
+    .first()
+    .click();
   await page.getByText('Select date').waitFor({ state: 'hidden' });
   await page.getByText('File', { exact: true }).click();
   await page.getByRole('menuitem', { name: 'Export' }).click();
@@ -628,6 +653,8 @@ try {
   </Z.Form>`);
   await page.locator('[data-type=day]').first().press('ArrowUp');
   await page.locator('[data-type=minute]').first().press('ArrowUp');
+  const viewControl = page.getByRole('radiogroup', { name: 'View' });
+  assert.equal(await viewControl.locator('[data-slot=segmented-control-indicator]').count(), 1);
   await page.getByRole('radio', { name: 'List' }).press('ArrowRight');
   await page.getByRole('radio', { name: '4.5 stars' }).click();
   await page
@@ -717,6 +744,128 @@ try {
   const crop = await page.evaluate(() => window.crop);
   await page.getByRole('slider', { name: 'Crop', exact: true }).press('ArrowRight');
   assert.notDeepEqual(await page.evaluate(() => window.crop), crop);
+
+  // UI SDK widget interactions against the public Zen API.
+  const day = iso => page.locator(`[data-slot=calendar-day][data-value="${iso}"]`);
+  await fixture(`<Z.Calendar mode="single" locale="fr-FR" defaultMonth={new Date(2024,1,1)}
+    captionLayout="dropdown" showWeekNumber disabled={[{dayOfWeek:[0,6]}, new Date(2024,1,26)]}
+    onSelect={(date,trigger,modifiers,event)=>(window.dates??=[]).push([date?.getDate()??null,trigger.getDate(),modifiers.selected,event.type])}/>`);
+  await page.getByRole('grid', { name: /février 2024/i }).waitFor();
+  assert.equal(await page.getByRole('columnheader').count(), 8);
+  assert.equal(await day('2024-02-25').getAttribute('aria-disabled'), 'true');
+  await day('2024-02-26').click({ force: true });
+  await day('2024-02-28').press('ArrowRight');
+  await key('Enter');
+  await day('2024-02-29').click();
+  assert.deepEqual(await page.evaluate(() => window.dates), [
+    [29, 29, false, 'keydown'],
+    [null, 29, true, 'click'],
+  ]);
+  await page.getByRole('combobox', { name: 'Month' }).selectOption('3');
+  await page.getByRole('grid', { name: /mars 2024/i }).waitFor();
+
+  await fixture(`<Z.Calendar mode="range" numberOfMonths={2} defaultMonth={new Date(2024,1)}
+    onSelect={range=>window.range=[range.from.getDate(),range.to.getDate()]}/>`);
+  assert.equal(await page.getByRole('grid').count(), 2);
+  await day('2024-02-28').click();
+  await day('2024-03-01').click();
+  assert.deepEqual(await page.evaluate(() => window.range), [28, 1]);
+  await page.locator('[data-range-middle][data-value="2024-02-29"]').waitFor();
+
+  await fixture(`<Z.Calendar mode="multiple" min={2} max={2} defaultMonth={new Date(2024,1)} />
+    <Z.DatePicker defaultValue={new Date(2024,1,20)} min={new Date(2024,1,19)} max={new Date(2024,1,22)}
+      calendarProps={{disabled: d=>d.getDate()===21}}/>`);
+  await day('2024-02-01').click();
+  await day('2024-02-01').click();
+  await day('2024-02-02').click();
+  await day('2024-02-01').click();
+  await day('2024-02-03').click();
+  assert.deepEqual(
+    await page
+      .locator('[data-slot=calendar-day][data-selected]')
+      .evaluateAll(cells => cells.map(cell => cell.dataset.value)),
+    ['2024-02-01', '2024-02-02'],
+  );
+  await page.locator('[data-zen=date-picker-trigger]').click();
+  const picker = page.locator('[data-zen=date-picker-content]');
+  for (const d of [18, 21, 23]) {
+    assert.equal(await picker.locator(day(`2024-02-${d}`)).getAttribute('aria-disabled'), 'true');
+  }
+  await picker.locator(day('2024-02-20')).click();
+  await page.getByText('Select date').waitFor();
+
+  await fixture(`<Z.Calendar mode="single" selected={undefined} defaultMonth={new Date(2024,1)}
+    onSelect={d=>(window.picks??=[]).push(d.getDate())} />`);
+  await day('2024-02-29').click();
+  await day('2024-02-29').click();
+  assert.deepEqual(await page.evaluate(() => window.picks), [29, 29]);
+  assert.equal(await day('2024-02-29').getAttribute('aria-selected'), 'false');
+
+  await fixture(`<Z.Command loop filter={(value,query,keywords)=>keywords?.includes(query)||value.includes(query)?1:0}>
+    <Z.CommandInput aria-label="Find action"/>
+    <Z.CommandEmpty>Nothing found</Z.CommandEmpty>
+    <Z.CommandList><Z.CommandGroup heading="Tools">
+      <Z.CommandItem disabled>Disabled</Z.CommandItem>
+      <Z.CommandItem keywords={['event']} onSelect={value=>window.action=value}><span>Calendar</span><Z.CommandShortcut>C</Z.CommandShortcut></Z.CommandItem>
+      <Z.CommandItem value="clock" shortcut="alt+k" onSelect={value=>window.action=value}>Clock<Z.CommandShortcut/></Z.CommandItem>
+    </Z.CommandGroup></Z.CommandList></Z.Command>`);
+  const commandSearch = page.getByRole('combobox', { name: 'Find action' });
+  await commandSearch.fill('missing');
+  await page.getByText('Nothing found').waitFor();
+  await commandSearch.fill('event');
+  await key('Enter');
+  assert.equal(await page.evaluate(() => window.action), 'Calendar');
+  await commandSearch.fill('');
+  await key('Alt+k');
+  assert.equal(await page.evaluate(() => window.action), 'clock');
+
+  await fixture(`<form><Z.OTPInput name="otp" ref={el=>{window.codeInput=el}} aria-label="Verification" pattern="digits"
+    maxLength={4} onComplete={code=>(window.completed??=[]).push(code)}>
+    <Z.OTPInputGroup>{[0,1,2,3].map(index=><Z.OTPInputSlot key={index} index={index}/>)}</Z.OTPInputGroup>
+  </Z.OTPInput></form>`);
+  const otp = page.getByRole('textbox', { name: 'Verification' });
+  assert.equal(await otp.getAttribute('autocomplete'), 'one-time-code');
+  await otp.focus();
+  await otp.evaluate(input => {
+    const data = new DataTransfer();
+    data.setData('text/plain', '12-34');
+    const paste = new ClipboardEvent('paste', {
+      clipboardData: data,
+      bubbles: true,
+      cancelable: true,
+    });
+    // Firefox creates its own empty clipboard for synthetic paste events.
+    if (!paste.clipboardData?.getData('text/plain'))
+      Object.defineProperty(paste, 'clipboardData', { value: data });
+    input.dispatchEvent(paste);
+  });
+  assert.deepEqual(await page.evaluate(() => window.completed), ['1234']);
+  assert.equal(await page.evaluate(() => new FormData(window.codeInput.form).get('otp')), '1234');
+
+  await fixture(`<Z.Carousel style={{width:240,margin:60}} opts={{loop:true}} setApi={api=>{window.carousel=api}}>
+    <Z.CarouselContent>{['First','Second','Third'].map(s=><Z.CarouselItem key={s}>{s}</Z.CarouselItem>)}</Z.CarouselContent>
+    <Z.CarouselPrevious/><Z.CarouselNext/></Z.Carousel>`);
+  await page.waitForFunction(() => window.carousel?.getPageCount() === 3);
+  await click('Previous slide');
+  await page.waitForFunction(() => window.carousel.getPage() === 3);
+  await page.locator('[data-slot=carousel-viewport]').press('ArrowRight');
+  await page.waitForFunction(() => window.carousel.getPage() === 1);
+
+  const panels = `<Z.ResizablePanelGroup autoSaveId="editor" style={{width:501,height:100}}
+    onLayoutChanged={(layout,meta)=>{window.layout=layout;window.userResize=meta.isUserInteraction}}>
+    <Z.ResizablePanel id="left" defaultSize={150} minSize="20%">Left</Z.ResizablePanel>
+    <Z.ResizableHandle withHandle/><Z.ResizablePanel id="right">Right</Z.ResizablePanel>
+  </Z.ResizablePanelGroup>`;
+  await fixture(panels);
+  await page.waitForFunction(
+    () => Math.abs(document.getElementById('left').offsetWidth - 150) <= 1,
+  );
+  await page.getByRole('separator').press('Shift+ArrowRight');
+  await page.waitForFunction(() => window.userResize && Math.round(window.layout[0]) === 40);
+  await fixture(panels);
+  await page.waitForFunction(
+    () => Math.abs(document.getElementById('left').offsetWidth - 200) <= 1,
+  );
 
   assert.deepEqual(errors, []);
   console.log(engine, 'passed');

@@ -5,8 +5,7 @@ description: "A fast, composable command menu with search and keyboard navigatio
 
 import { CommandDialogExample, CommandExample, Example } from '../../../mdx-components';
 
-A fast, composable command menu with search and keyboard navigation, built on
-[cmdk](https://github.com/pacocoursey/cmdk). Items are filtered as the user types.
+Type to filter commands, use the arrow keys to move the highlight, and press Enter to run a command.
 
 <Example>
   <CommandExample />
@@ -14,8 +13,8 @@ A fast, composable command menu with search and keyboard navigation, built on
   ```jsx
   <Command className="max-w-sm rounded-lg border">
     <CommandInput placeholder="Type a command or search..." />
+    <CommandEmpty>No results found.</CommandEmpty>
     <CommandList>
-      <CommandEmpty>No results found.</CommandEmpty>
       <CommandGroup heading="Suggestions">
         <CommandItem>
           <Calendar />
@@ -94,8 +93,8 @@ and `onOpenChange`, for example from a keyboard shortcut.
         <CommandDialog open={open} onOpenChange={setOpen}>
           <Command>
             <CommandInput placeholder="Type a command or search..." />
+            <CommandEmpty>No results found.</CommandEmpty>
             <CommandList>
-              <CommandEmpty>No results found.</CommandEmpty>
               <CommandGroup heading="Suggestions">
                 <CommandItem onSelect={() => setOpen(false)}>
                   <Calendar />
@@ -128,7 +127,7 @@ and `onOpenChange`, for example from a keyboard shortcut.
 
 ## Parts
 
-- `Command` is the root. It filters and sorts the items.
+- `Command` is the root. It filters JSX items in their original order. Data passed through `items` is ranked by match score.
 - `CommandInput` is the search input.
 - `CommandList` holds the results. `CommandEmpty` shows when nothing matches.
 - `CommandGroup` groups items under a `heading`. `CommandSeparator` divides groups.
@@ -142,7 +141,9 @@ and `onOpenChange`, for example from a keyboard shortcut.
 <PropertiesTable>
   <PropertiesTable.Row name="value" type="string">The highlighted item (controlled)</PropertiesTable.Row>
   <PropertiesTable.Row name="onValueChange" type="(value: string) => void">Called when the highlighted item changes</PropertiesTable.Row>
-  <PropertiesTable.Row name="filter" type="(value, search, keywords) => number">Custom ranking function. Return 0 to hide an item</PropertiesTable.Row>
+  <PropertiesTable.Row name="query" type="string">Controlled search text</PropertiesTable.Row>
+  <PropertiesTable.Row name="onQueryChange" type="(query: string) => void">Called when the search changes</PropertiesTable.Row>
+  <PropertiesTable.Row name="filter" type="(value, search, keywords) => number">Use "fuzzy" (default), "contains", "startsWith" or a scoring function. Return 0 to hide an item</PropertiesTable.Row>
   <PropertiesTable.Row name="shouldFilter" type="boolean">Set to false to filter items yourself (default: true)</PropertiesTable.Row>
   <PropertiesTable.Row name="loop" type="boolean">Wraps keyboard navigation at the ends of the list</PropertiesTable.Row>
 </PropertiesTable>
@@ -151,7 +152,8 @@ and `onOpenChange`, for example from a keyboard shortcut.
 
 <PropertiesTable>
   <PropertiesTable.Row name="onSelect" type="(value: string) => void">Called when the item is chosen with a click or Enter</PropertiesTable.Row>
-  <PropertiesTable.Row name="value" type="string">Value used for filtering. Defaults to the text content</PropertiesTable.Row>
+  <PropertiesTable.Row name="value" type="string">Value used for filtering. Defaults to the text of the children, excluding `CommandShortcut`. Set this explicitly for custom content</PropertiesTable.Row>
+  <PropertiesTable.Row name="shortcut" type="string">Runs the item with a shortcut such as "mod+k". Use an empty `CommandShortcut` to show the keys.</PropertiesTable.Row>
   <PropertiesTable.Row name="keywords" type="string[]">Extra terms to match when filtering</PropertiesTable.Row>
   <PropertiesTable.Row name="disabled" type="boolean">Disables the item</PropertiesTable.Row>
 </PropertiesTable>

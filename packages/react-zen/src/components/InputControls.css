@@ -133,33 +133,52 @@
     }
   }
   [data-slot="segmented-control"] {
-    @apply relative isolate inline-flex w-fit max-w-full rounded-lg bg-muted p-0.5 text-sm text-muted-foreground;
+    @apply relative isolate inline-flex w-fit shrink-0 items-center rounded-lg bg-muted p-px text-muted-foreground;
     &[data-orientation="vertical"] {
-      @apply flex-col;
+      @apply flex-col items-stretch;
+      [data-slot="segmented-control-item"] {
+        @apply justify-start;
+      }
+    }
+    /* The track adds one pixel on each side of the matching Button size. */
+    &[data-size="sm"] [data-slot="segmented-control-item"] {
+      @apply h-[calc(--spacing(8)-2px)] min-w-[calc(--spacing(8)-2px)] px-2 text-xs;
+    }
+    &[data-size="lg"] [data-slot="segmented-control-item"] {
+      @apply h-[calc(--spacing(10)-2px)] min-w-[calc(--spacing(10)-2px)] px-3;
     }
   }
   [data-slot="segmented-control-item"] {
-    @apply relative flex min-h-8 flex-1 items-center justify-center gap-2 rounded-md px-3 font-medium whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50;
+    @apply relative inline-flex h-[calc(--spacing(9)-2px)] min-w-[calc(--spacing(9)-2px)] shrink-0 items-center justify-center gap-1.5 rounded-md border border-transparent px-2.5 text-sm font-medium whitespace-nowrap text-foreground/60 dark:text-muted-foreground outline-none;
+    @apply transition-[color,background-color,box-shadow] motion-reduce:transition-none hover:text-foreground dark:hover:text-foreground focus-visible:z-10 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50;
+    &[data-disabled] {
+      @apply pointer-events-none opacity-50;
+    }
     &[data-checked] {
-      @apply text-foreground;
+      @apply text-foreground dark:text-foreground;
+    }
+    svg {
+      @apply pointer-events-none shrink-0;
+      &:not([class*="size-"]) {
+        @apply size-(--icon-size);
+      }
     }
   }
+  /* Paint the selection before the SDK has measured the indicator. */
   [data-slot="segmented-control"]:not(:has([data-slot="segmented-control-indicator"][data-visible]))
-    [data-checked] {
-    @apply bg-background shadow-xs;
+    [data-slot="segmented-control-item"][data-checked],
+  [data-slot="segmented-control-indicator"] {
+    @apply border border-border bg-background bg-clip-padding shadow-xs dark:border-input dark:bg-input/30;
   }
   [data-slot="segmented-control-indicator"] {
-    @apply pointer-events-none absolute rounded-md bg-background shadow-xs;
-    left: var(--segmented-control-indicator-left);
-    top: var(--segmented-control-indicator-top);
+    @apply pointer-events-none absolute rounded-md duration-200 ease-out transition-[translate,width,height] motion-reduce:transition-none;
+    left: 0;
+    top: 0;
+    translate: var(--segmented-control-indicator-left) var(--segmented-control-indicator-top);
     width: var(--segmented-control-indicator-width);
     height: var(--segmented-control-indicator-height);
-    @media (prefers-reduced-motion: no-preference) {
-      transition:
-        left 150ms,
-        top 150ms,
-        width 150ms,
-        height 150ms;
+    &:not([data-visible]) {
+      display: none;
     }
   }
 }

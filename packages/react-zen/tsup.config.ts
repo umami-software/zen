@@ -41,7 +41,6 @@ export default defineConfig({
     '@tanstack/react-table',
     'react-hook-form',
     'zustand',
-    'react-day-picker',
     'recharts',
     'cn',
     'tailwind-merge',

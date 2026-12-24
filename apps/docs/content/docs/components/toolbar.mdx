@@ -3,7 +3,7 @@ title: Toolbar
 description: "A toolbar groups a set of buttons and controls with keyboard navigation between them."
 ---
 
-import { Example, Lucide, ToggleGroup, ToggleGroupItem, Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator } from '../../../mdx-components';
+import { Example, Lucide, Toggle, Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator } from '../../../mdx-components';
 
 A toolbar groups a set of buttons and controls with keyboard navigation between them. It is built on
 UI SDK's `Toolbar`, and `ToolbarButton` takes the Zen `Button` variants and sizes.
@@ -96,21 +96,21 @@ UI SDK's `Toolbar`, and `ToolbarButton` takes the Zen `Button` variants and size
 
 ## With toggles
 
-Toolbars work with the Zen `ToggleGroup` and `ToggleGroupItem` for pressed states.
+Place independent [Toggle](/docs/components/toggle) buttons in a `ToolbarGroup` so users can combine formatting options.
 
 <Example>
   <Toolbar>
-    <ToggleGroup multiple size="sm">
-      <ToggleGroupItem value="bold" aria-label="Bold">
+    <ToolbarGroup aria-label="Formatting">
+      <Toggle size="sm" aria-label="Bold">
         <Lucide.Bold />
-      </ToggleGroupItem>
-      <ToggleGroupItem value="italic" aria-label="Italic">
+      </Toggle>
+      <Toggle size="sm" aria-label="Italic">
         <Lucide.Italic />
-      </ToggleGroupItem>
-      <ToggleGroupItem value="underline" aria-label="Underline">
+      </Toggle>
+      <Toggle size="sm" aria-label="Underline">
         <Lucide.Underline />
-      </ToggleGroupItem>
-    </ToggleGroup>
+      </Toggle>
+    </ToolbarGroup>
     <ToolbarSeparator />
     <ToolbarButton size="icon-sm" aria-label="Undo">
       <Lucide.Undo />
@@ -122,17 +122,17 @@ Toolbars work with the Zen `ToggleGroup` and `ToggleGroupItem` for pressed state
 
   ```jsx
   <Toolbar>
-    <ToggleGroup multiple size="sm">
-      <ToggleGroupItem value="bold" aria-label="Bold">
+    <ToolbarGroup aria-label="Formatting">
+      <Toggle size="sm" aria-label="Bold">
         <Lucide.Bold />
-      </ToggleGroupItem>
-      <ToggleGroupItem value="italic" aria-label="Italic">
+      </Toggle>
+      <Toggle size="sm" aria-label="Italic">
         <Lucide.Italic />
-      </ToggleGroupItem>
-      <ToggleGroupItem value="underline" aria-label="Underline">
+      </Toggle>
+      <Toggle size="sm" aria-label="Underline">
         <Lucide.Underline />
-      </ToggleGroupItem>
-    </ToggleGroup>
+      </Toggle>
+    </ToolbarGroup>
     <ToolbarSeparator />
     <ToolbarButton size="icon-sm" aria-label="Undo">
       <Lucide.Undo />

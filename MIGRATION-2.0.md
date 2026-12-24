@@ -83,6 +83,52 @@ By default, `Drawer` opens from the bottom, allows swiping and hides both the ha
 
 The `Sheet*` exports and old Drawer props are deprecated. Existing Sheet markup now renders Drawer parts, so check custom CSS, render callbacks and controllers that rely on Dialog-specific behavior.
 
+## Widget APIs
+
+These five widgets now use UI SDK. Remove their previous dependencies from your app if nothing else imports them.
+
+### Calendar and DatePicker
+
+Keep using local `Date` objects and `mode`, `selected` and `onSelect`. An explicit `selected={undefined}` controls an empty selection. Omit `selected` for internal state. Multiple selections are sorted by date. A range commits after the second press. Track its preview with `onAnchorChange`, which also reports cancellation on Escape.
+
+```tsx
+// 1.x
+<Calendar locale={fr} mode="range" onSelect={setRange} components={{ DayButton: CustomDay }} />
+
+// 2.0
+<Calendar locale="fr-FR" mode="range" onSelect={setRange} onAnchorChange={setStart}
+  renderDay={({ label, today }) => today ? <strong>{label}</strong> : label} />
+```
+
+Use Zen's `CalendarProps`, `CalendarMatcher` and `CalendarRange` types. Ranges have two dates, `from` and `to`. Locale objects with a `code` still work. The same calendar options apply to `DatePicker.calendarProps`. Replace DayPicker `components`, `formatters`, `classNames` and modifier overrides with `renderDay` and CSS targeting `[data-slot="calendar-day"]`, `[data-selected]` and `[data-range-middle]`. `CalendarDayButton` now renders the focusable SDK grid cell and takes an ISO date string as `value`. The last `onSelect` argument is a native mouse or keyboard event.
+
+### Command
+
+Move controlled search from `<CommandInput value={query} onValueChange={setQuery} />` to `<Command query={query} onQueryChange={setQuery}>`. Root `value` still controls the highlighted item. Composed commands keep JSX order when filtered. Use the root `items` prop for ranked results. Give custom items a unique `value`. Use `shortcut="mod+k"` on a `CommandItem` and nest `<CommandShortcut />` to display the platform keys. Move `CommandEmpty` outside `CommandList` so the live region is separate from the listbox.
+
+### Carousel
+
+`setApi` and `useCarousel().api` return a UI SDK controller. Pages start at 1. Replace `selectedScrollSnap() + 1` with `getPage()`, `scrollSnapList().length` with `getPageCount()` and `scrollTo(index)` with `setPage(index + 1)`. Replace Embla event subscriptions with `api.subscribe(update)`, which returns a cleanup function. For simple page changes use `onPageChange` directly.
+
+```tsx
+// 1.x
+<Carousel opts={{ loop: true, startIndex: 1 }} plugins={[Autoplay()]}>{slides}</Carousel>
+
+// 2.0
+<Carousel loop defaultPage={2} defaultPlaying interval={5000}>
+  {slides}
+  <CarouselPlayToggle>{({ playing }) => playing ? 'Pause' : 'Play'}</CarouselPlayToggle>
+</Carousel>
+```
+
+Embla plugins and engine methods are no longer supported. The compatibility `opts` prop accepts `loop`, `align`, `startIndex`, `slidesToScroll`, `skipSnaps`, `dragFree` and boolean `watchDrag`. Prefer top-level props for new code.
+
+### OTPInput and Resizable
+
+`OTPInput` keeps `onChange`, `onComplete` and the input ref. Patterns match one character at a time. Replace `pattern={REGEXP_ONLY_DIGITS}` with `pattern="digits"`. Paste handles spaces and dashes automatically. Remove `pasteTransformer`, password-manager and no-script options. The SDK root takes the styling props, and slots use `[data-slot="otp-input-slot"][data-active]`.
+
+Panel sizes still accept numeric pixels, percentage strings, `px` and `rem`. Layout callbacks and `defaultLayout` now use percentages in panel order. Replace `defaultLayout={{ left: 25, right: 75 }}` with `defaultLayout={[25, 75]}`. Use stable panel IDs and `autoSaveId="editor"` on the group to persist layouts. Replace imperative group and panel refs with a `createResizableController()` passed to the group's `controller` prop.
+
 ## Buttons and composition
 
 Remove `nativeButton`. Use a button for an action and an anchor or router link for navigation. Specify `type="submit"` for form submissions. Use `render` to compose triggers into one interactive element.
@@ -213,6 +259,19 @@ For free text, replace `Autocomplete.mode` with `inlineComplete` and `filter`. T
 
 `SearchSelect` keeps `onSearch`, cached labels and ordered ID arrays. Its badge buttons now sit beside the trigger. Avoid selectors that assume buttons are nested. Keep `SelectTrigger` inside `FormField`'s `Select` so the label and invalid-field focus target the visible control. Use `NumberInput.inputRef` to focus the input and `ref` for the wrapper. Use `null` for an empty number.
 
+### Segmented controls and toggles
+
+`ToggleGroup` and `ToggleGroupItem` have been removed. For one choice, use `SegmentedControl` and `SegmentedControlItem`. Change `value`, `defaultValue` and `onValueChange` from arrays to a single string or `null`. The control keeps the same sizes and includes the sliding indicator automatically.
+
+```tsx
+<SegmentedControl aria-label="Theme" size="sm" value={theme} onValueChange={setTheme}>
+  <SegmentedControlItem value="light">Light</SegmentedControlItem>
+  <SegmentedControlItem value="dark">Dark</SegmentedControlItem>
+</SegmentedControl>
+```
+
+The options are radios. Clicking the current choice keeps it selected. Outside a toolbar, arrow keys change the selection. For the old `multiple` mode, use independent `Toggle` buttons with `pressed` and `onPressedChange` inside a `Toolbar`. Use `CheckboxGroup` for an array of form values.
+
 ### Lists
 
 Zen 2.0 removes `List`, `ListItem`, `ListSection`, `ListSeparator` and their prop types. Use native `ul` and `li` for simple lists, `ItemGroup` for styled rows, and `Listbox` for selection.
@@ -238,7 +297,8 @@ UI SDK supplies `data-slot` for its parts. Prefer accessible role and name queri
 | Target | 2.0 selector |
 | --- | --- |
 | Active tab and its panel | `[data-slot="tabs-tab"][data-selected]` and `[data-slot="tabs-panel"]` |
-| Pressed toggle group item | `[data-slot="toggle"][data-pressed]` |
+| Selected segment | `[data-slot="segmented-control-item"][data-checked]` |
+| Pressed toggle | `[data-slot="toggle"][data-pressed]` |
 | Dropdown, context or menubar item | `[data-slot="menu-item"]` |
 | Dialog backdrop and content | `[data-slot="dialog-backdrop"]` and `[data-slot="dialog-content"]` |
 | Drawer content, including deprecated Sheet content | `[data-slot="drawer-content"]` |

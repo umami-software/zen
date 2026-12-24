@@ -6,9 +6,8 @@ description: "Accessible one-time password component with copy paste functionali
 import { Example, OTPInput, OTPInputGroup, OTPInputSeparator, OTPInputSlot } from '../../../mdx-components';
 import { OTPInputExample } from '../../../app/examples/OTPInputExample';
 
-Accessible one-time password component with copy paste functionality, built on
-[input-otp](https://github.com/guilhermerodz/input-otp). Set the number of characters with
-`maxLength` and render one `OTPInputSlot` per character.
+The slots share a single input with `autoComplete="one-time-code"` for paste and autofill.
+Set `maxLength` and render one `OTPInputSlot` per character.
 
 <Example>
   <OTPInput maxLength={6}>
@@ -44,11 +43,11 @@ Accessible one-time password component with copy paste functionality, built on
 
 ## Pattern
 
-`pattern` restricts the accepted characters. The `input-otp` package exports
-`REGEXP_ONLY_DIGITS`, `REGEXP_ONLY_CHARS` and `REGEXP_ONLY_DIGITS_AND_CHARS`.
+Use `pattern="digits"`, `"letters"` or `"alphanumeric"` to restrict input. A regular expression
+such as `/[A-F0-9]/i` checks each character. Set `inputMode="text"` for codes with letters.
 
 <Example>
-  <OTPInput maxLength={4} pattern="^\d+$">
+  <OTPInput maxLength={4} pattern="digits">
     <OTPInputGroup>
       <OTPInputSlot index={0} />
       <OTPInputSlot index={1} />
@@ -58,7 +57,7 @@ Accessible one-time password component with copy paste functionality, built on
   </OTPInput>
 
   ```jsx
-  <OTPInput maxLength={4} pattern="^\d+$">
+  <OTPInput maxLength={4} pattern="digits">
     <OTPInputGroup>
       <OTPInputSlot index={0} />
       <OTPInputSlot index={1} />
@@ -132,7 +131,7 @@ Accessible one-time password component with copy paste functionality, built on
   <PropertiesTable.Row name="value" type="string">Controlled value</PropertiesTable.Row>
   <PropertiesTable.Row name="onChange" type="(value: string) => void">Called with the new value</PropertiesTable.Row>
   <PropertiesTable.Row name="onComplete" type="(value: string) => void">Called when every slot is filled</PropertiesTable.Row>
-  <PropertiesTable.Row name="pattern" type="string">Regular expression the characters must match</PropertiesTable.Row>
+  <PropertiesTable.Row name="pattern" type="string | RegExp">Preset or regular expression each character must match</PropertiesTable.Row>
   <PropertiesTable.Row name="disabled" type="boolean">Disables the input</PropertiesTable.Row>
   <PropertiesTable.Row name="containerClassName" type="string">Classes for the wrapping container</PropertiesTable.Row>
 </PropertiesTable>

@@ -16,7 +16,7 @@ Work from the current checkout. Follow the repository instructions, use pnpm, pr
 | Behavior | Replace every Base UI import, including types and utilities. Use named parts from `@ui-sdk/react/<component>`. Reach for core behaviors only when the React parts cannot express the interaction. |
 | Appearance | Keep Tailwind v4, CVA, `cn`, Lucide, theme variables, seven palettes, status colors, scoped and global dark mode, style props and both CSS builds. Omit the optional SDK visual theme. |
 | Existing Zen features | Keep React Hook Form, the field wiring, toast store, theme store, TanStack Table, Recharts, Shiki, layout and typography. Migrate their integration points. |
-| Independent widgets | Keep `cmdk`, `react-day-picker`, `embla-carousel-react`, `input-otp` and `react-resizable-panels` for this migration. Their APIs are independent of Base UI. Verify all five against the new wrappers. See the final section for replacements. |
+| Independent widgets | The initial migration kept five independent widgets. The follow-up below replaces them with UI SDK parts. |
 | Breaking changes | Preserve common props and callbacks. For unsupported Base UI features, provide a working adapter or a documented, type-visible change with before/after examples. Never silently discard props or ship inert placeholder exports. |
 
 Paths below are relative to `packages/react-zen/` unless indicated otherwise. Run commands from the repository root.
@@ -86,7 +86,7 @@ Track by source file. A row is complete when its docs examples render and its in
 | --- | --- | --- |
 | [x] | Input, Textarea, Label, Field, InputGroup, TextInput, PasswordInput, SearchInput | SDK Input where needed and existing native elements for straightforward markup. Preserve input refs, clear/password actions, event shapes and label associations. |
 | [x] | Checkbox, CheckboxGroup, RadioGroup, Switch | CheckboxGroup from `/checkbox`, RadioGroup and Radio from `/radio`, Switch and SwitchThumb. Check indeterminate state, labels, readonly/disabled, values and hidden inputs. |
-| [x] | Toggle, ToggleGroup | Use Toggle and ToggleGroup from `/toggle`. Retain array values, single and multiple modes, keyboard navigation and the single-selection sliding indicator. Update the indicator's DOM query and resize/selection observers. |
+| [x] | Toggle, SegmentedControl | Use Toggle for independent buttons and SegmentedControl for a single choice. The SDK positions the sliding indicator. |
 | [x] | Accordion, Collapsible, Avatar, Separator | Use corresponding SDK parts. Test orientation, disclosure, measured heights, mount/unmount, disabled state and image fallback. |
 | [x] | Progress, ProgressCircle, Meter, Slider, ScrollArea | Migrate types as well as rendering. Check determinate and indeterminate output, range thumbs, keyboard steps, orientation, viewport and scrollbar behavior. |
 | [x] | NumberInput | Compose the SDK root, control, group and stepper parts. Preserve ref targeting, empty values, parsing, formatting, min/max, step, blur and form behavior. |
@@ -181,6 +181,8 @@ Bytes from esbuild 0.27.2 with `bundle`, `minify`, ESM, `process.env.NODE_ENV="p
 
 The initial figures include the old distribution's unrelated code. Splitting the build into smaller chunks and naming the internal Lucide imports lets consumers drop unused widgets. The reduction also includes removal of React Spring. These are comparisons of complete Zen distributions, so they do not isolate the cost of switching primitive libraries.
 
-## Separate follow-up opportunities
+## Widget follow-up
 
-UI SDK also offers Command, Calendar/DatePicker, Carousel, OTP Input and Resizable. Evaluate each independently once the core migration is green. Check cmdk filtering and shortcuts, DayPicker date/range/locale props, Embla's exported API and plugins, OTP paste/autofill, and panel layout persistence and keyboard resizing. Replace a dependency only with a tested migration for those consumer contracts. Avoid folding unrelated new components into this work.
+Zen now uses the SDK for Calendar, Command, Carousel, OTPInput and Resizable. DatePicker composes SDK Calendar and Popover so pressing the selected day can clear it. The [2.0 guide](MIGRATION-2.0.md#widget-apis) covers the changes to dates, commands, carousel controllers and panel layouts.
+
+The browser suite covers date selection and clearing, locale and range navigation, command filtering and shortcuts, carousel looping and paging, OTP paste and form submission, and keyboard resizing with saved layouts. The dependency and bundle figures above describe the earlier migration checkpoint.

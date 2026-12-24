@@ -5,7 +5,7 @@ description: "A two-state button that can be either on or off."
 
 import { Example, Lucide, Row, Toggle } from '../../../mdx-components';
 
-A two-state button that can be either on or off.
+Use `Toggle` for a setting that can be turned on or off. Combine independent toggles in a [Toolbar](/docs/components/toolbar#with-toggles). Use [Segmented Control](/docs/components/segmented-control) for a single choice.
 
 <Example>
   <Toggle aria-label="Toggle bookmark">
@@ -108,7 +108,6 @@ const [pressed, setPressed] = useState(false);
   <PropertiesTable.Row name="variant" type="string">"default" | "outline" (default: "default")</PropertiesTable.Row>
   <PropertiesTable.Row name="size" type="string">"sm" | "default" | "lg" (default: "default")</PropertiesTable.Row>
   <PropertiesTable.Row name="disabled" type="boolean">Disables the toggle</PropertiesTable.Row>
-  <PropertiesTable.Row name="value" type="string">Identifies the toggle inside a `ToggleGroup`</PropertiesTable.Row>
 </PropertiesTable>
 
 `toggleVariants({ variant, size })` returns the class names, for styling other elements as a toggle.

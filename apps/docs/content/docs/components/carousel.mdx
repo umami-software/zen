@@ -1,6 +1,6 @@
 ---
 title: Carousel
-description: "A carousel with motion and swipe built using Embla."
+description: "A carousel with swipe, keyboard navigation and optional autoplay."
 ---
 
 import {
@@ -15,9 +15,9 @@ import {
 } from '../../../mdx-components';
 import { CarouselApiExample, CarouselSizesExample } from '../../../app/examples/CarouselExample';
 
-A carousel with motion and swipe built using [Embla](https://www.embla-carousel.com). Put the
+Put the
 slides in `CarouselContent` and add `CarouselPrevious` and `CarouselNext` for the arrow buttons.
-The arrow keys also move between slides.
+Focus the viewport to use the arrow keys, Home and End.
 
 <Example>
   <Box width="300px">
@@ -83,12 +83,13 @@ Set a `basis` class on `CarouselItem` to show several slides at once.
 
 ## Options and loop
 
-`opts` is passed to Embla. For example, `opts={{ loop: true }}` wraps around from the last slide to
-the first, and `opts={{ align: 'start' }}` aligns slides to the start of the viewport.
+Use `loop` to wrap from the last page to the first. Set `align` to `"start"`, `"center"` or
+`"end"` to position slides. Size the slides with CSS and use `slidesPerPage` to set how many
+slides each press advances.
 
 <Example>
   <Box width="300px">
-    <Carousel opts={{ loop: true }}>
+    <Carousel loop>
       <CarouselContent>
         <CarouselItem>
           <Row height="200px" alignItems="center" justifyContent="center" border borderRadius="lg" backgroundColor="muted">1</Row>
@@ -107,7 +108,7 @@ the first, and `opts={{ align: 'start' }}` aligns slides to the start of the vie
 
   ```jsx
   <Box width="300px">
-    <Carousel opts={{ loop: true }}>
+    <Carousel loop>
       <CarouselContent>
         <CarouselItem>
           <Row height="200px" alignItems="center" justifyContent="center" border borderRadius="lg" backgroundColor="muted">1</Row>
@@ -128,7 +129,8 @@ the first, and `opts={{ align: 'start' }}` aligns slides to the start of the vie
 
 ## API
 
-Use `setApi` to get the Embla API, for example to show the current slide.
+Use `setApi` to read the current page and page count. Pages start at 1. The controller's
+`subscribe` method returns an unsubscribe function.
 
 <Example>
   <CarouselApiExample />
@@ -142,15 +144,12 @@ Use `setApi` to get the Embla API, for example to show the current slide.
     useEffect(() => {
       if (!api) return;
 
-      setCount(api.scrollSnapList().length);
-      setCurrent(api.selectedScrollSnap() + 1);
-
-      const onSelect = () => setCurrent(api.selectedScrollSnap() + 1);
-      api.on('select', onSelect);
-
-      return () => {
-        api.off('select', onSelect);
+      const update = () => {
+        setCount(api.getPageCount() ?? 0);
+        setCurrent(api.getPage());
       };
+      update();
+      return api.subscribe(update);
     }, [api]);
 
     return (
@@ -177,7 +176,7 @@ Use `setApi` to get the Embla API, for example to show the current slide.
 
 ## Parts
 
-- `Carousel` is the root. It owns the Embla instance and keyboard handling.
+- `Carousel` is the root. It controls the current page, orientation and autoplay.
 - `CarouselContent` is the scrolling track.
 - `CarouselItem` is one slide. Size it with a `basis-*` class.
 - `CarouselPrevious` and `CarouselNext` are outline icon buttons placed outside the track. They accept `Button` props.
@@ -188,7 +187,14 @@ Use `setApi` to get the Embla API, for example to show the current slide.
 
 <PropertiesTable>
   <PropertiesTable.Row name="orientation" type="string">"horizontal" | "vertical" (default: "horizontal")</PropertiesTable.Row>
-  <PropertiesTable.Row name="opts" type="EmblaOptionsType">Options passed to Embla, such as `loop` and `align`</PropertiesTable.Row>
-  <PropertiesTable.Row name="plugins" type="EmblaPluginType[]">Embla plugins, such as autoplay</PropertiesTable.Row>
-  <PropertiesTable.Row name="setApi" type="(api: CarouselApi) => void">Receives the Embla API</PropertiesTable.Row>
+  <PropertiesTable.Row name="loop" type="boolean">Wrap at either end</PropertiesTable.Row>
+  <PropertiesTable.Row name="align" type="string">"start" (default), "center" or "end"</PropertiesTable.Row>
+  <PropertiesTable.Row name="page" type="number">Controlled page, starting at 1</PropertiesTable.Row>
+  <PropertiesTable.Row name="defaultPage" type="number">Initial page</PropertiesTable.Row>
+  <PropertiesTable.Row name="onPageChange" type="(page, details) => void">Called when the carousel requests a page change</PropertiesTable.Row>
+  <PropertiesTable.Row name="slidesPerPage" type="number | 'auto'">Slides to advance per page (default 1)</PropertiesTable.Row>
+  <PropertiesTable.Row name="defaultPlaying" type="boolean">Start autoplay unless reduced motion is enabled. Include a `CarouselPlayToggle` so people can pause.</PropertiesTable.Row>
+  <PropertiesTable.Row name="interval" type="number">Milliseconds between pages during autoplay</PropertiesTable.Row>
+  <PropertiesTable.Row name="opts" type="object">Compatibility options include `loop`, `align`, `startIndex`, `slidesToScroll`, `skipSnaps`, `dragFree` and `watchDrag`</PropertiesTable.Row>
+  <PropertiesTable.Row name="setApi" type="(api: CarouselApi) => void">Receives the UI SDK controller with `next()`, `previous()` and `setPage(page)`</PropertiesTable.Row>
 </PropertiesTable>

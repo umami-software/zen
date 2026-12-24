@@ -1,15 +1,12 @@
 import { CalendarIcon } from 'lucide-react';
 import type { ComponentProps, FocusEvent, ReactNode } from 'react';
 import { useRef } from 'react';
-import type { Matcher } from 'react-day-picker';
 import { useControllableState } from '@/components/hooks/useControllableState';
 import { assignRef, FieldAdapter } from '@/components/lib/field';
 import { Button } from '@/components/ui/button';
-import { Calendar } from '@/components/ui/calendar';
+import { Calendar, type CalendarMatcher, type CalendarProps } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
-
-type CalendarProps = ComponentProps<typeof Calendar>;
 
 export interface DatePickerProps {
   id?: string;
@@ -129,7 +126,7 @@ export function DatePicker(props: DatePickerProps) {
     setOpen(false);
   };
 
-  const disabledDays: Matcher[] = [];
+  const disabledDays: CalendarMatcher[] = [];
 
   if (min) {
     disabledDays.push({ before: min });
@@ -206,8 +203,10 @@ export function DatePicker(props: DatePickerProps) {
               align="start"
             >
               <Calendar
+                locale={locale}
                 {...calendarProps}
                 mode="single"
+                readOnly={readOnly || calendarProps?.readOnly}
                 selected={date}
                 defaultMonth={calendarProps?.defaultMonth ?? date}
                 startMonth={calendarProps?.startMonth ?? min}

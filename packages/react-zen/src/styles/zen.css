@@ -23,7 +23,7 @@
     [data-slot="input"],
     [data-slot="textarea"],
     [data-slot="select-trigger"],
-    [data-slot="input-otp-slot"],
+    [data-slot="otp-input-slot"],
     .group\/input-group:not([data-variant="quiet"])
   ):not(.dark *) {
   background-color: var(--background);

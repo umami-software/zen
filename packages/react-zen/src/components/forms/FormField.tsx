@@ -84,7 +84,7 @@ export interface FormFieldProps extends Omit<ComponentProps<typeof Field>, 'chil
  * - `event`: string `value` + native `onChange` event (input, textarea, Input, Textarea)
  * - `text`: string `value` + `onValueChange(value)` (TextInput, PasswordInput, SearchInput)
  * - `value`: `value` + `onValueChange(value)` (everything else: Select, RadioGroup,
- *   Slider, ToggleGroup, Combobox, NumberInput, DatePicker, Listbox, CheckboxGroup, ...)
+ *   Slider, SegmentedControl, Combobox, NumberInput, DatePicker, Listbox, CheckboxGroup, ...)
  */
 type Binding = 'checked' | 'pressed' | 'event' | 'text' | 'value';
 

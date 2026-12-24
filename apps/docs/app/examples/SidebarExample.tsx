@@ -7,6 +7,8 @@ import {
   Field,
   FieldLabel,
   Row,
+  SegmentedControl,
+  SegmentedControlItem,
   Separator,
   Sidebar,
   SidebarContent,
@@ -30,8 +32,6 @@ import {
   SidebarRail,
   SidebarTrigger,
   Switch,
-  ToggleGroup,
-  ToggleGroupItem,
 } from '@umami/react-zen';
 import {
   BarChart3,
@@ -243,22 +243,20 @@ function OptionGroup<T extends string>({
   onChange: (value: T) => void;
 }) {
   return (
-    <ToggleGroup
+    <SegmentedControl
       aria-label={label}
       size="sm"
-      value={[value]}
-      onValueChange={values => {
-        if (values[0]) {
-          onChange(values[0] as T);
-        }
+      value={value}
+      onValueChange={next => {
+        if (next !== null) onChange(next);
       }}
     >
       {options.map(option => (
-        <ToggleGroupItem key={option} value={option}>
+        <SegmentedControlItem key={option} value={option}>
           {option}
-        </ToggleGroupItem>
+        </SegmentedControlItem>
       ))}
-    </ToggleGroup>
+    </SegmentedControl>
   );
 }
 

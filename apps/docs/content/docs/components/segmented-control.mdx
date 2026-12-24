@@ -3,13 +3,12 @@ title: Segmented Control
 description: "Choose one view or setting from a small set of options."
 ---
 
-import { Example, SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '../../../mdx-components';
+import { Column, Example, Lucide, SegmentedControl, SegmentedControlItem } from '../../../mdx-components';
 
 Choose one view or setting from a small set of options.
 
 <Example>
   <SegmentedControl aria-label="View" defaultValue="list">
-    <SegmentedControlIndicator />
     <SegmentedControlItem value="list">List</SegmentedControlItem>
     <SegmentedControlItem value="grid">Grid</SegmentedControlItem>
     <SegmentedControlItem value="board">Board</SegmentedControlItem>
@@ -17,7 +16,6 @@ Choose one view or setting from a small set of options.
 
   ```jsx
   <SegmentedControl aria-label="View" defaultValue="list">
-    <SegmentedControlIndicator />
     <SegmentedControlItem value="list">List</SegmentedControlItem>
     <SegmentedControlItem value="grid">Grid</SegmentedControlItem>
     <SegmentedControlItem value="board">Board</SegmentedControlItem>
@@ -25,8 +23,95 @@ Choose one view or setting from a small set of options.
   ```
 </Example>
 
-## Usage
+The indicator slides to the checked item automatically. Use the arrow keys to change the selection. For independent on/off settings, use [Toggle](/docs/components/toggle). For associated content panels, use [Tabs](/docs/components/tabs).
 
-Use the arrow keys to move between options. The indicator follows the checked item. Control the selection with `value` and `onValueChange`.
+## Sizes
 
-Use [Toggle Group](/docs/components/toggle-group) for multiple independent choices or [Tabs](/docs/components/tabs) to switch between associated panels.
+Choose `sm`, `default` or `lg` to match adjacent buttons. Set `orientation="vertical"` to stack the options.
+
+<Example>
+  <Column gap="4" alignItems="center">
+    <SegmentedControl aria-label="Small period" size="sm" defaultValue="week">
+      <SegmentedControlItem value="day">Day</SegmentedControlItem>
+      <SegmentedControlItem value="week">Week</SegmentedControlItem>
+      <SegmentedControlItem value="month">Month</SegmentedControlItem>
+    </SegmentedControl>
+    <SegmentedControl aria-label="Default period" size="default" defaultValue="week">
+      <SegmentedControlItem value="day">Day</SegmentedControlItem>
+      <SegmentedControlItem value="week">Week</SegmentedControlItem>
+      <SegmentedControlItem value="month">Month</SegmentedControlItem>
+    </SegmentedControl>
+    <SegmentedControl aria-label="Large period" size="lg" defaultValue="week">
+      <SegmentedControlItem value="day">Day</SegmentedControlItem>
+      <SegmentedControlItem value="week">Week</SegmentedControlItem>
+      <SegmentedControlItem value="month">Month</SegmentedControlItem>
+    </SegmentedControl>
+  </Column>
+
+  ```jsx
+  <Column gap="4" alignItems="center">
+    <SegmentedControl aria-label="Small period" size="sm" defaultValue="week">
+      <SegmentedControlItem value="day">Day</SegmentedControlItem>
+      <SegmentedControlItem value="week">Week</SegmentedControlItem>
+      <SegmentedControlItem value="month">Month</SegmentedControlItem>
+    </SegmentedControl>
+    <SegmentedControl aria-label="Default period" size="default" defaultValue="week">
+      <SegmentedControlItem value="day">Day</SegmentedControlItem>
+      <SegmentedControlItem value="week">Week</SegmentedControlItem>
+      <SegmentedControlItem value="month">Month</SegmentedControlItem>
+    </SegmentedControl>
+    <SegmentedControl aria-label="Large period" size="lg" defaultValue="week">
+      <SegmentedControlItem value="day">Day</SegmentedControlItem>
+      <SegmentedControlItem value="week">Week</SegmentedControlItem>
+      <SegmentedControlItem value="month">Month</SegmentedControlItem>
+    </SegmentedControl>
+  </Column>
+  ```
+</Example>
+
+## Icons
+
+Give each icon-only option an accessible label.
+
+<Example>
+  <SegmentedControl aria-label="Alignment" defaultValue="left">
+    <SegmentedControlItem value="left" aria-label="Align left">
+      <Lucide.AlignLeft />
+    </SegmentedControlItem>
+    <SegmentedControlItem value="center" aria-label="Align center">
+      <Lucide.AlignCenter />
+    </SegmentedControlItem>
+    <SegmentedControlItem value="right" aria-label="Align right">
+      <Lucide.AlignRight />
+    </SegmentedControlItem>
+  </SegmentedControl>
+
+  ```jsx
+  <SegmentedControl aria-label="Alignment" defaultValue="left">
+    <SegmentedControlItem value="left" aria-label="Align left">
+      <Lucide.AlignLeft />
+    </SegmentedControlItem>
+    <SegmentedControlItem value="center" aria-label="Align center">
+      <Lucide.AlignCenter />
+    </SegmentedControlItem>
+    <SegmentedControlItem value="right" aria-label="Align right">
+      <Lucide.AlignRight />
+    </SegmentedControlItem>
+  </SegmentedControl>
+  ```
+</Example>
+
+## Controlled selection
+
+Use a single value with `onValueChange`. Pass `null` to start without a selection. Pressing the selected option keeps it checked.
+
+```tsx
+const [view, setView] = useState<string | null>('list');
+
+<SegmentedControl aria-label="View" value={view} onValueChange={setView}>
+  <SegmentedControlItem value="list">List</SegmentedControlItem>
+  <SegmentedControlItem value="grid">Grid</SegmentedControlItem>
+</SegmentedControl>
+```
+
+Use `disabled` on the group or an item to prevent selection. To customize the sliding indicator, add a `SegmentedControlIndicator` as the first child. It replaces the default indicator.

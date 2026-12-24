@@ -57,11 +57,6 @@ export {
 } from "@ui-sdk/react/listbox"
 export { RatingItem } from "@ui-sdk/react/rating"
 export {
-  SegmentedControl,
-  SegmentedControlIndicator,
-  SegmentedControlItem,
-} from "@ui-sdk/react/segmented-control"
-export {
   Stepper,
   StepperDescription,
   StepperIndicator,
@@ -145,3 +140,4 @@ export {
   WaterfallRowHeader,
   WaterfallTick,
 } from "@ui-sdk/react/waterfall"
+export * from "./segmented-control"

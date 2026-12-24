@@ -22,8 +22,8 @@ export function CommandExample() {
   return (
     <Command className="max-w-sm rounded-lg border">
       <CommandInput placeholder="Type a command or search..." />
+      <CommandEmpty>No results found.</CommandEmpty>
       <CommandList>
-        <CommandEmpty>No results found.</CommandEmpty>
         <CommandGroup heading="Suggestions">
           <CommandItem>
             <Calendar />
@@ -93,8 +93,8 @@ export function CommandDialogExample() {
       <CommandDialog open={open} onOpenChange={setOpen}>
         <Command>
           <CommandInput placeholder="Type a command or search..." />
+          <CommandEmpty>No results found.</CommandEmpty>
           <CommandList>
-            <CommandEmpty>No results found.</CommandEmpty>
             <CommandGroup heading="Suggestions">
               <CommandItem onSelect={() => setOpen(false)}>
                 <Calendar />
