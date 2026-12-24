@@ -1,0 +1,22 @@
+---
+title: Rating
+description: "Collect a score with a row of stars."
+---
+
+import { Example, Rating } from '../../../mdx-components';
+
+Collect a score with a row of stars.
+
+<Example>
+  <Rating aria-label="Review score" defaultValue={3.5} step={0.5} />
+
+  ```jsx
+  <Rating aria-label="Review score" defaultValue={3.5} step={0.5} />
+  ```
+</Example>
+
+## Usage
+
+`max` sets the number of stars. The example uses half-star steps. `onValueChange` receives a number or `null` when cleared.
+
+Use `readOnly` to display an existing score. To replace the stars, pass a `RatingItem` as the template for each position.

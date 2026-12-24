@@ -51,13 +51,12 @@ const FieldWiringContext = createContext<FieldWiringContextValue | null>(null);
 
 const FOCUSABLE_SELECTOR = [
   '[data-slot="select-trigger"]',
-  'input:not([disabled]):not([type="hidden"])',
-  'textarea:not([disabled])',
+  'input:not([disabled]):not([type="hidden"]):not([aria-hidden="true"]):not([tabindex="-1"])',
+  'textarea:not([disabled]):not([aria-hidden="true"])',
   'select:not([disabled])',
-  'button:not([disabled])',
+  'button:not([disabled]):not([tabindex="-1"])',
   '[role="combobox"]:not([aria-disabled="true"])',
-  '[role="listbox"]:not([aria-disabled="true"])',
-  '[role="radiogroup"] [role="radio"]:not([aria-disabled="true"])',
+  '[contenteditable="true"]',
   '[tabindex]:not([tabindex="-1"]):not([disabled])',
 ].join(', ');
 

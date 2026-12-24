@@ -1,0 +1,32 @@
+---
+title: Segmented Control
+description: "Choose one view or setting from a small set of options."
+---
+
+import { Example, SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '../../../mdx-components';
+
+Choose one view or setting from a small set of options.
+
+<Example>
+  <SegmentedControl aria-label="View" defaultValue="list">
+    <SegmentedControlIndicator />
+    <SegmentedControlItem value="list">List</SegmentedControlItem>
+    <SegmentedControlItem value="grid">Grid</SegmentedControlItem>
+    <SegmentedControlItem value="board">Board</SegmentedControlItem>
+  </SegmentedControl>
+
+  ```jsx
+  <SegmentedControl aria-label="View" defaultValue="list">
+    <SegmentedControlIndicator />
+    <SegmentedControlItem value="list">List</SegmentedControlItem>
+    <SegmentedControlItem value="grid">Grid</SegmentedControlItem>
+    <SegmentedControlItem value="board">Board</SegmentedControlItem>
+  </SegmentedControl>
+  ```
+</Example>
+
+## Usage
+
+Use the arrow keys to move between options. The indicator follows the checked item. Control the selection with `value` and `onValueChange`.
+
+Use [Toggle Group](/docs/components/toggle-group) for multiple independent choices or [Tabs](/docs/components/tabs) to switch between associated panels.

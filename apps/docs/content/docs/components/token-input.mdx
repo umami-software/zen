@@ -1,0 +1,26 @@
+---
+title: Token Input
+description: "Edit text containing structured values such as mentions and file references."
+---
+
+import { Example, TokenInput, TokenInputEditor } from '../../../mdx-components';
+
+Edit text containing structured values such as mentions and file references.
+
+<Example>
+  <TokenInput defaultValue={['Review ', { type: 'file', value: 'src/app.tsx', label: 'app.tsx' }]}>
+    <TokenInputEditor aria-label="Task" placeholder="Describe the task" />
+  </TokenInput>
+
+  ```jsx
+  <TokenInput defaultValue={['Review ', { type: 'file', value: 'src/app.tsx', label: 'app.tsx' }]}>
+    <TokenInputEditor aria-label="Task" placeholder="Describe the task" />
+  </TokenInput>
+  ```
+</Example>
+
+## Usage
+
+`TokenInputValue` is an array of strings and token objects. A token keeps a stable `value` and a human-readable `label`. Read the array with `onValueChange`.
+
+Place the accessible name and placeholder on `TokenInputEditor`. To insert tokens while typing, place a [Trigger Menu](/docs/components/trigger-menu) beside the editor inside `TokenInput` and omit `TriggerMenuInput`.

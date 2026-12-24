@@ -1,0 +1,165 @@
+/* Generated SDK parts and manually composed parts share the same slots.
+   Keep defaults below the utilities layer so consumers can override them. */
+@layer components {
+  :is(
+      [data-slot="date-input"],
+      [data-slot="time-input"],
+      [data-slot="color-picker-input"],
+      [data-slot="color-picker-channel-input"],
+      [data-slot="token-input-editor"],
+      [data-slot="trigger-menu-input"]
+    ) {
+    @apply min-w-0 rounded-md border border-input bg-background px-3 py-2 text-sm shadow-xs dark:bg-input/30;
+    @apply focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 outline-none;
+    @apply aria-invalid:border-destructive aria-invalid:ring-destructive/20;
+  }
+  :is([data-slot="date-input"], [data-slot="time-input"]) {
+    @apply inline-flex h-9 items-center whitespace-pre tabular-nums;
+  }
+  :is(input[data-slot="date-input-segment"], input[data-slot="time-input-segment"]) {
+    @apply min-w-0 rounded-xs bg-transparent text-center outline-none focus:bg-accent;
+    width: 2.4ch;
+    &[data-type="year"] {
+      width: 4.5ch;
+    }
+    &[data-type="dayPeriod"] {
+      width: 3.5ch;
+    }
+  }
+  :is(
+      [data-slot="date-input"],
+      [data-slot="time-input"],
+      [data-slot="file-input"],
+      [data-slot="color-picker"],
+      [data-slot="rating"],
+      [data-slot="token-input-editor"]
+    )[data-disabled] {
+    @apply pointer-events-none opacity-50;
+  }
+  [data-slot="color-picker"] {
+    @apply flex w-64 max-w-full flex-col gap-4;
+  }
+  [data-slot="color-picker-area"] {
+    @apply relative h-36 cursor-crosshair rounded-lg;
+    background: var(--color-area-background);
+  }
+  [data-slot="color-picker-area-canvas"] {
+    @apply size-full rounded-[inherit];
+  }
+  [data-slot="color-picker-slider"] {
+    @apply relative h-3 rounded-full;
+    background: var(--color-slider-spectrum, var(--color-slider-background));
+    &[data-orientation="vertical"] {
+      @apply h-36 w-3;
+    }
+  }
+  [data-slot="color-picker-slider-thumb"],
+  [data-slot="color-picker-area-thumb"] {
+    @apply size-4 rounded-full border-2 border-white shadow-md ring-1 ring-black/20 focus-visible:outline-2 focus-visible:outline-ring;
+    background: var(--color-picker-color);
+    translate: -50% -50%;
+    &:dir(rtl) {
+      translate: 50% -50%;
+    }
+  }
+  [data-slot="color-picker-slider-thumb"][data-orientation="horizontal"] {
+    top: 50%;
+  }
+  [data-slot="color-picker-slider-thumb"][data-orientation="vertical"] {
+    inset-inline-start: 50%;
+  }
+  [data-slot="color-picker-swatch"],
+  [data-slot="color-picker-swatch-item"] {
+    @apply size-8 shrink-0 rounded-md border border-black/10;
+    background: var(--color-picker-color);
+    &[data-selected] {
+      @apply ring-2 ring-ring ring-offset-2 ring-offset-background;
+    }
+  }
+  [data-slot="color-picker-swatches"] {
+    @apply flex flex-wrap gap-2;
+  }
+  [data-slot="color-picker-input"],
+  [data-slot="color-picker-channel-input"] {
+    @apply h-9 w-full font-mono;
+  }
+  [data-slot="file-input"] {
+    @apply grid gap-2 text-sm;
+  }
+  [data-slot="file-input-dropzone"] {
+    @apply flex flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-input p-6 text-center;
+    &[data-dragging] {
+      @apply border-ring bg-accent;
+    }
+    &[data-drag-reject] {
+      @apply border-destructive text-destructive;
+    }
+  }
+  [data-slot="file-input-list"]:empty {
+    display: none;
+  }
+  [data-slot="file-input-item"] {
+    @apply flex items-center gap-3 border-b px-2 py-1 last:border-0;
+  }
+  [data-slot="file-input-item-remove"] {
+    @apply grid size-7 place-items-center rounded-sm hover:bg-accent;
+  }
+  :is(
+      [data-slot="file-input-trigger"],
+      [data-slot="color-picker-eye-dropper"],
+      [data-slot="stepper-next"],
+      [data-slot="stepper-previous"],
+      [data-slot="image-cropper-rotate"],
+      [data-slot="image-cropper-flip"]
+    ) {
+    @apply inline-flex h-9 items-center justify-center gap-2 rounded-md border border-input bg-background px-3 text-sm font-medium shadow-xs hover:bg-accent disabled:opacity-50 focus-visible:ring-3 focus-visible:ring-ring/50;
+  }
+  [data-slot="rating"] {
+    @apply inline-flex gap-1 text-amber-500;
+  }
+  [data-slot="rating-item"] {
+    @apply inline-flex size-6 rounded-sm has-focus-visible:ring-2 has-focus-visible:ring-ring;
+  }
+  [data-slot="rating-radio"] {
+    @apply cursor-pointer outline-none;
+  }
+  [data-slot="rating-item"] svg {
+    @apply pointer-events-none;
+  }
+  [data-zen="rating-fill"] {
+    clip-path: inset(0 calc((1 - var(--rating-fill)) * 100%) 0 0);
+    &:dir(rtl) {
+      clip-path: inset(0 0 0 calc((1 - var(--rating-fill)) * 100%));
+    }
+  }
+  [data-slot="segmented-control"] {
+    @apply relative isolate inline-flex w-fit max-w-full rounded-lg bg-muted p-0.5 text-sm text-muted-foreground;
+    &[data-orientation="vertical"] {
+      @apply flex-col;
+    }
+  }
+  [data-slot="segmented-control-item"] {
+    @apply relative flex min-h-8 flex-1 items-center justify-center gap-2 rounded-md px-3 font-medium whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50;
+    &[data-checked] {
+      @apply text-foreground;
+    }
+  }
+  [data-slot="segmented-control"]:not(:has([data-slot="segmented-control-indicator"][data-visible]))
+    [data-checked] {
+    @apply bg-background shadow-xs;
+  }
+  [data-slot="segmented-control-indicator"] {
+    @apply pointer-events-none absolute rounded-md bg-background shadow-xs;
+    left: var(--segmented-control-indicator-left);
+    top: var(--segmented-control-indicator-top);
+    width: var(--segmented-control-indicator-width);
+    height: var(--segmented-control-indicator-height);
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        left 150ms,
+        top 150ms,
+        width 150ms,
+        height 150ms;
+    }
+  }
+}

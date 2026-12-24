@@ -7,6 +7,7 @@
 	"search": { "provider": "pagefind" },
 	"appearance": { "default": "system" },
 	"redirects": [
+		{ "source": "/docs/components/list", "destination": "/docs/components/listbox" },
 		{ "source": "/docs/components/sheet", "destination": "/docs/components/drawer" },
 		{ "source": "/docs/components/dropdown-menu", "destination": "/docs/components/menu" },
 		{ "source": "/docs/components/input-otp", "destination": "/docs/components/otp-input" }
@@ -122,10 +123,14 @@
 				"components/autocomplete",
 				"components/checkbox",
 				"components/checkbox-group",
+				"components/color-picker",
 				"components/combobox",
+				"components/date-input",
 				"components/date-picker",
 				"components/field",
+				"components/file-input",
 				"components/input-group",
+				"components/listbox",
 				"components/number-field",
 				{
 					"page": "components/otp-input",
@@ -133,14 +138,18 @@
 				},
 				"components/password-field",
 				"components/radio-group",
+				"components/rating",
 				"components/search-field",
 				"components/search-select",
+				"components/segmented-control",
 				"components/select",
 				"components/slider",
 				"components/switch",
 				"components/text-field",
+				"components/time-input",
 				"components/toggle",
-				"components/toggle-group"
+				"components/toggle-group",
+				"components/token-input"
 			]
 		},
 		{
@@ -157,10 +166,13 @@
 				"components/navbar",
 				"components/pagination",
 				"components/sidebar",
+				"components/stepper",
 				"components/tabs",
 				"components/toolbar",
 				"components/theme-button",
-				"components/theme-switcher"
+				"components/theme-switcher",
+				"components/tree",
+				"components/trigger-menu"
 			]
 		},
 		{
@@ -200,11 +212,13 @@
 				"components/data-table",
 				"components/icon",
 				"components/image",
+				"components/image-cropper",
 				"components/item",
 				"components/kbd",
-				"components/list",
 				"components/table",
-				"components/tag-group"
+				"components/tag-group",
+				"components/timeline",
+				"components/waterfall"
 			]
 		}
 		]

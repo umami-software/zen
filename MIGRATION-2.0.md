@@ -200,6 +200,24 @@ For free text, replace `Autocomplete.mode` with `inlineComplete` and `filter`. T
 
 `SearchSelect` keeps `onSearch`, cached labels and ordered ID arrays. Its badge buttons now sit beside the trigger. Avoid selectors that assume buttons are nested. Keep `SelectTrigger` inside `FormField`'s `Select` so the label and invalid-field focus target the visible control. Use `NumberField.inputRef` to focus the input and `ref` for the wrapper. Use `null` for an empty number.
 
+### Lists
+
+Zen 2.0 removes `List`, `ListItem`, `ListSection`, `ListSeparator` and their prop types. Use native `ul` and `li` for simple lists, `ItemGroup` for styled rows, and `Listbox` for selection.
+
+| Previous API | 2.0 |
+| --- | --- |
+| Display-only `List` and `ListItem` | `ItemGroup` and `<Item role="listitem">` |
+| Display-only `ListSection` | Give each group a heading and reference it with `aria-labelledby` |
+| `ListSeparator` | `ItemSeparator` between rows or `Separator` between form sections |
+| `<List selectionMode="single" defaultValue={['a']}>` | `<Listbox defaultValue="a">` |
+| `<List selectionMode="multiple" defaultValue={['a']}>` | `<Listbox multiple defaultValue={['a']}>` |
+| `ListItem` in a selectable list | `ListboxItem` with an explicit `value` |
+| `ListSection title` and `ListSeparator` in a selectable list | `ListboxGroup`, `ListboxGroupLabel` and `ListboxSeparator` |
+| `showCheckmark` | Put a checkmark inside `ListboxItemIndicator` |
+| `label`, `description` and `error` | Use `FormField` for form wiring or supply ARIA attributes directly |
+
+Update single-selection state, form defaults and `onValueChange` handlers to use one value or `null`. Multiple selection still uses an array. By default single selection follows focus and arrow navigation wraps. To keep the previous single-selection behavior, pass `activation="manual"`, `deselectable` and `loop={false}`.
+
 ## Custom CSS and test selectors
 
 UI SDK supplies `data-slot` for its parts. Prefer accessible role and name queries in tests. When you need selectors, use the rendered attributes.
@@ -212,6 +230,7 @@ UI SDK supplies `data-slot` for its parts. Prefer accessible role and name queri
 | Dialog backdrop and content | `[data-slot="dialog-backdrop"]` and `[data-slot="dialog-content"]` |
 | Drawer content, including deprecated Sheet content | `[data-slot="drawer-content"]` |
 | Number input | `[data-slot="number-input-control"]` |
+| Listbox and options | `[data-slot="listbox"]` and `[data-slot="listbox-item"]` |
 | SearchSelect badges | `[data-slot="search-select-badge"]` |
 
 Use `[data-open]` for open popups and `[data-ending-style]` for exit motion. Presence flags such as `data-selected=""` match `[data-selected]`. For attributes that explicitly emit `"false"`, compare the value, for example `[aria-selected="true"]`.

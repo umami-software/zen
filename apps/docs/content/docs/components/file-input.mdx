@@ -1,0 +1,22 @@
+---
+title: File Input
+description: "Choose, drop or paste attachments and review them before upload."
+---
+
+import { Example, FileInput } from '../../../mdx-components';
+
+Choose, drop or paste attachments and review them before upload.
+
+<Example>
+  <FileInput aria-label="Attachments" multiple accept="image/*" maxFiles={3} />
+
+  ```jsx
+  <FileInput aria-label="Attachments" multiple accept="image/*" maxFiles={3} />
+  ```
+</Example>
+
+## Usage
+
+This example accepts up to three images. `onValueChange` receives a `File[]` even for a single file. Use `maxSize` to set a limit in bytes and `onReject` to explain rejected files.
+
+The default layout includes a drop zone, file chooser and removable file list. Supply children such as `FileInputTrigger` for a smaller control. Your application handles uploading.

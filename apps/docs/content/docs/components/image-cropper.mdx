@@ -1,0 +1,40 @@
+---
+title: Image Cropper
+description: "Move and resize a crop selection over an image."
+---
+
+import { Example, ImageCropper, ImageCropperHandle, ImageCropperImage, ImageCropperSelection, ImageCropperViewport } from '../../../mdx-components';
+
+Move and resize a crop selection over an image.
+
+<Example>
+  <ImageCropper aria-label="Cover photo" src="/images/sample.jpg" aspectRatio={16 / 9}>
+    <ImageCropperViewport>
+      <ImageCropperImage alt="Cover photo" />
+      <ImageCropperSelection />
+      <ImageCropperHandle position="nw" />
+      <ImageCropperHandle position="ne" />
+      <ImageCropperHandle position="sw" />
+      <ImageCropperHandle position="se" />
+    </ImageCropperViewport>
+  </ImageCropper>
+
+  ```jsx
+  <ImageCropper aria-label="Cover photo" src="/images/sample.jpg" aspectRatio={16 / 9}>
+    <ImageCropperViewport>
+      <ImageCropperImage alt="Cover photo" />
+      <ImageCropperSelection />
+      <ImageCropperHandle position="nw" />
+      <ImageCropperHandle position="ne" />
+      <ImageCropperHandle position="sw" />
+      <ImageCropperHandle position="se" />
+    </ImageCropperViewport>
+  </ImageCropper>
+  ```
+</Example>
+
+## Usage
+
+`aspectRatio` fixes the width-to-height ratio. Drag the selection to move it or a corner handle to resize it. Use `mode="frame"` to pan the image under a fixed selection.
+
+`onCropChange` reports the crop when the image loads and during edits. Store those coordinates to apply the crop when you save the image.

@@ -1,0 +1,54 @@
+---
+title: Trigger Menu
+description: "Offer suggestions when someone types a trigger character."
+---
+
+import { Example, TriggerMenu, TriggerMenuContent, TriggerMenuEmpty, TriggerMenuInput, TriggerMenuList, TriggerMenuStatus } from '../../../mdx-components';
+
+Offer suggestions when someone types a trigger character.
+
+<Example>
+  <TriggerMenu
+    triggers={[{
+      char: '@',
+      type: 'mention',
+      items: [
+        { value: 'ana', label: 'Ana Garcia' },
+        { value: 'sam', label: 'Sam Lee' },
+      ],
+    }]}
+  >
+    <TriggerMenuInput aria-label="Message" placeholder="Type @ to mention someone" />
+    <TriggerMenuStatus />
+    <TriggerMenuContent>
+      <TriggerMenuEmpty>No matches</TriggerMenuEmpty>
+      <TriggerMenuList />
+    </TriggerMenuContent>
+  </TriggerMenu>
+
+  ```jsx
+  <TriggerMenu
+    triggers={[{
+      char: '@',
+      type: 'mention',
+      items: [
+        { value: 'ana', label: 'Ana Garcia' },
+        { value: 'sam', label: 'Sam Lee' },
+      ],
+    }]}
+  >
+    <TriggerMenuInput aria-label="Message" placeholder="Type @ to mention someone" />
+    <TriggerMenuStatus />
+    <TriggerMenuContent>
+      <TriggerMenuEmpty>No matches</TriggerMenuEmpty>
+      <TriggerMenuList />
+    </TriggerMenuContent>
+  </TriggerMenu>
+  ```
+</Example>
+
+## Usage
+
+Type `@` to open the list. Narrow it by typing a name, use the arrow keys to highlight a suggestion and press Enter to insert it. Escape closes the menu.
+
+Each entry in `triggers` defines a character, type and source of suggestions. `TriggerMenuStatus` announces results to screen readers. Pair with [Token Input](/docs/components/token-input) for structured mentions.

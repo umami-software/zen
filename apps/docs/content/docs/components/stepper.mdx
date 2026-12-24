@@ -1,0 +1,58 @@
+---
+title: Stepper
+description: "Guide users through a sequence of steps with a panel for each one."
+---
+
+import { Example, Stepper, StepperIndicator, StepperItem, StepperList, StepperNext, StepperPanel, StepperPrevious, StepperSeparator, StepperTitle, StepperTrigger } from '../../../mdx-components';
+
+Guide users through a sequence of steps with a panel for each one.
+
+<Example>
+  <Stepper aria-label="Site setup" defaultValue="site">
+    <StepperList>
+      <StepperItem value="site">
+        <StepperTrigger><StepperIndicator>1</StepperIndicator></StepperTrigger>
+        <StepperTitle>Site</StepperTitle>
+        <StepperSeparator />
+      </StepperItem>
+      <StepperItem value="install">
+        <StepperTrigger><StepperIndicator>2</StepperIndicator></StepperTrigger>
+        <StepperTitle>Install</StepperTitle>
+      </StepperItem>
+    </StepperList>
+    <StepperPanel value="site">Choose a name for your site.</StepperPanel>
+    <StepperPanel value="install">Add the tracking script to your site.</StepperPanel>
+    <div className="flex gap-2">
+      <StepperPrevious>Back</StepperPrevious>
+      <StepperNext>Next</StepperNext>
+    </div>
+  </Stepper>
+
+  ```jsx
+  <Stepper aria-label="Site setup" defaultValue="site">
+    <StepperList>
+      <StepperItem value="site">
+        <StepperTrigger><StepperIndicator>1</StepperIndicator></StepperTrigger>
+        <StepperTitle>Site</StepperTitle>
+        <StepperSeparator />
+      </StepperItem>
+      <StepperItem value="install">
+        <StepperTrigger><StepperIndicator>2</StepperIndicator></StepperTrigger>
+        <StepperTitle>Install</StepperTitle>
+      </StepperItem>
+    </StepperList>
+    <StepperPanel value="site">Choose a name for your site.</StepperPanel>
+    <StepperPanel value="install">Add the tracking script to your site.</StepperPanel>
+    <div className="flex gap-2">
+      <StepperPrevious>Back</StepperPrevious>
+      <StepperNext>Next</StepperNext>
+    </div>
+  </Stepper>
+  ```
+</Example>
+
+## Usage
+
+Pair each `StepperItem` with a `StepperPanel` using the same `value`. Put a `StepperSeparator` after every step except the last.
+
+Use `value` and `onValueChange` on `Stepper` to keep track of the active step. Use `orientation="vertical"` for a stacked layout.

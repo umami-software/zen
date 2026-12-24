@@ -6,6 +6,9 @@
 @import "./zen.css";
 @import "./safelist.css";
 @import "../components/Dots.css";
+@import "../components/EditorControls.css";
+@import "../components/InputControls.css";
+@import "../components/NavigationControls.css";
 @import "../components/Spinner.css";
 
 @source "../../src/components";

@@ -1,0 +1,50 @@
+---
+title: Tree
+description: "Browse nested items with expandable branches."
+---
+
+import { Example, Tree } from '../../../mdx-components';
+
+Browse nested items with expandable branches.
+
+<Example>
+  <Tree
+    aria-label="Project files"
+    mode="single"
+    defaultExpanded={['src']}
+    items={[
+      {
+        value: 'src', label: 'Source',
+        children: [
+          { value: 'src/index.ts', label: 'index.ts' },
+          { value: 'src/app.tsx', label: 'app.tsx' },
+        ],
+      },
+      { value: 'package.json', label: 'package.json' },
+    ]}
+  />
+
+  ```jsx
+  <Tree
+    aria-label="Project files"
+    mode="single"
+    defaultExpanded={['src']}
+    items={[
+      {
+        value: 'src', label: 'Source',
+        children: [
+          { value: 'src/index.ts', label: 'index.ts' },
+          { value: 'src/app.tsx', label: 'app.tsx' },
+        ],
+      },
+      { value: 'package.json', label: 'package.json' },
+    ]}
+  />
+  ```
+</Example>
+
+## Usage
+
+Give each node a unique `value` across the entire tree. Use the left and right arrow keys to collapse and expand branches.
+
+`expanded` and `onExpandedChange` control open branches independently of selection. Set `mode="multiple"` for an array of selected values or `mode="none"` for navigation only.

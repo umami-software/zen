@@ -1,0 +1,22 @@
+---
+title: Color Picker
+description: "Choose a CSS color visually or enter a value directly."
+---
+
+import { Example, ColorPicker } from '../../../mdx-components';
+
+Choose a CSS color visually or enter a value directly.
+
+<Example>
+  <ColorPicker aria-label="Accent color" defaultValue="#2563eb" />
+
+  ```jsx
+  <ColorPicker aria-label="Accent color" defaultValue="#2563eb" />
+  ```
+</Example>
+
+## Usage
+
+`value` accepts a CSS color string. Use `onValueChange` for live previews and `format` to choose the output syntax.
+
+The default picker includes a saturation and brightness area, hue slider, swatch and text field. Supply children to build a custom layout with parts such as `ColorPickerSwatches` and `ColorPickerChannelInput`.

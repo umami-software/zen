@@ -7,14 +7,26 @@ import { Autocomplete } from '@/components/Autocomplete';
 import { CheckboxGroup } from '@/components/CheckboxGroup';
 import { DatePicker } from '@/components/DatePicker';
 import { FormField } from '@/components/forms/FormField';
-import { List, ListItem } from '@/components/List';
 import { NumberField } from '@/components/NumberField';
 import { PasswordField } from '@/components/PasswordField';
 import { SearchField } from '@/components/SearchField';
 import { SearchSelect } from '@/components/SearchSelect';
 import { TextField } from '@/components/TextField';
 import { Checkbox } from '@/components/ui/checkbox';
+import { ColorPicker } from '@/components/ui/color-picker';
+import {
+  DateInput,
+  Listbox,
+  ListboxItem,
+  SegmentedControl,
+  TimeInput,
+  TokenInput,
+  TokenInputEditor,
+  Tree,
+} from '@/components/ui/controls';
+import { FileInput } from '@/components/ui/file-input';
 import { Radio, RadioGroup } from '@/components/ui/radio-group';
+import { Rating } from '@/components/ui/rating';
 import {
   Select,
   SelectContent,
@@ -28,9 +40,17 @@ const items = [
   { id: 'two', name: 'Two' },
 ];
 
-function FormWithError({ children, label = 'Field' }: { children: ReactElement; label?: string }) {
+function FormWithError({
+  children,
+  label = 'Field',
+  initial = '',
+}: {
+  children: ReactElement;
+  label?: string;
+  initial?: unknown;
+}) {
   const methods = useForm({
-    defaultValues: { field: '' },
+    defaultValues: { field: initial },
     errors: { field: { type: 'manual', message: 'Required field' } },
   });
 
@@ -185,27 +205,87 @@ describe('field wiring contract inside FormField', () => {
     assert.equal(getAttr(shell, 'data-orientation'), 'vertical');
   });
 
-  it('propagates disabled state to ListItem options', () => {
+  it('propagates disabled state to Listbox options', () => {
     const html = renderToStaticMarkup(
-      <List disabled selectionMode="multiple">
-        <ListItem value="a">A</ListItem>
-      </List>,
+      <Listbox disabled multiple>
+        <ListboxItem value="a">A</ListboxItem>
+      </Listbox>,
     );
     const option = getElementTag(html, /<div[^>]*role="option"[^>]*>/);
     assert.equal(getAttr(option, 'aria-disabled'), 'true');
   });
 
   const groupCases: Array<{
+    initial?: unknown;
     name: string;
     element: ReactElement;
     controlPattern: RegExp;
   }> = [
     {
-      name: 'List',
+      name: 'ColorPicker',
+      initial: '#336699',
+      element: <ColorPicker />,
+      controlPattern: /<[^>]*data-slot="color-picker"[^>]*>/,
+    },
+    {
+      name: 'DateInput',
+      initial: null,
+      element: <DateInput />,
+      controlPattern: /<[^>]*data-slot="date-input"[^>]*>/,
+    },
+    {
+      name: 'TimeInput',
+      initial: null,
+      element: <TimeInput />,
+      controlPattern: /<[^>]*data-slot="time-input"[^>]*>/,
+    },
+    {
+      name: 'Rating',
+      initial: 3,
+      element: <Rating />,
+      controlPattern: /<[^>]*data-slot="rating"[^>]*>/,
+    },
+    {
+      name: 'FileInput',
+      initial: [],
+      element: <FileInput />,
+      controlPattern: /<[^>]*data-slot="file-input"[^>]*>/,
+    },
+    {
+      name: 'Listbox',
+      initial: null,
+      element: <Listbox />,
+      controlPattern: /<[^>]*data-slot="listbox"[^>]*>/,
+    },
+    {
+      name: 'SegmentedControl',
+      initial: null,
+      element: <SegmentedControl />,
+      controlPattern: /<[^>]*data-slot="segmented-control"[^>]*>/,
+    },
+    {
+      name: 'TokenInput',
+      initial: [],
       element: (
-        <List selectionMode="single">
-          <ListItem value="a">A</ListItem>
-        </List>
+        <TokenInput>
+          <TokenInputEditor />
+        </TokenInput>
+      ),
+      controlPattern: /<[^>]*data-slot="token-input-editor"[^>]*>/,
+    },
+    {
+      name: 'Tree',
+      initial: null,
+      element: <Tree mode="single" items={[]} />,
+      controlPattern: /<[^>]*data-slot="tree"[^>]*>/,
+    },
+    {
+      name: 'Listbox (multiple)',
+      initial: ['a'],
+      element: (
+        <Listbox multiple>
+          <ListboxItem value="a">A</ListboxItem>
+        </Listbox>
       ),
       controlPattern: /<div[^>]*role="listbox"[^>]*>/,
     },
@@ -236,7 +316,9 @@ describe('field wiring contract inside FormField', () => {
 
   for (const testCase of groupCases) {
     it(`uses aria-labelledby (never label[for]) and marks ${testCase.name} invalid`, () => {
-      const html = renderToStaticMarkup(<FormWithError>{testCase.element}</FormWithError>);
+      const html = renderToStaticMarkup(
+        <FormWithError initial={testCase.initial}>{testCase.element}</FormWithError>,
+      );
       const control = getElementTag(html, testCase.controlPattern);
       const label = getElementTag(html, /<div[^>]*data-slot="field-label"[^>]*>/);
       const error = getElementTag(html, /<div[^>]*data-slot="field-error"[^>]*>/);

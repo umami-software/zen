@@ -165,12 +165,12 @@ Use `render` to render the item as another element, such as a link. Links get a 
 
 ## Group
 
-Wrap items in an `ItemGroup` to list them, with an `ItemSeparator` between them.
+Use `ItemGroup` for a list of styled rows. Give each row `role="listitem"` and add an optional `ItemSeparator` between rows. For selectable options, use [Listbox](/docs/components/listbox).
 
 <Example>
   <Box width="100%" maxWidth="420px" border borderRadius="lg">
-    <ItemGroup>
-      <Item>
+    <ItemGroup aria-label="Notifications">
+      <Item role="listitem">
         <ItemMedia variant="icon">
           <Lucide.Mail />
         </ItemMedia>
@@ -180,7 +180,7 @@ Wrap items in an `ItemGroup` to list them, with an `ItemSeparator` between them.
         </ItemContent>
       </Item>
       <ItemSeparator />
-      <Item>
+      <Item role="listitem">
         <ItemMedia variant="icon">
           <Lucide.Bell />
         </ItemMedia>
@@ -193,8 +193,8 @@ Wrap items in an `ItemGroup` to list them, with an `ItemSeparator` between them.
   </Box>
 
   ```jsx
-  <ItemGroup>
-    <Item>
+  <ItemGroup aria-label="Notifications">
+    <Item role="listitem">
       <ItemMedia variant="icon">
         <Mail />
       </ItemMedia>
@@ -204,7 +204,7 @@ Wrap items in an `ItemGroup` to list them, with an `ItemSeparator` between them.
       </ItemContent>
     </Item>
     <ItemSeparator />
-    <Item>...</Item>
+    <Item role="listitem">...</Item>
   </ItemGroup>
   ```
 </Example>

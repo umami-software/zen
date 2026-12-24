@@ -7,8 +7,7 @@ import {
   FormResetButton,
   FormSubmitButton,
   Label,
-  List,
-  ListItem,
+  Listbox,
   PasswordField,
   Radio,
   RadioGroup,
@@ -37,7 +36,7 @@ const defaultValues = {
   toggle: false,
   switch: false,
   slider: [50],
-  list: [],
+  listbox: [],
 };
 
 const options = [
@@ -103,14 +102,8 @@ export function FormInputsExample() {
       <FormField name="slider" label="Slider">
         <Slider />
       </FormField>
-      <FormField name="list" label="List">
-        <List selectionMode="multiple">
-          <ListItem value="one">One</ListItem>
-          <ListItem value="two">Two</ListItem>
-          <ListItem value="three">Three</ListItem>
-          <ListItem value="four">Four</ListItem>
-          <ListItem value="five">Five</ListItem>
-        </List>
+      <FormField name="listbox" label="Listbox">
+        <Listbox multiple items={options} />
       </FormField>
       <FormButtons>
         <FormResetButton>Reset</FormResetButton>

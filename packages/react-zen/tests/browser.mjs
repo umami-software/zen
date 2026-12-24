@@ -577,6 +577,147 @@ try {
     }
   }
 
+  await fixture(`<Z.ItemGroup aria-label="Details">
+      <Z.Item role="listitem">Read only</Z.Item>
+      <Z.ItemSeparator/>
+      <Z.Item role="listitem">More details</Z.Item>
+    </Z.ItemGroup>
+    <Z.Listbox aria-label="Pick one" onValueChange={v=>window.selection=v}>
+      <Z.ListboxItem value="a">Alpha</Z.ListboxItem><Z.ListboxItem value="b" disabled>Beta</Z.ListboxItem>
+      <Z.ListboxItem value="c">Gamma</Z.ListboxItem>
+    </Z.Listbox>
+    <Z.Listbox aria-label="Optional" deselectable defaultValue="x" onValueChange={v=>window.optional=v}>
+      <Z.ListboxItem value="x">Clear me</Z.ListboxItem>
+    </Z.Listbox>
+    <Z.Listbox aria-label="Pick several" multiple defaultValue={['a']} onValueChange={v=>window.several=v}>
+      <Z.ListboxItem value="a">One</Z.ListboxItem><Z.ListboxItem value="b">Two</Z.ListboxItem>
+    </Z.Listbox>`);
+  const detailsList = page.getByRole('list', { name: 'Details' });
+  assert.deepEqual(await detailsList.getByRole('listitem').allTextContents(), [
+    'Read only',
+    'More details',
+  ]);
+  assert.equal(await detailsList.locator('[tabindex], [aria-selected], [role=option]').count(), 0);
+  await page.getByRole('option', { name: 'Alpha' }).click();
+  assert.equal(await page.evaluate(() => window.selection), 'a');
+  await key('ArrowDown');
+  assert.equal(await page.locator('[role=option]:focus').innerText(), 'Gamma');
+  assert.equal(await page.evaluate(() => window.selection), 'c');
+  await key('Enter');
+  assert.equal(
+    await page.getByRole('option', { name: 'Gamma' }).getAttribute('aria-selected'),
+    'true',
+  );
+  await page.getByRole('option', { name: 'Clear me' }).click();
+  assert.equal(await page.evaluate(() => window.optional), null);
+  await page.getByRole('option', { name: 'Two' }).click();
+  assert.deepEqual(await page.evaluate(() => window.several), ['a', 'b']);
+
+  await fixture(`<Z.Form defaultValues={{date:'2026-03-24',time:'09:30',view:'list',score:3,topic:null,topics:[]}}
+    onSubmit={values=>window.submitted=values}>
+    <Z.FormField name="date" label="Date"><Z.DateInput locale="en-US"/></Z.FormField>
+    <Z.FormField name="time" label="Time"><Z.TimeInput hourCycle={24}/></Z.FormField>
+    <Z.FormField name="view" label="View"><Z.SegmentedControl>
+      <Z.SegmentedControlIndicator/><Z.SegmentedControlItem value="list">List</Z.SegmentedControlItem>
+      <Z.SegmentedControlItem value="grid">Grid</Z.SegmentedControlItem>
+    </Z.SegmentedControl></Z.FormField>
+    <Z.FormField name="score" label="Review"><Z.Rating step={0.5}/></Z.FormField>
+    <Z.FormField name="topic" label="Topic"><Z.Listbox items={[{value:'b',label:'Books'}]}/></Z.FormField>
+    <Z.FormField name="topics" label="Topics"><Z.Listbox multiple items={[{value:'a',label:'Art'}]}/></Z.FormField>
+    <button>Save</button>
+  </Z.Form>`);
+  await page.locator('[data-type=day]').first().press('ArrowUp');
+  await page.locator('[data-type=minute]').first().press('ArrowUp');
+  await page.getByRole('radio', { name: 'List' }).press('ArrowRight');
+  await page.getByRole('radio', { name: '4.5 stars' }).click();
+  await page
+    .getByRole('listbox', { name: 'Topic', exact: true })
+    .getByRole('option', { name: 'Books' })
+    .click();
+  await page.getByRole('option', { name: 'Art' }).click();
+  await click('Save');
+  await page.waitForFunction(() => window.submitted);
+  assert.deepEqual(await page.evaluate(() => window.submitted), {
+    date: '2026-03-25',
+    time: '09:31',
+    view: 'grid',
+    score: 4.5,
+    topic: 'b',
+    topics: ['a'],
+  });
+
+  await fixture(`<Z.ColorPicker aria-label="Accent" defaultValue="#2563eb"/>
+    <Z.FileInput multiple aria-label="Attachments"/>
+    <Z.TokenInput defaultValue={['Review ',{type:'file',value:'app',label:'app.tsx'}]}>
+      <Z.TokenInputEditor aria-label="Task"/>
+    </Z.TokenInput>
+    <Z.TriggerMenu triggers={[{char:'@', type:'mention', items:[{value:'ana',label:'Ana Garcia'}]}]}>
+      <Z.TriggerMenuInput aria-label="Message"/><Z.TriggerMenuStatus/>
+      <Z.TriggerMenuContent><Z.TriggerMenuList/></Z.TriggerMenuContent>
+    </Z.TriggerMenu>`);
+  await page.getByRole('slider', { name: 'Hue' }).press('ArrowRight');
+  assert.notEqual(await page.getByLabel('Color value').inputValue(), '#2563eb');
+  const attachments = page.getByRole('group', { name: 'Attachments' });
+  await attachments.locator('input[type=file]').setInputFiles({
+    name: 'report.txt',
+    mimeType: 'text/plain',
+    buffer: Buffer.from('Hello'),
+  });
+  await click('Remove report.txt');
+  await attachments.getByText('report.txt').waitFor({ state: 'detached' });
+  await page.getByRole('textbox', { name: 'Task' }).getByText('app.tsx').waitFor();
+  const message = page.getByRole('textbox', { name: 'Message' });
+  await message.pressSequentially('@a');
+  await page.getByRole('option', { name: 'Ana Garcia' }).waitFor();
+  await key('Enter');
+  assert.match(await message.inputValue(), /Ana Garcia/);
+
+  await fixture(`<Z.Tree aria-label="Files" items={[{value:'src',label:'Source',children:[{value:'app',label:'App'}]}]}/>
+    <Z.Stepper aria-label="Setup">
+      <Z.StepperList>
+        <Z.StepperItem value="one"><Z.StepperTrigger>First</Z.StepperTrigger></Z.StepperItem>
+        <Z.StepperItem value="two"><Z.StepperTrigger>Second</Z.StepperTrigger></Z.StepperItem>
+      </Z.StepperList>
+      <Z.StepperPanel value="two">Ready</Z.StepperPanel><Z.StepperNext>Next</Z.StepperNext>
+    </Z.Stepper>
+    <Z.Timeline aria-label="History">
+      <Z.TimelineItem><Z.TimelineMarker/><Z.TimelineTitle>Published</Z.TimelineTitle></Z.TimelineItem>
+    </Z.Timeline>
+    <Z.Waterfall aria-label="Requests" items={[{value:'app',label:'App',start:0,duration:110}]}/>`);
+  const branch = page.getByRole('treeitem', { name: 'Source' });
+  await branch.press('ArrowRight');
+  await page.getByRole('treeitem', { name: 'App' }).waitFor();
+  assert.equal(
+    await branch
+      .locator('[data-slot=tree-label]')
+      .first()
+      .evaluate(el => getComputedStyle(el, '::before').rotate),
+    '45deg',
+  );
+  await click('Next');
+  await page.getByText('Ready').waitFor();
+  await page.getByRole('list', { name: 'History' }).getByText('Published').waitFor();
+  assert.ok(
+    await page
+      .locator('[data-slot=waterfall-bar]')
+      .evaluate(el => parseFloat(getComputedStyle(el, '::before').width) > 0),
+  );
+
+  await page.route('https://zen.test/photo.svg', route =>
+    route.fulfill({
+      contentType: 'image/svg+xml',
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="800" height="600"/></svg>',
+    }),
+  );
+  await fixture(`<Z.ImageCropper aria-label="Photo" src="/photo.svg" onCropChange={v=>window.crop=v}>
+    <Z.ImageCropperViewport><Z.ImageCropperImage alt="Cover"/><Z.ImageCropperSelection/>
+    <Z.ImageCropperHandle position="se"/></Z.ImageCropperViewport>
+  </Z.ImageCropper>`);
+  await page.waitForFunction(() => window.crop);
+  const crop = await page.evaluate(() => window.crop);
+  await page.getByRole('slider', { name: 'Crop', exact: true }).press('ArrowRight');
+  assert.notDeepEqual(await page.evaluate(() => window.crop), crop);
+
   assert.deepEqual(errors, []);
   console.log(engine, 'passed');
 } catch (error) {

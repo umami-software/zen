@@ -50,8 +50,8 @@ import {
   Kbd,
   KbdGroup,
   Label,
-  List,
-  ListItem,
+  Listbox,
+  ListboxItem,
   LoadingButton,
   Menu,
   MenuContent,
@@ -840,17 +840,14 @@ export function PlaygroundExample() {
                       { label: 'Updated', value: 'Today' },
                     ]}
                   />
-                  <Box border borderRadius="lg" padding="3">
-                    <List
-                      label="Recent projects"
-                      selectionMode="single"
-                      defaultValue={['analytics']}
-                    >
-                      <ListItem value="analytics">Analytics dashboard</ListItem>
-                      <ListItem value="commerce">Commerce storefront</ListItem>
-                      <ListItem value="docs">Documentation site</ListItem>
-                    </List>
-                  </Box>
+                  <Field>
+                    <Text id="playground-projects" size="sm" weight="medium">Recent projects</Text>
+                    <Listbox aria-labelledby="playground-projects" defaultValue="analytics">
+                      <ListboxItem value="analytics">Analytics dashboard</ListboxItem>
+                      <ListboxItem value="commerce">Commerce storefront</ListboxItem>
+                      <ListboxItem value="docs">Documentation site</ListboxItem>
+                    </Listbox>
+                  </Field>
                 </Grid>
                 <TagGroup label="Technologies">
                   <Tag value="react">React</Tag>

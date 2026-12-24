@@ -68,7 +68,7 @@ html[data-theme='dark'] .dark\:hidden {
 
 /* Zen ships no font. The docs use shiso's --font-sans / --font-mono. */
 :root {
-  --font-serif: "Newsreader", Georgia, "Times New Roman", ui-serif, serif;
+  --font-serif: "Unna", Georgia, "Times New Roman", ui-serif, serif;
 }
 
 body {

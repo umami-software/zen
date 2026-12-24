@@ -1,0 +1,38 @@
+---
+title: Waterfall
+description: "Compare when tasks start and how long they run on a shared time scale."
+---
+
+import { Example, Waterfall } from '../../../mdx-components';
+
+Compare when tasks start and how long they run on a shared time scale.
+
+<Example>
+  <Waterfall
+    aria-label="Page requests in milliseconds"
+    items={[
+      { value: 'page', label: 'index.html', start: 0, duration: 160 },
+      { value: 'css', label: 'styles.css', start: 160, duration: 90 },
+      { value: 'js', label: 'app.js', start: 170, duration: 320 },
+      { value: 'data', label: 'data.json', start: 490, duration: 150 },
+    ]}
+  />
+
+  ```jsx
+  <Waterfall
+    aria-label="Page requests in milliseconds"
+    items={[
+      { value: 'page', label: 'index.html', start: 0, duration: 160 },
+      { value: 'css', label: 'styles.css', start: 160, duration: 90 },
+      { value: 'js', label: 'app.js', start: 170, duration: 320 },
+      { value: 'data', label: 'data.json', start: 490, duration: 150 },
+    ]}
+  />
+  ```
+</Example>
+
+## Usage
+
+Use the same unit for every `start` and `duration`. Each row needs a unique `value` and a readable `label`. Overlapping bars represent concurrent work.
+
+Pass `getBarLabel` to describe each interval to screen readers. Use `WaterfallAxis` and `WaterfallTick` for a custom scale.

@@ -1,0 +1,50 @@
+---
+title: Timeline
+description: "Show events in order with times and descriptions."
+---
+
+import { Example, Timeline, TimelineConnector, TimelineDescription, TimelineItem, TimelineMarker, TimelineTime, TimelineTitle } from '../../../mdx-components';
+
+Show events in order with times and descriptions.
+
+<Example>
+  <Timeline aria-label="Deployment history">
+    <TimelineItem>
+      <TimelineMarker />
+      <TimelineConnector />
+      <TimelineTitle>Build completed</TimelineTitle>
+      <TimelineTime dateTime="2026-03-24T10:05">10:05 AM</TimelineTime>
+      <TimelineDescription>All checks passed.</TimelineDescription>
+    </TimelineItem>
+    <TimelineItem>
+      <TimelineMarker />
+      <TimelineTitle>Published</TimelineTitle>
+      <TimelineTime dateTime="2026-03-24T10:08">10:08 AM</TimelineTime>
+      <TimelineDescription>The release is live.</TimelineDescription>
+    </TimelineItem>
+  </Timeline>
+
+  ```jsx
+  <Timeline aria-label="Deployment history">
+    <TimelineItem>
+      <TimelineMarker />
+      <TimelineConnector />
+      <TimelineTitle>Build completed</TimelineTitle>
+      <TimelineTime dateTime="2026-03-24T10:05">10:05 AM</TimelineTime>
+      <TimelineDescription>All checks passed.</TimelineDescription>
+    </TimelineItem>
+    <TimelineItem>
+      <TimelineMarker />
+      <TimelineTitle>Published</TimelineTitle>
+      <TimelineTime dateTime="2026-03-24T10:08">10:08 AM</TimelineTime>
+      <TimelineDescription>The release is live.</TimelineDescription>
+    </TimelineItem>
+  </Timeline>
+  ```
+</Example>
+
+## Usage
+
+Render events in reading order. Use `TimelineConnector` to link a marker to the next event.
+
+`TimelineTime` accepts a machine-readable `dateTime` and a localized label. Set `orientation="horizontal"` to place events side by side.

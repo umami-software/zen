@@ -19,7 +19,6 @@ import {
 import { Autocomplete } from '@/components/Autocomplete';
 import { CheckboxGroup } from '@/components/CheckboxGroup';
 import { DatePicker } from '@/components/DatePicker';
-import { List } from '@/components/List';
 import {
   assignRef,
   type FieldControlProps,
@@ -33,10 +32,22 @@ import { SearchField } from '@/components/SearchField';
 import { SearchSelect } from '@/components/SearchSelect';
 import { TextField } from '@/components/TextField';
 import { Checkbox } from '@/components/ui/checkbox';
+import { ColorPicker } from '@/components/ui/color-picker';
+import {
+  DateInput,
+  Listbox,
+  SegmentedControl,
+  TimeInput,
+  TokenInput,
+  TokenInputEditor,
+  Tree,
+} from '@/components/ui/controls';
 import type { Field } from '@/components/ui/field';
+import { FileInput } from '@/components/ui/file-input';
 import { Input } from '@/components/ui/input';
 import { InputGroupInput, InputGroupTextarea } from '@/components/ui/input-group';
 import { RadioGroup } from '@/components/ui/radio-group';
+import { Rating } from '@/components/ui/rating';
 import { Select, SelectTrigger } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
@@ -73,7 +84,7 @@ export interface FormFieldProps extends Omit<ComponentProps<typeof Field>, 'chil
  * - `event`: string `value` + native `onChange` event (input, textarea, Input, Textarea)
  * - `text`: string `value` + `onValueChange(value)` (TextField, PasswordField, SearchField)
  * - `value`: `value` + `onValueChange(value)` (everything else: Select, RadioGroup,
- *   Slider, ToggleGroup, Combobox, NumberField, DatePicker, List, CheckboxGroup, ...)
+ *   Slider, ToggleGroup, Combobox, NumberField, DatePicker, Listbox, CheckboxGroup, ...)
  */
 type Binding = 'checked' | 'pressed' | 'event' | 'text' | 'value';
 
@@ -100,11 +111,22 @@ const contextWiredControls = new Set<unknown>([
   SearchSelect,
   Autocomplete,
   CheckboxGroup,
-  List,
 ]);
 
 /** Group controls whose root is not a labelable HTML element (`aria-labelledby` instead of `for`). */
-const labelledByControls = new Set<unknown>([CheckboxGroup, RadioGroup, List]);
+const labelledByControls = new Set<unknown>([
+  CheckboxGroup,
+  RadioGroup,
+  ColorPicker,
+  DateInput,
+  FileInput,
+  Listbox,
+  Rating,
+  SegmentedControl,
+  TimeInput,
+  TokenInput,
+  Tree,
+]);
 
 function getBinding(type: unknown): Binding {
   if (typeof type === 'string') {
@@ -245,6 +267,35 @@ export function FormField({
 
         const bound = bindField(getBinding(children.type), field);
 
+        if (children.type === TokenInput) {
+          // TokenInput is a provider. Only the contenteditable editor can take focus.
+          return cloneElement(children, {
+            name: field.name,
+            disabled: field.disabled ?? children.props.disabled,
+            value: field.value ?? [],
+            onValueChange: field.onChange,
+            children: Children.map(children.props.children as ReactNode, child => {
+              if (
+                !isValidElement<Record<string, unknown>>(child) ||
+                child.type !== TokenInputEditor
+              )
+                return child;
+              return wireControl(child, { onBlur: field.onBlur }, shellControlProps);
+            }),
+          });
+        }
+
+        if (children.type === Listbox) {
+          return wireControl(
+            children,
+            {
+              ...bound,
+              value: field.value ?? (children.props.multiple ? [] : null),
+            },
+            shellControlProps,
+          );
+        }
+
         if (children.type === Select) {
           return cloneElement(children, {
             name: field.name,
@@ -263,24 +314,35 @@ export function FormField({
           return cloneElement(children, bound);
         }
 
-        const ownDescribedBy = children.props['aria-describedby'] as string | undefined;
-        const ownLabelledBy = children.props['aria-labelledby'] as string | undefined;
-        const ownRef = getElementRef(children);
-
-        return cloneElement(children, {
-          ...bound,
-          id: (children.props.id as string | undefined) ?? shellControlProps.id,
-          'aria-invalid': children.props['aria-invalid'] ?? shellControlProps['aria-invalid'],
-          'aria-describedby': mergeIds(ownDescribedBy, shellControlProps['aria-describedby']),
-          ...(shellControlProps['aria-labelledby'] && {
-            'aria-labelledby': mergeIds(ownLabelledBy, shellControlProps['aria-labelledby']),
-          }),
-          ref: (el: HTMLElement | null) => {
-            assignRef(ownRef, el);
-            shellControlProps.registerControl(el);
-          },
-        });
+        return wireControl(children, bound, shellControlProps);
       }}
     </FieldShell>
   );
+}
+
+function wireControl(
+  children: ReactElement<Record<string, unknown>>,
+  bound: Record<string, unknown>,
+  shellControlProps: FieldControlProps,
+) {
+  const ownDescribedBy = children.props['aria-describedby'] as string | undefined;
+  const ownLabelledBy = children.props['aria-labelledby'] as string | undefined;
+  const ownRef = getElementRef(children);
+
+  return cloneElement(children, {
+    ...bound,
+    id: (children.props.id as string | undefined) ?? shellControlProps.id,
+    'aria-invalid': children.props['aria-invalid'] ?? shellControlProps['aria-invalid'],
+    'aria-describedby': mergeIds(ownDescribedBy, shellControlProps['aria-describedby']),
+    ...(shellControlProps['aria-labelledby'] && {
+      'aria-labelledby': mergeIds(ownLabelledBy, shellControlProps['aria-labelledby']),
+    }),
+    ref: (el: HTMLElement | null) => {
+      assignRef(ownRef, el);
+      // Use the shell's focus fallback for groups with a roving tab stop.
+      shellControlProps.registerControl(
+        el && el.tabIndex < 0 && labelledByControls.has(children.type) ? null : el,
+      );
+    },
+  });
 }

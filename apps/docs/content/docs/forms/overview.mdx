@@ -216,7 +216,7 @@ control:
 | `Toggle` | `pressed` + `onPressedChange` |
 | `Input`, `Textarea`, `InputGroupInput`, `InputGroupTextarea`, native elements | `value` + native `onChange` event |
 | `TextField`, `PasswordField`, `SearchField` | `value` + `onValueChange(value)` |
-| Everything else (`Select`, `RadioGroup`, `Slider`, `ToggleGroup`, `Combobox`, `NumberField`, `DatePicker`, `List`, `CheckboxGroup`, ...) | `value` + `onValueChange(value)` |
+| Everything else (`Select`, `RadioGroup`, `Slider`, `ToggleGroup`, `Combobox`, `NumberField`, `DatePicker`, `Listbox`, `CheckboxGroup`, ...) | `value` + `onValueChange(value)` |
 
 It also passes `name`, `onBlur`, `ref`, `disabled`, `id`, `aria-invalid` and `aria-describedby`.
 Use `orientation="horizontal"` to put the label next to the control, which suits checkboxes and
@@ -279,14 +279,8 @@ switches.
     <FormField name="slider" label="Slider">
       <Slider />
     </FormField>
-    <FormField name="list" label="List">
-      <List selectionMode="multiple">
-        <ListItem value="one">One</ListItem>
-        <ListItem value="two">Two</ListItem>
-        <ListItem value="three">Three</ListItem>
-        <ListItem value="four">Four</ListItem>
-        <ListItem value="five">Five</ListItem>
-      </List>
+    <FormField name="listbox" label="Listbox">
+      <Listbox multiple items={options} />
     </FormField>
     <FormButtons>
       <FormResetButton>Reset</FormResetButton>
@@ -295,6 +289,8 @@ switches.
   </Form>
   ```
 </Example>
+
+Use `null` for an empty single-selection `Listbox` and `[]` for a `Listbox` with `multiple`.
 
 Give `Slider` an array default value (for example `slider: [50]`) so it renders a single thumb.
 

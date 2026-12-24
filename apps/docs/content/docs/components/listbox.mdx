@@ -1,0 +1,77 @@
+---
+title: Listbox
+description: "Select one or more options from a list that stays visible."
+---
+
+import { Example, Listbox, ListboxItem } from '../../../mdx-components';
+
+Use `Listbox` to choose from visible options. For styled rows without selection, use [ItemGroup and Item](/docs/components/item#group).
+
+## Single selection
+
+`value` holds one option value or `null`. The arrow keys move focus and select the next enabled option. Set `activation="manual"` to wait for Enter or Space. Pass `deselectable` to allow pressing the selected item again to clear it.
+
+<Example>
+  <Listbox aria-label="Fruit" defaultValue="apple">
+    <ListboxItem value="apple">Apple</ListboxItem>
+    <ListboxItem value="banana">Banana</ListboxItem>
+    <ListboxItem value="cherry" disabled>Cherry</ListboxItem>
+  </Listbox>
+
+  ```jsx
+  <Listbox aria-label="Fruit" defaultValue="apple">
+    <ListboxItem value="apple">Apple</ListboxItem>
+    <ListboxItem value="banana">Banana</ListboxItem>
+    <ListboxItem value="cherry" disabled>Cherry</ListboxItem>
+  </Listbox>
+  ```
+</Example>
+
+## Multiple selection
+
+With `multiple`, `value` is an array. Arrow keys move focus and Space toggles the focused option. Hold Shift and use the arrow keys to extend a selection.
+
+<Example>
+  <Listbox
+    aria-label="Notifications"
+    multiple
+    defaultValue={['mentions']}
+    items={[
+      { value: 'comments', label: 'Comments' },
+      { value: 'mentions', label: 'Mentions' },
+      { value: 'replies', label: 'Replies' },
+    ]}
+  />
+
+  ```jsx
+  <Listbox
+    aria-label="Notifications"
+    multiple
+    defaultValue={['mentions']}
+    items={[
+      { value: 'comments', label: 'Comments' },
+      { value: 'mentions', label: 'Mentions' },
+      { value: 'replies', label: 'Replies' },
+    ]}
+  />
+  ```
+</Example>
+
+## Controlled selection
+
+Use `value` and `onValueChange` for controlled selection. The callback receives the selected value and change details.
+
+```tsx
+const [fruit, setFruit] = useState<string | null>(null);
+
+<Listbox aria-label="Fruit" value={fruit} onValueChange={setFruit} deselectable>
+  <ListboxItem value="apple">Apple</ListboxItem>
+  <ListboxItem value="banana">Banana</ListboxItem>
+</Listbox>
+```
+
+## Forms and custom rows
+
+Inside [FormField](/docs/forms/overview), set the field's default value to `null` for single selection or `[]` for multiple selection. The field supplies the accessible label, description and validation error.
+
+Use `ListboxItem` for custom rows. Give each item a distinct `value`. Place a checkmark inside `ListboxItemIndicator` to show it when selected. Use `ListboxGroup` and `ListboxGroupLabel` for sections, and `ListboxSeparator` for dividers.

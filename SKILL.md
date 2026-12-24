@@ -312,15 +312,19 @@ For a searchable select use the `Combobox` parts.
 </FormFieldArray>
 ```
 
-## List and TagGroup
+## Item, Listbox and TagGroup
 
 ```tsx
-<List selectionMode="single" value={selected} onValueChange={setSelected}>
-  <ListItem value="1">Option 1</ListItem>
-  <ListItem value="2">Option 2</ListItem>
-  <ListSeparator />
-  <ListItem value="3">Option 3</ListItem>
-</List>
+<ItemGroup>
+  <Item role="listitem">First row</Item>
+  <ItemSeparator />
+  <Item role="listitem">Second row</Item>
+</ItemGroup>
+
+<Listbox aria-label="Options" value={selected} onValueChange={setSelected}>
+  <ListboxItem value="1">Option 1</ListboxItem>
+  <ListboxItem value="2">Option 2</ListboxItem>
+</Listbox>
 
 <TagGroup label="Skills" onRemove={value => removeTag(value)}>
   <Tag value="react">React</Tag>
@@ -328,7 +332,7 @@ For a searchable select use the `Combobox` parts.
 </TagGroup>
 ```
 
-List `value` is always a `string[]`.
+Use `ItemGroup` and `Item` for styled rows. Use `Listbox` for an always-visible picker with one value or `null`, or pass `multiple` for an array. `SegmentedControl` presents one choice as a row of radio buttons.
 
 ## Overlays
 
@@ -625,10 +629,10 @@ type TextColor = TextProps['color'];
 | Buttons | Button, ButtonGroup, LoadingButton, CopyButton, ThemeButton, Toggle, ToggleGroup, Toolbar |
 | Typography | Text, Heading, Code, Blockquote, Label, Kbd |
 | Forms | Form, FormField, FormFieldArray, FormController, FormButtons, FormSubmitButton, FormResetButton, Field |
-| Inputs | TextField, PasswordField, SearchField, NumberField, DatePicker, Input, InputGroup, Textarea, OTPInput, Checkbox, CheckboxGroup, RadioGroup, Radio, Switch, Slider |
-| Selection | Select, Combobox, Autocomplete, Command, List, TagGroup |
+| Inputs | TextField, PasswordField, SearchField, NumberField, DatePicker, DateInput, TimeInput, ColorPicker, FileInput, Rating, TokenInput, Input, InputGroup, Textarea, OTPInput, Checkbox, CheckboxGroup, RadioGroup, Radio, Switch, Slider |
+| Selection | Select, Combobox, Autocomplete, Command, Listbox, SegmentedControl, Tree, TagGroup |
 | Feedback | Alert, Badge, Empty, Toast, Loading, Spinner, Skeleton, Progress, ProgressCircle, Meter, StatusLight |
-| Overlays | Dialog, AlertDialog, ConfirmationDialog, Drawer, Popover, HoverCard, Tooltip, FloatingTooltip, Menu, Menubar |
-| Data | Table, DataTable, DataCard, Card, Chart, Item, Breadcrumb, Pagination, Carousel, Calendar, Accordion, Collapsible, Tabs |
-| Media | Image, Icon, Avatar |
+| Overlays | Dialog, AlertDialog, ConfirmationDialog, Drawer, Popover, HoverCard, Tooltip, FloatingTooltip, Menu, Menubar, TriggerMenu |
+| Data | Table, DataTable, DataCard, Card, Chart, Item, ItemGroup, ItemSeparator, Breadcrumb, Pagination, Carousel, Calendar, Accordion, Collapsible, Tabs, Stepper, Timeline, Waterfall |
+| Media | Image, ImageCropper, Icon, Avatar |
 | Theme | ZenProvider, ThemeButton, ThemeSwitcher, useTheme |

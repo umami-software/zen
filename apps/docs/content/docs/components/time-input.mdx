@@ -1,0 +1,22 @@
+---
+title: Time Input
+description: "Enter a time using separate hour and minute fields."
+---
+
+import { Example, TimeInput } from '../../../mdx-components';
+
+Enter a time using separate hour and minute fields.
+
+<Example>
+  <TimeInput aria-label="Meeting time" hourCycle={24} defaultValue="09:30" />
+
+  ```jsx
+  <TimeInput aria-label="Meeting time" hourCycle={24} defaultValue="09:30" />
+  ```
+</Example>
+
+## Usage
+
+`hourCycle` accepts `12` or `24`. Omit it to follow the locale. Use `granularity="second"` to include seconds.
+
+`onValueChange` returns a time string such as `"09:30"` or `null` while a segment is empty. Set `min` and `max` to limit valid times.

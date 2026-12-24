@@ -1,0 +1,22 @@
+---
+title: Date Input
+description: "Enter a calendar date one segment at a time."
+---
+
+import { Example, DateInput } from '../../../mdx-components';
+
+Enter a calendar date one segment at a time.
+
+<Example>
+  <DateInput aria-label="Start date" locale="en-US" defaultValue="2026-03-24" />
+
+  ```jsx
+  <DateInput aria-label="Start date" locale="en-US" defaultValue="2026-03-24" />
+  ```
+</Example>
+
+## Usage
+
+Use the arrow keys to adjust a segment. `locale` sets the display order. The value stays in ISO format, and `onValueChange` receives `null` for an incomplete date.
+
+Set `min` and `max` with ISO strings. Use [Date Picker](/docs/components/date-picker) for a pop-up calendar.

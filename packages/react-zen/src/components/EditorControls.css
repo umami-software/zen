@@ -1,0 +1,122 @@
+@layer components {
+  [data-slot="token-input-editor"],
+  [data-slot="trigger-menu-input"] {
+    @apply block min-h-20 w-full whitespace-pre-wrap;
+  }
+  [data-slot="token-input-editor"][data-empty]::before {
+    content: attr(aria-placeholder);
+    @apply pointer-events-none absolute text-muted-foreground;
+  }
+  [data-slot="token-input-token"],
+  [data-slot="token-input-host"]:not(:has([data-slot="token-input-token"])) {
+    @apply inline-flex items-center gap-1 rounded-md bg-secondary px-1.5 py-0.5 text-xs font-medium text-secondary-foreground;
+    &[data-selected] {
+      @apply bg-primary text-primary-foreground;
+    }
+  }
+  [data-slot="token-input-token-remove"] {
+    @apply inline-flex cursor-pointer items-center;
+  }
+  [data-slot="trigger-menu-content"] {
+    @apply z-50 min-w-40 overflow-hidden rounded-md bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10;
+    max-width: min(22rem, var(--available-width));
+  }
+  [data-slot="trigger-menu-list"] {
+    @apply overflow-auto overscroll-contain p-1;
+    max-height: min(16rem, var(--available-height));
+  }
+  [data-slot="trigger-menu-empty"]:not(:empty) {
+    @apply p-3 text-sm text-muted-foreground;
+  }
+  [data-slot="trigger-menu-status"] {
+    @apply sr-only;
+  }
+  [data-slot="trigger-menu-hint"] {
+    @apply text-xs text-muted-foreground;
+  }
+
+  [data-slot="image-cropper"] {
+    @apply w-full max-w-lg;
+  }
+  [data-slot="image-cropper-viewport"] {
+    @apply w-full rounded-lg bg-muted;
+    aspect-ratio: var(--image-cropper-aspect-ratio, 4 / 3);
+  }
+  [data-slot="image-cropper-image"] {
+    @apply max-w-none;
+  }
+  [data-slot="image-cropper-selection"] {
+    @apply cursor-move border-2 border-white focus-visible:outline-2 focus-visible:outline-ring;
+    box-shadow: 0 0 0 100vmax rgb(0 0 0 / 50%);
+    &[data-shape="circle"] {
+      border-radius: 50%;
+    }
+  }
+  [data-slot="image-cropper-grid"][data-dragging] {
+    background-image:
+      linear-gradient(to right, #ffffff88 1px, transparent 1px),
+      linear-gradient(to bottom, #ffffff88 1px, transparent 1px);
+    background-size: calc(100% / 3) calc(100% / 3);
+  }
+  [data-slot="image-cropper-handle"] {
+    @apply size-3.5 rounded-full border border-black/25 bg-white shadow focus-visible:outline-2 focus-visible:outline-ring;
+    translate: -50% -50%;
+  }
+  [data-slot="image-cropper-zoom"] {
+    @apply w-full accent-primary;
+  }
+
+  [data-slot="waterfall"] {
+    @apply w-full overflow-auto rounded-md border text-sm tabular-nums;
+    --waterfall-columns: minmax(7rem, 32%) 1fr;
+  }
+  [data-slot="waterfall-row"],
+  [data-slot="waterfall-header-row"] {
+    @apply grid min-h-9 items-center gap-3 border-b px-3 last:border-0;
+    grid-template-columns: var(--waterfall-columns);
+  }
+  [data-slot="waterfall-header-row"] {
+    @apply bg-muted text-xs font-medium text-muted-foreground;
+  }
+  [data-slot="waterfall-row"] {
+    @apply hover:bg-muted/50;
+    &[data-selected] {
+      @apply bg-accent;
+    }
+  }
+  [data-slot="waterfall-row-header"] {
+    @apply flex items-center gap-2 truncate;
+    padding-inline-start: calc((var(--waterfall-level) - 1) * 1rem);
+  }
+  [data-slot="waterfall-bar"] {
+    @apply relative h-3 rounded-xs bg-muted;
+    &::before {
+      content: "";
+      @apply absolute inset-y-0 min-w-px rounded-xs bg-primary;
+      inset-inline-start: var(--waterfall-start);
+      width: var(--waterfall-size);
+    }
+  }
+  [data-slot="waterfall-column-header"],
+  [data-slot="waterfall-axis"] {
+    @apply relative;
+  }
+  [data-slot="waterfall-axis"] {
+    @apply h-5;
+  }
+  [data-slot="waterfall-tick"] {
+    @apply absolute whitespace-nowrap;
+    inset-inline-start: var(--waterfall-tick);
+    translate: -50% 0;
+    &:first-child {
+      translate: 0;
+    }
+    &:last-child {
+      translate: -100% 0;
+    }
+  }
+  [data-slot="waterfall-mark"] {
+    @apply pointer-events-none absolute top-0 border-s border-dashed border-destructive text-xs;
+    inset-inline-start: var(--waterfall-mark);
+  }
+}
