@@ -1,7 +1,10 @@
 @layer components {
   [data-slot="listbox"],
   [data-slot="tree"] {
-    @apply flex w-full flex-col overflow-auto rounded-md border p-1 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50;
+    @apply flex w-full flex-col overflow-auto rounded-md p-1 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50;
+  }
+  [data-slot="tree"] {
+    @apply border;
   }
   [data-slot="listbox"][data-orientation="horizontal"] {
     @apply flex-row;
@@ -13,6 +16,9 @@
     &[data-disabled] {
       @apply pointer-events-none opacity-50;
     }
+  }
+  [data-slot="tree-label"],
+  [data-slot="trigger-menu-item"] {
     &[data-selected],
     &[data-current] {
       @apply bg-accent font-medium text-accent-foreground;
@@ -22,8 +28,26 @@
       @apply bg-accent text-accent-foreground ring-1 ring-inset ring-ring/50;
     }
   }
+  [data-slot="listbox-item"] {
+    @apply relative pe-8 hover:text-accent-foreground;
+    &:focus-visible,
+    [data-slot="listbox"]:focus-visible &[data-highlighted] {
+      @apply bg-accent text-accent-foreground;
+    }
+  }
+  /* Use the same check as Select for both explicit and SDK-generated items. */
+  [data-slot="listbox-item"][data-selected]:not(:has([data-slot="listbox-item-indicator"]))::after {
+    content: "";
+    @apply pointer-events-none absolute end-2 size-4 bg-current forced-color-adjust-none;
+    mask:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 6 9 17l-5-5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / var(--icon-size) no-repeat;
+  }
   [data-slot="listbox-item-indicator"] {
-    @apply ms-auto;
+    @apply pointer-events-none absolute end-2 flex size-4 items-center justify-center;
+  }
+  [data-slot="listbox-item-indicator"] svg {
+    @apply size-(--icon-size);
   }
   [data-slot="listbox-item-icon"] svg,
   [data-slot="trigger-menu-item-icon"] svg {

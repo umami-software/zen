@@ -798,11 +798,12 @@ try {
       <Z.Item role="listitem">More details</Z.Item>
     </Z.ItemGroup>
     <Z.Listbox aria-label="Pick one" onValueChange={v=>window.selection=v}>
-      <Z.ListboxItem value="a">Alpha</Z.ListboxItem><Z.ListboxItem value="b" disabled>Beta</Z.ListboxItem>
+      <Z.ListboxItem value="a"><span>Alpha</span></Z.ListboxItem>
+      <Z.ListboxItem value="b" disabled>Beta</Z.ListboxItem>
       <Z.ListboxItem value="c">Gamma</Z.ListboxItem>
     </Z.Listbox>
     <Z.Listbox aria-label="Optional" deselectable defaultValue="x" onValueChange={v=>window.optional=v}>
-      <Z.ListboxItem value="x">Clear me</Z.ListboxItem>
+      <Z.ListboxItem value="x">Clear me<Z.ListboxItemIndicator>★</Z.ListboxItemIndicator></Z.ListboxItem>
     </Z.Listbox>
     <Z.Listbox aria-label="Pick several" multiple defaultValue={['a']} onValueChange={v=>window.several=v}>
       <Z.ListboxItem value="a">One</Z.ListboxItem><Z.ListboxItem value="b">Two</Z.ListboxItem>
@@ -813,9 +814,18 @@ try {
     'More details',
   ]);
   assert.equal(await detailsList.locator('[tabindex], [aria-selected], [role=option]').count(), 0);
-  await page.getByRole('option', { name: 'Alpha' }).click();
+  const alpha = page.getByRole('option', { name: 'Alpha' });
+  const hasCheckmark = option =>
+    option.evaluate(el => getComputedStyle(el, '::after').maskImage !== 'none');
+  const alphaLabel = alpha.getByText('Alpha');
+  const initialBounds = await alphaLabel.boundingBox();
+  assert.equal(await hasCheckmark(alpha), false);
+  await alpha.click();
   assert.equal(await page.evaluate(() => window.selection), 'a');
+  assert(await hasCheckmark(alpha));
+  assert.deepEqual(await alphaLabel.boundingBox(), initialBounds);
   await key('ArrowDown');
+  assert.equal(await hasCheckmark(alpha), false);
   assert.equal(await page.locator('[role=option]:focus').innerText(), 'Gamma');
   assert.equal(await page.evaluate(() => window.selection), 'c');
   await key('Enter');
@@ -823,7 +833,10 @@ try {
     await page.getByRole('option', { name: 'Gamma' }).getAttribute('aria-selected'),
     'true',
   );
-  await page.getByRole('option', { name: 'Clear me' }).click();
+  const clearOption = page.getByRole('option', { name: 'Clear me' });
+  assert(await clearOption.getByText('★').isVisible());
+  assert.equal(await hasCheckmark(clearOption), false);
+  await clearOption.click();
   assert.equal(await page.evaluate(() => window.optional), null);
   await page.getByRole('option', { name: 'Two' }).click();
   assert.deepEqual(await page.evaluate(() => window.several), ['a', 'b']);
@@ -851,7 +864,9 @@ try {
     .getByRole('listbox', { name: 'Topic', exact: true })
     .getByRole('option', { name: 'Books' })
     .click();
-  await page.getByRole('option', { name: 'Art' }).click();
+  const art = page.getByRole('option', { name: 'Art' });
+  await art.click();
+  assert(await hasCheckmark(art));
   await click('Save');
   await page.waitForFunction(() => window.submitted);
   assert.deepEqual(await page.evaluate(() => window.submitted), {

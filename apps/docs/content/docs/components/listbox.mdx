@@ -5,7 +5,7 @@ description: "Select one or more options from a list that stays visible."
 
 import { Box, Example, Listbox, ListboxItem } from '../../../mdx-components';
 
-Use `Listbox` to choose from visible options. For styled rows without selection, use [ItemGroup and Item](/docs/components/item#group).
+Use `Listbox` to choose from visible options. Selected items show a checkmark on the right. For styled rows without selection, use [ItemGroup and Item](/docs/components/item#group).
 
 ## Single selection
 
@@ -78,4 +78,4 @@ const [fruit, setFruit] = useState<string | null>(null);
 
 Inside [FormField](/docs/forms/overview), set the field's default value to `null` for single selection or `[]` for multiple selection. The field supplies the accessible label, description and validation error.
 
-Use `ListboxItem` for custom rows. Give each item a distinct `value`. Place a checkmark inside `ListboxItemIndicator` to show it when selected. Use `ListboxGroup` and `ListboxGroupLabel` for sections, and `ListboxSeparator` for dividers.
+Use `ListboxItem` for custom rows. Give each item a distinct `value`. To replace the default checkmark, put your own icon inside `ListboxItemIndicator`. Use `ListboxGroup` and `ListboxGroupLabel` for sections, and `ListboxSeparator` for dividers.
