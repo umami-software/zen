@@ -1,0 +1,60 @@
+.zen-icon-size--xs {
+  width: var(--icon-size-xs);
+  height: var(--icon-size-xs);
+}
+
+.zen-icon-size--sm {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+.zen-icon-size--md {
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+}
+
+.zen-icon-size--lg {
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
+}
+
+.zen-icon-size--xl {
+  width: var(--icon-size-xl);
+  height: var(--icon-size-xl);
+}
+
+.zen-icon--stroke-0-5 {
+  stroke-width: 0.5;
+}
+
+.zen-icon--stroke-1 {
+  stroke-width: 1;
+}
+
+.zen-icon--stroke-1-5 {
+  stroke-width: 1.5;
+}
+
+.zen-icon--stroke-2 {
+  stroke-width: 2;
+}
+
+.zen-icon--stroke-3 {
+  stroke-width: 3;
+}
+
+.zen-icon--stroke-4 {
+  stroke-width: 4;
+}
+
+.zen-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.zen-icon-default {
+  width: var(--icon-size);
+  height: var(--icon-size);
+}

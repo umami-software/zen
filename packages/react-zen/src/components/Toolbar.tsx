@@ -12,15 +12,7 @@ export interface ToolbarProps extends PartProps<typeof SDK.Toolbar> {
 
 export function Toolbar({ className, children, ...props }: ToolbarProps) {
   return (
-    <SDK.Toolbar
-      {...props}
-      data-slot="toolbar"
-      className={cn(
-        'flex w-fit items-center gap-1 rounded-lg border bg-base p-1 shadow-xs',
-        'data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch',
-        className,
-      )}
-    >
+    <SDK.Toolbar {...props} data-slot="toolbar" className={cn('zen-toolbar', className)}>
       {children}
     </SDK.Toolbar>
   );
@@ -35,11 +27,7 @@ export function ToolbarGroup({ className, children, ...props }: ToolbarGroupProp
     <SDK.ToolbarGroup
       {...props}
       data-slot="toolbar-group"
-      className={cn(
-        'flex items-center gap-1',
-        'data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch',
-        className,
-      )}
+      className={cn('zen-toolbar-group', className)}
     >
       {children}
     </SDK.ToolbarGroup>
@@ -106,11 +94,10 @@ export function ToolbarSeparator({ className, ...props }: ToolbarSeparatorProps)
       {...props}
       data-slot="toolbar-separator"
       className={cn(
-        'shrink-0 bg-border',
+        'zen-toolbar-separator',
         // UI SDK sets `data-orientation` to the separator's own orientation,
         // which is the inverse of the toolbar's.
-        'data-[orientation=vertical]:mx-1 data-[orientation=vertical]:h-5 data-[orientation=vertical]:w-px data-[orientation=vertical]:self-center',
-        'data-[orientation=horizontal]:my-1 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full',
+        'zen-toolbar-separator',
         className,
       )}
     />

@@ -15,7 +15,7 @@ export function ColorPicker({
           <SDK.ColorPickerSlider channel="hue" aria-label="Hue">
             <SDK.ColorPickerSliderThumb />
           </SDK.ColorPickerSlider>
-          <div className="flex items-center gap-2">
+          <div className="zen-color-picker">
             <SDK.ColorPickerSwatch />
             <SDK.ColorPickerInput aria-label="Color value" />
           </div>

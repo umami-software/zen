@@ -40,10 +40,10 @@ export interface TextInputProps extends NativeFieldProps {
 }
 
 const resizeClasses = {
-  vertical: 'resize-y',
-  horizontal: 'resize-x',
-  both: 'resize',
-  none: 'resize-none',
+  vertical: 'zen-text-input-resize--vertical',
+  horizontal: 'zen-text-input-resize--horizontal',
+  both: 'zen-text-input-resize--both',
+  none: 'zen-text-input-resize--none',
 };
 
 export const TextInput = forwardRef<FieldElement, TextInputProps>(function TextInput(
@@ -126,11 +126,7 @@ export const TextInput = forwardRef<FieldElement, TextInputProps>(function TextI
             data-slot="text-input"
             data-variant={isQuiet ? 'quiet' : undefined}
             data-disabled={fieldControl.disabled ? 'true' : undefined}
-            className={cn(
-              isQuiet &&
-                'h-auto rounded-none border-transparent shadow-none dark:bg-transparent has-[:is(input,textarea):focus-visible]:border-transparent has-[:is(input,textarea):focus-visible]:border-b-border has-[:is(input,textarea):focus-visible]:ring-0',
-              className,
-            )}
+            className={cn(isQuiet && 'zen-text-input', className)}
           >
             {asTextArea ? (
               <InputGroupTextarea
@@ -138,21 +134,21 @@ export const TextInput = forwardRef<FieldElement, TextInputProps>(function TextI
                 ref={handleRef as Ref<HTMLTextAreaElement>}
                 className={cn(
                   resize && resizeClasses[resize],
-                  allowCopy && 'pr-10',
-                  isQuiet && 'text-[length:inherit] md:text-[length:inherit]',
+                  allowCopy && 'zen-text-input-input-group-textarea',
+                  isQuiet && 'zen-text-input-input-group-textarea--quiet',
                 )}
               />
             ) : (
               <InputGroupInput
                 {...(controlProps as InputHTMLAttributes<HTMLInputElement>)}
                 ref={handleRef as Ref<HTMLInputElement>}
-                className={cn(isQuiet && 'h-auto text-[length:inherit] md:text-[length:inherit]')}
+                className={cn(isQuiet && 'zen-text-input-input-group-input')}
               />
             )}
             {allowCopy && (
               <InputGroupAddon
                 align="inline-end"
-                className={cn(asTextArea && 'absolute top-1 right-1 p-0 has-[>button]:mr-0')}
+                className={cn(asTextArea && 'zen-text-input-input-group-addon')}
               >
                 <InputGroupButton
                   size="icon-xs"

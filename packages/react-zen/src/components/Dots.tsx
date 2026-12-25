@@ -1,17 +1,16 @@
 import type { HTMLAttributes } from 'react';
+import { cn } from '../lib/styleProps';
 import { Box } from './Box';
-import { cn } from './lib/tailwind';
 import { Row } from './Row';
-import './Dots.css';
 
 export interface DotsProps extends HTMLAttributes<HTMLDivElement> {
   size?: 'sm' | 'md' | 'lg';
 }
 
 const sizeMap = {
-  sm: 'w-1.5 h-1.5',
-  md: 'w-2 h-2',
-  lg: 'w-3 h-3',
+  sm: 'zen-dots-size--sm',
+  md: 'zen-dots-size--md',
+  lg: 'zen-dots-size--lg',
 };
 
 function Dot({ size }: { size: 'sm' | 'md' | 'lg' }) {

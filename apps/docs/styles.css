@@ -1,15 +1,8 @@
 @import "../../packages/react-zen/layer.css";
 @import "tailwindcss";
-
-/* Consume the package's stylesheet (theme tokens + Zen utilities + component
-   CSS) the same way a Tailwind consumer does, so the docs can't drift from what
-   ships. Regenerate with `pnpm --filter @umami/react-zen build`. */
 @import "../../packages/react-zen/styles.css";
+@import "../../packages/react-zen/src/styles/tailwind.css";
 
-/* A consumer sources `node_modules/@umami/react-zen/dist`; in the monorepo we
-   source the package src directly so changes show up without a build. */
-@source "../../packages/react-zen/src/components";
-@source "../../packages/react-zen/src/lib";
 @source "./app";
 @source "./content";
 @source "./mdx-components.ts";
@@ -21,7 +14,7 @@
    in the correct order. */
 @source "./node_modules/@umami/shiso/dist";
 
-/* Zen already includes the style prop safelist. Shiso's navigation still uses
+/* Shiso's navigation still uses
    the old accent classes for transient highlights. Keep those rules out of demos. */
 .hover\:bg-accent:hover:not(.not-prose *),
 .max-lg\:hover\:bg-accent:hover:not(.not-prose *),

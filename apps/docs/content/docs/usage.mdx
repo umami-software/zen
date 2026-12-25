@@ -184,20 +184,20 @@ Most style props accept responsive objects. Use `base` for mobile-first styles:
 
 <Example>
   <Grid columns={{ base: '1', sm: '2' }} gap="4">
-    <Box padding="4" backgroundColor="muted" borderRadius="md">
+    <Box padding="4" backgroundColor="secondary" borderRadius="md">
       <Text size="sm" color="muted">Resize to see layout change</Text>
     </Box>
-    <Box padding="4" backgroundColor="muted" borderRadius="md">
+    <Box padding="4" backgroundColor="secondary" borderRadius="md">
       <Text size="sm" color="muted">Stacks on mobile</Text>
     </Box>
   </Grid>
 
   ```jsx
   <Grid columns={{ base: '1', sm: '2' }} gap="4">
-    <Box padding="4" backgroundColor="muted" borderRadius="md">
+    <Box padding="4" backgroundColor="secondary" borderRadius="md">
       <Text size="sm" color="muted">Resize to see layout change</Text>
     </Box>
-    <Box padding="4" backgroundColor="muted" borderRadius="md">
+    <Box padding="4" backgroundColor="secondary" borderRadius="md">
       <Text size="sm" color="muted">Stacks on mobile</Text>
     </Box>
   </Grid>
@@ -241,16 +241,18 @@ Most style props accept responsive objects. Use `base` for mobile-first styles:
 
 ### Using className
 
-For styles not covered by props, use `className` with Tailwind utilities:
+Add application styles with `className`. Unlayered CSS overrides Zen's component and style
+prop layers. Inline `style` takes precedence over both. Tailwind utilities also work when
+your application builds them.
 
 ```jsx
-<Box
-  padding="4"
-  border
-  className="hover:shadow-lg transition-shadow"
->
-  Hover me
-</Box>
+<Box padding="4" border className="preview">Hover me</Box>
+```
+
+```css
+.preview:hover {
+  box-shadow: var(--shadow-lg);
+}
 ```
 
 ## Forms
@@ -345,7 +347,7 @@ Color props take a [theme token](/docs/design/colors) name. Tokens adapt to dark
 [palette](/docs/design/themes#color-palettes):
 
 ```jsx
-<Box backgroundColor="muted" />
+<Box backgroundColor="secondary" />
 <Text color="muted" />
 <Box border borderColor="input" />
 ```
@@ -354,7 +356,8 @@ Color props take a [theme token](/docs/design/colors) name. Tokens adapt to dark
 |-------|---------|
 | `background` / `foreground` | Page background and default text |
 | `card`, `popover` | Raised panels and floating surfaces |
-| `muted` / `muted-foreground` | Subtle backgrounds and secondary text |
+| `secondary` / `on-secondary` | Secondary surfaces and their text |
+| `muted` | Lower-emphasis text and borders |
 | `primary` | Brand color |
 | `border`, `input` | Borders and form control borders |
 | `destructive`, `success`, `warning`, `info` | Status colors |

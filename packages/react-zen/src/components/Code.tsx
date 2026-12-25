@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { cn } from './lib/tailwind';
+import { cn } from '../lib/styleProps';
 import { Text, type TextProps } from './Text';
 
 export interface CodeProps extends Omit<TextProps, 'as'> {
@@ -13,7 +13,7 @@ export function Code({ className, children, size = 'sm', ...props }: CodeProps) 
       as="code"
       size={size}
       weight="medium"
-      className={cn('rounded-md bg-muted px-[0.3rem] py-[0.2rem] font-mono', className)}
+      className={cn('zen-code-text', className)}
     >
       {children}
     </Text>

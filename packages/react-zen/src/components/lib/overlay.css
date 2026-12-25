@@ -1,0 +1,97 @@
+.zen-overlay-zoom {
+  &[data-ending-style] {
+    animation: zen-exit var(--zen-duration, var(--duration-normal)) var(--zen-ease, ease);
+    --zen-exit-opacity: 0;
+    --zen-exit-scale: 0.95;
+  }
+  &:where([data-state="open"]),
+  &:where([data-open]:not([data-open="false"])) {
+    animation: zen-enter var(--zen-duration, var(--duration-normal)) var(--zen-ease, ease);
+    --zen-enter-opacity: 0;
+    --zen-enter-scale: 0.95;
+  }
+}
+
+.zen-overlay-popup-motion {
+  &[data-side="bottom"] {
+    --zen-enter-translate-y: calc(2 * var(--spacing) * -1);
+  }
+  &[data-side="top"] {
+    --zen-enter-translate-y: calc(2 * var(--spacing));
+  }
+  &[data-side="inline-end"] {
+    --zen-enter-translate-x: calc(2 * var(--spacing) * -1);
+  }
+  &[data-side="right"] {
+    --zen-enter-translate-x: calc(2 * var(--spacing) * -1);
+  }
+  &[data-side="inline-start"] {
+    --zen-enter-translate-x: calc(2 * var(--spacing));
+  }
+  &[data-side="left"] {
+    --zen-enter-translate-x: calc(2 * var(--spacing));
+  }
+}
+
+.zen-overlay-popup-surface {
+  z-index: 50;
+  transform-origin: var(--transform-origin);
+  background-color: var(--surface-elevated);
+  padding: var(--space-4);
+  font-size: var(--font-size-sm);
+  line-height: var(--font-leading-sm);
+  color: var(--text-default);
+  --zen-shadow: var(--shadow-md);
+  --zen-ring-shadow: 0 0 0 1px var(--zen-ring-color, currentcolor);
+  box-shadow: var(--zen-ring-shadow), var(--zen-shadow);
+  --zen-ring-color: color-mix(in oklab, var(--text-default) 10%, transparent);
+  outline-style: none;
+  @media (forced-colors: active) {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+  }
+  --zen-duration: var(--duration-fast);
+  transition-duration: var(--duration-fast);
+}
+
+.zen-overlay-dialog-backdrop {
+  position: fixed;
+  inset: var(--space-0);
+  isolation: isolate;
+  z-index: 50;
+  background-color: color-mix(in oklab, var(--surface-scrim) 50%, transparent);
+  --zen-duration: var(--duration-fast);
+  transition-duration: var(--duration-fast);
+  &[data-ending-style] {
+    animation: zen-exit var(--zen-duration, var(--duration-normal)) var(--zen-ease, ease);
+    --zen-exit-opacity: 0;
+  }
+  &:where([data-state="open"]),
+  &:where([data-open]:not([data-open="false"])) {
+    animation: zen-enter var(--zen-duration, var(--duration-normal)) var(--zen-ease, ease);
+    --zen-enter-opacity: 0;
+  }
+}
+
+.zen-overlay-dialog-surface {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 50;
+  display: grid;
+  width: 100%;
+  --zen-translate-x: -50%;
+  --zen-translate-y: -50%;
+  translate: var(--zen-translate-x) var(--zen-translate-y);
+  gap: var(--space-6);
+  border-radius: var(--radius-xl);
+  background-color: var(--surface-elevated);
+  padding: var(--space-6);
+  color: var(--text-default);
+  --zen-ring-shadow: 0 0 0 1px var(--zen-ring-color, currentcolor);
+  box-shadow: var(--zen-ring-shadow), var(--zen-shadow);
+  --zen-ring-color: color-mix(in oklab, var(--text-default) 10%, transparent);
+  --zen-duration: var(--duration-fast);
+  transition-duration: var(--duration-fast);
+  outline-style: none;
+}

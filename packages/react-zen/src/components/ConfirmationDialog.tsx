@@ -109,11 +109,11 @@ export function ConfirmationDialog({
           </AlertDialogHeader>
         )}
         {children}
-        <div className="grid gap-2">
-          <label htmlFor={inputId} className="text-sm">
+        <div className="zen-confirmation-dialog">
+          <label htmlFor={inputId} className="zen-confirmation-dialog-label">
             {confirmMessage}:
           </label>
-          <code className="rounded-md bg-muted px-3 py-2 font-mono text-sm">{value}</code>
+          <code className="zen-confirmation-dialog-code">{value}</code>
           <Input
             id={inputId}
             autoFocus

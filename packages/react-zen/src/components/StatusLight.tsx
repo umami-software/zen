@@ -11,11 +11,11 @@ export interface StatusLightProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 const variantClasses: Record<StatusLightVariant, string> = {
-  success: 'bg-success',
-  warning: 'bg-warning',
-  destructive: 'bg-danger',
-  info: 'bg-info',
-  muted: 'bg-muted-foreground/50',
+  success: 'zen-status-light-variant--success',
+  warning: 'zen-status-light-variant--warning',
+  destructive: 'zen-status-light-variant--destructive',
+  info: 'zen-status-light-variant--info',
+  muted: 'zen-status-light-variant--muted',
 };
 
 export function StatusLight({
@@ -30,12 +30,12 @@ export function StatusLight({
       {...props}
       data-slot="status-light"
       data-variant={variant}
-      className={cn('inline-flex items-center gap-2 text-sm', className)}
+      className={cn('zen-status-light', className)}
     >
       <span
         data-slot="status-light-dot"
         aria-hidden="true"
-        className={cn('size-2 shrink-0 rounded-full', variantClasses[variant])}
+        className={cn('zen-status-light-dot', variantClasses[variant])}
         style={color ? { backgroundColor: color } : undefined}
       />
       {children}

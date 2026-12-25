@@ -1,0 +1,44 @@
+.zen-meter {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.zen-meter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.zen-meter-label {
+  font-size: var(--font-size-sm);
+  line-height: var(--font-leading-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.zen-meter-value {
+  margin-left: auto;
+  font-size: var(--font-size-sm);
+  line-height: var(--font-leading-sm);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.zen-meter-track {
+  position: relative;
+  height: var(--space-1_5);
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background-color: var(--surface-secondary);
+}
+
+.zen-meter-indicator {
+  height: 100%;
+  background-color: var(--surface-accent);
+  transition-property: all;
+  transition-timing-function: var(--zen-ease, var(--ease-in-out));
+  transition-duration: var(--zen-duration, var(--duration-normal));
+}

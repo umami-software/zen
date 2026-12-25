@@ -44,10 +44,10 @@ export function PaletteSwitcher({ className }: PaletteSwitcherProps) {
           className={cn(
             'flex h-9 cursor-pointer items-center justify-center px-3 text-sm outline-none transition-colors',
             '[&:not(:first-child)]:border-l [&:not(:first-child)]:border-border',
-            'hover:bg-muted',
+            'hover:bg-hover',
             'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset',
             currentPalette === paletteOption
-              ? 'bg-muted text-foreground'
+              ? 'bg-secondary text-foreground'
               : 'text-muted-foreground',
           )}
         >

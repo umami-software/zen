@@ -135,13 +135,7 @@ export function CalendarDayButton({
   className?: string
 }) {
   return (
-    <SDK.CalendarDay
-      {...props}
-      className={cn(
-        "size-8 cursor-pointer rounded-md p-0 text-center text-sm font-normal outline-none select-none hover:bg-hover focus-visible:relative focus-visible:ring-3 focus-visible:ring-focus/50 data-outside:text-muted data-disabled:cursor-default data-disabled:opacity-50 data-today:bg-muted data-selected:bg-accent! data-selected:text-on-accent! data-range-middle:rounded-none data-range-middle:bg-muted! data-range-middle:text-default!",
-        className
-      )}
-    />
+    <SDK.CalendarDay {...props} className={cn("zen-calendar-day", className)} />
   )
 }
 
@@ -187,7 +181,7 @@ export function Calendar(props: CalendarProps) {
   const nav = buttonVariants({
     variant: buttonVariant,
     size: "icon-sm",
-    className: "aria-disabled:opacity-50",
+    className: "zen-calendar-nav",
   })
   const day = (cell: SDK.CalendarGridCell) => (
     <CalendarDayButton key={cell.date} value={cell.date}>
@@ -242,10 +236,7 @@ export function Calendar(props: CalendarProps) {
   return (
     <SDK.Calendar
       {...root}
-      className={cn(
-        "w-fit shrink-0 bg-base p-3 in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent",
-        className
-      )}
+      className={cn("zen-calendar", className)}
       mode={mode}
       value={"selected" in props ? selection(selected) : undefined}
       onValueChange={change}
@@ -276,21 +267,21 @@ export function Calendar(props: CalendarProps) {
     >
       <div
         className={cn(
-          "relative flex items-center justify-between gap-1 text-sm font-medium",
-          monthCaptions ? "-mb-8" : "mb-2"
+          "zen-calendar-header",
+          monthCaptions ? "zen-calendar--multiple" : "zen-calendar--single"
         )}
       >
         <SDK.CalendarPrevious className={nav}>
-          <ChevronLeftIcon className="rtl:rotate-180" />
+          <ChevronLeftIcon className="zen-calendar-chevron-left-icon" />
         </SDK.CalendarPrevious>
         {captionLayout !== "label" && captionLayout !== "dropdown-years" && (
-          <SDK.CalendarMonthSelect className="rounded-md bg-base text-sm" />
+          <SDK.CalendarMonthSelect className="zen-calendar-month-select" />
         )}
         <SDK.CalendarHeading
           className={
             captionLayout === "dropdown" || monthCaptions
-              ? "sr-only"
-              : "text-sm font-medium"
+              ? "zen-visually-hidden"
+              : "zen-calendar-heading"
           }
         >
           {({ month, label }) => {
@@ -302,37 +293,39 @@ export function Calendar(props: CalendarProps) {
           }}
         </SDK.CalendarHeading>
         {captionLayout !== "label" && captionLayout !== "dropdown-months" && (
-          <SDK.CalendarYearSelect className="rounded-md bg-base text-sm" />
+          <SDK.CalendarYearSelect className="zen-calendar-year-select" />
         )}
         <SDK.CalendarNext className={nav}>
-          <ChevronRightIcon className="rtl:rotate-180" />
+          <ChevronRightIcon className="zen-calendar-chevron-right-icon" />
         </SDK.CalendarNext>
       </div>
-      <div className="flex flex-col items-start gap-4 md:flex-row">
+      <div className="zen-calendar-months">
         {offsets.map((offset) => (
           <SDK.CalendarGrid
             key={offset}
             offset={offset}
-            className="shrink-0 border-separate border-spacing-x-0 border-spacing-y-1"
+            className="zen-calendar-grid"
           >
             {({ weeks, weekdays, label }) => (
               <>
                 {months > 1 && (
-                  <caption className="mb-2 h-8 text-sm leading-8 font-medium">
-                    {label}
-                  </caption>
+                  <caption className="zen-calendar-caption">{label}</caption>
                 )}
                 <SDK.CalendarWeekdays>
                   {(index) => (
                     <>
                       {index === 0 && showWeekNumber && (
-                        <th scope="col" className="size-8" aria-label="Week">
+                        <th
+                          scope="col"
+                          className="zen-calendar-week-header"
+                          aria-label="Week"
+                        >
                           #
                         </th>
                       )}
                       <SDK.CalendarWeekday
                         index={index}
-                        className="size-8 text-xs font-normal text-muted"
+                        className="zen-calendar-weekday"
                       />
                     </>
                   )}
@@ -341,10 +334,7 @@ export function Calendar(props: CalendarProps) {
                   <tbody>
                     {weeks.map((week) => (
                       <tr key={week[0].date}>
-                        <th
-                          scope="row"
-                          className="text-xs font-normal text-muted"
-                        >
+                        <th scope="row" className="zen-calendar-week-number">
                           {weekNumber(
                             week[0].date,
                             weekdays[0],

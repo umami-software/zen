@@ -22,10 +22,7 @@ import {
 function Menubar({ className, ...props }: PartProps<typeof SDKMenubar>) {
   return (
     <SDKMenubar
-      className={cn(
-        "flex h-9 items-center gap-1 rounded-md border p-1 shadow-xs",
-        className
-      )}
+      className={cn("zen-menubar-sdkmenubar", className)}
       {...props}
     />
   )
@@ -46,10 +43,7 @@ function MenubarTrigger({
   return (
     <MenuTrigger
       data-zen="menubar-trigger"
-      className={cn(
-        "flex items-center rounded-sm px-2 py-1 text-sm font-medium outline-hidden select-none hover:bg-hover aria-expanded:bg-muted",
-        className
-      )}
+      className={cn("zen-menubar-trigger-menu-trigger", className)}
       {...props}
     />
   )
@@ -68,7 +62,7 @@ function MenubarContent({
       align={align}
       alignOffset={alignOffset}
       sideOffset={sideOffset}
-      className={cn("min-w-36", className)}
+      className={cn("zen-menubar-content-menu-content", className)}
       {...props}
     />
   )
@@ -85,10 +79,7 @@ function MenubarItem({
       data-zen="menubar-item"
       data-inset={inset}
       data-variant={variant}
-      className={cn(
-        "group/menubar-item gap-2 rounded-sm px-2 py-1.5 text-sm focus:bg-hover focus:text-on-hover not-data-[variant=destructive]:focus:**:text-on-hover data-inset:pl-8 data-[variant=destructive]:text-danger data-[variant=destructive]:focus:bg-danger/10 data-[variant=destructive]:focus:text-danger dark:data-[variant=destructive]:focus:bg-danger/20 data-disabled:opacity-50 [&_svg:not([class*='size-'])]:size-4 data-[variant=destructive]:*:[svg]:text-danger!",
-        className
-      )}
+      className={cn("zen-menubar-item-menu-item", className)}
       {...props}
     />
   )
@@ -106,14 +97,11 @@ function MenubarCheckboxItem({
   return (
     <SDK.MenuCheckboxItem
       data-inset={inset}
-      className={cn(
-        "relative flex cursor-default items-center gap-2 rounded-md py-1.5 pr-2 pl-8 text-sm outline-hidden select-none focus:bg-hover focus:text-on-hover focus:**:text-on-hover data-inset:pl-8 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
-        className
-      )}
+      className={cn("zen-menubar-checkbox-item-menu-checkbox-item", className)}
       checked={checked}
       {...props}
     >
-      <span className="pointer-events-none absolute left-2 flex size-4 items-center justify-center [&_svg:not([class*='size-'])]:size-4">
+      <span className="zen-menubar-checkbox-item">
         <SDK.MenuItemIndicator>
           <CheckIcon />
         </SDK.MenuItemIndicator>
@@ -140,13 +128,10 @@ function MenubarRadioItem({
   return (
     <SDK.MenuRadioItem
       data-inset={inset}
-      className={cn(
-        "relative flex cursor-default items-center gap-2 rounded-md py-1.5 pr-2 pl-8 text-sm outline-hidden select-none focus:bg-hover focus:text-on-hover focus:**:text-on-hover data-inset:pl-8 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        className
-      )}
+      className={cn("zen-menubar-radio-item-menu-radio-item", className)}
       {...props}
     >
-      <span className="pointer-events-none absolute left-2 flex size-4 items-center justify-center [&_svg:not([class*='size-'])]:size-4">
+      <span className="zen-menubar-radio-item">
         <SDK.MenuItemIndicator>
           <CheckIcon />
         </SDK.MenuItemIndicator>
@@ -167,10 +152,7 @@ function MenubarGroupLabel({
     <MenuGroupLabel
       data-zen="menubar-label"
       data-inset={inset}
-      className={cn(
-        "px-2 py-1.5 text-sm font-medium data-inset:pl-8",
-        className
-      )}
+      className={cn("zen-menubar-group-label-menu-group-label", className)}
       {...props}
     />
   )
@@ -183,7 +165,7 @@ function MenubarSeparator({
   return (
     <MenuSeparator
       data-zen="menubar-separator"
-      className={cn("-mx-1 my-1 h-px bg-border", className)}
+      className={cn("zen-menubar-separator-menu-separator", className)}
       {...props}
     />
   )
@@ -196,10 +178,7 @@ function MenubarShortcut({
   return (
     <MenuShortcut
       data-zen="menubar-shortcut"
-      className={cn(
-        "ml-auto text-xs tracking-widest text-muted group-focus/menubar-item:text-on-hover",
-        className
-      )}
+      className={cn("zen-menubar-shortcut-menu-shortcut", className)}
       {...props}
     />
   )
@@ -220,10 +199,7 @@ function MenubarSubTrigger({
     <MenuSubTrigger
       data-zen="menubar-sub-trigger"
       data-inset={inset}
-      className={cn(
-        "gap-2 rounded-sm px-2 py-1.5 text-sm focus:bg-hover focus:text-on-hover data-inset:pl-8 data-open:bg-hover data-open:text-on-hover [&_svg:not([class*='size-'])]:size-4",
-        className
-      )}
+      className={cn("zen-menubar-sub-trigger-menu-sub-trigger", className)}
       {...props}
     />
   )
@@ -236,7 +212,7 @@ function MenubarSubContent({
   return (
     <MenuSubContent
       data-zen="menubar-sub-content"
-      className={cn("min-w-32", className)}
+      className={cn("zen-menubar-sub-content-menu-sub-content", className)}
       {...props}
     />
   )

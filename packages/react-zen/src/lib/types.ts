@@ -71,7 +71,6 @@ export type BackgroundColorToken =
   | 'page'
   | 'popover'
   | 'primary'
-  | 'secondary'
   | 'foreground'
   | 'sidebar'
   | 'destructive';
@@ -86,7 +85,7 @@ export type BorderColorToken =
 // Tailwind palette colors: 'red' (default shade) or 'red-500', plus transparent
 export type PaletteColor = ColorName | TailwindColor | 'transparent';
 
-// `true` maps to the default token: text-default, bg-muted, border-default
+// `true` maps to the default token: text-default, bg-secondary, border-default
 export type FontColor = TextColorToken | PaletteColor | true;
 export type BackgroundColor = BackgroundColorToken | PaletteColor | true;
 export type BorderColor = BorderColorToken | PaletteColor | true;
@@ -303,7 +302,7 @@ export type FlexShrink = string | number;
 
 export type GridDisplay = 'none' | 'grid' | 'inline-grid';
 export type GridAutoFlow = 'row' | 'column' | 'dense' | 'row-dense' | 'column-dense';
-// Grid column/row counts that map to Tailwind classes (1-12, none, subgrid)
+// Grid column/row presets (1-12, none, subgrid)
 export type GridColumns =
   | '1'
   | '2'

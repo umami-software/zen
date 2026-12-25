@@ -1,39 +1,17 @@
-/* Unlayered component overrides take precedence over utility classes. */
-
-/* Zen components give unsized icons a default of `size-4`, written as
-   `[&_svg:not([class*='size-'])]:size-4` and similar. These selectors match
-   those utilities in the class attribute and use the theme's --icon-size
-   (theme.css) instead. Icons
-   with an explicit size-* class, and components whose default is a different
-   size (e.g. Button size="xs"), are unaffected. */
-[class*="_svg:not([class*='size-'])]:size-4"] svg:not([class*="size-"]),
-[class*="[&_svg]:size-4"] svg:not([class*="size-"]),
-[class*=">svg:not([class*='size-'])]:size-4"] > svg:not([class*="size-"]),
-[class*="[&>svg]:size-4"] > svg:not([class*="size-"]) {
-  width: var(--icon-size);
-  height: var(--icon-size);
-}
-
-/* Fields have a solid background in light mode (shadcn's are transparent), so
-   they read as fields on tinted surfaces, like outline buttons do. InputGroup
-   covers TextInput, PasswordInput, SearchInput, NumberInput and Combobox. Dark
-   mode keeps shadcn's `dark:bg-input/30`; TextInput variant="quiet" stays
-   transparent. */
+/* Light fields stay legible on tinted surfaces. Quiet inputs stay transparent. */
 :is(
     [data-slot="input"],
     [data-slot="textarea"],
     [data-slot="select-trigger"],
     [data-slot="otp-input-slot"],
-    .group\/input-group:not([data-variant="quiet"])
+    .zen-input-group:not([data-variant="quiet"])
   ):not(.dark *) {
   background-color: var(--surface-base);
 }
 
-/* Tabs, line variant: the underline spans the label only. Tabs have no
-   horizontal padding; the list's gap is the only space between them (the same
-   label spacing as shadcn's 2 x px-2 + gap-1). */
+/* Underline the label only. The list supplies the spacing between tabs. */
 [data-slot="tabs-list"][data-variant="line"] {
-  column-gap: calc(var(--spacing) * 5);
+  column-gap: var(--space-5);
   padding-inline: 0;
 }
 
@@ -41,38 +19,30 @@
   padding-inline: 0;
 }
 
-/* Fields: a tighter gap between a label and its input when stacked (shadcn's
-   vertical Field is gap-3; this matches the nova style's gap-2). Horizontal
-   fields, e.g. a checkbox beside its label, keep gap-3. */
+/* Stacked fields keep the label close to its control. */
 [data-slot="field"][data-orientation="vertical"] {
-  row-gap: calc(var(--spacing) * 2);
+  row-gap: var(--space-2);
 }
 
-/* Dialog: a larger title, and a footer set off as a shaded band with a top
-   border that runs to the dialog's edges (shadcn's nova style). The negative
-   margins cancel DialogContent's p-6, and the bottom corners follow its
-   rounded-xl. */
+/* Extend the footer through the dialog padding to the rounded corners. */
 [data-slot="dialog-title"] {
-  font-size: 1rem;
+  font-size: var(--font-size-base);
 }
 
 [data-slot="dialog-content"] [data-slot="dialog-footer"] {
-  margin: 0 calc(var(--spacing) * -6) calc(var(--spacing) * -6);
-  padding: calc(var(--spacing) * 4) calc(var(--spacing) * 6);
+  margin: 0 calc(var(--space-6) * -1) calc(var(--space-6) * -1);
+  padding: var(--space-4) var(--space-6);
   border-top: 1px solid var(--border-default);
-  border-radius: 0 0 calc(var(--radius) * 1.4) calc(var(--radius) * 1.4);
-  background-color: color-mix(in oklab, var(--surface-muted) 50%, transparent);
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+  background-color: color-mix(in oklab, var(--surface-secondary) 50%, transparent);
 }
 
-/* Card: the footer is a shaded band with a top border, like the dialog footer.
-   The negative margin cancels the card's bottom padding (--card-spacing, which
-   is smaller for size="sm") so the band reaches the card's bottom edge; the
-   card's overflow-hidden and rounded-lg clip its corners. */
+/* Match the footer to the card padding, which depends on the card size. */
 [data-slot="card"] > [data-slot="card-footer"]:last-child {
   margin-bottom: calc(var(--card-spacing) * -1);
-  padding-block: calc(var(--spacing) * 4);
+  padding-block: var(--space-4);
   border-top: 1px solid var(--border-default);
-  background-color: color-mix(in oklab, var(--surface-muted) 50%, transparent);
+  background-color: color-mix(in oklab, var(--surface-secondary) 50%, transparent);
 }
 
 /* Chart: the tooltip jumps to the cursor instead of easing after it. Recharts

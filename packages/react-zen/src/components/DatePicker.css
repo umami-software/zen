@@ -1,0 +1,14 @@
+.zen-date-picker-button {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  font-weight: var(--font-weight-normal);
+  &[data-empty] {
+    color: var(--text-muted);
+  }
+}
+
+.zen-date-picker-popover-content {
+  width: auto;
+  padding: var(--space-0);
+}

@@ -1,0 +1,34 @@
+.zen-status-light-variant--success {
+  background-color: var(--surface-success);
+}
+
+.zen-status-light-variant--warning {
+  background-color: var(--surface-warning);
+}
+
+.zen-status-light-variant--destructive {
+  background-color: var(--surface-danger);
+}
+
+.zen-status-light-variant--info {
+  background-color: var(--surface-info);
+}
+
+.zen-status-light-variant--muted {
+  background-color: color-mix(in oklab, var(--text-muted) 50%, transparent);
+}
+
+.zen-status-light {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  line-height: var(--font-leading-sm);
+}
+
+.zen-status-light-dot {
+  width: var(--space-2);
+  height: var(--space-2);
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+}

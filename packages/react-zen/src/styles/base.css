@@ -1,0 +1,98 @@
+/* Keep the original box model for standalone consumers. */
+*,
+::before,
+::after,
+::backdrop,
+::file-selector-button {
+  box-sizing: border-box;
+  border: 0 solid var(--border-default);
+  outline-color: color-mix(in oklab, var(--border-focus) 50%, transparent);
+  padding: 0;
+  margin: 0;
+}
+html {
+  line-height: 1.5;
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+  -webkit-text-size-adjust: 100%;
+  tab-size: 4;
+}
+body {
+  background-color: var(--surface-canvas);
+  color: var(--text-default);
+}
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+ol,
+ul,
+menu {
+  list-style: none;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+table {
+  border-collapse: collapse;
+  text-indent: 0;
+}
+button,
+input,
+textarea,
+select,
+optgroup,
+::file-selector-button {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  background-color: transparent;
+  border-radius: 0;
+}
+button,
+::file-selector-button,
+input:is([type="button"], [type="reset"], [type="submit"]) {
+  appearance: button;
+}
+textarea {
+  resize: vertical;
+}
+::file-selector-button {
+  margin-inline-end: 4px;
+}
+::placeholder {
+  opacity: 1;
+  color: color-mix(in oklab, currentColor 50%, transparent);
+}
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block;
+  vertical-align: middle;
+}
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 1em;
+}
+[hidden]:not([hidden="until-found"]) {
+  /* biome-ignore lint/complexity/noImportantStyles: hidden must win over component display rules */
+  display: none !important;
+}

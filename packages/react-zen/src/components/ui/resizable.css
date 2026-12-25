@@ -1,0 +1,58 @@
+.zen-resizable-panel-group-resizable {
+  width: 100%;
+  height: 100%;
+}
+
+.zen-resizable-handle {
+  position: relative;
+  display: flex;
+  width: 1px;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--border-default);
+  &::after {
+    position: absolute;
+    inset-block: var(--space-0);
+    left: 50%;
+    width: var(--space-1);
+    content: var(--zen-content);
+    --zen-translate-x: -50%;
+    translate: var(--zen-translate-x) var(--zen-translate-y);
+  }
+  &:focus-visible {
+    --zen-ring-shadow: 0 0 0 1px var(--zen-ring-color, currentcolor);
+    box-shadow: var(--zen-ring-shadow), var(--zen-shadow);
+    --zen-ring-color: var(--border-focus);
+    outline-style: none;
+    @media (forced-colors: active) {
+      outline: 2px solid transparent;
+      outline-offset: 2px;
+    }
+  }
+  &[aria-orientation="horizontal"] {
+    height: 1px;
+    width: 100%;
+    &::after {
+      left: var(--space-0);
+      height: var(--space-1);
+      width: 100%;
+      --zen-translate-x: var(--space-0);
+      content: var(--zen-content);
+      --zen-translate-y: -50%;
+      translate: var(--zen-translate-x) var(--zen-translate-y);
+    }
+  }
+  &[aria-orientation="horizontal"] > div {
+    rotate: 90deg;
+  }
+}
+
+.zen-resizable-handle-grip {
+  z-index: 10;
+  display: flex;
+  height: var(--space-6);
+  width: var(--space-1);
+  flex-shrink: 0;
+  border-radius: var(--radius);
+  background-color: var(--border-default);
+}

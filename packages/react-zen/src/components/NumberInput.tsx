@@ -20,7 +20,7 @@ export interface NumberInputProps extends PartProps<typeof SDK.NumberInput> {
 
 const stepperClassName = cn(
   buttonVariants({ variant: 'ghost', size: 'icon-xs' }),
-  'rounded-[calc(var(--radius)-5px)] text-muted',
+  'zen-number-input-stepper',
 );
 
 export const NumberInput = forwardRef<HTMLDivElement, NumberInputProps>(function NumberInput(
@@ -65,7 +65,7 @@ export const NumberInput = forwardRef<HTMLDivElement, NumberInputProps>(function
             ref={ref}
             disabled={fieldControl.disabled}
             data-zen="number-input"
-            className={cn('flex w-full flex-col', className)}
+            className={cn('zen-number-input', className)}
           >
             <SDK.NumberInputGroup
               render={<InputGroup data-disabled={fieldControl.disabled ? 'true' : undefined} />}
@@ -87,7 +87,7 @@ export const NumberInput = forwardRef<HTMLDivElement, NumberInputProps>(function
                 aria-invalid={fieldControl['aria-invalid']}
                 aria-describedby={fieldControl['aria-describedby']}
                 aria-labelledby={fieldControl['aria-labelledby']}
-                render={<InputGroupInput className="text-center tabular-nums" />}
+                render={<InputGroupInput className="zen-number-input-input-group-input" />}
               />
               <InputGroupAddon align="inline-end">
                 <SDK.NumberInputIncrement

@@ -13,30 +13,26 @@ pnpm add @umami/react-zen
 
 ## Setup
 
-Zen offers two setups, depending on whether your project uses Tailwind CSS.
+Import the standalone stylesheet once in your application entry point.
 
-### Option A: With Tailwind CSS (recommended)
+```js
+import '@umami/react-zen/styles.css';
+```
 
-For projects on Tailwind CSS v4. Zen's stylesheet adds the theme tokens and the Zen variants to
-your own Tailwind build, so utilities are generated once and only the classes you use ship.
+It includes the UI SDK layer, theme tokens, components and responsive style props.
+`styles.full.css` remains available as an alias. Use one of the two imports.
 
-Import the pre-hydration layer before Tailwind. Zen includes its own class sources.
+### Optional Tailwind CSS v4 integration
+
+If your app uses Tailwind utilities, use this import order in your main stylesheet.
+The adapter maps utilities such as `bg-accent`, `text-on-accent` and `border-focus`
+to Zen tokens. Tailwind only needs to scan your application code.
 
 ```css
 @import "@umami/react-zen/layer.css";
 @import "tailwindcss";
 @import "@umami/react-zen/styles.css";
-```
-
-There is no Tailwind config or preset to add.
-
-### Option B: Without Tailwind CSS
-
-If your project doesn't use Tailwind, import the prebuilt stylesheet, which includes the theme and
-every utility class Zen needs:
-
-```js
-import '@umami/react-zen/styles.full.css';
+@import "@umami/react-zen/tailwind.css";
 ```
 
 ## Add ZenProvider

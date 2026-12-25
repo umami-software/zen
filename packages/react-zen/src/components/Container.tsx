@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
+import { cn } from '../lib/styleProps';
 import { Box, type BoxProps } from './Box';
-import { cn } from './lib/tailwind';
 
 export interface ContainerProps extends BoxProps {
   children?: ReactNode;
@@ -19,11 +19,9 @@ export function Container({
     <Box
       {...props}
       className={cn(
-        'w-full',
-        fluid
-          ? 'max-w-full'
-          : 'px-4 sm:max-w-[500px] md:max-w-[740px] lg:max-w-[1000px] xl:max-w-[1240px] 2xl:max-w-[1600px]',
-        centered && 'mx-auto',
+        'zen-container',
+        fluid ? 'zen-container--fluid' : 'zen-container--fixed',
+        centered && 'zen-container--centered',
         className,
       )}
     >

@@ -97,7 +97,7 @@ export function Form({
       <form
         {...props}
         autoComplete={autoComplete}
-        className={cn('relative flex flex-col gap-6', className)}
+        className={cn('zen-form', className)}
         onSubmit={onSubmit ? handleSubmit(onSubmit) : undefined}
         onKeyDown={onKeyDown}
       >

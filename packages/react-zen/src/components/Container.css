@@ -1,0 +1,30 @@
+.zen-container {
+  width: 100%;
+}
+
+.zen-container--fluid {
+  max-width: 100%;
+}
+
+.zen-container--fixed {
+  padding-inline: var(--space-4);
+  @media (width >= 40rem) {
+    max-width: 500px;
+  }
+  @media (width >= 48rem) {
+    max-width: 740px;
+  }
+  @media (width >= 64rem) {
+    max-width: 1000px;
+  }
+  @media (width >= 80rem) {
+    max-width: 1240px;
+  }
+  @media (width >= 96rem) {
+    max-width: 1600px;
+  }
+}
+
+.zen-container--centered {
+  margin-inline: auto;
+}

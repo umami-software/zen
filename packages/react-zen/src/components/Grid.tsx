@@ -11,8 +11,8 @@ import type {
   JustifyItems,
   Responsive,
 } from '@/lib/types';
+import { resolveStyleProps } from '../lib/styleProps';
 import { Box, type BoxProps } from './Box';
-import { resolveStyleProps } from './lib/tailwind';
 
 export interface GridProps extends Omit<BoxProps, 'display'> {
   display?: Responsive<GridDisplay>;

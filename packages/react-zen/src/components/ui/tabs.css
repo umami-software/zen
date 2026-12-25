@@ -1,0 +1,175 @@
+.zen-tabs {
+  display: flex;
+  gap: var(--space-2);
+  &:where([data-orientation="horizontal"]) {
+    flex-direction: column;
+  }
+}
+
+.zen-tabs-list {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius);
+  padding: 3px;
+  color: var(--text-muted);
+  :where(.zen-tabs):where([data-orientation="horizontal"]) & {
+    height: var(--space-9);
+  }
+  :where(.zen-tabs):where([data-orientation="vertical"]) & {
+    height: fit-content;
+    flex-direction: column;
+  }
+  &[data-variant="line"] {
+    border-radius: 0;
+  }
+}
+
+.zen-tabs-list--variant-default {
+  background-color: var(--surface-secondary);
+}
+
+.zen-tabs-list--variant-line {
+  gap: var(--space-1);
+  background-color: transparent;
+}
+
+.zen-tabs-tab {
+  position: relative;
+  display: inline-flex;
+  height: calc(100% - 1px);
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1_5);
+  border-radius: var(--radius-md);
+  border-style: solid;
+  border-width: 1px;
+  border-color: transparent;
+  padding-inline: var(--space-2);
+  padding-block: var(--space-1);
+  font-size: var(--font-size-sm);
+  line-height: var(--font-leading-sm);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  color: color-mix(in oklab, var(--text-default) 60%, transparent);
+  transition-property: all;
+  transition-timing-function: var(--zen-ease, var(--ease-in-out));
+  transition-duration: var(--zen-duration, var(--duration-normal));
+  :where(.zen-tabs):where([data-orientation="vertical"]) & {
+    width: 100%;
+    justify-content: flex-start;
+    &::after {
+      inset-block: var(--space-0);
+      right: calc(-1 * var(--space-1));
+      content: var(--zen-content);
+      width: var(--space-0_5);
+    }
+  }
+  &:hover {
+    @media (hover: hover) {
+      color: var(--text-default);
+    }
+  }
+  &:focus-visible {
+    border-color: var(--border-focus);
+    --zen-ring-shadow: 0 0 0 3px var(--zen-ring-color, currentcolor);
+    box-shadow: var(--zen-ring-shadow), var(--zen-shadow);
+    --zen-ring-color: color-mix(in oklab, var(--border-focus) 50%, transparent);
+    outline-style: solid;
+    outline-width: 1px;
+    outline-color: var(--border-focus);
+  }
+  &:disabled {
+    pointer-events: none;
+    opacity: 50%;
+  }
+  &:has([data-icon="inline-end"]) {
+    padding-right: var(--space-1_5);
+  }
+  &:has([data-icon="inline-start"]) {
+    padding-left: var(--space-1_5);
+  }
+  &[aria-disabled="true"] {
+    pointer-events: none;
+    opacity: 50%;
+  }
+  .dark & {
+    color: var(--text-muted);
+    &:hover {
+      @media (hover: hover) {
+        color: var(--text-default);
+      }
+    }
+    :where(.zen-tabs-list)[data-variant="line"] & {
+      &:where([data-selected]:not([data-selected="false"])) {
+        border-color: transparent;
+        background-color: transparent;
+      }
+    }
+    &:where([data-selected]:not([data-selected="false"])) {
+      border-color: var(--border-input);
+      background-color: color-mix(
+        in oklab,
+        var(--surface-inverse) 10%,
+        transparent
+      );
+      color: var(--text-default);
+    }
+  }
+  :where(.zen-tabs-list)[data-variant="default"] & {
+    &:where([data-selected]:not([data-selected="false"])) {
+      --zen-shadow: var(--shadow-sm);
+      box-shadow: var(--zen-ring-shadow), var(--zen-shadow);
+    }
+  }
+  :where(.zen-tabs-list)[data-variant="line"] & {
+    &:where([data-selected]:not([data-selected="false"])) {
+      --zen-shadow: 0 0 #0000;
+      box-shadow: var(--zen-ring-shadow), var(--zen-shadow);
+      background-color: transparent;
+      &::after {
+        content: var(--zen-content);
+        opacity: 100%;
+      }
+    }
+    background-color: transparent;
+  }
+  & svg {
+    pointer-events: none;
+    flex-shrink: 0;
+  }
+  & svg:not([class*="size-"]) {
+    width: var(--icon-size);
+    height: var(--icon-size);
+  }
+  &:where([data-selected]:not([data-selected="false"])) {
+    background-color: var(--surface-base);
+    color: var(--text-default);
+  }
+  &::after {
+    position: absolute;
+    background-color: var(--surface-inverse);
+    opacity: 0%;
+    content: var(--zen-content);
+    transition-property: opacity;
+    transition-timing-function: var(--zen-ease, var(--ease-in-out));
+    transition-duration: var(--zen-duration, var(--duration-normal));
+  }
+  :where(.zen-tabs):where([data-orientation="horizontal"]) & {
+    &::after {
+      inset-inline: var(--space-0);
+      bottom: -5px;
+      content: var(--zen-content);
+      height: var(--space-0_5);
+    }
+  }
+}
+
+.zen-tabs-panel {
+  flex: 1;
+  font-size: var(--font-size-sm);
+  line-height: var(--font-leading-sm);
+  outline-style: none;
+}

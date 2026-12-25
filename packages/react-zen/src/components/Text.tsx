@@ -15,8 +15,8 @@ import type {
   Whitespace,
   WordBreak,
 } from '@/lib/types';
+import { resolveStyleProps } from '../lib/styleProps';
 import { type RenderProp, resolveRender } from './lib/render';
-import { resolveStyleProps } from './lib/tailwind';
 
 export interface TextProps extends Omit<HTMLAttributes<HTMLElement>, 'color'> {
   color?: FontColor;
@@ -86,7 +86,7 @@ export function Text({
 }: TextProps) {
   const Component = as;
 
-  const { className: classes = '' } = resolveStyleProps(
+  const { className: classes = '', style } = resolveStyleProps(
     {
       fontSize: size,
       fontWeight: weight,
@@ -107,17 +107,18 @@ export function Text({
       decorationStyle,
       decorationColor,
     },
-    { className },
+    { className, style: props.style },
   );
 
   const renderProps: TextRenderProps = {
     ...props,
     className: classes,
+    style,
     children,
   };
 
   const defaultElement = (
-    <Component {...props} className={classes}>
+    <Component {...props} className={classes} style={style}>
       {children}
     </Component>
   );

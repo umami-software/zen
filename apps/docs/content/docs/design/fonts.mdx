@@ -1,38 +1,29 @@
 ---
 title: Fonts
-description: "Zen ships no font. Components use your app's font, set with Tailwind's font variables."
+description: "Zen ships no font. Components use your app's font, set with CSS variables."
 ---
 
 import { Example, Text } from '../../../mdx-components';
 
-Zen ships no font and doesn't set a font family on its components. They inherit the font of your
-app, which in a Tailwind app is Tailwind's `--font-sans` (and `--font-mono` for `Code`). Out of the
-box that is the system font stack.
+Zen uses the system font stack by default. Components inherit the application font.
 
 ## Setting the font
 
-Load the font however you like (a `<link>` to Google Fonts, `@fontsource`, `next/font`, a local
-`@font-face`), then point Tailwind's font variables at it in your stylesheet:
+Load your fonts, then set these variables in your stylesheet.
 
 ```css
-@import "tailwindcss";
 @import "@umami/react-zen/styles.css";
 
-@theme {
+:root {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 ```
 
-Apps that use `styles.full.css` without Tailwind can set the font on `body` (and `code`, `pre`)
-with plain CSS instead.
-
 ## Font sizes
 
-Font sizes use Tailwind's native typography utilities. `size="sm"` maps to `text-sm`,
-and `size="base"` maps to `text-base`. Text and standard controls default to `sm`.
-The sizes below assume Tailwind's default theme and a 16px root font size; rem-based sizes
-follow the host application's root font size.
+`size="sm"` uses `--font-size-sm` and `size="base"` uses `--font-size-base`.
+Text and standard controls default to `sm`. The sizes below assume a 16px root font size.
 
 <Example>
     <Text size="xs">xs</Text>
@@ -138,6 +129,6 @@ All font props accept responsive values for adapting typography across breakpoin
 
 ## Customizing typography
 
-Font sizes and their line heights come from Tailwind's `--text-*` theme variables, and weights from
-`--font-weight-*`. Zen components use the same utilities as the rest of your application, so
-changing them in `@theme` changes Zen too.
+Override `--font-size-*`, `--font-leading-*` and `--font-weight-*` on `:root` to change
+the size, line height and weight scales. For example, `--font-size-sm` affects both small text
+and controls that use that size.

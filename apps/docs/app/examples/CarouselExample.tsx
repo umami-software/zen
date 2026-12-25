@@ -19,7 +19,7 @@ function Slide({ index }: { index: number }) {
       justifyContent="center"
       border
       borderRadius="lg"
-      backgroundColor="muted"
+      backgroundColor="secondary"
       className="aspect-square text-4xl font-semibold"
     >
       {index + 1}

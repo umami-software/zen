@@ -1,4 +1,4 @@
-// Role names are shared by the public prop types, resolver and Tailwind build.
+// Role names are shared by the public prop types, resolver and adapter tests.
 const tones = ['accent', 'danger', 'success', 'warning', 'info'] as const;
 
 export const surfaceRoles = [
@@ -6,7 +6,7 @@ export const surfaceRoles = [
   'base',
   'card',
   'elevated',
-  'muted',
+  'secondary',
   'inverse',
   'scrim',
   'handle',
@@ -24,7 +24,7 @@ export const textRoles = [
   'muted',
   'disabled',
   'rating',
-  'on-muted',
+  'on-secondary',
   'on-inverse',
   'on-hover',
   'on-selected',

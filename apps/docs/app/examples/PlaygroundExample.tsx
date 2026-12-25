@@ -282,7 +282,7 @@ const surfaceVariables: CSSVariable[] = [
   colorVariable('--surface-base', 'Surface base'),
   colorVariable('--surface-card', 'Surface card'),
   colorVariable('--surface-elevated', 'Surface elevated'),
-  colorVariable('--surface-muted', 'Surface muted'),
+  colorVariable('--surface-secondary', 'Surface secondary'),
   colorVariable('--surface-hover', 'Surface hover'),
   colorVariable('--surface-selected', 'Surface selected'),
 ];
@@ -519,7 +519,7 @@ export function PlaygroundExample() {
       <Row alignItems="stretch" wrap="wrap">
         {/* Controls Sidebar */}
         <Box
-          backgroundColor="muted"
+          backgroundColor="secondary"
           padding="6"
           width="min(300px, 100%)"
           border="left"
@@ -675,12 +675,12 @@ export function PlaygroundExample() {
                     <Text color="default">Card foreground</Text>
                   </Column>
                 </Box>
-                <Box backgroundColor="muted" border borderRadius padding="3" minWidth="100px">
+                <Box backgroundColor="secondary" border borderRadius padding="3" minWidth="100px">
                   <Column gap="1">
                     <Text size="xs" color="muted">
-                      Muted
+                      Secondary
                     </Text>
-                    <Text color="muted">Muted foreground</Text>
+                    <Text color="on-secondary">Text on secondary</Text>
                   </Column>
                 </Box>
               </Grid>
@@ -930,7 +930,7 @@ export function PlaygroundExample() {
                   <Box border borderRadius="lg" padding="5">
                     <Column gap="4">
                       <Row gap="3" alignItems="center">
-                        <Box backgroundColor="muted" borderRadius="md" padding="2">
+                        <Box backgroundColor="secondary" borderRadius="md" padding="2">
                           <FileArchive size={20} />
                         </Box>
                         <Column gap="1" flexGrow="1">

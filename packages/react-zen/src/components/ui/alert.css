@@ -1,0 +1,96 @@
+.zen-alert {
+  position: relative;
+  display: grid;
+  width: 100%;
+  gap: var(--space-0_5);
+  border-radius: var(--radius);
+  border-style: solid;
+  border-width: 1px;
+  padding-inline: var(--space-4);
+  padding-block: var(--space-3);
+  text-align: left;
+  font-size: var(--font-size-sm);
+  line-height: var(--font-leading-sm);
+  &:has([data-slot="alert-action"]) {
+    position: relative;
+    padding-right: calc(var(--spacing) * 18);
+  }
+  &:has(> svg) {
+    grid-template-columns: auto 1fr;
+    column-gap: var(--space-2_5);
+  }
+  :is(& > *) {
+    &:is(svg) {
+      grid-row: span 2 / span 2;
+      --zen-translate-y: var(--space-0_5);
+      translate: var(--zen-translate-x) var(--zen-translate-y);
+      color: currentcolor;
+    }
+    &:is(svg:not([class*="size-"])) {
+      width: var(--icon-size);
+      height: var(--icon-size);
+    }
+  }
+}
+
+.zen-alert--variant-default {
+  background-color: var(--surface-card);
+  color: var(--text-default);
+}
+
+.zen-alert--variant-destructive {
+  background-color: var(--surface-card);
+  color: var(--text-danger);
+  :is(& > *) {
+    &[data-slot="alert-description"] {
+      color: color-mix(in oklab, var(--text-danger) 90%, transparent);
+    }
+    &:is(svg) {
+      color: currentcolor;
+    }
+  }
+}
+
+.zen-alert-title {
+  font-weight: var(--font-weight-medium);
+  :where(.zen-alert):has(> svg) & {
+    grid-column-start: 2;
+  }
+  & a {
+    text-decoration-line: underline;
+    text-underline-offset: 3px;
+    &:hover {
+      @media (hover: hover) {
+        color: var(--text-default);
+      }
+    }
+  }
+}
+
+.zen-alert-description {
+  font-size: var(--font-size-sm);
+  line-height: var(--font-leading-sm);
+  text-wrap: balance;
+  color: var(--text-muted);
+  @media (width >= 48rem) {
+    text-wrap: pretty;
+  }
+  & a {
+    text-decoration-line: underline;
+    text-underline-offset: 3px;
+    &:hover {
+      @media (hover: hover) {
+        color: var(--text-default);
+      }
+    }
+  }
+  & p:not(:last-child) {
+    margin-bottom: var(--space-4);
+  }
+}
+
+.zen-alert-action {
+  position: absolute;
+  top: var(--space-2_5);
+  right: var(--space-3);
+}

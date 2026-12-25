@@ -1,6 +1,6 @@
 import { cloneElement, type HTMLAttributes, isValidElement, type ReactElement } from 'react';
 import type { FillColor, FontColor, StrokeColor } from '@/lib/types';
-import { cn, getCssColorValue, resolveStyleProps } from './lib/tailwind';
+import { cn, getCssColorValue, resolveStyleProps } from '../lib/styleProps';
 
 export type StrokeWidth = '0.5' | '1' | '1.5' | '2' | '3' | '4';
 
@@ -14,23 +14,22 @@ export interface IconProps extends Omit<HTMLAttributes<HTMLElement>, 'color' | '
   fillColor?: FillColor;
 }
 
-// Sizes match Tailwind's text sizes of the same name (text-xs … text-xl), so an icon lines up
-// with the text it sits next to. md is text-base. Use a size-* class for anything larger.
+// Match the type scale. The md icon lines up with base text.
 const sizeMap = {
-  xs: 'size-3', // 12px
-  sm: 'size-3.5', // 14px
-  md: 'size-4', // 16px
-  lg: 'size-4.5', // 18px
-  xl: 'size-5', // 20px
+  xs: 'zen-icon-size--xs', // 12px
+  sm: 'zen-icon-size--sm', // 14px
+  md: 'zen-icon-size--md', // 16px
+  lg: 'zen-icon-size--lg', // 18px
+  xl: 'zen-icon-size--xl', // 20px
 };
 
 const strokeWidthMap: Record<StrokeWidth, string> = {
-  '0.5': 'stroke-[0.5]',
-  '1': 'stroke-1',
-  '1.5': 'stroke-[1.5]',
-  '2': 'stroke-2',
-  '3': 'stroke-[3]',
-  '4': 'stroke-[4]',
+  '0.5': 'zen-icon--stroke-0-5',
+  '1': 'zen-icon--stroke-1',
+  '1.5': 'zen-icon--stroke-1-5',
+  '2': 'zen-icon--stroke-2',
+  '3': 'zen-icon--stroke-3',
+  '4': 'zen-icon--stroke-4',
 };
 
 export function Icon({
@@ -46,17 +45,18 @@ export function Icon({
   ...props
 }: IconProps) {
   // Wrapper classes for positioning and rotation
-  const wrapperClasses = cn('inline-flex items-center justify-center shrink-0');
+  const wrapperClasses = 'zen-icon';
 
   const wrapperStyle: React.CSSProperties = {
     ...style,
-    transform: rotate ? `rotate(${rotate}deg)` : undefined,
+    transform: rotate ? `rotate(${rotate}deg)` : style?.transform,
   };
 
   // Build SVG classes
+  const resolved = resolveStyleProps({ color });
   const svgClasses = cn(
-    size ? sizeMap[size] : 'size-(--icon-size)',
-    resolveStyleProps({ color }).className,
+    size ? sizeMap[size] : 'zen-icon-default',
+    resolved.className,
     strokeWidth && strokeWidthMap[strokeWidth],
     className,
   );
@@ -66,6 +66,12 @@ export function Icon({
     className: svgClasses,
   };
 
+  if (resolved.style) {
+    const child = isValidElement<{ style?: React.CSSProperties }>(children)
+      ? children.props.style
+      : undefined;
+    svgProps.style = { ...resolved.style, ...child };
+  }
   const resolvedStroke = getCssColorValue(strokeColor);
   const resolvedFill = getCssColorValue(fillColor);
   if (resolvedStroke) {

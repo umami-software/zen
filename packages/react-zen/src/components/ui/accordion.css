@@ -1,0 +1,117 @@
+.zen-accordion {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  &:where([data-orientation="horizontal"]) {
+    flex-direction: row;
+  }
+}
+
+.zen-accordion-item {
+  &:not(*:last-child) {
+    border-bottom-style: solid;
+    border-bottom-width: 1px;
+  }
+}
+
+.zen-accordion-header {
+  display: flex;
+}
+
+.zen-accordion-trigger {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  justify-content: space-between;
+  border-radius: var(--radius-md);
+  border-style: solid;
+  border-width: 1px;
+  border-color: transparent;
+  padding-block: var(--space-4);
+  text-align: left;
+  font-size: var(--font-size-sm);
+  line-height: var(--font-leading-sm);
+  font-weight: var(--font-weight-medium);
+  transition-property: all;
+  transition-timing-function: var(--zen-ease, var(--ease-in-out));
+  transition-duration: var(--zen-duration, var(--duration-normal));
+  outline-style: none;
+  &:hover {
+    @media (hover: hover) {
+      text-decoration-line: underline;
+    }
+  }
+  &:focus-visible {
+    border-color: var(--border-focus);
+    --zen-ring-shadow: 0 0 0 3px var(--zen-ring-color, currentcolor);
+    box-shadow: var(--zen-ring-shadow), var(--zen-shadow);
+    --zen-ring-color: color-mix(in oklab, var(--border-focus) 50%, transparent);
+    &::after {
+      content: var(--zen-content);
+      border-color: var(--border-focus);
+    }
+  }
+  &[aria-disabled="true"] {
+    pointer-events: none;
+    opacity: 50%;
+  }
+  & [data-slot="accordion-trigger-icon"] {
+    margin-left: auto;
+    width: var(--space-4);
+    height: var(--space-4);
+    color: var(--text-muted);
+  }
+}
+
+.zen-accordion-trigger-icon {
+  pointer-events: none;
+  flex-shrink: 0;
+  :where(.zen-accordion-trigger)[aria-expanded="true"] & {
+    display: none;
+  }
+}
+
+.zen-accordion-trigger-icon-expanded {
+  pointer-events: none;
+  display: none;
+  flex-shrink: 0;
+  :where(.zen-accordion-trigger)[aria-expanded="true"] & {
+    display: inline;
+  }
+}
+
+.zen-accordion-panel {
+  height: var(--accordion-panel-height);
+  overflow: hidden;
+  font-size: var(--font-size-sm);
+  line-height: var(--font-leading-sm);
+  &[data-ending-style] {
+    height: var(--space-0);
+  }
+  &[data-starting-style] {
+    height: var(--space-0);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    transition-property: height;
+    transition-timing-function: var(--zen-ease, var(--ease-in-out));
+    transition-duration: var(--zen-duration, var(--duration-normal));
+  }
+}
+
+.zen-accordion-panel-inner {
+  padding-top: var(--space-0);
+  padding-bottom: var(--space-4);
+  & a {
+    text-decoration-line: underline;
+    text-underline-offset: 3px;
+    &:hover {
+      @media (hover: hover) {
+        color: var(--text-default);
+      }
+    }
+  }
+  & p:not(:last-child) {
+    margin-bottom: var(--space-4);
+  }
+}

@@ -6,7 +6,7 @@ const TOKENS = [
   ['canvas', 'default'],
   ['card', 'default'],
   ['elevated', 'default'],
-  ['muted', 'muted'],
+  ['secondary', 'on-secondary'],
   ['hover', 'on-hover'],
   ['selected', 'on-selected'],
   ['inverse', 'on-inverse'],

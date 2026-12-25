@@ -51,18 +51,18 @@ new variables. Overriding an alias only changes styles still using that alias.
 
 ## Radius
 
-`--radius` is the base corner radius. Tailwind's radius scale is derived from it, so one variable
+`--radius` is the base corner radius. Zen's radius scale is derived from it, so one variable
 rounds every component.
 
-| Utility | Value |
+| Token | Value |
 | --- | --- |
-| `rounded-sm` | `calc(var(--radius) * 0.6)` |
-| `rounded-md` | `calc(var(--radius) * 0.8)` |
-| `rounded-lg` | `var(--radius)` |
-| `rounded-xl` | `calc(var(--radius) * 1.4)` |
-| `rounded-2xl` | `calc(var(--radius) * 1.8)` |
-| `rounded-3xl` | `calc(var(--radius) * 2.2)` |
-| `rounded-4xl` | `calc(var(--radius) * 2.6)` |
+| `--radius-sm` | `calc(var(--radius) * 0.6)` |
+| `--radius-md` | `calc(var(--radius) * 0.8)` |
+| `--radius-lg` | `var(--radius)` |
+| `--radius-xl` | `calc(var(--radius) * 1.4)` |
+| `--radius-2xl` | `calc(var(--radius) * 1.8)` |
+| `--radius-3xl` | `calc(var(--radius) * 2.2)` |
+| `--radius-4xl` | `calc(var(--radius) * 2.6)` |
 
 The default is `0.625rem`.
 
@@ -73,13 +73,11 @@ The default is `0.625rem`.
 | `--icon-size` | Default size for unsized icons |
 | `--shadow-sm`, `--shadow-md`, `--shadow-lg` | Elevation values for custom CSS |
 | `--chart-1` through `--chart-5` | Chart series |
-| `--sidebar`, `--sidebar-foreground` | Sidebar panel and text |
+| `--surface-canvas`, `--text-default` | Sidebar panel and text |
 
 ### Fonts
 
-Zen ships no font and sets no font variable. Components inherit the font of your app. Set
-`--font-sans` (and `--font-mono`) in Tailwind's theme to change it. See
-[Fonts](/docs/design/fonts).
+Set `--font-sans` and `--font-mono` on `:root` to change the defaults. See [Fonts](/docs/design/fonts).
 
 ## Using OKLCH colors
 

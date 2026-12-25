@@ -39,11 +39,7 @@ function DialogContent({
     <>
       <DialogBackdrop />
       <SDK.DialogContent
-        className={cn(
-          dialogSurface,
-          "max-w-[calc(100%-2rem)] text-sm sm:max-w-md",
-          className
-        )}
+        className={cn(dialogSurface, "zen-dialog-content", className)}
         {...props}
       >
         {children}
@@ -52,13 +48,13 @@ function DialogContent({
             render={
               <Button
                 variant="ghost"
-                className="absolute top-4 right-4"
+                className="zen-dialog-content-button"
                 size="icon-sm"
               />
             }
           >
             <XIcon />
-            <span className="sr-only">Close</span>
+            <span className="zen-visually-hidden">Close</span>
           </SDK.DialogClose>
         )}
       </SDK.DialogContent>
@@ -70,7 +66,7 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="dialog-header"
-      className={cn("flex flex-col gap-2", className)}
+      className={cn("zen-dialog-header", className)}
       {...props}
     />
   )
@@ -87,10 +83,7 @@ function DialogFooter({
   return (
     <div
       data-slot="dialog-footer"
-      className={cn(
-        "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end",
-        className
-      )}
+      className={cn("zen-dialog-footer", className)}
       {...props}
     >
       {children}
@@ -108,10 +101,7 @@ function DialogTitle({
   ...props
 }: PartProps<typeof SDK.DialogTitle>) {
   return (
-    <SDK.DialogTitle
-      className={cn("leading-none font-medium", className)}
-      {...props}
-    />
+    <SDK.DialogTitle className={cn("zen-dialog-title", className)} {...props} />
   )
 }
 
@@ -121,10 +111,7 @@ function DialogDescription({
 }: PartProps<typeof SDK.DialogDescription>) {
   return (
     <SDK.DialogDescription
-      className={cn(
-        "text-sm text-muted *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-default",
-        className
-      )}
+      className={cn("zen-dialog-description", className)}
       {...props}
     />
   )

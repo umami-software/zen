@@ -1,0 +1,61 @@
+.zen-text-input-resize--vertical {
+  resize: vertical;
+}
+
+.zen-text-input-resize--horizontal {
+  resize: horizontal;
+}
+
+.zen-text-input-resize--both {
+  resize: both;
+}
+
+.zen-text-input-resize--none {
+  resize: none;
+}
+
+.zen-text-input {
+  height: auto;
+  border-radius: 0;
+  border-color: transparent;
+  --zen-shadow: 0 0 #0000;
+  box-shadow: var(--zen-ring-shadow), var(--zen-shadow);
+  &:has(*:is(:is(input, textarea):focus-visible)) {
+    border-color: transparent;
+    border-bottom-color: var(--border-default);
+    --zen-ring-shadow: 0 0 transparent;
+    box-shadow: var(--zen-ring-shadow), var(--zen-shadow);
+  }
+  .dark & {
+    background-color: transparent;
+  }
+}
+
+.zen-text-input-input-group-textarea {
+  padding-right: var(--space-10);
+}
+
+.zen-text-input-input-group-textarea--quiet {
+  font-size: inherit;
+  @media (width >= 48rem) {
+    font-size: inherit;
+  }
+}
+
+.zen-text-input-input-group-input {
+  height: auto;
+  font-size: inherit;
+  @media (width >= 48rem) {
+    font-size: inherit;
+  }
+}
+
+.zen-text-input-input-group-addon {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
+  padding: var(--space-0);
+  &:has(> button) {
+    margin-right: var(--space-0);
+  }
+}

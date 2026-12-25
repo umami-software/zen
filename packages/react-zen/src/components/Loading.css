@@ -1,0 +1,38 @@
+.zen-loading {
+  pointer-events: none;
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+}
+
+.zen-loading-placement--absolute {
+  position: absolute;
+  inset: var(--space-0);
+  margin: auto;
+}
+
+.zen-loading-placement--center {
+  margin: auto;
+}
+
+.zen-loading-placement--inline {
+  display: inline-flex;
+}
+
+.zen-loading-spinner-sizes--sm {
+  width: var(--space-4);
+  height: var(--space-4);
+}
+
+.zen-loading-spinner-sizes--md {
+  width: var(--space-6);
+  height: var(--space-6);
+}
+
+.zen-loading-spinner-sizes--lg {
+  width: var(--space-10);
+  height: var(--space-10);
+}

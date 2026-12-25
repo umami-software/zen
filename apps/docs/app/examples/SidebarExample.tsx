@@ -180,7 +180,7 @@ function DemoSidebar({
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" tooltip="Jane Doe">
-              <div className="flex aspect-square size-8 items-center justify-center rounded-full bg-muted text-xs font-medium">
+              <div className="flex aspect-square size-8 items-center justify-center rounded-full bg-secondary text-xs font-medium">
                 JD
               </div>
               <div className="grid flex-1 text-left leading-tight">
@@ -206,11 +206,11 @@ function DemoInset({ active, ...props }: ComponentProps<typeof SidebarInset> & {
       </header>
       <div className="flex flex-1 flex-col gap-3 p-4">
         <div className="grid grid-cols-3 gap-3">
-          <div className="h-20 rounded-lg bg-muted" />
-          <div className="h-20 rounded-lg bg-muted" />
-          <div className="h-20 rounded-lg bg-muted" />
+          <div className="h-20 rounded-lg bg-secondary" />
+          <div className="h-20 rounded-lg bg-secondary" />
+          <div className="h-20 rounded-lg bg-secondary" />
         </div>
-        <div className="flex-1 rounded-lg bg-muted" />
+        <div className="flex-1 rounded-lg bg-secondary" />
       </div>
     </SidebarInset>
   );

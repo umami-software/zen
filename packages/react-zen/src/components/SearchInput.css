@@ -1,0 +1,5 @@
+.zen-search-input-input-group-input {
+  &::-webkit-search-cancel-button {
+    display: none;
+  }
+}

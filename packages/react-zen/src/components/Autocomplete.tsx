@@ -70,7 +70,7 @@ export const Autocomplete = forwardRef<HTMLInputElement, AutocompleteProps>(
         aria-describedby={ariaDescribedBy ?? inputProps?.['aria-describedby']}
         aria-labelledby={ariaLabelledBy ?? inputProps?.['aria-labelledby']}
         data-slot="autocomplete"
-        className={cn('relative', className)}
+        className={cn('zen-autocomplete', className)}
       >
         {fieldControl => {
           const handleRef = (element: HTMLInputElement | null) => {
@@ -112,7 +112,10 @@ export const Autocomplete = forwardRef<HTMLInputElement, AutocompleteProps>(
                   </InputGroupAddon>
                 )}
               </InputGroup>
-              <SDK.AutocompleteStatus data-slot="autocomplete-status" className="sr-only">
+              <SDK.AutocompleteStatus
+                data-slot="autocomplete-status"
+                className="zen-visually-hidden"
+              >
                 {({ count, loading }) =>
                   loading
                     ? 'Loading suggestions'
@@ -124,31 +127,29 @@ export const Autocomplete = forwardRef<HTMLInputElement, AutocompleteProps>(
                 sideOffset={6}
                 {...positionerProps}
                 className={cn(
-                  'isolate z-50',
+                  'zen-autocomplete-content',
                   positionerProps?.className,
                   popupMotion,
-                  'relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) overflow-hidden rounded-md bg-elevated text-default shadow-md ring-1 ring-foreground/10 duration-100',
+                  'zen-autocomplete-content-popup',
                 )}
               >
                 <SDK.AutocompleteList
                   data-slot="autocomplete-list"
-                  className="no-scrollbar max-h-[min(calc(--spacing(72)---spacing(9)),calc(var(--available-height)---spacing(9)))] scroll-py-1 overflow-y-auto overscroll-contain p-1 data-empty:p-0"
+                  className="zen-autocomplete-list"
                 >
                   {items.map(item => (
                     <SDK.AutocompleteItem
                       key={item}
                       value={item}
                       data-slot="autocomplete-item"
-                      className="relative flex w-full cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none data-highlighted:bg-hover data-highlighted:text-on-hover data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--icon-size)"
+                      className="zen-autocomplete-item"
                     >
                       {renderItem ? renderItem(item) : item}
                     </SDK.AutocompleteItem>
                   ))}
                 </SDK.AutocompleteList>
                 <SDK.AutocompleteEmpty data-slot="autocomplete-empty">
-                  <div className="flex w-full justify-center py-2 text-center text-sm text-muted">
-                    {emptyMessage}
-                  </div>
+                  <div className="zen-autocomplete-empty">{emptyMessage}</div>
                 </SDK.AutocompleteEmpty>
               </SDK.AutocompleteContent>
             </SDK.Autocomplete>

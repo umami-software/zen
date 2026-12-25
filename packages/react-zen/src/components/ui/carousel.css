@@ -1,0 +1,74 @@
+.zen-carousel {
+  position: relative;
+}
+
+.zen-carousel-viewport {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  &[data-orientation="vertical"] {
+    height: 100%;
+  }
+}
+
+.zen-carousel-content {
+  &[data-orientation="horizontal"] {
+    margin-left: calc(-1 * var(--space-4));
+  }
+  &[data-orientation="vertical"] {
+    margin-top: calc(-1 * var(--space-4));
+    height: 100%;
+  }
+}
+
+.zen-carousel-item {
+  min-height: var(--space-0);
+  min-width: var(--space-0);
+  flex-grow: 0;
+  flex-basis: 100%;
+  &[data-orientation="horizontal"] {
+    padding-left: var(--space-4);
+  }
+  &[data-orientation="vertical"] {
+    padding-top: var(--space-4);
+  }
+}
+
+.zen-carousel-step {
+  position: absolute;
+  touch-action: manipulation;
+  border-radius: var(--radius-full);
+  &[aria-disabled="true"] {
+    opacity: 50%;
+  }
+}
+
+.zen-carousel-step--horizontal {
+  inset-block: var(--space-0);
+  margin-block: auto;
+}
+
+.zen-carousel-step--right {
+  right: calc(-1 * var(--space-12));
+}
+
+.zen-carousel-step--left {
+  left: calc(-1 * var(--space-12));
+}
+
+.zen-carousel-step--vertical {
+  left: 50%;
+  --zen-translate-x: -50%;
+  translate: var(--zen-translate-x) var(--zen-translate-y);
+  rotate: 90deg;
+}
+
+.zen-carousel-step--bottom {
+  bottom: calc(-1 * var(--space-12));
+}
+
+.zen-carousel-step--top {
+  top: calc(-1 * var(--space-12));
+}

@@ -1,0 +1,43 @@
+.zen-toolbar {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: var(--space-1);
+  border-radius: var(--radius);
+  border-style: solid;
+  border-width: 1px;
+  background-color: var(--surface-base);
+  padding: var(--space-1);
+  --zen-shadow: var(--shadow-xs);
+  box-shadow: var(--zen-ring-shadow), var(--zen-shadow);
+  &[data-orientation="vertical"] {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.zen-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  &[data-orientation="vertical"] {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.zen-toolbar-separator {
+  flex-shrink: 0;
+  background-color: var(--border-default);
+  &[data-orientation="vertical"] {
+    margin-inline: var(--space-1);
+    height: var(--space-5);
+    width: 1px;
+    align-self: center;
+  }
+  &[data-orientation="horizontal"] {
+    margin-block: var(--space-1);
+    height: 1px;
+    width: 100%;
+  }
+}

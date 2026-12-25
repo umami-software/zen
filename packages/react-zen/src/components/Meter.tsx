@@ -10,30 +10,19 @@ export interface MeterProps extends PartProps<typeof SDK.Meter> {
 
 export function Meter({ label, showValue, className, ...props }: MeterProps) {
   return (
-    <SDK.Meter {...props} data-slot="meter" className={cn('flex w-full flex-col gap-3', className)}>
+    <SDK.Meter {...props} data-slot="meter" className={cn('zen-meter', className)}>
       {(label || showValue) && (
-        <div data-slot="meter-header" className="flex items-center justify-between gap-3">
+        <div data-slot="meter-header" className="zen-meter-header">
           {label && (
-            <SDK.MeterLabel data-slot="meter-label" className="text-sm font-medium">
+            <SDK.MeterLabel data-slot="meter-label" className="zen-meter-label">
               {label}
             </SDK.MeterLabel>
           )}
-          {showValue && (
-            <SDK.MeterValue
-              data-slot="meter-value"
-              className="ml-auto text-sm text-muted tabular-nums"
-            />
-          )}
+          {showValue && <SDK.MeterValue data-slot="meter-value" className="zen-meter-value" />}
         </div>
       )}
-      <SDK.MeterTrack
-        data-slot="meter-track"
-        className="relative h-1.5 w-full overflow-hidden rounded-full bg-muted"
-      >
-        <SDK.MeterIndicator
-          data-slot="meter-indicator"
-          className="h-full bg-accent transition-all"
-        />
+      <SDK.MeterTrack data-slot="meter-track" className="zen-meter-track">
+        <SDK.MeterIndicator data-slot="meter-indicator" className="zen-meter-indicator" />
       </SDK.MeterTrack>
     </SDK.Meter>
   );

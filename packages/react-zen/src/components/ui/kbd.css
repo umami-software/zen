@@ -1,0 +1,43 @@
+.zen-kbd {
+  pointer-events: none;
+  display: inline-flex;
+  height: var(--space-5);
+  width: fit-content;
+  min-width: var(--space-5);
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-secondary);
+  padding-inline: var(--space-1);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  line-height: var(--font-leading-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-muted);
+  -webkit-user-select: none;
+  user-select: none;
+  :where([data-slot="tooltip-content"]) & {
+    background-color: color-mix(in oklab, var(--surface-base) 20%, transparent);
+    color: var(--text-on-inverse);
+  }
+  .dark & {
+    :where([data-slot="tooltip-content"]) & {
+      background-color: color-mix(
+        in oklab,
+        var(--surface-base) 10%,
+        transparent
+      );
+    }
+  }
+  & svg:not([class*="size-"]) {
+    width: var(--space-3);
+    height: var(--space-3);
+  }
+}
+
+.zen-kbd-group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}

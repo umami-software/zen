@@ -10,15 +10,15 @@ function ScrollArea({
   ...props
 }: PartProps<typeof SDK.ScrollArea> & { scrollToEnd?: React.ReactNode }) {
   return (
-    <SDK.ScrollArea className={cn("relative", className)} {...props}>
-      <SDK.ScrollAreaViewport className="size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:ring-focus/50 focus-visible:outline-1">
+    <SDK.ScrollArea className={cn("zen-scroll-area", className)} {...props}>
+      <SDK.ScrollAreaViewport className="zen-scroll-area-viewport">
         <SDK.ScrollAreaContent>{children}</SDK.ScrollAreaContent>
       </SDK.ScrollAreaViewport>
       <ScrollAreaScrollbar />
       <SDK.ScrollAreaCorner />
       {scrollToEnd && (
         <SDK.ScrollAreaScrollToEnd
-          className="absolute bottom-3 left-1/2 -translate-x-1/2 not-data-visible:hidden"
+          className="zen-scroll-area-scroll-to-end"
           render={<Button size="sm" variant="outline" />}
         >
           {scrollToEnd}
@@ -37,13 +37,10 @@ function ScrollAreaScrollbar({
     <SDK.ScrollAreaScrollbar
       data-orientation={orientation}
       orientation={orientation}
-      className={cn(
-        "flex touch-none p-px transition-colors select-none data-horizontal:h-2.5 data-horizontal:flex-col data-horizontal:border-t data-horizontal:border-t-transparent data-vertical:h-full data-vertical:w-2.5 data-vertical:border-l data-vertical:border-l-transparent",
-        className
-      )}
+      className={cn("zen-scroll-area-scrollbar", className)}
       {...props}
     >
-      <SDK.ScrollAreaThumb className="relative flex-1 rounded-full bg-border" />
+      <SDK.ScrollAreaThumb className="zen-scroll-area-thumb" />
     </SDK.ScrollAreaScrollbar>
   )
 }

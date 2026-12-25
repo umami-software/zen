@@ -1,0 +1,107 @@
+.zen-alert-dialog-content {
+  &[data-size="default"] {
+    max-width: var(--container-xs);
+    @media (width >= 40rem) {
+      max-width: var(--container-lg);
+    }
+  }
+  &[data-size="sm"] {
+    max-width: var(--container-xs);
+  }
+}
+
+.zen-alert-dialog-header {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  place-items: center;
+  gap: var(--space-1_5);
+  text-align: center;
+  &:has([data-slot="alert-dialog-media"]) {
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--space-6);
+  }
+  @media (width >= 40rem) {
+    :where(.zen-alert-dialog-content)[data-size="default"] & {
+      place-items: start;
+      text-align: left;
+      &:has([data-slot="alert-dialog-media"]) {
+        grid-template-rows: auto 1fr;
+      }
+    }
+  }
+}
+
+.zen-alert-dialog-footer {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-2);
+  :where(.zen-alert-dialog-content)[data-size="sm"] & {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (width >= 40rem) {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+}
+
+.zen-alert-dialog-media {
+  margin-bottom: var(--space-2);
+  display: inline-flex;
+  width: var(--space-16);
+  height: var(--space-16);
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-secondary);
+  @media (width >= 40rem) {
+    :where(.zen-alert-dialog-content)[data-size="default"] & {
+      grid-row: span 2 / span 2;
+    }
+  }
+  :is(& > *) {
+    &:is(svg:not([class*="size-"])) {
+      width: var(--space-8);
+      height: var(--space-8);
+    }
+  }
+}
+
+.zen-alert-dialog-title {
+  font-size: var(--font-size-lg);
+  line-height: var(--font-leading-lg);
+  font-weight: var(--font-weight-medium);
+  @media (width >= 40rem) {
+    :where(.zen-alert-dialog-content)[data-size="default"] & {
+      &:is(
+          :where(.zen-alert-dialog-content):has(
+              *[data-slot="alert-dialog-media"]
+            )
+            *
+        ) {
+        grid-column-start: 2;
+      }
+    }
+  }
+}
+
+.zen-alert-dialog-description {
+  font-size: var(--font-size-sm);
+  line-height: var(--font-leading-sm);
+  text-wrap: balance;
+  color: var(--text-muted);
+  @media (width >= 48rem) {
+    text-wrap: pretty;
+  }
+  :is(& > *) {
+    &:is(a) {
+      text-decoration-line: underline;
+      text-underline-offset: 3px;
+      &:hover {
+        @media (hover: hover) {
+          color: var(--text-default);
+        }
+      }
+    }
+  }
+}

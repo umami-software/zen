@@ -1,0 +1,181 @@
+.zen-chart {
+  display: flex;
+  aspect-ratio: var(--aspect-video);
+  justify-content: center;
+  font-size: var(--font-size-xs);
+  line-height: var(--font-leading-xs);
+  & .recharts-cartesian-axis-tick text {
+    fill: var(--text-muted);
+  }
+  & .recharts-cartesian-grid line[stroke="#ccc"] {
+    stroke: color-mix(in oklab, var(--border-default) 50%, transparent);
+  }
+  & .recharts-curve.recharts-tooltip-cursor {
+    stroke: var(--border-default);
+  }
+  & .recharts-dot[stroke="#fff"] {
+    stroke: transparent;
+  }
+  & .recharts-layer {
+    outline-style: none;
+    @media (forced-colors: active) {
+      outline: 2px solid transparent;
+      outline-offset: 2px;
+    }
+  }
+  & .recharts-polar-grid [stroke="#ccc"] {
+    stroke: var(--border-default);
+  }
+  & .recharts-radial-bar-background-sector {
+    fill: var(--surface-secondary);
+  }
+  & .recharts-rectangle.recharts-tooltip-cursor {
+    fill: var(--surface-secondary);
+  }
+  & .recharts-reference-line [stroke="#ccc"] {
+    stroke: var(--border-default);
+  }
+  & .recharts-sector {
+    outline-style: none;
+    @media (forced-colors: active) {
+      outline: 2px solid transparent;
+      outline-offset: 2px;
+    }
+  }
+  & .recharts-sector[stroke="#fff"] {
+    stroke: transparent;
+  }
+  & .recharts-surface {
+    outline-style: none;
+    @media (forced-colors: active) {
+      outline: 2px solid transparent;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.zen-chart-tooltip-label {
+  font-weight: var(--font-weight-medium);
+}
+
+.zen-chart-tooltip-content {
+  display: grid;
+  min-width: var(--space-32);
+  align-items: flex-start;
+  gap: var(--space-1_5);
+  border-radius: var(--radius);
+  border-style: solid;
+  border-width: 1px;
+  border-color: color-mix(in oklab, var(--border-default) 50%, transparent);
+  background-color: var(--surface-base);
+  padding-inline: var(--space-2_5);
+  padding-block: var(--space-1_5);
+  font-size: var(--font-size-xs);
+  line-height: var(--font-leading-xs);
+  --zen-shadow: var(--shadow-xl);
+  box-shadow: var(--zen-ring-shadow), var(--zen-shadow);
+}
+
+.zen-chart-tooltip-labels {
+  display: grid;
+  gap: var(--space-1_5);
+}
+
+.zen-chart-tooltip-row {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--space-2);
+  & > svg {
+    height: var(--space-2_5);
+    width: var(--space-2_5);
+    color: var(--text-muted);
+  }
+}
+
+.zen-chart-tooltip-center {
+  align-items: center;
+}
+
+.zen-chart-tooltip-marker {
+  flex-shrink: 0;
+  border-radius: 2px;
+  border-color: var(--border-default);
+  background-color: var(--color-bg);
+}
+
+.zen-chart-tooltip-dot {
+  height: var(--space-2_5);
+  width: var(--space-2_5);
+}
+
+.zen-chart-tooltip-line {
+  width: var(--space-1);
+}
+
+.zen-chart-tooltip-dashed {
+  width: var(--space-0);
+  border-width: 1.5px;
+  border-style: dashed;
+  background-color: transparent;
+}
+
+.zen-chart-tooltip-offset {
+  margin-block: var(--space-0_5);
+}
+
+.zen-chart-tooltip-details {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  line-height: 1;
+}
+
+.zen-chart-tooltip-baseline {
+  align-items: flex-end;
+}
+
+.zen-chart-tooltip-name {
+  color: var(--text-muted);
+}
+
+.zen-chart-tooltip-value {
+  font-family: var(--font-mono);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-default);
+  font-variant-numeric: tabular-nums;
+}
+
+.zen-chart-legend-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.zen-chart-legend--top {
+  padding-bottom: var(--space-3);
+}
+
+.zen-chart-legend--bottom {
+  padding-top: var(--space-3);
+}
+
+.zen-chart-legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1_5);
+  & > svg {
+    height: var(--space-3);
+    width: var(--space-3);
+    color: var(--text-muted);
+  }
+}
+
+.zen-chart-legend-swatch {
+  height: var(--space-2);
+  width: var(--space-2);
+  flex-shrink: 0;
+  border-radius: 2px;
+}

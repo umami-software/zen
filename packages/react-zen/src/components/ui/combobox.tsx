@@ -79,11 +79,11 @@ function ComboboxTrigger({
 }: PartProps<typeof SDK.ComboboxTrigger>) {
   return (
     <SDK.ComboboxTrigger
-      className={cn("[&_svg:not([class*='size-'])]:size-4", className)}
+      className={cn("zen-combobox-trigger", className)}
       {...props}
     >
       {children}
-      <ChevronDownIcon className="pointer-events-none size-4 text-muted" />
+      <ChevronDownIcon className="zen-combobox-trigger-chevron-down-icon" />
     </SDK.ComboboxTrigger>
   )
 }
@@ -98,7 +98,7 @@ function ComboboxClear({
       className={cn(className)}
       {...props}
     >
-      <XIcon className="pointer-events-none" />
+      <XIcon className="zen-combobox-clear-xicon" />
     </SDK.ComboboxClear>
   )
 }
@@ -116,7 +116,7 @@ function ComboboxInput({
   showClear?: boolean
 }) {
   return (
-    <InputGroup className={cn("w-auto", className)}>
+    <InputGroup className={cn("zen-combobox-input-input-group", className)}>
       <SDK.ComboboxInput
         render={<InputGroupInput disabled={disabled} />}
         {...props}
@@ -128,7 +128,7 @@ function ComboboxInput({
             variant="ghost"
             render={<ComboboxTrigger />}
             data-slot="input-group-button"
-            className="group-has-data-[slot=combobox-clear]/input-group:hidden data-pressed:bg-transparent"
+            className="zen-combobox-input-input-group-button"
             disabled={disabled}
           />
         )}
@@ -158,11 +158,7 @@ function ComboboxContent({
       alignOffset={alignOffset}
       anchor={resolveAnchor(anchor)}
       data-chips={!!anchor}
-      className={cn(
-        popupMotion,
-        "group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] origin-(--transform-origin) overflow-hidden rounded-md bg-elevated text-default shadow-md ring-1 ring-foreground/10 duration-100 data-[chips=true]:min-w-(--anchor-width) *:data-[slot=input-group]:m-1 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-8 *:data-[slot=input-group]:border-input/30 *:data-[slot=input-group]:bg-input/30 *:data-[slot=input-group]:shadow-none",
-        className
-      )}
+      className={cn(popupMotion, "zen-combobox-content", className)}
       {...props}
     />
   )
@@ -178,13 +174,7 @@ function ComboboxList<T = string>({
   ...props
 }: Omit<PartProps<typeof SDK.ComboboxList>, "children"> & CollectionProps<T>) {
   return (
-    <SDK.ComboboxList
-      className={cn(
-        "no-scrollbar max-h-[min(calc(--spacing(72)---spacing(9)),calc(var(--available-height)---spacing(9)))] scroll-py-1 overflow-y-auto overscroll-contain p-1 data-empty:p-0",
-        className
-      )}
-      {...props}
-    >
+    <SDK.ComboboxList className={cn("zen-combobox-list", className)} {...props}>
       {(state) => (
         <VisibleItems.Provider value={state.items}>
           {typeof children === "function" ? (
@@ -204,20 +194,12 @@ function ComboboxItem({
   ...props
 }: PartProps<typeof SDK.ComboboxItem>) {
   return (
-    <SDK.ComboboxItem
-      className={cn(
-        "relative flex w-full cursor-default items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm outline-hidden select-none data-highlighted:bg-hover data-highlighted:text-on-hover not-data-[variant=destructive]:data-highlighted:**:text-on-hover data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        className
-      )}
-      {...props}
-    >
+    <SDK.ComboboxItem className={cn("zen-combobox-item", className)} {...props}>
       {children}
       <SDK.ComboboxItemIndicator
-        render={
-          <span className="pointer-events-none absolute right-2 flex size-4 items-center justify-center" />
-        }
+        render={<span className="zen-combobox-item-check" />}
       >
-        <CheckIcon className="pointer-events-none" />
+        <CheckIcon className="zen-combobox-item-check-icon" />
       </SDK.ComboboxItemIndicator>
     </SDK.ComboboxItem>
   )
@@ -236,7 +218,7 @@ function ComboboxGroupLabel({
 }: PartProps<typeof SDK.ComboboxGroupLabel>) {
   return (
     <SDK.ComboboxGroupLabel
-      className={cn("px-2 py-1.5 text-xs text-muted", className)}
+      className={cn("zen-combobox-group-label", className)}
       {...props}
     />
   )
@@ -267,10 +249,7 @@ function ComboboxEmpty({
 }: PartProps<typeof SDK.ComboboxEmpty>) {
   return (
     <SDK.ComboboxEmpty
-      className={cn(
-        "flex w-full justify-center py-2 text-center text-sm text-muted empty:hidden",
-        className
-      )}
+      className={cn("zen-combobox-empty", className)}
       {...props}
     />
   )
@@ -282,7 +261,7 @@ function ComboboxSeparator({
 }: PartProps<typeof SDK.ComboboxSeparator>) {
   return (
     <SDK.ComboboxSeparator
-      className={cn("-mx-1 my-1 h-px bg-border", className)}
+      className={cn("zen-combobox-separator", className)}
       {...props}
     />
   )
@@ -294,10 +273,7 @@ function ComboboxChips({
 }: PartProps<typeof SDK.ComboboxChips>) {
   return (
     <SDK.ComboboxChips
-      className={cn(
-        "flex min-h-9 flex-wrap items-center gap-1.5 rounded-md border border-input bg-transparent bg-clip-padding px-2.5 py-1.5 text-sm shadow-xs transition-[color,box-shadow] focus-within:border-focus focus-within:ring-3 focus-within:ring-focus/50 has-aria-invalid:border-danger has-aria-invalid:ring-3 has-aria-invalid:ring-danger/20 has-data-[slot=combobox-chip]:px-1.5 dark:bg-input/30 dark:has-aria-invalid:border-danger/50 dark:has-aria-invalid:ring-danger/40",
-        className
-      )}
+      className={cn("zen-combobox-chips", className)}
       {...props}
     />
   )
@@ -312,21 +288,15 @@ function ComboboxChip({
   showRemove?: boolean
 }) {
   return (
-    <SDK.ComboboxChip
-      className={cn(
-        "flex h-[calc(--spacing(5.5))] w-fit items-center justify-center gap-1 rounded-sm bg-muted px-1.5 text-xs font-medium whitespace-nowrap text-default has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50 has-data-[slot=combobox-chip-remove]:pr-0",
-        className
-      )}
-      {...props}
-    >
+    <SDK.ComboboxChip className={cn("zen-combobox-chip", className)} {...props}>
       {children}
       {showRemove && (
         <SDK.ComboboxChipRemove
           render={<Button variant="ghost" size="icon-xs" />}
-          className="-ml-1 opacity-50 hover:opacity-100"
+          className="zen-combobox-chip-remove"
           data-slot="combobox-chip-remove"
         >
-          <XIcon className="pointer-events-none" />
+          <XIcon className="zen-combobox-chip-xicon" />
         </SDK.ComboboxChipRemove>
       )}
     </SDK.ComboboxChip>
@@ -339,7 +309,7 @@ function ComboboxChipsInput({
 }: PartProps<typeof SDK.ComboboxInput>) {
   return (
     <SDK.ComboboxInput
-      className={cn("min-w-16 flex-1 outline-none", className)}
+      className={cn("zen-combobox-chips-input-combobox-input", className)}
       {...props}
     />
   )

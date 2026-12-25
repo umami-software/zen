@@ -1,0 +1,196 @@
+.zen-field-set {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  &:has(> [data-slot="checkbox-group"]) {
+    gap: var(--space-3);
+  }
+  &:has(> [data-slot="radio-group"]) {
+    gap: var(--space-3);
+  }
+}
+
+.zen-field-legend {
+  margin-bottom: var(--space-3);
+  font-weight: var(--font-weight-medium);
+  &[data-variant="label"] {
+    font-size: var(--font-size-sm);
+    line-height: var(--font-leading-sm);
+  }
+  &[data-variant="legend"] {
+    font-size: var(--font-size-base);
+    line-height: var(--font-leading-base);
+  }
+}
+
+.zen-field-group {
+  container-type: inline-size;
+  container-name: field-group;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: var(--space-7);
+  &[data-slot="checkbox-group"] {
+    gap: var(--space-3);
+  }
+  & > [data-slot="field-group"] {
+    gap: var(--space-4);
+  }
+}
+
+.zen-field-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+  line-height: var(--line-height-snug);
+}
+
+.zen-field-label {
+  display: flex;
+  width: fit-content;
+  gap: var(--space-2);
+  line-height: var(--line-height-snug);
+  :where(.zen-field)[data-disabled="true"] & {
+    opacity: 50%;
+  }
+  &:has(
+      *:where([data-state="checked"]),
+      *:where([data-checked]:not([data-checked="false"]))
+    ) {
+    border-color: color-mix(in oklab, var(--border-accent) 30%, transparent);
+    background-color: color-mix(
+      in oklab,
+      var(--surface-accent) 5%,
+      transparent
+    );
+  }
+  &:has(> [data-slot="field"]) {
+    border-radius: var(--radius-md);
+    border-style: solid;
+    border-width: 1px;
+    &:not(*:has(*:is(:disabled, [data-disabled]))) {
+      &:hover {
+        @media (hover: hover) {
+          background-color: color-mix(
+            in oklab,
+            var(--surface-hover) 50%,
+            transparent
+          );
+        }
+      }
+    }
+    &:has(*:is(:focus-visible)) {
+      border-color: var(--border-focus);
+      --zen-ring-shadow: 0 0 0 3px var(--zen-ring-color, currentcolor);
+      box-shadow: var(--zen-ring-shadow), var(--zen-shadow);
+      --zen-ring-color: color-mix(
+        in oklab,
+        var(--border-focus) 50%,
+        transparent
+      );
+    }
+  }
+  & > [data-slot="field"] {
+    padding: var(--space-3);
+  }
+  .dark & {
+    &:has(
+        *:where([data-state="checked"]),
+        *:where([data-checked]:not([data-checked="false"]))
+      ) {
+      border-color: color-mix(in oklab, var(--border-accent) 20%, transparent);
+      background-color: color-mix(
+        in oklab,
+        var(--surface-accent) 10%,
+        transparent
+      );
+    }
+  }
+  &:has(> [data-slot="field"]) {
+    width: 100%;
+    flex-direction: column;
+  }
+}
+
+.zen-field-title {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  line-height: var(--font-leading-sm);
+  font-weight: var(--font-weight-medium);
+  :where(.zen-field)[data-disabled="true"] & {
+    opacity: 50%;
+  }
+}
+
+.zen-field-description {
+  text-align: left;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+  font-weight: var(--font-weight-normal);
+  color: var(--text-muted);
+  &:is(:where(.zen-field):has(*:where([data-orientation="horizontal"])) *) {
+    text-wrap: balance;
+  }
+  [data-variant="legend"] + & {
+    margin-top: calc(-1 * var(--space-1_5));
+  }
+  &:last-child {
+    margin-top: var(--space-0);
+  }
+  &:nth-last-child(2) {
+    margin-top: calc(-1 * var(--space-1));
+  }
+  & > a {
+    text-decoration-line: underline;
+    text-underline-offset: 4px;
+  }
+  & > a:hover {
+    color: var(--text-accent);
+  }
+}
+
+.zen-field-separator {
+  position: relative;
+  margin-block: calc(-1 * var(--space-2));
+  height: var(--space-5);
+  font-size: var(--font-size-sm);
+  line-height: var(--font-leading-sm);
+  :where(.zen-field-group)[data-variant="outline"] & {
+    margin-bottom: calc(-1 * var(--space-2));
+  }
+}
+
+.zen-field-separator-line {
+  position: absolute;
+  inset: var(--space-0);
+  top: 50%;
+}
+
+.zen-field-separator-content {
+  position: relative;
+  margin-inline: auto;
+  display: block;
+  width: fit-content;
+  background-color: var(--surface-base);
+  padding-inline: var(--space-2);
+  color: var(--text-muted);
+}
+
+.zen-field-error-list {
+  margin-left: var(--space-4);
+  display: flex;
+  list-style-type: disc;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.zen-field-error {
+  font-size: var(--font-size-sm);
+  line-height: var(--font-leading-sm);
+  font-weight: var(--font-weight-normal);
+  color: var(--text-danger);
+}

@@ -41,8 +41,8 @@ import type {
   TextAlign,
   Width,
 } from '@/lib/types';
+import { resolveStyleProps } from '../lib/styleProps';
 import { type RenderProp, resolveRender } from './lib/render';
-import { resolveStyleProps } from './lib/tailwind';
 
 export interface BoxProps extends Omit<HTMLAttributes<HTMLElement>, 'color'> {
   display?: Responsive<Display>;

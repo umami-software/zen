@@ -20,7 +20,7 @@ export function DataCard({ data = [], labelWidth = 'auto', className, ...props }
       border
       borderRadius="lg"
       {...props}
-      className={cn('overflow-hidden bg-card text-sm text-default', className)}
+      className={cn('zen-data-card', className)}
     >
       {data.map((row, index) => {
         const isLast = index === data.length - 1;
@@ -30,19 +30,13 @@ export function DataCard({ data = [], labelWidth = 'auto', className, ...props }
           <Fragment key={index}>
             <div
               data-slot="data-card-label"
-              className={cn(
-                'flex items-center border-r bg-muted/50 py-2 pr-6 pl-4 font-medium text-default',
-                !isLast && 'border-b',
-              )}
+              className={cn('zen-data-card-label', !isLast && 'zen-data-card-label--divided')}
             >
               {row?.label}
             </div>
             <div
               data-slot="data-card-value"
-              className={cn(
-                'flex min-w-0 items-center px-4 py-2 wrap-anywhere',
-                !isLast && 'border-b',
-              )}
+              className={cn('zen-data-card-value', !isLast && 'zen-data-card-value--divided')}
             >
               {row?.value}
             </div>

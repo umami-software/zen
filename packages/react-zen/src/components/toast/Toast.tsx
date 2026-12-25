@@ -7,21 +7,18 @@ import { cn } from '@/lib/utils';
 
 const TOAST_CLOSE_ACTION = 'close';
 
-const toastVariants = cva(
-  'pointer-events-auto flex w-full min-w-72 max-w-sm items-center gap-3 rounded-lg border bg-elevated p-4 text-sm text-default shadow-lg',
-  {
-    variants: {
-      variant: {
-        default: '',
-        success: 'text-success **:data-[slot=toast-description]:text-success/90',
-        destructive: 'text-danger **:data-[slot=toast-description]:text-danger/90',
-      },
-    },
-    defaultVariants: {
-      variant: 'default',
+const toastVariants = cva('zen-toast', {
+  variants: {
+    variant: {
+      default: '',
+      success: 'zen-toast--variant-success',
+      destructive: 'zen-toast--variant-destructive',
     },
   },
-);
+  defaultVariants: {
+    variant: 'default',
+  },
+});
 
 export interface ToastProps extends HTMLAttributes<HTMLDivElement> {
   children?: ReactNode;
@@ -55,16 +52,16 @@ export function Toast({
       data-variant={variant}
       className={cn(toastVariants({ variant }), className)}
     >
-      <div data-slot="toast-content" className="flex flex-1 flex-col gap-1">
+      <div data-slot="toast-content" className="zen-toast-content">
         {title && (
-          <div data-slot="toast-title" className="font-medium">
+          <div data-slot="toast-title" className="zen-toast-title">
             {title}
           </div>
         )}
         {message && (
           <div
             data-slot="toast-description"
-            className={cn(title && variant === 'default' && 'text-muted')}
+            className={cn(title && variant === 'default' && 'zen-toast-description')}
           >
             {message}
           </div>
@@ -85,7 +82,7 @@ export function Toast({
           size="icon-xs"
           aria-label="Close"
           data-slot="toast-close"
-          className="shrink-0 self-start text-muted hover:text-default"
+          className="zen-toast-close"
           onClick={() => onClose?.(TOAST_CLOSE_ACTION)}
         >
           <X />

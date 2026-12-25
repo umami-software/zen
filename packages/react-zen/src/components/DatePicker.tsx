@@ -186,7 +186,7 @@ export function DatePicker(props: DatePickerProps) {
                     }
                   }}
                   className={cn(
-                    'w-full justify-start text-left font-normal data-empty:text-muted',
+                    'zen-date-picker-button',
                     triggerProps?.className as string | undefined,
                     className,
                   )}
@@ -199,7 +199,7 @@ export function DatePicker(props: DatePickerProps) {
             <PopoverContent
               ref={contentRef}
               data-zen="date-picker-content"
-              className="w-auto p-0"
+              className="zen-date-picker-popover-content"
               align="start"
             >
               <Calendar

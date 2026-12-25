@@ -1,0 +1,78 @@
+// Cascade order matters for shorthands and logical sides at each breakpoint.
+export const sizes = [
+  'width',
+  'min-width',
+  'max-width',
+  'height',
+  'min-height',
+  'max-height',
+  'grid-template-columns',
+  'grid-template-rows',
+] as const;
+export const keywords = ['inherit', 'initial', 'unset', 'revert', 'revert-layer'] as const;
+
+export const responsiveProperties = [
+  ...sizes,
+  'display',
+  'position',
+  'overflow',
+  'overflow-x',
+  'overflow-y',
+  'cursor',
+  'pointer-events',
+  'border-width',
+  'border-radius',
+  'box-shadow',
+  'padding',
+  'padding-inline',
+  'padding-block',
+  'padding-top',
+  'padding-right',
+  'padding-bottom',
+  'padding-left',
+  'margin',
+  'margin-inline',
+  'margin-block',
+  'margin-top',
+  'margin-right',
+  'margin-bottom',
+  'margin-left',
+  'space-x',
+  'space-y',
+  'gap',
+  'column-gap',
+  'row-gap',
+  'grid-auto-flow',
+  'flex-direction',
+  'flex-wrap',
+  'align-content',
+  'align-items',
+  'align-self',
+  'justify-content',
+  'justify-items',
+  'justify-self',
+  'font-size',
+  'line-height',
+  'font-weight',
+  'font-style',
+  'letter-spacing',
+  'text-align',
+  'text-wrap',
+  'text-transform',
+  'text-indent',
+  'vertical-align',
+  'word-break',
+  'overflow-wrap',
+  'white-space',
+  'text-overflow',
+  'text-decoration-line',
+  'text-decoration-style',
+  'opacity',
+] as const;
+
+export const colors = ['color', 'background-color', 'border-color'] as const;
+export const states = ['hover', 'focus', 'active'] as const;
+export type StyleProperty =
+  | (typeof responsiveProperties)[number]
+  | (typeof colors)[number]
+  | 'text-decoration-color';

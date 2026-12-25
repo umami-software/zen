@@ -19,12 +19,12 @@ import type { DataTableCardContext, DataTableModel, DataTableRowView } from './u
 const SELECTION_COLUMN_WIDTH = '2.5rem';
 
 // Rows are grids. The first and last cells get extra padding so content sits clear of the border.
-const ROW_CLASS = 'grid [&>*:first-child]:pl-4 [&>*:last-child]:pr-4';
+const ROW_CLASS = 'zen-data-table-row-base';
 
 const alignClasses = {
-  start: 'justify-start text-left',
-  center: 'justify-center text-center',
-  end: 'justify-end text-right',
+  start: 'zen-data-table-align--start',
+  center: 'zen-data-table-align--center',
+  end: 'zen-data-table-align--end',
 };
 
 function DataTableEmpty({ emptyState }: { emptyState: ReactNode }) {
@@ -32,7 +32,7 @@ function DataTableEmpty({ emptyState }: { emptyState: ReactNode }) {
     <div
       data-slot="data-table-empty"
       style={{ gridColumn: '1 / -1' }}
-      className="py-10 text-center text-sm text-muted"
+      className="zen-data-table-empty"
     >
       {emptyState}
     </div>
@@ -47,12 +47,12 @@ function DataTablePagination<TData>({ model }: { model: DataTableModel<TData> })
     <div
       data-slot="data-table-pagination"
       style={{ gridColumn: '1 / -1' }}
-      className="flex w-full items-center justify-between gap-4 py-3 text-sm text-muted"
+      className="zen-data-table-pagination"
     >
       <span>
         Page {pagination.pageIndex + 1} of {pagination.pageCount}
       </span>
-      <div className="flex gap-2">
+      <div className="zen-data-table-pagination-controls">
         <Button
           variant="outline"
           size="sm"
@@ -120,19 +120,12 @@ export function DataTableTableLayout<TData>({
       // whose rows are shown while some of their values still load.
       aria-busy={isLoading || tableProps['aria-busy']}
       // Preflight sets `table { border-color: inherit }`, so the border color is set explicitly.
-      className={cn(
-        'grid overflow-hidden rounded-lg border border-default bg-card text-default',
-        className,
-      )}
+      className={cn('zen-data-table', className)}
     >
-      <TableHeader role="rowgroup" className="contents">
-        <TableRow
-          role="row"
-          className={cn(ROW_CLASS, 'bg-muted/50 hover:bg-hover/50')}
-          style={rowStyle}
-        >
+      <TableHeader role="rowgroup" className="zen-data-table-header">
+        <TableRow role="row" className={cn(ROW_CLASS, 'zen-data-table-row')} style={rowStyle}>
           {selection.isSelectable && (
-            <TableHead role="columnheader" className="flex items-center">
+            <TableHead role="columnheader" className="zen-data-table-head">
               {selection.mode === 'multiple' && (
                 <Checkbox
                   aria-label="Select all rows"
@@ -163,19 +156,22 @@ export function DataTableTableLayout<TData>({
                         : 'none'
                     : undefined
                 }
-                className={cn('flex items-center', column.align && alignClasses[column.align])}
+                className={cn('zen-data-table-head', column.align && alignClasses[column.align])}
               >
                 {column.sortable ? (
                   <button
                     type="button"
                     data-slot="data-table-sort"
                     onClick={columnSort?.toggle}
-                    className="-mx-2 inline-flex h-7 cursor-pointer items-center gap-1 rounded-md px-2 font-medium outline-none hover:bg-hover focus-visible:ring-3 focus-visible:ring-focus/50"
+                    className="zen-data-table-button"
                   >
                     {column.label}
                     <SortIcon
                       aria-hidden="true"
-                      className={cn('size-3.5', !sorted && 'text-muted')}
+                      className={cn(
+                        'zen-data-table-sort-icon',
+                        !sorted && 'zen-data-table-sort-icon--inactive',
+                      )}
                     />
                   </button>
                 ) : (
@@ -186,7 +182,7 @@ export function DataTableTableLayout<TData>({
           })}
         </TableRow>
       </TableHeader>
-      <TableBody role="rowgroup" className="contents">
+      <TableBody role="rowgroup" className="zen-data-table-body">
         {status === 'loading' &&
           skeletonRows.map(skeletonRow => (
             <TableRow
@@ -194,12 +190,12 @@ export function DataTableTableLayout<TData>({
               role="row"
               aria-hidden="true"
               data-skeleton=""
-              className={cn(ROW_CLASS, 'hover:bg-transparent')}
+              className={cn(ROW_CLASS, 'zen-data-table-row--skeleton')}
               style={rowStyle}
             >
               {selection.isSelectable && (
-                <TableCell role="cell" className="flex items-center">
-                  <Skeleton className="size-4 rounded-[4px]" />
+                <TableCell role="cell" className="zen-data-table-cell">
+                  <Skeleton className="zen-data-table-skeleton" />
                 </TableCell>
               )}
               {skeletonRow.cells.map(({ column, width }) => (
@@ -207,17 +203,17 @@ export function DataTableTableLayout<TData>({
                   key={column.id}
                   role="cell"
                   className={cn(
-                    'flex min-w-0 items-center',
+                    'zen-data-table-cell--skeleton',
                     column.align && alignClasses[column.align],
                   )}
                 >
-                  <Skeleton className="my-0.5 h-4" style={{ width }} />
+                  <Skeleton className="zen-data-table-skeleton-value" style={{ width }} />
                 </TableCell>
               ))}
             </TableRow>
           ))}
         {status === 'empty' && (
-          <TableRow role="row" className="grid hover:bg-transparent" style={rowStyle}>
+          <TableRow role="row" className="zen-data-table-row--body" style={rowStyle}>
             <TableCell role="cell" style={{ gridColumn: '1 / -1' }}>
               <DataTableEmpty emptyState={emptyState} />
             </TableCell>
@@ -234,7 +230,7 @@ export function DataTableTableLayout<TData>({
               style={rowStyle}
             >
               {selection.isSelectable && (
-                <TableCell role="cell" className="flex items-center">
+                <TableCell role="cell" className="zen-data-table-cell">
                   <DataTableRowCheckbox row={row} />
                 </TableCell>
               )}
@@ -260,7 +256,7 @@ export function DataTableTableLayout<TData>({
                     key={id}
                     role="cell"
                     className={cn(
-                      'flex min-w-0 items-center whitespace-normal wrap-anywhere',
+                      'zen-data-table-cell--body',
                       align && alignClasses[align],
                       cellClassName,
                     )}
@@ -280,7 +276,7 @@ export function DataTableTableLayout<TData>({
   }
 
   return (
-    <div data-slot="data-table-wrapper" className="flex w-full flex-col">
+    <div data-slot="data-table-wrapper" className="zen-data-table-table-layout">
       {tableElement}
       <DataTablePagination model={model} />
     </div>
@@ -334,7 +330,7 @@ export function DataTableCardLayout<TData>({
               data-slot="data-table-card"
               data-skeleton=""
               aria-hidden="true"
-              className="min-w-0"
+              className="zen-data-table-card-layout"
             >
               {renderCardSkeleton(skeletonRow.index)}
             </div>
@@ -345,11 +341,21 @@ export function DataTableCardLayout<TData>({
               aria-hidden="true"
               data={[
                 ...(selection.isSelectable
-                  ? [{ label: '', value: <Skeleton className="size-4 rounded-[4px]" /> }]
+                  ? [
+                      {
+                        label: '',
+                        value: <Skeleton className="zen-data-table-card-layout-skeleton" />,
+                      },
+                    ]
                   : []),
                 ...skeletonRow.cells.map(({ column, width }) => ({
                   label: column.label,
-                  value: <Skeleton className="my-0.5 h-4" style={{ width }} />,
+                  value: (
+                    <Skeleton
+                      className="zen-data-table-card-layout-skeleton-value"
+                      style={{ width }}
+                    />
+                  ),
                 })),
               ]}
             />
@@ -365,7 +371,7 @@ export function DataTableCardLayout<TData>({
                 data-slot="data-table-card"
                 data-row-id={row.id}
                 data-state={row.isSelected ? 'selected' : undefined}
-                className="min-w-0"
+                className="zen-data-table-card-layout"
               >
                 {renderCard(row.original, row.getCardContext())}
               </div>

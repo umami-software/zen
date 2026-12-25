@@ -1,0 +1,59 @@
+.zen-toast {
+  pointer-events: auto;
+  display: flex;
+  width: 100%;
+  max-width: var(--container-sm);
+  min-width: var(--space-72);
+  align-items: center;
+  gap: var(--space-3);
+  border-radius: var(--radius);
+  border-style: solid;
+  border-width: 1px;
+  background-color: var(--surface-elevated);
+  padding: var(--space-4);
+  font-size: var(--font-size-sm);
+  line-height: var(--font-leading-sm);
+  color: var(--text-default);
+  --zen-shadow: var(--shadow-lg);
+  box-shadow: var(--zen-ring-shadow), var(--zen-shadow);
+}
+
+.zen-toast--variant-success {
+  color: var(--text-success);
+  & [data-slot="toast-description"] {
+    color: color-mix(in oklab, var(--text-success) 90%, transparent);
+  }
+}
+
+.zen-toast--variant-destructive {
+  color: var(--text-danger);
+  & [data-slot="toast-description"] {
+    color: color-mix(in oklab, var(--text-danger) 90%, transparent);
+  }
+}
+
+.zen-toast-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.zen-toast-title {
+  font-weight: var(--font-weight-medium);
+}
+
+.zen-toast-description {
+  color: var(--text-muted);
+}
+
+.zen-toast-close {
+  flex-shrink: 0;
+  align-self: flex-start;
+  color: var(--text-muted);
+  &:hover {
+    @media (hover: hover) {
+      color: var(--text-default);
+    }
+  }
+}

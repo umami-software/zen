@@ -24,7 +24,7 @@ function Pagination({
   "aria-label": label = "pagination",
   ...props
 }: PaginationProps) {
-  const styles = cn("mx-auto flex w-full justify-center", className)
+  const styles = cn("zen-pagination", className)
   if (props.pageCount === undefined && props.total === undefined) {
     return (
       <nav
@@ -39,20 +39,20 @@ function Pagination({
 
   const step = buttonVariants({
     variant: "ghost",
-    className: "aria-disabled:opacity-50",
+    className: "zen-pagination-step",
   })
   return (
     <SDK.Pagination aria-label={label} className={styles} {...props}>
-      <SDK.PaginationList className="flex items-center gap-1">
+      <SDK.PaginationList className="zen-pagination-list">
         {({ items }) => (
           <>
             <SDK.PaginationItem>
               <SDK.PaginationPrevious
-                className={cn(step, "pl-2!")}
+                className={cn(step, "zen-pagination-previous")}
                 aria-label="Go to previous page"
               >
                 <ChevronLeftIcon />
-                <span className="hidden sm:block">Previous</span>
+                <span className="zen-pagination-label">Previous</span>
               </SDK.PaginationPrevious>
             </SDK.PaginationItem>
             {items.map((item) => (
@@ -74,10 +74,10 @@ function Pagination({
             ))}
             <SDK.PaginationItem>
               <SDK.PaginationNext
-                className={cn(step, "pr-2!")}
+                className={cn(step, "zen-pagination-next")}
                 aria-label="Go to next page"
               >
-                <span className="hidden sm:block">Next</span>
+                <span className="zen-pagination-label">Next</span>
                 <ChevronRightIcon />
               </SDK.PaginationNext>
             </SDK.PaginationItem>
@@ -92,7 +92,7 @@ function PaginationList({ className, ...props }: React.ComponentProps<"ul">) {
   return (
     <ul
       data-slot="pagination-content"
-      className={cn("flex items-center gap-1", className)}
+      className={cn("zen-pagination-content", className)}
       {...props}
     />
   )
@@ -139,11 +139,11 @@ function PaginationPrevious({
     <PaginationLink
       aria-label="Go to previous page"
       size="default"
-      className={cn("pl-2!", className)}
+      className={cn("zen-pagination-previous", className)}
       {...props}
     >
       <ChevronLeftIcon data-icon="inline-start" />
-      <span className="hidden sm:block">{text}</span>
+      <span className="zen-pagination-label">{text}</span>
     </PaginationLink>
   )
 }
@@ -157,10 +157,10 @@ function PaginationNext({
     <PaginationLink
       aria-label="Go to next page"
       size="default"
-      className={cn("pr-2!", className)}
+      className={cn("zen-pagination-next", className)}
       {...props}
     >
-      <span className="hidden sm:block">{text}</span>
+      <span className="zen-pagination-label">{text}</span>
       <ChevronRightIcon data-icon="inline-end" />
     </PaginationLink>
   )
@@ -174,14 +174,11 @@ function PaginationEllipsis({
     <span
       aria-hidden
       data-slot="pagination-ellipsis"
-      className={cn(
-        "flex size-9 items-center justify-center [&_svg:not([class*='size-'])]:size-4",
-        className
-      )}
+      className={cn("zen-pagination-ellipsis", className)}
       {...props}
     >
       <MoreHorizontalIcon />
-      <span className="sr-only">More pages</span>
+      <span className="zen-visually-hidden">More pages</span>
     </span>
   )
 }

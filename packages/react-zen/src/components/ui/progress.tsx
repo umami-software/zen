@@ -30,7 +30,7 @@ function Progress({
     <SDK.Progress
       value={value}
       data-slot="progress"
-      className={cn("flex flex-wrap gap-3", className)}
+      className={cn("zen-progress", className)}
       {...props}
     >
       {children}
@@ -48,10 +48,7 @@ function ProgressTrack({
 }: PartProps<typeof SDK.ProgressTrack>) {
   return (
     <SDK.ProgressTrack
-      className={cn(
-        "relative flex h-1.5 w-full items-center overflow-x-hidden rounded-full bg-muted",
-        className
-      )}
+      className={cn("zen-progress-track", className)}
       data-slot="progress-track"
       {...props}
     />
@@ -64,7 +61,7 @@ function ProgressIndicator({
 }: PartProps<typeof SDK.ProgressIndicator>) {
   return (
     <SDK.ProgressIndicator
-      className={cn("h-full bg-accent transition-all", className)}
+      className={cn("zen-progress-indicator", className)}
       {...props}
     />
   )
@@ -76,7 +73,7 @@ function ProgressLabel({
 }: PartProps<typeof SDK.ProgressLabel>) {
   return (
     <SDK.ProgressLabel
-      className={cn("text-sm font-medium", className)}
+      className={cn("zen-progress-label", className)}
       data-slot="progress-label"
       {...props}
     />
@@ -89,7 +86,7 @@ function ProgressValue({
 }: PartProps<typeof SDK.ProgressValue>) {
   return (
     <SDK.ProgressValue
-      className={cn("ml-auto text-sm text-muted tabular-nums", className)}
+      className={cn("zen-progress-value", className)}
       data-slot="progress-value"
       {...props}
     />

@@ -17,7 +17,7 @@ function SelectGroup({
   ...props
 }: PartProps<typeof SDK.SelectGroup>) {
   return (
-    <SDK.SelectGroup className={cn("scroll-my-1 p-1", className)} {...props} />
+    <SDK.SelectGroup className={cn("zen-select-group", className)} {...props} />
   )
 }
 
@@ -29,10 +29,7 @@ function SelectValue<T = string>({
   children?: React.ReactNode | ((value: T) => React.ReactNode)
 }) {
   return (
-    <SDK.SelectValue
-      className={cn("flex flex-1 text-left", className)}
-      {...props}
-    >
+    <SDK.SelectValue className={cn("zen-select-value", className)} {...props}>
       {typeof children === "function"
         ? (state) => children(state.value as T)
         : children}
@@ -51,14 +48,11 @@ function SelectTrigger({
   return (
     <SDK.SelectTrigger
       data-size={size}
-      className={cn(
-        "flex w-fit items-center justify-between gap-1.5 rounded-md border border-input bg-transparent py-2 pr-2 pl-2.5 text-sm whitespace-nowrap shadow-xs transition-[color,box-shadow] outline-none focus-visible:border-focus focus-visible:ring-3 focus-visible:ring-focus/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-danger aria-invalid:ring-3 aria-invalid:ring-danger/20 data-placeholder:text-muted data-[size=default]:h-9 data-[size=sm]:h-8 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-danger/50 dark:aria-invalid:ring-danger/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        className
-      )}
+      className={cn("zen-select-trigger", className)}
       {...props}
     >
       {children}
-      <ChevronDownIcon className="pointer-events-none size-4 text-muted" />
+      <ChevronDownIcon className="zen-select-icon-size-md" />
     </SDK.SelectTrigger>
   )
 }
@@ -71,10 +65,7 @@ function SelectInput({
   return (
     <SDK.SelectInput
       render={render}
-      className={cn(
-        "shrink-0 rounded-none border-0 border-b shadow-none focus-visible:ring-0",
-        className
-      )}
+      className={cn("zen-select-input", className)}
       {...props}
     />
   )
@@ -85,22 +76,13 @@ function SelectEmpty({
   ...props
 }: PartProps<typeof SDK.SelectEmpty>) {
   return (
-    <SDK.SelectEmpty
-      className={cn(
-        "p-2 text-center text-sm text-muted empty:hidden",
-        className
-      )}
-      {...props}
-    />
+    <SDK.SelectEmpty className={cn("zen-select-empty", className)} {...props} />
   )
 }
 
 function SelectList({ className, ...props }: PartProps<typeof SDK.SelectList>) {
   return (
-    <SDK.SelectList
-      className={cn("min-h-0 overflow-y-auto overscroll-contain", className)}
-      {...props}
-    />
+    <SDK.SelectList className={cn("zen-select-list", className)} {...props} />
   )
 }
 
@@ -134,9 +116,9 @@ function SelectContent({
       className={cn(
         popupMotion,
         explicitList
-          ? "flex flex-col overflow-hidden"
-          : "overflow-x-hidden overflow-y-auto",
-        "relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) rounded-md bg-elevated text-default shadow-md ring-1 ring-foreground/10 duration-100",
+          ? "zen-select-content--with-list"
+          : "zen-select-content--scroll",
+        "zen-select-content",
         className
       )}
       {...props}
@@ -160,7 +142,7 @@ function SelectGroupLabel({
 }: PartProps<typeof SDK.SelectGroupLabel>) {
   return (
     <SDK.SelectGroupLabel
-      className={cn("px-2 py-1.5 text-xs text-muted", className)}
+      className={cn("zen-select-group-label", className)}
       {...props}
     />
   )
@@ -175,23 +157,18 @@ function SelectItem({
     <SDK.SelectItem
       // Keep the accessible name intact when the SDK wraps matches in <mark>.
       aria-label={typeof children === "string" ? children : undefined}
-      className={cn(
-        "relative flex w-full cursor-default items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm outline-hidden select-none data-highlighted:bg-hover data-highlighted:text-on-hover focus:bg-hover focus:text-on-hover not-data-[variant=destructive]:focus:**:text-on-hover data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
-        className
-      )}
+      className={cn("zen-select-item", className)}
       {...props}
     >
-      <SDK.SelectItemText className="flex flex-1 shrink-0 gap-2 whitespace-nowrap">
+      <SDK.SelectItemText className="zen-select-item-text">
         {typeof children === "string" || children == null
           ? children
           : () => children}
       </SDK.SelectItemText>
       <SDK.SelectItemIndicator
-        render={
-          <span className="pointer-events-none absolute right-2 flex size-4 items-center justify-center" />
-        }
+        render={<span className="zen-select-item-indicator" />}
       >
-        <CheckIcon className="pointer-events-none" />
+        <CheckIcon className="zen-select-item-check-icon" />
       </SDK.SelectItemIndicator>
     </SDK.SelectItem>
   )
@@ -203,7 +180,7 @@ function SelectSeparator({
 }: PartProps<typeof SDK.SelectSeparator>) {
   return (
     <SDK.SelectSeparator
-      className={cn("pointer-events-none -mx-1 my-1 h-px bg-border", className)}
+      className={cn("zen-select-separator", className)}
       {...props}
     />
   )
@@ -215,10 +192,7 @@ function SelectScrollUpArrow({
 }: PartProps<typeof SDK.SelectScrollUpArrow>) {
   return (
     <SDK.SelectScrollUpArrow
-      className={cn(
-        "top-0 z-10 flex w-full cursor-default items-center justify-center bg-elevated py-1 [&_svg:not([class*='size-'])]:size-4",
-        className
-      )}
+      className={cn("zen-select-scroll-up-arrow", className)}
       {...props}
     >
       <ChevronUpIcon />
@@ -232,10 +206,7 @@ function SelectScrollDownArrow({
 }: PartProps<typeof SDK.SelectScrollDownArrow>) {
   return (
     <SDK.SelectScrollDownArrow
-      className={cn(
-        "bottom-0 z-10 flex w-full cursor-default items-center justify-center bg-elevated py-1 [&_svg:not([class*='size-'])]:size-4",
-        className
-      )}
+      className={cn("zen-select-scroll-down-arrow", className)}
       {...props}
     >
       <ChevronDownIcon />

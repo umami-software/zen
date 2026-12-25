@@ -1,0 +1,156 @@
+.zen-badge {
+  display: inline-flex;
+  height: var(--space-5);
+  width: fit-content;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  overflow: hidden;
+  border-radius: var(--radius-4xl);
+  border-style: solid;
+  border-width: 1px;
+  border-color: transparent;
+  padding-inline: var(--space-2);
+  padding-block: var(--space-0_5);
+  font-size: var(--font-size-xs);
+  line-height: var(--font-leading-xs);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  transition-property: all;
+  transition-timing-function: var(--zen-ease, var(--ease-in-out));
+  transition-duration: var(--zen-duration, var(--duration-normal));
+  &:focus-visible {
+    border-color: var(--border-focus);
+    --zen-ring-shadow: 0 0 0 3px var(--zen-ring-color, currentcolor);
+    box-shadow: var(--zen-ring-shadow), var(--zen-shadow);
+    --zen-ring-color: color-mix(in oklab, var(--border-focus) 50%, transparent);
+  }
+  &:has([data-icon="inline-end"]) {
+    padding-right: var(--space-1_5);
+  }
+  &:has([data-icon="inline-start"]) {
+    padding-left: var(--space-1_5);
+  }
+  &[aria-invalid="true"] {
+    border-color: var(--border-danger);
+    --zen-ring-color: color-mix(
+      in oklab,
+      var(--surface-danger) 20%,
+      transparent
+    );
+  }
+  .dark & {
+    &[aria-invalid="true"] {
+      --zen-ring-color: color-mix(
+        in oklab,
+        var(--surface-danger) 40%,
+        transparent
+      );
+    }
+  }
+  & > svg {
+    pointer-events: none;
+    width: var(--space-3);
+    height: var(--space-3);
+  }
+}
+
+.zen-badge--variant-default {
+  background-color: var(--surface-accent);
+  color: var(--text-on-accent);
+  &:is(a) {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--surface-accent-hover);
+      }
+    }
+  }
+}
+
+.zen-badge--variant-secondary {
+  background-color: var(--surface-secondary);
+  color: var(--text-on-secondary);
+  &:is(a) {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--surface-hover-strong);
+      }
+    }
+  }
+}
+
+.zen-badge--variant-destructive {
+  background-color: var(--surface-danger-tint);
+  color: var(--text-on-danger-tint);
+  &:focus-visible {
+    --zen-ring-color: color-mix(
+      in oklab,
+      var(--surface-danger) 20%,
+      transparent
+    );
+  }
+  .dark & {
+    &:focus-visible {
+      --zen-ring-color: color-mix(
+        in oklab,
+        var(--surface-danger) 40%,
+        transparent
+      );
+    }
+  }
+  &:is(a) {
+    &:hover {
+      @media (hover: hover) {
+        background-color: color-mix(
+          in oklab,
+          var(--surface-danger) 20%,
+          transparent
+        );
+      }
+    }
+  }
+}
+
+.zen-badge--variant-outline {
+  border-color: var(--border-default);
+  color: var(--text-default);
+  &:is(a) {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--surface-hover);
+        color: var(--text-muted);
+      }
+    }
+  }
+}
+
+.zen-badge--variant-ghost {
+  &:hover {
+    @media (hover: hover) {
+      background-color: var(--surface-hover);
+      color: var(--text-muted);
+    }
+  }
+  .dark & {
+    &:hover {
+      @media (hover: hover) {
+        background-color: color-mix(
+          in oklab,
+          var(--surface-hover) 50%,
+          transparent
+        );
+      }
+    }
+  }
+}
+
+.zen-badge--variant-link {
+  color: var(--text-accent);
+  text-underline-offset: 4px;
+  &:hover {
+    @media (hover: hover) {
+      text-decoration-line: underline;
+    }
+  }
+}

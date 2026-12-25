@@ -5,22 +5,17 @@ import type * as React from "react"
 import { useClipboard } from "@/components/hooks/useClipboard"
 import { Button } from "@/components/ui/button"
 
-const codeBlockVariants = cva(
-  "group/code-block relative flex w-full min-w-0 flex-col overflow-hidden rounded-lg text-sm has-[>[data-slot=code-block-content]:focus-visible]:ring-3 has-[>[data-slot=code-block-content]:focus-visible]:ring-focus/50 data-[size=sm]:text-xs",
-  {
-    variants: {
-      variant: {
-        default:
-          "border border-input text-default has-[>[data-slot=code-block-content]:focus-visible]:border-focus dark:bg-input/30",
-        destructive:
-          "border border-danger/30 text-danger dark:border-danger/40",
-      },
+const codeBlockVariants = cva("zen-code-block", {
+  variants: {
+    variant: {
+      default: "zen-code-block--variant-default",
+      destructive: "zen-code-block--variant-destructive",
     },
-    defaultVariants: {
-      variant: "default",
-    },
-  }
-)
+  },
+  defaultVariants: {
+    variant: "default",
+  },
+})
 
 function CodeBlock({
   className,
@@ -44,10 +39,7 @@ function CodeBlockHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="code-block-header"
-      className={cn(
-        "flex min-w-0 shrink-0 items-center gap-2 px-4 pt-4 text-muted group-data-[size=sm]/code-block:px-3 group-data-[size=sm]/code-block:pt-3 group-data-[variant=destructive]/code-block:text-danger *:has-[>[data-slot=code-block-title]]:min-w-0",
-        className
-      )}
+      className={cn("zen-code-block-header", className)}
       {...props}
     />
   )
@@ -57,10 +49,7 @@ function CodeBlockTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="code-block-title"
-      className={cn(
-        "min-w-0 truncate font-sans text-sm font-medium text-default group-data-[size=sm]/code-block:text-xs group-data-[variant=destructive]/code-block:text-danger [&_svg]:pointer-events-none [&_svg]:inline-block [&_svg]:align-middle [&_svg:not([class*='size-'])]:size-4 group-data-[size=sm]/code-block:[&_svg:not([class*='size-'])]:size-3.5 *:[svg]:me-1.5",
-        className
-      )}
+      className={cn("zen-code-block-title", className)}
       {...props}
     />
   )
@@ -73,10 +62,7 @@ function CodeBlockActions({
   return (
     <div
       data-slot="code-block-actions"
-      className={cn(
-        "-my-1 ms-auto -me-1.5 flex shrink-0 items-center gap-1 [[data-slot=code-block]>&]:absolute [[data-slot=code-block]>&]:end-3 [[data-slot=code-block]>&]:top-3 [[data-slot=code-block]>&]:z-10 [[data-slot=code-block]>&]:m-0 [[data-slot=code-block]>&]:opacity-0 [[data-slot=code-block]>&]:transition-opacity [[data-slot=code-block]>&]:group-focus-within/code-block:opacity-100 [[data-slot=code-block]>&]:group-hover/code-block:opacity-100 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:end-2 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:top-2 [[data-slot=code-block]>&]:pointer-coarse:opacity-100 [[data-slot=code-block]>&]:*:[button]:bg-base [[data-slot=code-block]>&]:*:[button]:ring-1 [[data-slot=code-block]>&]:*:[button]:ring-foreground/10",
-        className
-      )}
+      className={cn("zen-code-block-actions", className)}
       {...props}
     />
   )
@@ -109,7 +95,7 @@ function CodeBlockCopyButton({
       >
         {copied ? <CheckIcon /> : <CopyIcon />}
       </Button>
-      <span aria-live="polite" className="sr-only">
+      <span aria-live="polite" className="zen-visually-hidden">
         {copied ? "Copied" : ""}
       </span>
     </>
@@ -137,16 +123,10 @@ function CodeBlockContent({
       dir="ltr"
       tabIndex={0}
       style={{ counterReset: `line ${startLine - 1}`, ...style }}
-      className={cn(
-        "min-h-0 min-w-0 scroll-fade-x scrollbar-thin overflow-auto px-4 py-4 text-start font-mono leading-relaxed outline-none group-has-data-[slot=code-block-footer]/code-block:pb-2 group-has-data-[slot=code-block-header]/code-block:pt-2 group-data-[size=sm]/code-block:px-3 group-data-[size=sm]/code-block:py-3 group-data-[size=sm]/code-block:group-has-data-[slot=code-block-header]/code-block:pt-1.5 data-wrap:scroll-fade-y data-wrap:wrap-break-word data-wrap:whitespace-pre-wrap",
-        className
-      )}
+      className={cn("zen-code-block-content", className)}
       {...props}
     >
-      <code
-        data-slot="code-block-code"
-        className="grid min-h-lh min-w-max content-start in-data-numbered:grid-cols-[auto_1fr] in-data-wrap:min-w-0"
-      >
+      <code data-slot="code-block-code" className="zen-code-block-code">
         {lineNumbers && typeof children === "string"
           ? children
               .replace(/\n$/, "")
@@ -161,22 +141,19 @@ function CodeBlockContent({
   )
 }
 
-const codeBlockLineVariants = cva(
-  "relative -mx-4 block min-h-lh px-4 group-data-[size=sm]/code-block:-mx-3 group-data-[size=sm]/code-block:px-3 before:min-w-6 before:text-end before:text-muted after:absolute after:start-1 after:top-0 after:text-muted after:select-none in-data-numbered:col-span-2 in-data-numbered:grid in-data-numbered:grid-cols-subgrid in-data-numbered:gap-x-3 in-data-numbered:[counter-increment:line] in-data-numbered:before:content-[counter(line)] in-data-numbered:before:select-none in-data-numbered:supports-[content:counter(line)_/_'']:before:content-[counter(line)_/_'']",
-  {
-    variants: {
-      variant: {
-        default: "",
-        added: "bg-muted after:content-['+']",
-        removed: "bg-danger/10 after:text-danger after:content-['−']",
-        highlighted: "bg-muted",
-      },
+const codeBlockLineVariants = cva("zen-code-block-line", {
+  variants: {
+    variant: {
+      default: "",
+      added: "zen-code-block-line--variant-added",
+      removed: "zen-code-block-line--variant-removed",
+      highlighted: "zen-code-block-line--variant-highlighted",
     },
-    defaultVariants: {
-      variant: "default",
-    },
-  }
-)
+  },
+  defaultVariants: {
+    variant: "default",
+  },
+})
 
 function CodeBlockLine({
   className,
@@ -198,7 +175,10 @@ function CodeBlockLine({
       className={cn(codeBlockLineVariants({ variant }), className)}
       {...props}
     >
-      <span data-slot="code-block-line-content" className="min-w-0">
+      <span
+        data-slot="code-block-line-content"
+        className="zen-code-block-line-content"
+      >
         {empty ? "\n" : children}
       </span>
     </span>
@@ -209,10 +189,7 @@ function CodeBlockFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="code-block-footer"
-      className={cn(
-        "flex min-w-0 shrink-0 items-center gap-2 px-4 pb-4 text-muted group-data-[size=sm]/code-block:px-3 group-data-[size=sm]/code-block:pb-3",
-        className
-      )}
+      className={cn("zen-code-block-footer", className)}
       {...props}
     />
   )

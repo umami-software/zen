@@ -1,0 +1,205 @@
+@property --zen-enter-opacity {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --zen-enter-scale {
+  syntax: "<number>|<percentage>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --zen-enter-translate-x {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --zen-enter-translate-y {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --zen-exit-opacity {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --zen-exit-scale {
+  syntax: "<number>|<percentage>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --scroll-fade-s {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --scroll-fade-e {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --scroll-fade-mask {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --zen-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+
+@property --zen-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --zen-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --zen-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+
+@property --zen-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --zen-duration {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --zen-translate-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --zen-translate-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --zen-ease {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --zen-scale-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --zen-scale-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --zen-scale-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --zen-content {
+  syntax: "*";
+  initial-value: "";
+  inherits: false;
+}
+
+@property --zen-space-x-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --zen-border-spacing-x {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --zen-border-spacing-y {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes zen-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes zen-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes zen-enter {
+  from {
+    opacity: var(--zen-enter-opacity, 1);
+    transform: translate3d(var(--zen-enter-translate-x, 0), var(--zen-enter-translate-y, 0), 0)
+      scale3d(var(--zen-enter-scale, 1), var(--zen-enter-scale, 1), var(--zen-enter-scale, 1))
+      rotate(var(--zen-enter-rotate, 0));
+    filter: blur(var(--zen-enter-blur, 0));
+  }
+}
+
+@keyframes zen-exit {
+  to {
+    opacity: var(--zen-exit-opacity, 1);
+    transform: translate3d(var(--zen-exit-translate-x, 0), var(--zen-exit-translate-y, 0), 0)
+      scale3d(var(--zen-exit-scale, 1), var(--zen-exit-scale, 1), var(--zen-exit-scale, 1))
+      rotate(var(--zen-exit-rotate, 0));
+    filter: blur(var(--zen-exit-blur, 0));
+  }
+}
+
+@keyframes zen-caret-blink {
+  0%,
+  70%,
+  100% {
+    opacity: 1;
+  }
+  20%,
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes scroll-fade-reveal-s {
+  from {
+    --scroll-fade-s: 0px;
+  }
+  to {
+    --scroll-fade-s: var(--_scroll-fade-size-s, var(--scroll-fade-size, min(12%, var(--space-10))));
+  }
+}
+
+@keyframes scroll-fade-reveal-e {
+  from {
+    --scroll-fade-e: var(--_scroll-fade-size-e, var(--scroll-fade-size, min(12%, var(--space-10))));
+  }
+  to {
+    --scroll-fade-e: 0px;
+  }
+}

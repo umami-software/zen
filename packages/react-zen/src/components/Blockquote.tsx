@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { cn } from './lib/tailwind';
+import { cn } from '../lib/styleProps';
 import { Text, type TextProps } from './Text';
 
 export interface BlockquoteProps extends Omit<TextProps, 'as'> {
@@ -8,11 +8,7 @@ export interface BlockquoteProps extends Omit<TextProps, 'as'> {
 
 export function Blockquote({ className, children, ...props }: BlockquoteProps) {
   return (
-    <Text
-      {...props}
-      as="blockquote"
-      className={cn('border-l-2 border-default pl-6 italic', className)}
-    >
+    <Text {...props} as="blockquote" className={cn('zen-blockquote-text', className)}>
       {children}
     </Text>
   );

@@ -1,0 +1,101 @@
+.zen-checkbox {
+  position: relative;
+  display: flex;
+  width: var(--space-4);
+  height: var(--space-4);
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--border-input);
+  --zen-shadow: var(--shadow-xs);
+  box-shadow: var(--zen-ring-shadow), var(--zen-shadow);
+  transition-property: box-shadow;
+  transition-timing-function: var(--zen-ease, var(--ease-in-out));
+  transition-duration: var(--zen-duration, var(--duration-normal));
+  outline-style: none;
+  :where(.zen-field):has(*:disabled) & {
+    opacity: 50%;
+  }
+  :where(.zen-field-label):has(*:is(:focus-visible)) & {
+    --zen-ring-shadow: 0 0 transparent;
+    box-shadow: var(--zen-ring-shadow), var(--zen-shadow);
+    &:not(
+        *:where([data-state="checked"]),
+        *:where([data-checked]:not([data-checked="false"]))
+      ) {
+      border-color: var(--border-input);
+    }
+    &:where([data-state="checked"]),
+    &:where([data-checked]:not([data-checked="false"])) {
+      border-color: var(--border-accent);
+    }
+  }
+  &::after {
+    position: absolute;
+    inset-inline: calc(-1 * var(--space-3));
+    content: var(--zen-content);
+    inset-block: calc(-1 * var(--space-2));
+  }
+  &:focus-visible {
+    border-color: var(--border-focus);
+    --zen-ring-shadow: 0 0 0 3px var(--zen-ring-color, currentcolor);
+    box-shadow: var(--zen-ring-shadow), var(--zen-shadow);
+    --zen-ring-color: color-mix(in oklab, var(--border-focus) 50%, transparent);
+  }
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 50%;
+  }
+  &[aria-invalid="true"] {
+    border-color: var(--border-danger);
+    --zen-ring-shadow: 0 0 0 3px var(--zen-ring-color, currentcolor);
+    box-shadow: var(--zen-ring-shadow), var(--zen-shadow);
+    --zen-ring-color: color-mix(
+      in oklab,
+      var(--surface-danger) 20%,
+      transparent
+    );
+    &[aria-checked="true"] {
+      border-color: var(--border-accent);
+    }
+  }
+  &[data-indeterminate] {
+    background-color: var(--surface-accent);
+    color: var(--text-on-accent);
+  }
+  .dark & {
+    background-color: color-mix(in oklab, var(--border-input) 30%, transparent);
+    &[aria-invalid="true"] {
+      border-color: color-mix(in oklab, var(--border-danger) 50%, transparent);
+      --zen-ring-color: color-mix(
+        in oklab,
+        var(--surface-danger) 40%,
+        transparent
+      );
+    }
+    &:where([data-state="checked"]),
+    &:where([data-checked]:not([data-checked="false"])) {
+      background-color: var(--surface-accent);
+    }
+  }
+  &:where([data-state="checked"]),
+  &:where([data-checked]:not([data-checked="false"])) {
+    border-color: var(--border-accent);
+    background-color: var(--surface-accent);
+    color: var(--text-on-accent);
+  }
+}
+
+.zen-checkbox-indicator {
+  display: grid;
+  place-content: center;
+  color: currentcolor;
+  transition-property: none;
+  & > svg {
+    width: var(--space-3_5);
+    height: var(--space-3_5);
+  }
+}

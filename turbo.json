@@ -11,8 +11,7 @@
         "dist/**",
         "layer.css",
         "styles.css",
-        "styles.full.css",
-        "src/styles/safelist.css"
+        "styles.full.css"
       ]
     },
     "dev": {

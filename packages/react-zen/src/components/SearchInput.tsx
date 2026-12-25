@@ -141,7 +141,7 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(functi
               aria-describedby={fieldControl['aria-describedby']}
               aria-labelledby={fieldControl['aria-labelledby']}
               aria-label={isLabelled ? props['aria-label'] : 'Search'}
-              className="[&::-webkit-search-cancel-button]:hidden"
+              className="zen-search-input-input-group-input"
               onChange={handleChange}
               onKeyDown={event => {
                 onKeyDown?.(event);

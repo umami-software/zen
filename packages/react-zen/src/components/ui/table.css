@@ -1,0 +1,96 @@
+.zen-table-container {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.zen-table {
+  width: 100%;
+  caption-side: bottom;
+  font-size: var(--font-size-sm);
+  line-height: var(--font-leading-sm);
+}
+
+.zen-table-header {
+  & tr {
+    border-bottom-style: solid;
+    border-bottom-width: 1px;
+  }
+}
+
+.zen-table-body {
+  & tr:last-child {
+    border-style: solid;
+    border-width: 0px;
+  }
+}
+
+.zen-table-footer {
+  border-top-style: solid;
+  border-top-width: 1px;
+  background-color: color-mix(
+    in oklab,
+    var(--surface-secondary) 50%,
+    transparent
+  );
+  font-weight: var(--font-weight-medium);
+  & > tr {
+    &:last-child {
+      border-bottom-style: solid;
+      border-bottom-width: 0px;
+    }
+  }
+}
+
+.zen-table-row {
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  &:hover {
+    @media (hover: hover) {
+      background-color: color-mix(
+        in oklab,
+        var(--surface-hover) 50%,
+        transparent
+      );
+    }
+  }
+  &:has([aria-expanded="true"]) {
+    background-color: color-mix(
+      in oklab,
+      var(--surface-secondary) 50%,
+      transparent
+    );
+  }
+  &[data-state="selected"] {
+    background-color: var(--surface-secondary);
+  }
+}
+
+.zen-table-head {
+  height: var(--space-10);
+  padding-inline: var(--space-2);
+  text-align: left;
+  vertical-align: middle;
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  color: var(--text-default);
+  &:has([role="checkbox"]) {
+    padding-right: var(--space-0);
+  }
+}
+
+.zen-table-cell {
+  padding: var(--space-2);
+  vertical-align: middle;
+  white-space: nowrap;
+  &:has([role="checkbox"]) {
+    padding-right: var(--space-0);
+  }
+}
+
+.zen-table-caption {
+  margin-top: var(--space-4);
+  font-size: var(--font-size-sm);
+  line-height: var(--font-leading-sm);
+  color: var(--text-muted);
+}

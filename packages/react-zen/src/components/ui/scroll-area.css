@@ -1,0 +1,65 @@
+.zen-scroll-area {
+  position: relative;
+}
+
+.zen-scroll-area-viewport {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  transition-property: color, box-shadow;
+  transition-timing-function: var(--zen-ease, var(--ease-in-out));
+  transition-duration: var(--zen-duration, var(--duration-normal));
+  outline-style: none;
+  &:focus-visible {
+    --zen-ring-shadow: 0 0 0 3px var(--zen-ring-color, currentcolor);
+    box-shadow: var(--zen-ring-shadow), var(--zen-shadow);
+    --zen-ring-color: color-mix(in oklab, var(--border-focus) 50%, transparent);
+    outline-style: solid;
+    outline-width: 1px;
+  }
+}
+
+.zen-scroll-area-scroll-to-end {
+  position: absolute;
+  bottom: var(--space-3);
+  left: 50%;
+  --zen-translate-x: -50%;
+  translate: var(--zen-translate-x) var(--zen-translate-y);
+  &:not([data-visible]) {
+    display: none;
+  }
+}
+
+.zen-scroll-area-scrollbar {
+  display: flex;
+  touch-action: none;
+  padding: 1px;
+  transition-property:
+    color, background-color, border-color, outline-color, text-decoration-color,
+    fill, stroke, --zen-gradient-from, --zen-gradient-via, --zen-gradient-to;
+  transition-timing-function: var(--zen-ease, var(--ease-in-out));
+  transition-duration: var(--zen-duration, var(--duration-normal));
+  -webkit-user-select: none;
+  user-select: none;
+  &:where([data-orientation="horizontal"]) {
+    height: var(--space-2_5);
+    flex-direction: column;
+    border-top-style: solid;
+    border-top-width: 1px;
+    border-top-color: transparent;
+  }
+  &:where([data-orientation="vertical"]) {
+    height: 100%;
+    width: var(--space-2_5);
+    border-left-style: solid;
+    border-left-width: 1px;
+    border-left-color: transparent;
+  }
+}
+
+.zen-scroll-area-thumb {
+  position: relative;
+  flex: 1;
+  border-radius: var(--radius-full);
+  background-color: var(--border-default);
+}

@@ -40,10 +40,7 @@ function Command({
             ? (item, query) => filter(item.value, query, item.keywords)
             : filter
       }
-      className={cn(
-        "flex size-full flex-col overflow-hidden rounded-xl! bg-elevated p-1 text-default",
-        className
-      )}
+      className={cn("zen-command", className)}
       {...props}
     />
   )
@@ -66,13 +63,10 @@ function CommandDialog({
   return (
     <Dialog {...props}>
       <DialogContent
-        className={cn(
-          "top-1/3 translate-y-0 overflow-hidden rounded-xl! p-0",
-          className
-        )}
+        className={cn("zen-command-dialog-dialog-content", className)}
         showCloseButton={showCloseButton}
       >
-        <DialogHeader className="sr-only">
+        <DialogHeader className="zen-visually-hidden">
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
@@ -87,18 +81,18 @@ function CommandInput({
   ...props
 }: Omit<PartProps<typeof SDK.CommandInput>, "value" | "defaultValue">) {
   return (
-    <div data-slot="command-input-wrapper" className="p-1 pb-0">
-      <InputGroup className="h-8! rounded-lg! border-input/30 bg-input/30 shadow-none! *:data-[slot=input-group-addon]:pl-2!">
+    <div
+      data-slot="command-input-wrapper"
+      className="zen-command-input-wrapper"
+    >
+      <InputGroup className="zen-command-input-input-group">
         <SDK.CommandInput
           aria-label={props.placeholder || "Search commands"}
-          className={cn(
-            "w-full text-sm outline-hidden disabled:cursor-not-allowed disabled:opacity-50",
-            className
-          )}
+          className={cn("zen-command-input", className)}
           {...props}
         />
         <InputGroupAddon>
-          <SearchIcon className="size-4 shrink-0 opacity-50" />
+          <SearchIcon className="zen-command-input-search-icon" />
         </InputGroupAddon>
       </InputGroup>
     </div>
@@ -110,13 +104,7 @@ function CommandList({
   ...props
 }: PartProps<typeof SDK.CommandList>) {
   return (
-    <SDK.CommandList
-      className={cn(
-        "no-scrollbar max-h-72 scroll-py-1 overflow-x-hidden overflow-y-auto outline-none",
-        className
-      )}
-      {...props}
-    />
+    <SDK.CommandList className={cn("zen-command-list", className)} {...props} />
   )
 }
 
@@ -126,7 +114,7 @@ function CommandEmpty({
 }: PartProps<typeof SDK.CommandEmpty>) {
   return (
     <SDK.CommandEmpty
-      className={cn("py-6 text-center text-sm", className)}
+      className={cn("zen-command-empty", className)}
       {...props}
     />
   )
@@ -139,12 +127,9 @@ function CommandGroup({
   ...props
 }: PartProps<typeof SDK.CommandGroup> & { heading?: React.ReactNode }) {
   return (
-    <SDK.CommandGroup
-      className={cn("overflow-hidden p-1 text-default", className)}
-      {...props}
-    >
+    <SDK.CommandGroup className={cn("zen-command-group", className)} {...props}>
       {heading != null && (
-        <SDK.CommandGroupLabel className="px-2 py-1.5 text-xs font-medium text-muted">
+        <SDK.CommandGroupLabel className="zen-command-group-label">
           {heading}
         </SDK.CommandGroupLabel>
       )}
@@ -159,7 +144,7 @@ function CommandSeparator({
 }: PartProps<typeof SDK.CommandSeparator>) {
   return (
     <SDK.CommandSeparator
-      className={cn("-mx-1 h-px w-auto bg-border", className)}
+      className={cn("zen-command-separator", className)}
       {...props}
     />
   )
@@ -197,14 +182,11 @@ function CommandItem({
       value={key}
       label={label ?? key}
       onSelect={() => onSelect?.(key)}
-      className={cn(
-        "group/command-item relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none in-data-[slot=dialog-content]:rounded-lg! data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-muted data-highlighted:text-default [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-highlighted:**:[svg]:text-default",
-        className
-      )}
+      className={cn("zen-command-item", className)}
       {...props}
     >
       {children}
-      <CheckIcon className="ml-auto opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100" />
+      <CheckIcon className="zen-command-item-check-icon" />
     </SDK.CommandItem>
   )
 }
@@ -215,10 +197,7 @@ function CommandShortcut({
 }: PartProps<typeof SDK.CommandShortcut>) {
   return (
     <SDK.CommandShortcut
-      className={cn(
-        "ml-auto text-xs tracking-widest text-muted group-data-highlighted/command-item:text-default",
-        className
-      )}
+      className={cn("zen-command-shortcut", className)}
       {...props}
     />
   )

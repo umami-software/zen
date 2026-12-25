@@ -31,7 +31,7 @@ export function ProgressCircle({
       value={value}
       min={min}
       max={max}
-      className={cn('relative flex items-center justify-center', className)}
+      className={cn('zen-progress-circle', className)}
     >
       {children}
       <svg
@@ -39,20 +39,20 @@ export function ProgressCircle({
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
         className={cn(
-          'h-24 w-24 -rotate-90 fill-none stroke-[8px]',
-          isIndeterminate && 'animate-spin',
+          'zen-progress-circle-svg',
+          isIndeterminate && 'zen-progress-circle-svg--indeterminate',
         )}
       >
         <circle
           data-slot="progress-circle-track"
-          className="stroke-muted"
+          className="zen-progress-circle-track"
           cx="50"
           cy="50"
           r={RADIUS}
         />
         <circle
           data-slot="progress-circle-indicator"
-          className="stroke-accent transition-[stroke-dashoffset]"
+          className="zen-progress-circle-indicator"
           cx="50"
           cy="50"
           r={RADIUS}
@@ -64,7 +64,7 @@ export function ProgressCircle({
       {showPercentage && !isIndeterminate && (
         <SDK.ProgressValue
           data-slot="progress-circle-value"
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-sm font-medium tabular-nums"
+          className="zen-progress-circle-value"
         />
       )}
     </SDK.Progress>

@@ -1,0 +1,4 @@
+.zen-hover-card-content {
+  width: var(--space-64);
+  border-radius: var(--radius);
+}

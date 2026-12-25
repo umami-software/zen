@@ -11,15 +11,15 @@ export interface LoadingProps extends BoxProps {
 }
 
 const placementClasses = {
-  absolute: 'absolute inset-0 m-auto',
-  center: 'm-auto',
-  inline: 'inline-flex',
+  absolute: 'zen-loading-placement--absolute',
+  center: 'zen-loading-placement--center',
+  inline: 'zen-loading-placement--inline',
 };
 
 const spinnerSizes = {
-  sm: 'size-4',
-  md: 'size-6',
-  lg: 'size-10',
+  sm: 'zen-loading-spinner-sizes--sm',
+  md: 'zen-loading-spinner-sizes--md',
+  lg: 'zen-loading-spinner-sizes--lg',
 };
 
 export function Loading({
@@ -35,11 +35,7 @@ export function Loading({
       role="status"
       aria-label={props['aria-label'] ?? 'Loading'}
       data-slot="loading"
-      className={cn(
-        'relative flex justify-center items-center flex-1 pointer-events-none text-muted',
-        placementClasses[placement],
-        className,
-      )}
+      className={cn('zen-loading', placementClasses[placement], className)}
     >
       {icon === 'dots' && <Dots size={size} />}
       {icon === 'spinner' && (

@@ -1,0 +1,71 @@
+.zen-tooltip-content {
+  z-index: 50;
+  display: inline-flex;
+  width: fit-content;
+  max-width: var(--container-xs);
+  transform-origin: var(--transform-origin);
+  align-items: center;
+  gap: var(--space-1_5);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-inverse);
+  padding-inline: var(--space-3);
+  padding-block: var(--space-1_5);
+  font-size: var(--font-size-xs);
+  line-height: var(--font-leading-xs);
+  color: var(--text-on-inverse);
+  &:has([data-slot="kbd"]) {
+    padding-right: var(--space-1_5);
+  }
+  & [data-slot="kbd"] {
+    position: relative;
+    isolation: isolate;
+    z-index: 50;
+    border-radius: var(--radius-sm);
+  }
+}
+
+.zen-tooltip-content-tooltip-arrow {
+  z-index: 50;
+  width: var(--space-2_5);
+  height: var(--space-2_5);
+  --zen-translate-y: calc(-50% - 2px);
+  translate: var(--zen-translate-x) var(--zen-translate-y);
+  rotate: 45deg;
+  border-radius: 2px;
+  background-color: var(--surface-inverse);
+  fill: var(--text-default);
+  &[data-side="bottom"] {
+    top: var(--space-1);
+  }
+  &[data-side="inline-end"] {
+    /* biome-ignore lint/complexity/noImportantStyles: center the arrow over the SDK inline offset */
+    top: 50% !important;
+    left: calc(-1 * var(--space-1));
+    --zen-translate-y: -50%;
+    translate: var(--zen-translate-x) var(--zen-translate-y);
+  }
+  &[data-side="inline-start"] {
+    /* biome-ignore lint/complexity/noImportantStyles: center the arrow over the SDK inline offset */
+    top: 50% !important;
+    right: calc(-1 * var(--space-1));
+    --zen-translate-y: -50%;
+    translate: var(--zen-translate-x) var(--zen-translate-y);
+  }
+  &[data-side="left"] {
+    /* biome-ignore lint/complexity/noImportantStyles: center the arrow over the SDK inline offset */
+    top: 50% !important;
+    right: calc(-1 * var(--space-1));
+    --zen-translate-y: -50%;
+    translate: var(--zen-translate-x) var(--zen-translate-y);
+  }
+  &[data-side="right"] {
+    /* biome-ignore lint/complexity/noImportantStyles: center the arrow over the SDK inline offset */
+    top: 50% !important;
+    left: calc(-1 * var(--space-1));
+    --zen-translate-y: -50%;
+    translate: var(--zen-translate-x) var(--zen-translate-y);
+  }
+  &[data-side="top"] {
+    bottom: calc(-1 * var(--space-2_5));
+  }
+}

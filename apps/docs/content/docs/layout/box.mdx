@@ -31,10 +31,10 @@ A versatile layout primitive that serves as the foundation for building UI. Box 
 
 ## Responsive sizing
 
-Use Tailwind sizing values for width and height with responsive breakpoints. Resize your browser window to see this box change width: full width on mobile, half width on medium screens, and one-third on large screens.
+Use size presets or CSS lengths for width and height with responsive breakpoints. Resize your browser window to see this box change width: full width on mobile, half width on medium screens, and one-third on large screens.
 
 <Example alignItems="stretch">
-  <Box width={{ base: 'full', md: '1/2', lg: '1/3' }} padding="4" backgroundColor="muted" border borderRadius>
+  <Box width={{ base: 'full', md: '1/2', lg: '1/3' }} padding="4" backgroundColor="secondary" border borderRadius>
     Responsive width
   </Box>
 
@@ -42,7 +42,7 @@ Use Tailwind sizing values for width and height with responsive breakpoints. Res
   <Box
     width={{ base: 'full', md: '1/2', lg: '1/3' }}
     padding="4"
-    backgroundColor="muted"
+    backgroundColor="secondary"
     border
     borderRadius>
     Responsive width
@@ -122,7 +122,7 @@ Click to focus, then hover and click to see all states.
 Use [semantic colors](/docs/design/colors) for theme-aware styling. The prop selects the role.
 For example, `backgroundColor="accent"` uses `--surface-accent` while `color="accent"` uses
 `--text-accent`. Pair a brand fill with `color="on-accent"`. Passing `true` uses
-`text-default`, `bg-muted` or `border-default`.
+`text-default`, `bg-secondary` or `border-default`.
 
 Any Tailwind palette color also works, either as a name (`"blue"`, the 500 shade) or with a shade
 (`"blue-100"`), as does `"transparent"`.
@@ -131,8 +131,8 @@ Any Tailwind palette color also works, either as a name (`"blue"`, the 500 shade
   <Box padding="4" backgroundColor="accent" color="on-accent" borderRadius>
     Primary
   </Box>
-  <Box padding="4" backgroundColor="muted" color="muted" borderRadius>
-    Muted
+  <Box padding="4" backgroundColor="secondary" color="on-secondary" borderRadius>
+    Secondary
   </Box>
   <Box padding="4" border borderColor="danger" color="danger" borderRadius>
     Destructive
@@ -142,8 +142,8 @@ Any Tailwind palette color also works, either as a name (`"blue"`, the 500 shade
   <Box padding="4" backgroundColor="accent" color="on-accent" borderRadius>
     Primary
   </Box>
-  <Box padding="4" backgroundColor="muted" color="muted" borderRadius>
-    Muted
+  <Box padding="4" backgroundColor="secondary" color="on-secondary" borderRadius>
+    Secondary
   </Box>
   <Box padding="4" border borderColor="danger" color="danger" borderRadius>
     Destructive

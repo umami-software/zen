@@ -1,0 +1,49 @@
+.zen-tag-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.zen-tag-group-list {
+  margin: var(--space-0);
+  display: flex;
+  list-style-type: none;
+  flex-wrap: wrap;
+  gap: var(--space-1_5);
+  padding: var(--space-0);
+}
+
+.zen-tag-group-tag-badge {
+  outline-style: none;
+  &:where([data-disabled="true"]),
+  &:where([data-disabled]:not([data-disabled="false"])) {
+    opacity: 50%;
+  }
+}
+
+.zen-tag-group-tag-button {
+  margin-right: calc(-1 * var(--space-0_5));
+  display: inline-flex;
+  width: var(--space-3_5);
+  height: var(--space-3_5);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  opacity: 70%;
+  outline-style: none;
+  &:hover {
+    @media (hover: hover) {
+      background-color: color-mix(in oklab, var(--surface-inverse) 10%, transparent);
+      opacity: 100%;
+    }
+  }
+  &:focus-visible {
+    background-color: color-mix(in oklab, var(--surface-inverse) 10%, transparent);
+    opacity: 100%;
+  }
+  & > svg {
+    width: var(--space-3);
+    height: var(--space-3);
+  }
+}

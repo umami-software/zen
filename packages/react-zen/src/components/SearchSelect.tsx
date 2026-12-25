@@ -215,7 +215,9 @@ export function SearchSelect(props: SearchSelectProps) {
   );
 
   const hasOwnShell = Boolean(label || description || error);
-  const placeholderContent = <span className="truncate text-muted">{placeholder}</span>;
+  const placeholderContent = (
+    <span className="zen-search-select-placeholder-content">{placeholder}</span>
+  );
 
   let rootValue: string | string[] | null;
   let handleValueChange: (next: string | string[] | null) => void;
@@ -235,20 +237,20 @@ export function SearchSelect(props: SearchSelectProps) {
         ? props.renderValue(selected)
         : (props.renderValue ??
           (selected.length > 0 ? (
-            <span className="flex min-w-0 flex-1 flex-wrap items-center gap-1">
+            <span className="zen-search-select">
               {selected.map(item => (
                 <span
                   key={item.id}
                   data-slot="search-select-badge"
-                  className="flex h-5.5 max-w-full min-w-0 items-center gap-0.5 rounded-sm bg-muted pl-1.5 text-xs font-medium text-default"
+                  className="zen-search-select-badge"
                 >
-                  <span className="truncate">{item.name}</span>
+                  <span className="zen-search-select-value">{item.name}</span>
                   <button
                     type="button"
                     data-slot="search-select-badge-remove"
                     aria-label={removeLabel(item)}
                     disabled={disabled}
-                    className="pointer-events-auto flex size-5 shrink-0 items-center justify-center rounded-sm opacity-50 outline-none hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-focus/50 disabled:pointer-events-none"
+                    className="zen-search-select-badge-remove"
                     onPointerDown={stopPropagation}
                     onMouseDown={stopPropagation}
                     onClick={event => {
@@ -261,13 +263,13 @@ export function SearchSelect(props: SearchSelectProps) {
                       }
                     }}
                   >
-                    <XIcon className="size-3" />
+                    <XIcon className="zen-search-select-xicon" />
                   </button>
                 </span>
               ))}
             </span>
           ) : (
-            <span className="flex-1 truncate text-left text-muted">{placeholder}</span>
+            <span className="zen-search-select-placeholder">{placeholder}</span>
           )));
   } else {
     const currentId = singleId;
@@ -284,7 +286,11 @@ export function SearchSelect(props: SearchSelectProps) {
       typeof props.renderValue === 'function'
         ? props.renderValue(selected)
         : (props.renderValue ??
-          (selected ? <span className="truncate">{selected.name}</span> : placeholderContent));
+          (selected ? (
+            <span className="zen-search-select-value">{selected.name}</span>
+          ) : (
+            placeholderContent
+          )));
   }
 
   return (
@@ -299,7 +305,7 @@ export function SearchSelect(props: SearchSelectProps) {
       aria-describedby={ariaDescribedBy ?? triggerProps?.['aria-describedby']}
       aria-labelledby={ariaLabelledBy ?? triggerProps?.['aria-labelledby']}
       data-slot="search-select"
-      className={cn('w-auto', className)}
+      className={cn('zen-search-select-root', className)}
     >
       {fieldControl => {
         const handleTriggerRef = (element: HTMLButtonElement | null) => {
@@ -338,9 +344,7 @@ export function SearchSelect(props: SearchSelectProps) {
 
         const trigger = props.multiple ? (
           // Keep the native trigger and badge removal controls as siblings.
-          <div
-            className={cn('relative grid min-h-9 min-w-0 items-center', !hasOwnShell && className)}
-          >
+          <div className={cn('zen-search-select-trigger', !hasOwnShell && className)}>
             <SelectTrigger
               render={
                 <Button
@@ -349,16 +353,11 @@ export function SearchSelect(props: SearchSelectProps) {
                   {...triggerProps}
                   {...sharedTriggerAttrs}
                   ref={handleTriggerRef}
-                  className={cn(
-                    'col-start-1 row-start-1 h-full w-full justify-end',
-                    triggerProps?.className,
-                  )}
+                  className={cn('zen-search-select-trigger-button', triggerProps?.className)}
                 />
               }
             />
-            <div className="pointer-events-none relative col-start-1 row-start-1 flex min-w-0 items-center py-1 pr-9 pl-2.5 text-sm has-data-[slot=search-select-badge]:pl-1">
-              {triggerContent}
-            </div>
+            <div className="zen-search-select-trigger-content">{triggerContent}</div>
           </div>
         ) : (
           <SelectTrigger
@@ -370,7 +369,7 @@ export function SearchSelect(props: SearchSelectProps) {
                 {...sharedTriggerAttrs}
                 ref={handleTriggerRef}
                 className={cn(
-                  'justify-between',
+                  'zen-search-select-trigger-button--standalone',
                   !hasOwnShell && className,
                   triggerProps?.className,
                 )}
@@ -423,10 +422,7 @@ export function SearchSelect(props: SearchSelectProps) {
                 contentRef.current = node;
                 assignRef(contentProps?.ref, node);
               }}
-              className={cn(
-                'min-w-(--anchor-width) max-w-(--available-width)',
-                contentProps?.className,
-              )}
+              className={cn('zen-search-select-select-content', contentProps?.className)}
             >
               <FieldWiringReset>
                 <SelectInput
@@ -434,7 +430,7 @@ export function SearchSelect(props: SearchSelectProps) {
                   aria-label={searchPlaceholder}
                   render={
                     <SearchInput
-                      className="rounded-none border-0 border-b border-b-input! bg-transparent shadow-none has-[:is(input,textarea):focus-visible]:ring-0 dark:bg-transparent"
+                      className="zen-search-select-search-input"
                       placeholder={searchPlaceholder}
                       onValueChange={nextSearch => nextSearch === '' && handleSearch('')}
                     />
@@ -446,11 +442,11 @@ export function SearchSelect(props: SearchSelectProps) {
                   data-slot="search-select-loading"
                   role="status"
                   aria-label="Loading"
-                  className="flex flex-col p-1"
+                  className="zen-search-select-loading"
                 >
                   {LOADING_WIDTHS.map(width => (
-                    <div key={width} className="flex h-8 items-center px-2">
-                      <Skeleton className="h-3.5" style={{ width }} />
+                    <div key={width} className="zen-search-select-skeleton-row">
+                      <Skeleton className="zen-search-select-skeleton" style={{ width }} />
                     </div>
                   ))}
                 </div>
@@ -460,7 +456,7 @@ export function SearchSelect(props: SearchSelectProps) {
               )}
               <SelectList
                 data-slot="search-select-list"
-                className="max-h-63 scroll-py-1 p-1 empty:p-0"
+                className="zen-search-select-list"
                 style={{ maxHeight }}
               >
                 {!isLoading &&

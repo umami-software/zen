@@ -54,8 +54,10 @@ export function CheckboxGroup({
           aria-describedby={fieldControl['aria-describedby']}
           aria-labelledby={fieldControl['aria-labelledby']}
           className={cn(
-            'flex gap-3',
-            orientation === 'vertical' ? 'flex-col' : 'flex-row flex-wrap gap-x-6',
+            'zen-checkbox-group',
+            orientation === 'vertical'
+              ? 'zen-checkbox-group--vertical'
+              : 'zen-checkbox-group--horizontal',
             !hasOwnShell && className,
           )}
         >

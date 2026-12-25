@@ -1,0 +1,15 @@
+.zen-number-input-stepper {
+  border-radius: calc(var(--radius) - 5px);
+  color: var(--text-muted);
+}
+
+.zen-number-input {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+}
+
+.zen-number-input-input-group-input {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,97 @@
+.zen-slider {
+  &:where([data-orientation="horizontal"]) {
+    width: 100%;
+  }
+  &:where([data-orientation="vertical"]) {
+    height: 100%;
+  }
+}
+
+.zen-slider-control {
+  position: relative;
+  display: flex;
+  width: 100%;
+  touch-action: none;
+  align-items: center;
+  -webkit-user-select: none;
+  user-select: none;
+  &:where([data-disabled="true"]),
+  &:where([data-disabled]:not([data-disabled="false"])) {
+    opacity: 50%;
+  }
+  &:where([data-orientation="vertical"]) {
+    height: 100%;
+    min-height: var(--space-40);
+    width: auto;
+    flex-direction: column;
+  }
+}
+
+.zen-slider-track {
+  position: relative;
+  flex-grow: 1;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background-color: var(--surface-secondary);
+  -webkit-user-select: none;
+  user-select: none;
+  &:where([data-orientation="horizontal"]) {
+    height: var(--space-1_5);
+    width: 100%;
+  }
+  &:where([data-orientation="vertical"]) {
+    height: 100%;
+    width: var(--space-1_5);
+  }
+}
+
+.zen-slider-indicator {
+  background-color: var(--surface-accent);
+  -webkit-user-select: none;
+  user-select: none;
+  &:where([data-orientation="horizontal"]) {
+    height: 100%;
+  }
+  &:where([data-orientation="vertical"]) {
+    width: 100%;
+  }
+}
+
+.zen-slider-thumb {
+  display: block;
+  width: var(--space-4);
+  height: var(--space-4);
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--border-accent);
+  background-color: var(--surface-handle);
+  --zen-shadow: var(--shadow-sm);
+  box-shadow: var(--zen-ring-shadow), var(--zen-shadow);
+  --zen-ring-color: color-mix(in oklab, var(--border-focus) 50%, transparent);
+  transition-property: color, box-shadow;
+  transition-timing-function: var(--zen-ease, var(--ease-in-out));
+  transition-duration: var(--zen-duration, var(--duration-normal));
+  -webkit-user-select: none;
+  user-select: none;
+  &:hover {
+    @media (hover: hover) {
+      --zen-ring-shadow: 0 0 0 4px var(--zen-ring-color, currentcolor);
+      box-shadow: var(--zen-ring-shadow), var(--zen-shadow);
+    }
+  }
+  &:focus-visible {
+    --zen-ring-shadow: 0 0 0 4px var(--zen-ring-color, currentcolor);
+    box-shadow: var(--zen-ring-shadow), var(--zen-shadow);
+    outline-style: none;
+    @media (forced-colors: active) {
+      outline: 2px solid transparent;
+      outline-offset: 2px;
+    }
+  }
+  &:disabled {
+    pointer-events: none;
+    opacity: 50%;
+  }
+}

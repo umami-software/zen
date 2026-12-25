@@ -57,11 +57,7 @@ function OTPInput({
     <SDK.OTPInput
       {...props}
       ref={setRoot}
-      className={cn(
-        "inline-flex items-center data-disabled:opacity-50 data-disabled:cursor-not-allowed",
-        containerClassName,
-        className
-      )}
+      className={cn("zen-otp-input", containerClassName, className)}
       pattern={characterPattern(pattern)}
       inputMode={inputMode}
       textAlign={
@@ -83,10 +79,7 @@ function OTPInputGroup({
 }: PartProps<typeof SDK.OTPInputGroup>) {
   return (
     <SDK.OTPInputGroup
-      className={cn(
-        "flex items-center rounded-md has-aria-invalid:border-danger has-aria-invalid:ring-3 has-aria-invalid:ring-danger/20 dark:has-aria-invalid:ring-danger/40",
-        className
-      )}
+      className={cn("zen-otp-input-group", className)}
       {...props}
     />
   )
@@ -98,18 +91,13 @@ function OTPInputSlot({
 }: PartProps<typeof SDK.OTPInputSlot>) {
   return (
     <SDK.OTPInputSlot
-      className={cn(
-        "relative flex size-9 items-center justify-center border-y border-r border-input text-sm shadow-xs transition-all outline-none first:rounded-l-md first:border-l last:rounded-r-md aria-invalid:border-danger data-active:z-10 data-active:border-focus data-active:ring-3 data-active:ring-focus/50 data-active:aria-invalid:border-danger data-active:aria-invalid:ring-danger/20 dark:bg-input/30 dark:data-active:aria-invalid:ring-danger/40",
-        className
-      )}
+      className={cn("zen-otp-input-slot", className)}
       {...props}
     >
       {({ char, hasFakeCaret }) => (
         <>
           {char}
-          {hasFakeCaret && (
-            <div className="pointer-events-none absolute h-4 w-px animate-caret-blink bg-inverse duration-1000" />
-          )}
+          {hasFakeCaret && <div className="zen-otp-input-slot-caret" />}
         </>
       )}
     </SDK.OTPInputSlot>
@@ -122,10 +110,7 @@ function OTPInputSeparator({
 }: PartProps<typeof SDK.OTPInputSeparator>) {
   return (
     <SDK.OTPInputSeparator
-      className={cn(
-        "flex items-center [&_svg:not([class*='size-'])]:size-4",
-        className
-      )}
+      className={cn("zen-otp-input-separator", className)}
       {...props}
     >
       <MinusIcon />

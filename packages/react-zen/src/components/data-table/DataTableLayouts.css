@@ -1,0 +1,182 @@
+.zen-data-table-row-base {
+  display: grid;
+  & > *:first-child {
+    padding-left: var(--space-4);
+  }
+  & > *:last-child {
+    padding-right: var(--space-4);
+  }
+}
+
+.zen-data-table-align--start {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.zen-data-table-align--center {
+  justify-content: center;
+  text-align: center;
+}
+
+.zen-data-table-align--end {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.zen-data-table-empty {
+  padding-block: var(--space-10);
+  text-align: center;
+  font-size: var(--font-size-sm);
+  line-height: var(--font-leading-sm);
+  color: var(--text-muted);
+}
+
+.zen-data-table-pagination {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-3);
+  font-size: var(--font-size-sm);
+  line-height: var(--font-leading-sm);
+  color: var(--text-muted);
+}
+
+.zen-data-table-pagination-controls {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.zen-data-table {
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--border-default);
+  background-color: var(--surface-card);
+  color: var(--text-default);
+}
+
+.zen-data-table-header {
+  display: contents;
+}
+
+.zen-data-table-row {
+  background-color: color-mix(in oklab, var(--surface-secondary) 50%, transparent);
+  &:hover {
+    @media (hover: hover) {
+      background-color: color-mix(in oklab, var(--surface-hover) 50%, transparent);
+    }
+  }
+}
+
+.zen-data-table-head {
+  display: flex;
+  align-items: center;
+}
+
+.zen-data-table-button {
+  margin-inline: calc(-1 * var(--space-2));
+  display: inline-flex;
+  height: var(--space-7);
+  cursor: pointer;
+  align-items: center;
+  gap: var(--space-1);
+  border-radius: var(--radius-md);
+  padding-inline: var(--space-2);
+  font-weight: var(--font-weight-medium);
+  outline-style: none;
+  &:hover {
+    @media (hover: hover) {
+      background-color: var(--surface-hover);
+    }
+  }
+  &:focus-visible {
+    --zen-ring-shadow: 0 0 0 3px var(--zen-ring-color, currentcolor);
+    box-shadow: var(--zen-ring-shadow), var(--zen-shadow);
+    --zen-ring-color: color-mix(in oklab, var(--border-focus) 50%, transparent);
+  }
+}
+
+.zen-data-table-sort-icon {
+  width: var(--space-3_5);
+  height: var(--space-3_5);
+}
+
+.zen-data-table-sort-icon--inactive {
+  color: var(--text-muted);
+}
+
+.zen-data-table-body {
+  display: contents;
+}
+
+.zen-data-table-row--skeleton {
+  &:hover {
+    @media (hover: hover) {
+      background-color: transparent;
+    }
+  }
+}
+
+.zen-data-table-cell {
+  display: flex;
+  align-items: center;
+}
+
+.zen-data-table-skeleton {
+  width: var(--space-4);
+  height: var(--space-4);
+  border-radius: 4px;
+}
+
+.zen-data-table-cell--skeleton {
+  display: flex;
+  min-width: var(--space-0);
+  align-items: center;
+}
+
+.zen-data-table-skeleton-value {
+  margin-block: var(--space-0_5);
+  height: var(--space-4);
+}
+
+.zen-data-table-row--body {
+  display: grid;
+  &:hover {
+    @media (hover: hover) {
+      background-color: transparent;
+    }
+  }
+}
+
+.zen-data-table-cell--body {
+  display: flex;
+  min-width: var(--space-0);
+  align-items: center;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.zen-data-table-table-layout {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+}
+
+.zen-data-table-card-layout {
+  min-width: var(--space-0);
+}
+
+.zen-data-table-card-layout-skeleton {
+  width: var(--space-4);
+  height: var(--space-4);
+  border-radius: 4px;
+}
+
+.zen-data-table-card-layout-skeleton-value {
+  margin-block: var(--space-0_5);
+  height: var(--space-4);
+}

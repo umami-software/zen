@@ -4,7 +4,7 @@ import { Box, Column, Row, Text } from '@umami/react-zen';
 
 const TOKENS = [
   'surface-base',
-  'surface-muted',
+  'surface-secondary',
   'border-default',
   'border-focus',
   'text-muted',

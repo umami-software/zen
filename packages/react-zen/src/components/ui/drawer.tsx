@@ -61,10 +61,10 @@ function DrawerBackdrop({
   return (
     <SDK.DrawerBackdrop
       className={cn(
-        "fixed inset-0 z-50",
+        "zen-drawer-backdrop",
         swipeable
-          ? "bg-scrim/30"
-          : "bg-scrim/10 supports-backdrop-filter:backdrop-blur-xs",
+          ? "zen-drawer-backdrop--swipeable"
+          : "zen-drawer-backdrop--fixed",
         className
       )}
       {...props}
@@ -81,10 +81,7 @@ function DrawerHandle({
   return (
     <SDK.DrawerHandle
       aria-label="Resize drawer"
-      className={cn(
-        "mx-auto my-3 h-1.5 w-16 shrink-0 cursor-grab rounded-full bg-muted-foreground/40 group-data-[side=left]/drawer:my-auto group-data-[side=left]/drawer:h-16 group-data-[side=left]/drawer:w-1.5 group-data-[side=right]/drawer:my-auto group-data-[side=right]/drawer:h-16 group-data-[side=right]/drawer:w-1.5",
-        className
-      )}
+      className={cn("zen-drawer-handle", className)}
       {...props}
     />
   )
@@ -103,10 +100,10 @@ function DrawerContent({
       <SDK.DrawerContent
         data-drawer-no-drag={swipeable ? undefined : ""}
         className={cn(
-          "group/drawer fixed z-50 flex flex-col overflow-auto overscroll-contain bg-elevated text-sm text-default shadow-lg outline-none data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:max-h-[90dvh] data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:max-h-[90dvh] data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:w-3/4 data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:w-3/4",
+          "zen-drawer-content",
           swipeable
-            ? "data-[side=bottom]:rounded-t-xl data-[side=top]:rounded-b-xl"
-            : "gap-4 bg-clip-padding data-[side=bottom]:border-t data-[side=top]:border-b data-[side=left]:border-r data-[side=right]:border-l data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm",
+            ? "zen-drawer-content--swipeable"
+            : "zen-drawer-content--fixed",
           className
         )}
         {...props}
@@ -118,13 +115,13 @@ function DrawerContent({
             render={
               <Button
                 variant="ghost"
-                className="absolute top-4 right-4"
+                className="zen-drawer-content-button"
                 size="icon-sm"
               />
             }
           >
             <XIcon />
-            <span className="sr-only">Close</span>
+            <span className="zen-visually-hidden">Close</span>
           </DrawerClose>
         )}
       </SDK.DrawerContent>
@@ -138,9 +135,9 @@ function DrawerHeader({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="drawer-header"
       className={cn(
-        "flex shrink-0 flex-col p-4",
-        swipeable ? "gap-0.5 pb-0 md:gap-1.5" : "gap-1.5",
-        showCloseButton && "pr-14",
+        "zen-drawer-header",
+        swipeable ? "zen-drawer-header--swipeable" : "zen-drawer-header--fixed",
+        showCloseButton && "zen-drawer-header--closable",
         className
       )}
       {...props}
@@ -154,8 +151,8 @@ function DrawerFooter({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="drawer-footer"
       className={cn(
-        "mt-auto flex shrink-0 flex-col gap-2 p-4",
-        swipeable && "pt-0",
+        "zen-drawer-footer",
+        swipeable && "zen-drawer-footer--swipeable",
         className
       )}
       {...props}
@@ -168,10 +165,7 @@ function DrawerTitle({
   ...props
 }: PartProps<typeof SDK.DrawerTitle>) {
   return (
-    <SDK.DrawerTitle
-      className={cn("font-medium text-default", className)}
-      {...props}
-    />
+    <SDK.DrawerTitle className={cn("zen-drawer-title", className)} {...props} />
   )
 }
 
@@ -181,7 +175,7 @@ function DrawerDescription({
 }: PartProps<typeof SDK.DrawerDescription>) {
   return (
     <SDK.DrawerDescription
-      className={cn("text-sm text-balance text-muted", className)}
+      className={cn("zen-drawer-description", className)}
       {...props}
     />
   )

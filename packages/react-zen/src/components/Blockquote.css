@@ -1,0 +1,7 @@
+.zen-blockquote-text {
+  border-left-style: solid;
+  border-left-width: 2px;
+  border-color: var(--border-default);
+  padding-left: var(--space-6);
+  font-style: italic;
+}

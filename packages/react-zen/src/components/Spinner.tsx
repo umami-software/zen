@@ -8,7 +8,7 @@ export interface SpinnerProps extends ComponentProps<'svg'> {
 
 /**
  * Zen's spinner: an arc that grows and shrinks as it rotates, over a faint track. A drop-in
- * replacement for shadcn's Spinner: an `svg` sized with `size-*` (default `size-4`) and drawn in
+ * replacement for shadcn's Spinner: an `svg` sized with CSS (default `--icon-size-md`) and drawn in
  * the current text color, so it works inside Button (`data-icon`) and InputGroup.
  */
 export function Spinner({ quiet, className, ...props }: SpinnerProps) {
@@ -19,7 +19,7 @@ export function Spinner({ quiet, className, ...props }: SpinnerProps) {
       role="status"
       aria-label="Loading"
       {...props}
-      className={cn('zen-spinner size-4', className)}
+      className={cn('zen-spinner', className)}
     >
       {!quiet && <circle className="zen-spinner-track" cx="50" cy="50" r="20" />}
       <circle className="zen-spinner-fill" cx="50" cy="50" r="20" />

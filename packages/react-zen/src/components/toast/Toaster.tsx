@@ -10,14 +10,14 @@ export type { ToastPosition };
 export interface ToasterProps extends ToastConfig {}
 
 const positionClasses: Record<ToastPosition, string> = {
-  'top-left': 'top-4 left-4 items-start',
-  top: 'top-4 left-1/2 -translate-x-1/2 items-center',
-  'top-right': 'top-4 right-4 items-end',
-  'bottom-left': 'bottom-4 left-4 items-start',
-  bottom: 'bottom-4 left-1/2 -translate-x-1/2 items-center',
-  'bottom-right': 'bottom-4 right-4 items-end',
-  left: 'top-1/2 left-4 -translate-y-1/2 items-start',
-  right: 'top-1/2 right-4 -translate-y-1/2 items-end',
+  'top-left': 'zen-toaster--top-left',
+  top: 'zen-toaster--top',
+  'top-right': 'zen-toaster--top-right',
+  'bottom-left': 'zen-toaster--bottom-left',
+  bottom: 'zen-toaster--bottom',
+  'bottom-right': 'zen-toaster--bottom-right',
+  left: 'zen-toaster--left',
+  right: 'zen-toaster--right',
 };
 
 export function Toaster({ duration = 0, position = 'bottom-right' }: ToasterProps) {
@@ -68,10 +68,7 @@ export function Toaster({ duration = 0, position = 'bottom-right' }: ToasterProp
       aria-label="Notifications"
       data-slot="toaster"
       data-position={position}
-      className={cn(
-        'fixed inset-auto m-0 border-0 bg-transparent p-0 text-inherit z-50 flex flex-col gap-2',
-        positionClasses[position],
-      )}
+      className={cn('zen-toaster', positionClasses[position])}
       onMouseEnter={() => toastManager.pause()}
       onMouseLeave={() => toastManager.resume()}
     >

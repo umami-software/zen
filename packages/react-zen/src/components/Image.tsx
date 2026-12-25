@@ -1,6 +1,6 @@
 import type { HTMLAttributes } from 'react';
 import type { BorderRadius, BoxShadow, ObjectFit, Responsive } from '@/lib/types';
-import { cn, resolveStyleProps } from './lib/tailwind';
+import { cn, resolveStyleProps } from '../lib/styleProps';
 
 export interface ImageProps extends HTMLAttributes<HTMLImageElement> {
   src: string;
@@ -12,11 +12,11 @@ export interface ImageProps extends HTMLAttributes<HTMLImageElement> {
 }
 
 const objectFitMap: Record<ObjectFit, string> = {
-  fill: 'object-fill',
-  contain: 'object-contain',
-  cover: 'object-cover',
-  none: 'object-none',
-  'scale-down': 'object-scale-down',
+  fill: 'zen-image--fill',
+  contain: 'zen-image--contain',
+  cover: 'zen-image--cover',
+  none: 'zen-image--none',
+  'scale-down': 'zen-image--scale-down',
 };
 
 export function Image({
@@ -29,14 +29,15 @@ export function Image({
   className,
   ...props
 }: ImageProps) {
+  const resolved = resolveStyleProps({ borderRadius, shadow }, { style: props.style });
   const classes = cn(
-    'block max-w-full',
-    resolveStyleProps({ borderRadius, shadow }).className,
+    'zen-image',
+    resolved.className,
     objectFit && objectFitMap[objectFit],
-    objectFit && 'w-full h-full',
-    centered && 'mx-auto',
+    objectFit && 'zen-image--fit',
+    centered && 'zen-image--centered',
     className,
   );
 
-  return <img {...props} className={classes} src={src} alt={alt} />;
+  return <img {...props} className={classes} style={resolved.style} src={src} alt={alt} />;
 }

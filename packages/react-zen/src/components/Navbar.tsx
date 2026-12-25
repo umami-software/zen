@@ -13,42 +13,16 @@ const NavbarContext = createContext<NavbarContextValue>({ showArrow: true });
 /** True inside a `NavbarItem` dropdown, so `NavbarLink` renders as a menu row. */
 const NavbarContentContext = createContext(false);
 
-const triggerClassName = cn(
-  'inline-flex h-9 w-max items-center justify-center gap-1 rounded-md bg-base px-2.5 py-1.5 text-sm font-medium transition-all outline-none select-none',
-  'hover:bg-hover focus:bg-hover focus-visible:ring-3 focus-visible:ring-focus/50',
-  'disabled:pointer-events-none disabled:opacity-50 data-open:bg-muted/50 data-open:hover:bg-hover',
-);
+const triggerClassName = 'zen-navbar-trigger';
 
-const linkClassName = cn(
-  'inline-flex h-9 items-center gap-1 rounded-md px-2.5 py-1.5 text-sm font-medium no-underline transition-all outline-none select-none',
-  'hover:bg-hover focus:bg-hover focus-visible:ring-3 focus-visible:ring-focus/50',
-  'data-active:bg-muted/50',
-);
+const linkClassName = 'zen-navbar-link';
 
-const contentLinkClassName = cn(
-  'flex items-center gap-2 rounded-sm px-2 py-1.5 text-sm no-underline transition-all outline-none select-none',
-  'hover:bg-hover hover:text-on-hover focus:bg-hover focus:text-on-hover focus-visible:ring-3 focus-visible:ring-focus/50',
-  'data-active:bg-muted/50 [&_svg:not([class*=size-])]:size-(--icon-size)',
-);
+const contentLinkClassName = 'zen-navbar-content-link';
 
 // The SDK keeps both panels mounted during a switch. They share the viewport origin.
-const contentClassName = cn(
-  'absolute start-0 top-0 flex w-max min-w-40 flex-col gap-0.5 p-1',
-  'transition-[opacity,translate] duration-150 ease-out motion-reduce:transition-none',
-  'data-starting-style:opacity-0 data-ending-style:opacity-0',
-  'data-starting-style:data-[motion=from-start]:-translate-x-1/2 rtl:data-starting-style:data-[motion=from-start]:translate-x-1/2',
-  'data-starting-style:data-[motion=from-end]:translate-x-1/2 rtl:data-starting-style:data-[motion=from-end]:-translate-x-1/2',
-  'data-ending-style:data-[motion=to-start]:-translate-x-1/2 rtl:data-ending-style:data-[motion=to-start]:translate-x-1/2',
-  'data-ending-style:data-[motion=to-end]:translate-x-1/2 rtl:data-ending-style:data-[motion=to-end]:-translate-x-1/2',
-);
+const contentClassName = 'zen-navbar-content';
 
-const popupClassName = cn(
-  'z-50 h-(--viewport-height) w-(--viewport-width) origin-(--transform-origin) overflow-hidden',
-  'rounded-lg bg-elevated text-default shadow-md ring-1 ring-foreground/10 outline-none',
-  'transition-[opacity,width,height,scale,left,top] duration-150 ease-out motion-reduce:transition-none',
-  'data-starting-style:scale-95 data-starting-style:opacity-0',
-  'data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-150 data-ending-style:ease-[ease]',
-);
+const popupClassName = 'zen-navbar-popup';
 
 export interface NavbarProps extends PartProps<typeof SDK.NavigationMenu> {
   /** Shows the dropdown arrow on items that have a label. Defaults to `true`. */
@@ -66,10 +40,10 @@ export function Navbar({
     <NavbarContext.Provider value={{ showArrow }}>
       <SDK.NavigationMenu
         data-zen="navbar"
-        className={cn('relative isolate', className)}
+        className={cn('zen-navbar-navigation-menu', className)}
         {...props}
       >
-        <SDK.NavigationMenuList data-zen="navbar-list" className="flex items-center gap-1">
+        <SDK.NavigationMenuList data-zen="navbar-list" className="zen-navbar-navigation-menu-list">
           {children}
         </SDK.NavigationMenuList>
         <SDK.NavigationMenuViewport
@@ -109,8 +83,8 @@ export function NavbarItem({
         >
           {label}
           {showArrow && (
-            <span className="flex text-muted transition-transform duration-200 ease-in-out data-open:rotate-180">
-              <ChevronDown className="size-3.5" />
+            <span className="zen-navbar-item">
+              <ChevronDown className="zen-navbar-item-chevron-down" />
             </span>
           )}
         </SDK.NavigationMenuTrigger>
@@ -125,7 +99,7 @@ export function NavbarItem({
     <SDK.NavigationMenuItem
       data-zen="navbar-item"
       {...props}
-      className={cn('flex items-center', className)}
+      className={cn('zen-navbar-item-navigation-menu-item', className)}
     >
       {children}
     </SDK.NavigationMenuItem>

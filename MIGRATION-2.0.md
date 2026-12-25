@@ -8,15 +8,45 @@ Upgrade both `react` and `react-dom` to `^19.0.0`. Use React 19 types with `@typ
 
 ES modules and CommonJS are both available. CommonJS needs a Node runtime that can require synchronous ES modules because UI SDK ships as ESM. Use the same module format consistently within an application.
 
-If you import `@umami/react-zen/styles.full.css`, keep that single import. For Tailwind v4 builds using `styles.css`, add the **first** line below before any Tailwind imports. It sets the cascade order and hides closed content and form helpers before hydration.
+Import the standalone stylesheet once in your application entry point.
+
+```js
+import '@umami/react-zen/styles.css';
+```
+
+It includes the UI SDK layer, theme tokens, components and responsive style props.
+`styles.full.css` remains available as an alias. Use one of the two imports.
+
+### Optional Tailwind CSS v4 integration
+
+If your app uses Tailwind utilities, use this import order in your main stylesheet.
+The adapter maps utilities such as `bg-accent`, `text-on-accent` and `border-focus`
+to Zen tokens. Tailwind only needs to scan your application code.
 
 ```css
 @import "@umami/react-zen/layer.css";
 @import "tailwindcss";
 @import "@umami/react-zen/styles.css";
+@import "@umami/react-zen/tailwind.css";
 ```
 
+### Updating custom styles
+
+- Remove any `@source` directive pointing at Zen. Components and style props use native CSS.
+- The standalone stylesheet no longer generates utility classes. Replace uses such as
+  `<Box className="h-32" />` with `<Box height="32" />` or define the class in your own CSS.
+  Apps with Tailwind can keep utilities in their own build.
+- Use `className` for application styles and `style` for inline overrides. If you call
+  `resolveStyleProps` directly, spread **both** returned properties onto the element.
+- Replace selectors targeting internal utility classes with public `data-slot` selectors.
+  Set typography via `--font-size-sm`, `--font-leading-sm` and `--font-weight-medium`.
+  Use `--space-4` for a spacing step or `--spacing` for the base unit.
+
 ## Theme colors
+
+For secondary fills, rename `--surface-muted` to `--surface-secondary` and `--text-on-muted`
+to `--text-on-secondary`. Use `backgroundColor="secondary"` with `color="on-secondary"` or the
+utilities `bg-secondary text-on-secondary`. Keep `muted` for secondary text and quiet borders.
 
 **Accent now means brand.** Change any existing use of `accent` for a neutral item highlight.
 Update both the surface and its text. The prop names supply the role, so use

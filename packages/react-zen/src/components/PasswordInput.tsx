@@ -109,12 +109,12 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
                     visible ? (
                       <>
                         <EyeOffIcon />
-                        <span className="sr-only">Hide password</span>
+                        <span className="zen-visually-hidden">Hide password</span>
                       </>
                     ) : (
                       <>
                         <EyeIcon />
-                        <span className="sr-only">Show password</span>
+                        <span className="zen-visually-hidden">Show password</span>
                       </>
                     )
                   }

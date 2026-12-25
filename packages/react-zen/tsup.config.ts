@@ -43,37 +43,14 @@ export default defineConfig({
     'zustand',
     'recharts',
     'cn',
-    'tailwind-merge',
-    'tailwind-variants',
     'lucide-react',
     'shiki',
   ],
-  esbuildPlugins: [
-    {
-      name: 'ignore-css',
-      setup(build) {
-        // Mark CSS imports as external with empty content to strip them from bundle
-        build.onResolve({ filter: /\.css$/ }, args => ({
-          path: args.path,
-          external: true,
-          sideEffects: false,
-        }));
-      },
-    },
-  ],
-  // Ignore CSS import warnings since we handle CSS separately via styles.css
   onSuccess: async () => {
     const fs = await import('node:fs/promises');
-    // Remove CSS imports from the built files
     const files = ['dist/index.js', 'dist/index.mjs'];
     for (const file of files) {
       let content = await fs.readFile(file, 'utf-8');
-      content = content.replace(/^import\s+['"]\.\/[^'"]+\.css['"];?\s*$/gm, match =>
-        match.replace(/[^\n]/g, ''),
-      );
-      content = content.replace(/^require\(['"]\.\/[^'"]+\.css['"]\);?\s*$/gm, match =>
-        match.replace(/[^\n]/g, ''),
-      );
       // Mark the entry as a client module boundary. Done here rather than via
       // `banner` because tsup's treeshake pass strips (and warns about)
       // module-level directives.

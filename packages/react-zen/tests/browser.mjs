@@ -56,6 +56,59 @@ try {
   await page.route('https://zen.test/', route =>
     route.fulfill({ body: '<!doctype html><main></main>', contentType: 'text/html' }),
   );
+  // Exercise the standalone sheet with application CSS and no utility compiler.
+  await fixture(`
+    <style>{'.custom { padding-left: 23px }'}</style>
+    <Z.Box id="parent" padding={{base:'1',md:'5'}} width={{base:'50%',md:'300px'}}>
+      <Z.Box id="child" />
+      <Z.Row id="row" className="custom" padding="2" gap={{base:'1.5',md:'4'}} style={{paddingRight:17}} />
+      <Z.Grid id="grid" columns={{base:'1',md:'60px 1fr'}} width="full" />
+      <Z.Text id="text" size={{base:'xs',md:'lg'}} whitespace="pre-wrap" truncate={{base:true,md:false}}>Hello</Z.Text>
+      <Z.Box id="state" tabIndex={0} width="8" height="8" hover={{opacity:'50'}} focus={{opacity:'80'}} active={{opacity:'20'}} />
+    </Z.Box>
+  `);
+  for (const width of [767, 768]) {
+    await page.setViewportSize({ width, height: 800 });
+    const wide = width >= 768;
+    const layout = await page.evaluate(() => {
+      const style = id => getComputedStyle(document.getElementById(id));
+      return [
+        style('parent').paddingTop,
+        style('parent').width,
+        style('child').paddingLeft,
+        style('row').display,
+        style('row').gap,
+        style('row').paddingLeft,
+        style('row').paddingRight,
+        style('grid').gridTemplateColumns,
+        style('text').fontSize,
+        style('text').whiteSpace,
+      ];
+    });
+    assert.deepEqual(layout, [
+      wide ? '20px' : '4px',
+      wide ? '300px' : '383.5px',
+      '0px',
+      'flex',
+      wide ? '16px' : '6px',
+      '23px',
+      '17px',
+      wide ? '60px 200px' : '375.5px',
+      wide ? '18px' : '12px',
+      wide ? 'pre-wrap' : 'nowrap',
+    ]);
+  }
+  const stateBox = page.locator('#state');
+  const opacity = () => stateBox.evaluate(el => getComputedStyle(el).opacity);
+  await stateBox.hover();
+  assert.equal(await opacity(), '0.5');
+  await stateBox.focus();
+  assert.equal(await opacity(), '0.8');
+  await page.mouse.down();
+  assert.equal(await opacity(), '0.2');
+  await page.mouse.up();
+  await page.setViewportSize({ width: 1280, height: 720 });
+
   // A highlighted option must never pick up the solid brand fill.
   await fixture(`
     <Z.Button>Brand</Z.Button>
@@ -197,7 +250,8 @@ try {
     <Z.CopyButton value={() => 'button'} aria-label="Copy value" />
     <Z.CodeBlockCopyButton value="code" aria-label="Copy code" />
     <Z.TextInput label="Snippet" allowCopy defaultValue="original" />
-    <Z.ScrollArea className="h-32" scrollToEnd="Latest">
+    <style>{'.log-window { height: 8rem }'}</style>
+    <Z.ScrollArea className="log-window" scrollToEnd="Latest">
       <div style={{height:800}}>Log</div>
     </Z.ScrollArea>
   `,

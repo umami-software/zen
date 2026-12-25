@@ -1,0 +1,5 @@
+.zen-skeleton {
+  animation: var(--animate-pulse);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-secondary);
+}

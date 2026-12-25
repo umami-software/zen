@@ -7,7 +7,7 @@ export function FloatingTooltipExample() {
   return (
     <>
       <Box
-        backgroundColor="muted"
+        backgroundColor="secondary"
         borderRadius
         width="400px"
         height="300px"

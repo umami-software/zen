@@ -10,13 +10,10 @@ export function Rating({
     <SDK.Rating {...props}>
       {children ?? (
         <SDK.RatingItem>
+          <StarIcon aria-hidden className="zen-rating-star-icon" />
           <StarIcon
             aria-hidden
-            className="size-full fill-muted stroke-muted-foreground"
-          />
-          <StarIcon
-            aria-hidden
-            className="absolute inset-0 size-full fill-current"
+            className="zen-rating-star-icon--filled"
             data-zen="rating-fill"
           />
         </SDK.RatingItem>

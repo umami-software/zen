@@ -72,11 +72,7 @@ function AlertDialogContent({
       <AlertDialogBackdrop />
       <SDK.AlertDialogContent
         data-size={size}
-        className={cn(
-          dialogSurface,
-          "group/alert-dialog-content data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-lg",
-          className
-        )}
+        className={cn(dialogSurface, "zen-alert-dialog-content", className)}
         {...props}
       />
     </>
@@ -90,10 +86,7 @@ function AlertDialogHeader({
   return (
     <div
       data-slot="alert-dialog-header"
-      className={cn(
-        "grid grid-rows-[auto_1fr] place-items-center gap-1.5 text-center has-data-[slot=alert-dialog-media]:grid-rows-[auto_auto_1fr] has-data-[slot=alert-dialog-media]:gap-x-6 sm:group-data-[size=default]/alert-dialog-content:place-items-start sm:group-data-[size=default]/alert-dialog-content:text-left sm:group-data-[size=default]/alert-dialog-content:has-data-[slot=alert-dialog-media]:grid-rows-[auto_1fr]",
-        className
-      )}
+      className={cn("zen-alert-dialog-header", className)}
       {...props}
     />
   )
@@ -106,10 +99,7 @@ function AlertDialogFooter({
   return (
     <div
       data-slot="alert-dialog-footer"
-      className={cn(
-        "flex flex-col-reverse gap-2 group-data-[size=sm]/alert-dialog-content:grid group-data-[size=sm]/alert-dialog-content:grid-cols-2 sm:flex-row sm:justify-end",
-        className
-      )}
+      className={cn("zen-alert-dialog-footer", className)}
       {...props}
     />
   )
@@ -122,10 +112,7 @@ function AlertDialogMedia({
   return (
     <div
       data-slot="alert-dialog-media"
-      className={cn(
-        "mb-2 inline-flex size-16 items-center justify-center rounded-md bg-muted sm:group-data-[size=default]/alert-dialog-content:row-span-2 *:[svg:not([class*='size-'])]:size-8",
-        className
-      )}
+      className={cn("zen-alert-dialog-media", className)}
       {...props}
     />
   )
@@ -137,10 +124,7 @@ function AlertDialogTitle({
 }: PartProps<typeof SDK.AlertDialogTitle>) {
   return (
     <SDK.AlertDialogTitle
-      className={cn(
-        "text-lg font-medium sm:group-data-[size=default]/alert-dialog-content:group-has-data-[slot=alert-dialog-media]/alert-dialog-content:col-start-2",
-        className
-      )}
+      className={cn("zen-alert-dialog-title", className)}
       {...props}
     />
   )
@@ -152,10 +136,7 @@ function AlertDialogDescription({
 }: PartProps<typeof SDK.AlertDialogDescription>) {
   return (
     <SDK.AlertDialogDescription
-      className={cn(
-        "text-sm text-balance text-muted md:text-pretty *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-default",
-        className
-      )}
+      className={cn("zen-alert-dialog-description", className)}
       {...props}
     />
   )

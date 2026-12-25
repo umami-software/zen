@@ -72,10 +72,7 @@ export function FloatingTooltip({
       role="tooltip"
       data-slot="floating-tooltip"
       hidden={!open}
-      className={cn(
-        'pointer-events-none fixed z-50 inline-flex w-fit max-w-xs -translate-x-1/2 -translate-y-[calc(100%+10px)] items-center gap-1.5 rounded-md bg-inverse px-3 py-1.5 text-xs text-on-inverse',
-        className,
-      )}
+      className={cn('zen-floating-tooltip', className)}
       style={{ ...style, left: position.x, top: position.y }}
     >
       {children}

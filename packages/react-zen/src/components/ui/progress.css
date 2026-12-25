@@ -1,0 +1,38 @@
+.zen-progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.zen-progress-track {
+  position: relative;
+  display: flex;
+  height: var(--space-1_5);
+  width: 100%;
+  align-items: center;
+  overflow-x: hidden;
+  border-radius: var(--radius-full);
+  background-color: var(--surface-secondary);
+}
+
+.zen-progress-indicator {
+  height: 100%;
+  background-color: var(--surface-accent);
+  transition-property: all;
+  transition-timing-function: var(--zen-ease, var(--ease-in-out));
+  transition-duration: var(--zen-duration, var(--duration-normal));
+}
+
+.zen-progress-label {
+  font-size: var(--font-size-sm);
+  line-height: var(--font-leading-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.zen-progress-value {
+  margin-left: auto;
+  font-size: var(--font-size-sm);
+  line-height: var(--font-leading-sm);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}

@@ -28,3 +28,18 @@
     opacity: 0.2;
   }
 }
+
+.zen-dots-size--sm {
+  height: var(--space-1_5);
+  width: var(--space-1_5);
+}
+
+.zen-dots-size--md {
+  height: var(--space-2);
+  width: var(--space-2);
+}
+
+.zen-dots-size--lg {
+  height: var(--space-3);
+  width: var(--space-3);
+}

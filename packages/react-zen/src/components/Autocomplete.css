@@ -1,0 +1,94 @@
+.zen-autocomplete {
+  position: relative;
+}
+
+.zen-autocomplete-content {
+  isolation: isolate;
+  z-index: 50;
+}
+
+.zen-autocomplete-content-popup {
+  position: relative;
+  max-height: var(--available-height);
+  width: var(--anchor-width);
+  max-width: var(--available-width);
+  transform-origin: var(--transform-origin);
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-elevated);
+  color: var(--text-default);
+  --zen-shadow: var(--shadow-md);
+  --zen-ring-shadow: 0 0 0 1px var(--zen-ring-color, currentcolor);
+  box-shadow: var(--zen-ring-shadow), var(--zen-shadow);
+  --zen-ring-color: color-mix(in oklab, var(--text-default) 10%, transparent);
+  --zen-duration: var(--duration-fast);
+  transition-duration: var(--duration-fast);
+}
+
+.zen-autocomplete-list {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  max-height: min(
+    calc(var(--space-72) - var(--space-9)),
+    calc(var(--available-height) - var(--space-9))
+  );
+  scroll-padding-block: var(--space-1);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-1);
+  &[data-empty] {
+    padding: var(--space-0);
+  }
+}
+
+.zen-autocomplete-item {
+  position: relative;
+  display: flex;
+  width: 100%;
+  cursor: default;
+  align-items: center;
+  gap: var(--space-2);
+  border-radius: var(--radius-sm);
+  padding-inline: var(--space-2);
+  padding-block: var(--space-1_5);
+  font-size: var(--font-size-sm);
+  line-height: var(--font-leading-sm);
+  outline-style: none;
+  @media (forced-colors: active) {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+  }
+  -webkit-user-select: none;
+  user-select: none;
+  &[data-highlighted] {
+    background-color: var(--surface-hover);
+    color: var(--text-on-hover);
+  }
+  &:where([data-disabled="true"]),
+  &:where([data-disabled]:not([data-disabled="false"])) {
+    pointer-events: none;
+    opacity: 50%;
+  }
+  & svg {
+    pointer-events: none;
+    flex-shrink: 0;
+  }
+  & svg:not([class*="size-"]) {
+    width: var(--icon-size);
+    height: var(--icon-size);
+  }
+}
+
+.zen-autocomplete-empty {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  padding-block: var(--space-2);
+  text-align: center;
+  font-size: var(--font-size-sm);
+  line-height: var(--font-leading-sm);
+  color: var(--text-muted);
+}

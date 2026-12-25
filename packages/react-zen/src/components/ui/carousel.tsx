@@ -53,7 +53,7 @@ export function Carousel({
       aria-label="Slides"
       {...props}
       controller={api}
-      className={cn("relative", className)}
+      className={cn("zen-carousel", className)}
     >
       {({ orientation, canPrevious, canNext }) => (
         <CarouselContext.Provider
@@ -78,12 +78,9 @@ export function CarouselContent({
   ...props
 }: PartProps<typeof SDK.CarouselContent>) {
   return (
-    <SDK.CarouselViewport className="no-scrollbar data-[orientation=vertical]:h-full">
+    <SDK.CarouselViewport className="zen-carousel-viewport">
       <SDK.CarouselContent
-        className={cn(
-          "data-[orientation=horizontal]:-ml-4 data-[orientation=vertical]:-mt-4 data-[orientation=vertical]:h-full",
-          className
-        )}
+        className={cn("zen-carousel-content", className)}
         {...props}
       />
     </SDK.CarouselViewport>
@@ -96,10 +93,7 @@ export function CarouselItem({
 }: PartProps<typeof SDK.CarouselItem>) {
   return (
     <SDK.CarouselItem
-      className={cn(
-        "min-h-0 min-w-0 grow-0 basis-full data-[orientation=horizontal]:pl-4 data-[orientation=vertical]:pt-4",
-        className
-      )}
+      className={cn("zen-carousel-item", className)}
       {...props}
     />
   )
@@ -122,12 +116,15 @@ function CarouselStep({
     <Step
       render={<Button variant={variant} size={size} {...props} />}
       className={cn(
-        "absolute touch-manipulation rounded-full aria-disabled:opacity-50",
+        "zen-carousel-step",
         orientation === "horizontal"
-          ? ["inset-y-0 my-auto", next ? "-right-12" : "-left-12"]
+          ? [
+              "zen-carousel-step--horizontal",
+              next ? "zen-carousel-step--right" : "zen-carousel-step--left",
+            ]
           : [
-              "left-1/2 -translate-x-1/2 rotate-90",
-              next ? "-bottom-12" : "-top-12",
+              "zen-carousel-step--vertical",
+              next ? "zen-carousel-step--bottom" : "zen-carousel-step--top",
             ],
         className
       )}
@@ -135,7 +132,7 @@ function CarouselStep({
       {children ?? (
         <>
           <Icon />
-          <span className="sr-only">
+          <span className="zen-visually-hidden">
             {next ? "Next slide" : "Previous slide"}
           </span>
         </>

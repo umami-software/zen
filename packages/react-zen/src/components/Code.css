@@ -1,0 +1,7 @@
+.zen-code-text {
+  border-radius: var(--radius-md);
+  background-color: var(--surface-secondary);
+  padding-inline: 0.3rem;
+  padding-block: 0.2rem;
+  font-family: var(--font-mono);
+}

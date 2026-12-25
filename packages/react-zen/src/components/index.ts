@@ -1,6 +1,13 @@
 // Zen maintains the UI parts and the public component names in this barrel.
 
 export type * from '@/lib/types';
+export {
+  cn,
+  getCssColorValue,
+  type ResolvedStyles,
+  resolveStyleProps,
+  type StyleProps,
+} from '../lib/styleProps';
 // Zen components
 export * from './Autocomplete';
 export * from './Blockquote';
@@ -36,13 +43,6 @@ export * from './Icon';
 export * from './Image';
 export * from './Loading';
 export * from './lib/render';
-export {
-  cn,
-  getCssColorValue,
-  type ResolvedStyles,
-  resolveStyleProps,
-  type StyleProps,
-} from './lib/tailwind';
 export * from './Meter';
 export * from './Navbar';
 export * from './NumberInput';

@@ -1,0 +1,14 @@
+.zen-rating-star-icon {
+  width: 100%;
+  height: 100%;
+  fill: var(--surface-secondary);
+  stroke: var(--text-muted);
+}
+
+.zen-rating-star-icon--filled {
+  position: absolute;
+  inset: var(--space-0);
+  width: 100%;
+  height: 100%;
+  fill: currentcolor;
+}

@@ -405,7 +405,7 @@ export function FieldAdapter({
       data-orientation={hasOwnShell ? 'vertical' : undefined}
       data-invalid={hasOwnShell && isInvalid ? true : undefined}
       data-disabled={hasOwnShell && isDisabled ? true : undefined}
-      className={hasOwnShell ? cn(fieldVariants(), className) : 'contents'}
+      className={hasOwnShell ? cn(fieldVariants(), className) : 'zen-field-adapter'}
     >
       {labelNode}
       {controlNode}

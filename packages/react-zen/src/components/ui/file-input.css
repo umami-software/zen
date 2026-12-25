@@ -1,0 +1,24 @@
+.zen-file-input-upload-icon {
+  width: var(--space-5);
+  height: var(--space-5);
+  color: var(--text-muted);
+}
+
+.zen-file-input {
+  min-width: var(--space-0);
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zen-file-input-name {
+  font-size: var(--font-size-xs);
+  line-height: var(--font-leading-xs);
+  color: var(--text-muted);
+}
+
+.zen-file-input-xicon {
+  width: var(--space-4);
+  height: var(--space-4);
+}

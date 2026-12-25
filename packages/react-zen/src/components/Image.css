@@ -1,0 +1,33 @@
+.zen-image--fill {
+  object-fit: fill;
+}
+
+.zen-image--contain {
+  object-fit: contain;
+}
+
+.zen-image--cover {
+  object-fit: cover;
+}
+
+.zen-image--none {
+  object-fit: none;
+}
+
+.zen-image--scale-down {
+  object-fit: scale-down;
+}
+
+.zen-image {
+  display: block;
+  max-width: 100%;
+}
+
+.zen-image--fit {
+  height: 100%;
+  width: 100%;
+}
+
+.zen-image--centered {
+  margin-inline: auto;
+}

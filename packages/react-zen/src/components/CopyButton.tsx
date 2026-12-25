@@ -37,10 +37,10 @@ export function CopyButton({
       data-slot="copy-button"
       data-copied={copied || undefined}
       aria-label={props['aria-label'] ?? 'Copy'}
-      className={cn('shrink-0', className)}
+      className={cn('zen-copy-button', className)}
       onClick={handleClick}
     >
-      {copied ? <Check className="animate-in zoom-in-50" /> : <Copy />}
+      {copied ? <Check className="zen-copy-button-check" /> : <Copy />}
     </Button>
   );
 }

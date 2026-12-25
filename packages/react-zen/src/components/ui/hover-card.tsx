@@ -27,7 +27,12 @@ function HoverCardContent({
       alignOffset={alignOffset}
       side={side}
       sideOffset={sideOffset}
-      className={cn(popupMotion, popupSurface, "w-64 rounded-lg", className)}
+      className={cn(
+        popupMotion,
+        popupSurface,
+        "zen-hover-card-content",
+        className
+      )}
       {...props}
     />
   )

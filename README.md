@@ -4,8 +4,7 @@ Zen is the design system and React component collection used by [Umami](https://
 It contains the theme, layout primitives, controls, and interface patterns used across Umami
 products.
 
-Zen 2.0 uses React 19, [UI SDK](https://ui-sdk.dev/docs/react/components) and
-[Tailwind CSS](https://tailwindcss.com/) v4. Read the [2.0 migration guide](./MIGRATION-2.0.md)
+Zen 2.0 uses React 19, [UI SDK](https://ui-sdk.dev/docs/react/components) and native CSS. Read the [2.0 migration guide](./MIGRATION-2.0.md)
 before upgrading.
 
 [Documentation](https://zen.umami.is/) ·
@@ -26,25 +25,26 @@ before upgrading.
 pnpm add @umami/react-zen
 ```
 
-### With Tailwind CSS
+Import the standalone stylesheet once in your application entry point.
 
-For projects using Tailwind CSS v4, import the layer first, then Tailwind and Zen:
+```js
+import '@umami/react-zen/styles.css';
+```
+
+It includes the UI SDK layer, theme tokens, components and responsive style props.
+`styles.full.css` remains available as an alias. Use one of the two imports.
+
+### Optional Tailwind CSS v4 integration
+
+If your app uses Tailwind utilities, use this import order in your main stylesheet.
+The adapter maps utilities such as `bg-accent`, `text-on-accent` and `border-focus`
+to Zen tokens. Tailwind only needs to scan your application code.
 
 ```css
 @import "@umami/react-zen/layer.css";
 @import "tailwindcss";
 @import "@umami/react-zen/styles.css";
-```
-
-Zen's stylesheet adds its own components to Tailwind's sources, including the classes its style
-props build at runtime. There is no Tailwind config, preset or safelist to add.
-
-### Without Tailwind CSS
-
-Import the prebuilt stylesheet:
-
-```js
-import '@umami/react-zen/styles.full.css';
+@import "@umami/react-zen/tailwind.css";
 ```
 
 ## Usage

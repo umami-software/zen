@@ -49,7 +49,7 @@ function MenuContextTrigger({
 }: PartProps<typeof SDK.MenuContextTrigger>) {
   return (
     <SDK.MenuContextTrigger
-      className={cn("select-none", className)}
+      className={cn("zen-menu-context-trigger", className)}
       {...props}
     />
   )
@@ -72,8 +72,8 @@ function MenuContent({
       sideOffset={sideOffset ?? (context ? 0 : 4)}
       className={cn(
         popupMotion,
-        "z-50 max-h-(--available-height) origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md bg-elevated p-1 text-default shadow-md ring-1 ring-foreground/10 duration-100 outline-none data-closed:overflow-hidden",
-        context ? "min-w-36" : "w-(--anchor-width) min-w-32",
+        "zen-menu-content",
+        context ? "zen-menu-content--context" : "zen-menu-content--anchored",
         className
       )}
       {...props}
@@ -95,10 +95,7 @@ function MenuGroupLabel({
   return (
     <SDK.MenuGroupLabel
       data-inset={inset}
-      className={cn(
-        "px-2 py-1.5 text-xs font-medium text-muted data-inset:pl-8",
-        className
-      )}
+      className={cn("zen-menu-group-label", className)}
       {...props}
     />
   )
@@ -117,10 +114,7 @@ function MenuItem({
     <SDK.MenuItem
       data-inset={inset}
       data-variant={variant}
-      className={cn(
-        "group/menu-item relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none data-highlighted:bg-hover data-highlighted:text-on-hover not-data-[variant=destructive]:focus:**:text-on-hover data-inset:pl-8 data-[variant=destructive]:text-danger data-[variant=destructive]:focus:bg-danger/10 data-[variant=destructive]:focus:text-danger dark:data-[variant=destructive]:focus:bg-danger/20 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-[variant=destructive]:*:[svg]:text-danger",
-        className
-      )}
+      className={cn("zen-menu-item", className)}
       {...props}
     />
   )
@@ -141,14 +135,11 @@ function MenuSubTrigger({
   return (
     <SDK.MenuSubTrigger
       data-inset={inset}
-      className={cn(
-        "flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none data-highlighted:bg-hover data-highlighted:text-on-hover not-data-[variant=destructive]:focus:**:text-on-hover data-inset:pl-8 data-open:bg-hover data-open:text-on-hover [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        className
-      )}
+      className={cn("zen-menu-sub-trigger", className)}
       {...props}
     >
       {children}
-      <ChevronRightIcon className="ml-auto" />
+      <ChevronRightIcon className="zen-menu-sub-trigger-chevron-right-icon" />
     </SDK.MenuSubTrigger>
   )
 }
@@ -166,9 +157,9 @@ function MenuSubContent({
     <SDK.MenuSubContent
       data-zen="menu-sub-content"
       className={cn(
-        !context && "w-auto min-w-[96px]",
+        !context && "zen-menu-sub-content",
         popupMotion,
-        "rounded-md bg-elevated p-1 text-default shadow-lg ring-1 ring-foreground/10 duration-100",
+        "zen-menu-sub-content-surface",
         className
       )}
       align={align}
@@ -192,15 +183,12 @@ function MenuCheckboxItem({
   return (
     <SDK.MenuCheckboxItem
       data-inset={inset}
-      className={cn(
-        "relative flex cursor-default items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm outline-hidden select-none data-highlighted:bg-hover data-highlighted:text-on-hover focus:**:text-on-hover data-inset:pl-8 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        className
-      )}
+      className={cn("zen-menu-checkbox-item", className)}
       checked={checked}
       {...props}
     >
       <span
-        className="pointer-events-none absolute right-2 flex items-center justify-center"
+        className="zen-menu-checkbox-item-indicator"
         data-slot="menu-checkbox-item-indicator"
       >
         <SDK.MenuItemIndicator>
@@ -227,14 +215,11 @@ function MenuRadioItem({
   return (
     <SDK.MenuRadioItem
       data-inset={inset}
-      className={cn(
-        "relative flex cursor-default items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm outline-hidden select-none data-highlighted:bg-hover data-highlighted:text-on-hover focus:**:text-on-hover data-inset:pl-8 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        className
-      )}
+      className={cn("zen-menu-radio-item", className)}
       {...props}
     >
       <span
-        className="pointer-events-none absolute right-2 flex items-center justify-center"
+        className="zen-menu-radio-item-indicator"
         data-slot="menu-radio-item-indicator"
       >
         <SDK.MenuItemIndicator>
@@ -252,7 +237,7 @@ function MenuSeparator({
 }: PartProps<typeof SDK.MenuSeparator>) {
   return (
     <SDK.MenuSeparator
-      className={cn("-mx-1 my-1 h-px bg-border", className)}
+      className={cn("zen-menu-separator", className)}
       {...props}
     />
   )
@@ -262,10 +247,7 @@ function MenuShortcut({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="menu-shortcut"
-      className={cn(
-        "ml-auto text-xs tracking-widest text-muted group-focus/menu-item:text-on-hover",
-        className
-      )}
+      className={cn("zen-menu-shortcut", className)}
       {...props}
     />
   )

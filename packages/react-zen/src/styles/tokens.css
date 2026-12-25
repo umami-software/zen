@@ -167,7 +167,7 @@
   --surface-base: var(--color-white);
   --surface-card: var(--color-white);
   --surface-elevated: var(--color-white);
-  --surface-muted: var(--color-base-100);
+  --surface-secondary: var(--color-base-100);
   --surface-hover: var(--color-base-100);
   --surface-hover-strong: var(--color-base-200);
   --surface-inverse: var(--color-base-950);
@@ -175,7 +175,7 @@
   --text-default: var(--color-base-950);
   --text-muted: var(--color-base-500);
   --text-disabled: var(--color-base-400);
-  --text-on-muted: var(--color-base-900);
+  --text-on-secondary: var(--color-base-900);
   --text-on-hover: var(--color-base-900);
   --text-on-inverse: var(--color-white);
 
@@ -217,7 +217,7 @@
   --surface-base: var(--color-base-950);
   --surface-card: var(--color-base-900);
   --surface-elevated: var(--color-base-900);
-  --surface-muted: var(--color-base-800);
+  --surface-secondary: var(--color-base-800);
   --surface-hover: var(--color-base-800);
   --surface-hover-strong: var(--color-base-700);
   --surface-inverse: var(--color-base-50);
@@ -225,7 +225,7 @@
   --text-default: var(--color-base-50);
   --text-muted: var(--color-base-400);
   --text-disabled: var(--color-base-500);
-  --text-on-muted: var(--color-base-50);
+  --text-on-secondary: var(--color-base-50);
   --text-on-hover: var(--color-base-50);
   --text-on-inverse: var(--color-base-950);
 
@@ -257,4 +257,155 @@
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.5), 0 2px 4px -2px rgb(0 0 0 / 0.4);
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.6), 0 4px 6px -4px rgb(0 0 0 / 0.5);
+}
+
+/* Scales are shared by native components and responsive props. */
+:root {
+  --spacing: 0.25rem;
+  --space-0: calc(var(--spacing) * 0);
+  --space-px: 1px;
+  --space-0_5: calc(var(--spacing) * 0.5);
+  --space-1: calc(var(--spacing) * 1);
+  --space-1_5: calc(var(--spacing) * 1.5);
+  --space-2: calc(var(--spacing) * 2);
+  --space-2_5: calc(var(--spacing) * 2.5);
+  --space-3: calc(var(--spacing) * 3);
+  --space-3_5: calc(var(--spacing) * 3.5);
+  --space-4: calc(var(--spacing) * 4);
+  --space-4_5: calc(var(--spacing) * 4.5);
+  --space-5: calc(var(--spacing) * 5);
+  --space-6: calc(var(--spacing) * 6);
+  --space-7: calc(var(--spacing) * 7);
+  --space-8: calc(var(--spacing) * 8);
+  --space-9: calc(var(--spacing) * 9);
+  --space-10: calc(var(--spacing) * 10);
+  --space-11: calc(var(--spacing) * 11);
+  --space-12: calc(var(--spacing) * 12);
+  --space-14: calc(var(--spacing) * 14);
+  --space-16: calc(var(--spacing) * 16);
+  --space-20: calc(var(--spacing) * 20);
+  --space-24: calc(var(--spacing) * 24);
+  --space-28: calc(var(--spacing) * 28);
+  --space-32: calc(var(--spacing) * 32);
+  --space-36: calc(var(--spacing) * 36);
+  --space-40: calc(var(--spacing) * 40);
+  --space-44: calc(var(--spacing) * 44);
+  --space-48: calc(var(--spacing) * 48);
+  --space-52: calc(var(--spacing) * 52);
+  --space-56: calc(var(--spacing) * 56);
+  --space-60: calc(var(--spacing) * 60);
+  --space-64: calc(var(--spacing) * 64);
+  --space-72: calc(var(--spacing) * 72);
+  --space-80: calc(var(--spacing) * 80);
+  --space-96: calc(var(--spacing) * 96);
+
+  --control-height-xs: var(--space-6);
+  --control-height-sm: var(--space-8);
+  --control-height-md: var(--space-9);
+  --control-height-lg: var(--space-10);
+  --icon-size-xs: var(--space-3);
+  --icon-size-sm: var(--space-3_5);
+  --icon-size-md: var(--space-4);
+  --icon-size-lg: var(--space-4_5);
+  --icon-size-xl: var(--space-5);
+  --icon-size: var(--icon-size-sm);
+  --duration-fast: 100ms;
+  --duration-normal: 150ms;
+  --duration-slow: 200ms;
+  --radius: 0.625rem;
+  --radius-xs: 0.125rem;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+  --container-3xs: 16rem;
+  --container-2xs: 18rem;
+  --container-xs: 20rem;
+  --container-sm: 24rem;
+  --container-md: 28rem;
+  --container-lg: 32rem;
+  --container-xl: 36rem;
+  --container-2xl: 42rem;
+  --container-3xl: 48rem;
+  --container-4xl: 56rem;
+  --container-5xl: 64rem;
+  --container-6xl: 72rem;
+  --container-7xl: 80rem;
+  --font-size-xs: 0.75rem;
+  --font-leading-xs: calc(1 / 0.75);
+  --font-size-sm: 0.875rem;
+  --font-leading-sm: calc(1.25 / 0.875);
+  --font-size-base: 1rem;
+  --font-leading-base: calc(1.5 / 1);
+  --font-size-lg: 1.125rem;
+  --font-leading-lg: calc(1.75 / 1.125);
+  --font-size-xl: 1.25rem;
+  --font-leading-xl: calc(1.75 / 1.25);
+  --font-size-2xl: 1.5rem;
+  --font-leading-2xl: calc(2 / 1.5);
+  --font-size-3xl: 1.875rem;
+  --font-leading-3xl: calc(2.25 / 1.875);
+  --font-size-4xl: 2.25rem;
+  --font-leading-4xl: calc(2.5 / 2.25);
+  --font-size-5xl: 3rem;
+  --font-leading-5xl: 1;
+  --font-size-6xl: 3.75rem;
+  --font-leading-6xl: 1;
+  --font-size-7xl: 4.5rem;
+  --font-leading-7xl: 1;
+  --font-size-8xl: 6rem;
+  --font-leading-8xl: 1;
+  --font-size-9xl: 8rem;
+  --font-leading-9xl: 1;
+  --font-weight-thin: 100;
+  --font-weight-extralight: 200;
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --font-weight-black: 900;
+  --tracking-tighter: -0.05em;
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.025em;
+  --tracking-wider: 0.05em;
+  --tracking-widest: 0.1em;
+  --line-height-tight: 1.25;
+  --line-height-snug: 1.375;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.625;
+  --line-height-loose: 2;
+  --shadow-2xs: 0 1px rgb(0 0 0 / 0.05);
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --shadow-inner: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
+  --line-height-none: 1;
+  --radius-full: 9999px;
+}
+
+:root {
+  --font-sans:
+    ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+    "Noto Color Emoji";
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
+    monospace;
+  --animate-spin: zen-spin 1s linear infinite;
+  --animate-pulse: zen-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --blur-xs: 4px;
+  --aspect-video: 16 / 9;
 }

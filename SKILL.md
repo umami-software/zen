@@ -2,7 +2,7 @@
 
 This guide covers how to use the zen component library in your React applications.
 
-Zen uses React 19, UI SDK and Tailwind CSS v4. Import controls and their parts from Zen.
+Zen uses React 19, UI SDK and native CSS. Import controls and their parts from Zen.
 See [MIGRATION-2.0.md](./MIGRATION-2.0.md) for changes to timing, slots, events and portals.
 
 Upgrading from 0.x? Read `MIGRATION-1.0.md` and run its codemod once.
@@ -13,22 +13,26 @@ Upgrading from 0.x? Read `MIGRATION-1.0.md` and run its codemod once.
 pnpm add @umami/react-zen
 ```
 
-### With Tailwind CSS (recommended)
+Import the standalone stylesheet once in your application entry point.
 
-In your main stylesheet:
+```js
+import '@umami/react-zen/styles.css';
+```
+
+It includes the UI SDK layer, theme tokens, components and responsive style props.
+`styles.full.css` remains available as an alias. Use one of the two imports.
+
+### Optional Tailwind CSS v4 integration
+
+If your app uses Tailwind utilities, use this import order in your main stylesheet.
+The adapter maps utilities such as `bg-accent`, `text-on-accent` and `border-focus`
+to Zen tokens. Tailwind only needs to scan your application code.
 
 ```css
 @import "@umami/react-zen/layer.css";
 @import "tailwindcss";
 @import "@umami/react-zen/styles.css";
-```
-
-Zen includes its own class sources. There is no Tailwind config or preset.
-
-### Without Tailwind CSS
-
-```tsx
-import '@umami/react-zen/styles.full.css';
+@import "@umami/react-zen/tailwind.css";
 ```
 
 ## Setup
@@ -63,7 +67,7 @@ function App({ children }) {
 - **Dark mode** is the `.dark` class (on `<html>`, or any ancestor). `data-theme` is not used.
 - **Palettes** are selected with `<html data-palette="zinc">` (or `ZenProvider palette`).
 - **Fonts**: Zen ships none. Components inherit the app font; set `--font-sans` / `--font-mono`
-  in your Tailwind `@theme`.
+  on `:root` after importing Zen.
 - Override the semantic variables on `:root` and `.dark` after importing Zen's stylesheet.
 
 ```css
@@ -83,7 +87,7 @@ function App({ children }) {
 Universal container with styling props:
 
 ```tsx
-<Box padding="4" margin="2" backgroundColor="muted" borderRadius="lg" border>
+<Box padding="4" margin="2" backgroundColor="secondary" borderRadius="lg" border>
   Content
 </Box>
 ```
@@ -139,8 +143,8 @@ Most style props take a responsive object. Breakpoints: `base`, `sm`, `md`, `lg`
 `decorationColor`, and Icon `strokeColor`/`fillColor` take **a theme token name or a Tailwind palette
 color**. Use the role suffix, for example `color="muted"` gives `text-muted`.
 
-- Text includes `default`, `muted`, `disabled`, `on-hover`, `on-selected` and `on-inverse`.
-- Background includes `canvas`, `base`, `card`, `elevated`, `muted`, `hover`, `selected` and `inverse`.
+- Text includes `default`, `muted`, `disabled`, `on-secondary`, `on-hover`, `on-selected` and `on-inverse`.
+- Background includes `canvas`, `base`, `card`, `elevated`, `secondary`, `hover`, `selected` and `inverse`.
 - Borders include `default`, `input`, `focus`, `muted` and `strong`.
 - Each supports `accent`, `danger`, `success`, `warning` and `info`. Pair a solid or tinted
   background with matching text, e.g. `accent` with `on-accent`, `danger-tint` with `on-danger-tint`.

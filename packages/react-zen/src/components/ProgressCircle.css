@@ -1,0 +1,42 @@
+.zen-progress-circle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zen-progress-circle-svg {
+  height: var(--space-24);
+  width: var(--space-24);
+  rotate: calc(90deg * -1);
+  fill: none;
+  stroke-width: 8px;
+}
+
+.zen-progress-circle-svg--indeterminate {
+  animation: var(--animate-spin);
+}
+
+.zen-progress-circle-track {
+  stroke: var(--surface-secondary);
+}
+
+.zen-progress-circle-indicator {
+  stroke: var(--surface-accent);
+  transition-property: stroke-dashoffset;
+  transition-timing-function: var(--zen-ease, var(--ease-in-out));
+  transition-duration: var(--zen-duration, var(--duration-normal));
+}
+
+.zen-progress-circle-value {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  --zen-translate-x: -50%;
+  --zen-translate-y: -50%;
+  translate: var(--zen-translate-x) var(--zen-translate-y);
+  font-size: var(--font-size-sm);
+  line-height: var(--font-leading-sm);
+  font-weight: var(--font-weight-medium);
+  font-variant-numeric: tabular-nums;
+}

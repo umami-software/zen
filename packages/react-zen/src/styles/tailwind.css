@@ -1,17 +1,199 @@
-/* Entry for styles.full.css (pre-built utilities for apps that don't run Tailwind). */
-@import "@ui-sdk/core/layer.css";
-@import "tailwindcss";
-@import "./tokens.css";
-@import "./theme.css";
-@import "./utilities.css";
-@import "./zen.css";
-@import "./safelist.css";
-@import "../components/Dots.css";
-@import "../components/EditorControls.css";
-@import "../components/InputControls.css";
-@import "../components/NavigationControls.css";
-@import "../components/Spinner.css";
+/* Optional Tailwind v4 adapter for utilities in application code. */
+@custom-variant dark (&:is(.dark *));
 
-@source "../../src/components";
-/* Include the responsive CarouselItem sizes shown in the docs. */
-@source inline("basis-1/2 lg:basis-1/3");
+@theme inline {
+  --color-background: var(--background);
+  --color-page: var(--page);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--surface-accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+
+  --color-on-accent: var(--text-on-accent);
+  --color-danger: var(--surface-danger);
+  --ring-color-contrast: var(--border-contrast);
+  --color-focus: var(--border-focus);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --background-color-canvas: var(--surface-canvas);
+  --background-color-base: var(--surface-base);
+  --background-color-card: var(--surface-card);
+  --background-color-elevated: var(--surface-elevated);
+  --background-color-secondary: var(--surface-secondary);
+  --background-color-inverse: var(--surface-inverse);
+  --background-color-scrim: var(--surface-scrim);
+  --background-color-handle: var(--surface-handle);
+  --background-color-hover: var(--surface-hover);
+  --background-color-hover-strong: var(--surface-hover-strong);
+  --background-color-selected: var(--surface-selected);
+  --background-color-selected-hover: var(--surface-selected-hover);
+  --background-color-accent: var(--surface-accent);
+  --background-color-danger: var(--surface-danger);
+  --background-color-success: var(--surface-success);
+  --background-color-warning: var(--surface-warning);
+  --background-color-info: var(--surface-info);
+  --background-color-accent-hover: var(--surface-accent-hover);
+  --background-color-danger-hover: var(--surface-danger-hover);
+  --background-color-success-hover: var(--surface-success-hover);
+  --background-color-warning-hover: var(--surface-warning-hover);
+  --background-color-info-hover: var(--surface-info-hover);
+  --background-color-accent-tint: var(--surface-accent-tint);
+  --background-color-danger-tint: var(--surface-danger-tint);
+  --background-color-success-tint: var(--surface-success-tint);
+  --background-color-warning-tint: var(--surface-warning-tint);
+  --background-color-info-tint: var(--surface-info-tint);
+  --text-color-default: var(--text-default);
+  --text-color-muted: var(--text-muted);
+  --text-color-disabled: var(--text-disabled);
+  --text-color-rating: var(--text-rating);
+  --text-color-on-secondary: var(--text-on-secondary);
+  --text-color-on-inverse: var(--text-on-inverse);
+  --text-color-on-hover: var(--text-on-hover);
+  --text-color-on-selected: var(--text-on-selected);
+  --text-color-accent: var(--text-accent);
+  --text-color-danger: var(--text-danger);
+  --text-color-success: var(--text-success);
+  --text-color-warning: var(--text-warning);
+  --text-color-info: var(--text-info);
+  --text-color-on-accent: var(--text-on-accent);
+  --text-color-on-danger: var(--text-on-danger);
+  --text-color-on-success: var(--text-on-success);
+  --text-color-on-warning: var(--text-on-warning);
+  --text-color-on-info: var(--text-on-info);
+  --text-color-on-accent-tint: var(--text-on-accent-tint);
+  --text-color-on-danger-tint: var(--text-on-danger-tint);
+  --text-color-on-success-tint: var(--text-on-success-tint);
+  --text-color-on-warning-tint: var(--text-on-warning-tint);
+  --text-color-on-info-tint: var(--text-on-info-tint);
+  --text-decoration-color-default: var(--text-default);
+  --text-decoration-color-muted: var(--text-muted);
+  --text-decoration-color-disabled: var(--text-disabled);
+  --text-decoration-color-rating: var(--text-rating);
+  --text-decoration-color-on-secondary: var(--text-on-secondary);
+  --text-decoration-color-on-inverse: var(--text-on-inverse);
+  --text-decoration-color-on-hover: var(--text-on-hover);
+  --text-decoration-color-on-selected: var(--text-on-selected);
+  --text-decoration-color-accent: var(--text-accent);
+  --text-decoration-color-danger: var(--text-danger);
+  --text-decoration-color-success: var(--text-success);
+  --text-decoration-color-warning: var(--text-warning);
+  --text-decoration-color-info: var(--text-info);
+  --text-decoration-color-on-accent: var(--text-on-accent);
+  --text-decoration-color-on-danger: var(--text-on-danger);
+  --text-decoration-color-on-success: var(--text-on-success);
+  --text-decoration-color-on-warning: var(--text-on-warning);
+  --text-decoration-color-on-info: var(--text-on-info);
+  --text-decoration-color-on-accent-tint: var(--text-on-accent-tint);
+  --text-decoration-color-on-danger-tint: var(--text-on-danger-tint);
+  --text-decoration-color-on-success-tint: var(--text-on-success-tint);
+  --text-decoration-color-on-warning-tint: var(--text-on-warning-tint);
+  --text-decoration-color-on-info-tint: var(--text-on-info-tint);
+  --border-color-muted: var(--border-muted);
+  --border-color-default: var(--border-default);
+  --border-color-strong: var(--border-strong);
+  --border-color-handle: var(--border-handle);
+  --border-color-contrast: var(--border-contrast);
+  --border-color-input: var(--border-input);
+  --border-color-focus: var(--border-focus);
+  --border-color-accent: var(--border-accent);
+  --border-color-danger: var(--border-danger);
+  --border-color-success: var(--border-success);
+  --border-color-warning: var(--border-warning);
+  --border-color-info: var(--border-info);
+}
+
+/* Data variants adapted from shadcn/ui (MIT). */
+@custom-variant data-open {
+  &:where([data-state="open"]),
+  &:where([data-open]:not([data-open="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-closed {
+  &:where([data-state="closed"]),
+  &:where([data-closed]:not([data-closed="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-checked {
+  &:where([data-state="checked"]),
+  &:where([data-checked]:not([data-checked="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-unchecked {
+  &:where([data-state="unchecked"]),
+  &:where([data-unchecked]:not([data-unchecked="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-selected {
+  &:where([data-selected]:not([data-selected="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-disabled {
+  &:where([data-disabled="true"]),
+  &:where([data-disabled]:not([data-disabled="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-active {
+  &:where([data-state="active"]),
+  &:where([data-active]:not([data-active="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-horizontal {
+  &:where([data-orientation="horizontal"]) {
+    @slot;
+  }
+}
+
+@custom-variant data-vertical {
+  &:where([data-orientation="vertical"]) {
+    @slot;
+  }
+}

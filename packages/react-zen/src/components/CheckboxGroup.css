@@ -1,0 +1,14 @@
+.zen-checkbox-group {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.zen-checkbox-group--vertical {
+  flex-direction: column;
+}
+
+.zen-checkbox-group--horizontal {
+  flex-direction: row;
+  flex-wrap: wrap;
+  column-gap: var(--space-6);
+}

@@ -19,7 +19,7 @@ a persistent selection. These colors can change independently.
 Each color prop supplies the first part of the CSS variable name. The same role works
 in [light and dark modes](/docs/design/themes).
 
-| Prop | Example | CSS variable | Tailwind class |
+| Prop | Example | CSS variable | Optional Tailwind utility |
 | --- | --- | --- | --- |
 | `backgroundColor` | `accent` | `--surface-accent` | `bg-accent` |
 | `color` | `on-accent` | `--text-on-accent` | `text-on-accent` |
@@ -41,9 +41,14 @@ in [light and dark modes](/docs/design/themes).
 
 | Role | Values |
 | --- | --- |
-| Surface | `canvas`, `base`, `card`, `elevated`, `muted`, `hover`, `hover-strong`, `selected`, `selected-hover`, `inverse`, `scrim`, `handle` |
-| Text and icons | `default`, `muted`, `disabled`, `rating`, `on-muted`, `on-inverse`, `on-hover`, `on-selected` |
+| Surface | `canvas`, `base`, `card`, `elevated`, `secondary`, `hover`, `hover-strong`, `selected`, `selected-hover`, `inverse`, `scrim`, `handle` |
+| Text and icons | `default`, `muted`, `disabled`, `rating`, `on-secondary`, `on-inverse`, `on-hover`, `on-selected` |
 | Border | `default`, `muted`, `strong`, `input`, `focus`, `contrast`, `handle` |
+
+Use `elevated` for floating panels such as dialogs and menus. Use `secondary` for fills such as
+secondary buttons and dialog footers. Pair it with `on-secondary` for readable text.
+Your theme determines how the secondary surface looks in each mode.
+Reserve `hover` for interactive highlights.
 
 All three roles also accept `accent`, `danger`, `success`, `warning` and `info`.
 For each, use the matching text and surface together.
@@ -57,12 +62,12 @@ For each, use the matching text and surface together.
 
 The same names work inside `hover`, `focus` and `active`. Text colors also work for
 `decorationColor`, `strokeColor` and `fillColor`. Passing `true` selects `default` for text
-and borders or `muted` for backgrounds. See [Customization](/docs/design/customization)
+and borders or `secondary` for backgrounds. See [Customization](/docs/design/customization)
 to override the variables.
 
-## Tailwind palette colors
+## Fixed palette colors
 
-Any Tailwind color works in a color prop, with or without a shade (50–950). Without a shade, 500 is
+A named palette color works in a color prop, with or without a shade (50–950). Without a shade, 500 is
 used.
 
 <Example direction="row" wrap="wrap">

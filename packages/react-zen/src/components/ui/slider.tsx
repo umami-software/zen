@@ -18,23 +18,23 @@ function Slider({
 
   return (
     <SDK.Slider
-      className={cn("data-horizontal:w-full data-vertical:h-full", className)}
+      className={cn("zen-slider", className)}
       defaultValue={defaultValue}
       value={value}
       min={min}
       max={max}
       {...props}
     >
-      <SDK.SliderControl className="relative flex w-full touch-none items-center select-none data-disabled:opacity-50 data-vertical:h-full data-vertical:min-h-40 data-vertical:w-auto data-vertical:flex-col">
-        <SDK.SliderTrack className="relative grow overflow-hidden rounded-full bg-muted select-none data-horizontal:h-1.5 data-horizontal:w-full data-vertical:h-full data-vertical:w-1.5">
-          <SDK.SliderIndicator className="bg-accent select-none data-horizontal:h-full data-vertical:w-full" />
+      <SDK.SliderControl className="zen-slider-control">
+        <SDK.SliderTrack className="zen-slider-track">
+          <SDK.SliderIndicator className="zen-slider-indicator" />
         </SDK.SliderTrack>
         {Array.from({ length: _values.length }, (_, index) => (
           <SDK.SliderThumb
             // biome-ignore lint/suspicious/noArrayIndexKey: the thumb index is its stable identity while dragging.
             key={index}
             index={index}
-            className="block size-4 shrink-0 rounded-full border border-accent bg-handle shadow-sm ring-focus/50 transition-[color,box-shadow] select-none hover:ring-4 focus-visible:ring-4 focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50"
+            className="zen-slider-thumb"
           />
         ))}
       </SDK.SliderControl>

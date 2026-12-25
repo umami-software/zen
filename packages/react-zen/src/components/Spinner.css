@@ -1,4 +1,6 @@
 .zen-spinner {
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
   fill: none;
   stroke: currentColor;
   stroke-width: 4;

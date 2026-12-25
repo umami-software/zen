@@ -11,7 +11,7 @@ export function FileInput({
       {children ?? (
         <>
           <SDK.FileInputDropzone>
-            <UploadIcon className="size-5 text-muted" aria-hidden />
+            <UploadIcon className="zen-file-input-upload-icon" aria-hidden />
             <span>
               Drop or paste {props.multiple ? "files" : "a file"} here
             </span>
@@ -23,12 +23,12 @@ export function FileInput({
             <SDK.FileInputItem>
               {({ file }) => (
                 <>
-                  <span className="min-w-0 flex-1 truncate">{file.name}</span>
-                  <span className="text-xs text-muted">
+                  <span className="zen-file-input">{file.name}</span>
+                  <span className="zen-file-input-name">
                     {SDK.formatFileSize(file.size)}
                   </span>
                   <SDK.FileInputItemRemove aria-label={`Remove ${file.name}`}>
-                    <XIcon className="size-4" aria-hidden />
+                    <XIcon className="zen-file-input-xicon" aria-hidden />
                   </SDK.FileInputItemRemove>
                 </>
               )}

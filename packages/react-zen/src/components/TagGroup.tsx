@@ -37,12 +37,12 @@ export function TagGroup({ label, children, className, onRemove, ...props }: Tag
         remove: value => onRemove?.(value),
       }}
     >
-      <div {...props} data-slot="tag-group" className={cn('flex flex-col gap-2', className)}>
+      <div {...props} data-slot="tag-group" className={cn('zen-tag-group', className)}>
         {label && <FieldTitle id={labelId}>{label}</FieldTitle>}
         <ul
           data-slot="tag-group-list"
           aria-labelledby={label ? labelId : undefined}
-          className="m-0 flex list-none flex-wrap gap-1.5 p-0"
+          className="zen-tag-group-list"
         >
           {children}
         </ul>
@@ -90,7 +90,7 @@ export function Tag({
       data-slot="tag"
       data-disabled={disabled || undefined}
       aria-disabled={disabled || undefined}
-      className={cn('outline-none data-disabled:opacity-50', className)}
+      className={cn('zen-tag-group-tag-badge', className)}
       render={
         <li
           {...props}
@@ -106,7 +106,7 @@ export function Tag({
           data-slot="tag-remove"
           data-icon="inline-end"
           aria-label={`Remove ${typeof children === 'string' ? children : 'tag'}`}
-          className="-mr-0.5 inline-flex size-3.5 cursor-pointer items-center justify-center rounded-full opacity-70 outline-none hover:bg-inverse/10 hover:opacity-100 focus-visible:bg-inverse/10 focus-visible:opacity-100 [&>svg]:size-3"
+          className="zen-tag-group-tag-button"
           onClick={() => remove(tagValue)}
         >
           <XIcon />

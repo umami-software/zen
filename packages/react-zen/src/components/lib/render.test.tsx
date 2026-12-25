@@ -100,8 +100,8 @@ describe('Zen render composition', () => {
           <MenuContent>Actions</MenuContent>
         </Menu>,
       );
-    assert.match(menu(<MenuTrigger />), /w-\(--anchor-width\)/);
-    assert.match(menu(<MenuContextTrigger />), /min-w-36/);
+    assert.match(menu(<MenuTrigger />), /zen-menu-content--anchored/);
+    assert.match(menu(<MenuContextTrigger />), /zen-menu-content--context/);
   });
   it('renders the default bottom drawer and optional top handle', () => {
     const drawer = (props: React.ComponentProps<typeof Drawer>) =>

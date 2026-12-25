@@ -1,0 +1,8 @@
+.zen-copy-button {
+  flex-shrink: 0;
+}
+
+.zen-copy-button-check {
+  animation: zen-enter var(--zen-duration, var(--duration-normal)) var(--zen-ease, ease);
+  --zen-enter-scale: 0.5;
+}

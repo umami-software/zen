@@ -1,0 +1,23 @@
+.zen-popover-content {
+  display: flex;
+  width: var(--space-72);
+  flex-direction: column;
+  gap: var(--space-4);
+  border-radius: var(--radius-md);
+}
+
+.zen-popover-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--font-size-sm);
+  line-height: var(--font-leading-sm);
+}
+
+.zen-popover-title {
+  font-weight: var(--font-weight-medium);
+}
+
+.zen-popover-description {
+  color: var(--text-muted);
+}

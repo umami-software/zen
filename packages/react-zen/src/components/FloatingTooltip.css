@@ -1,0 +1,20 @@
+.zen-floating-tooltip {
+  pointer-events: none;
+  position: fixed;
+  z-index: 50;
+  display: inline-flex;
+  width: fit-content;
+  max-width: var(--container-xs);
+  --zen-translate-x: -50%;
+  --zen-translate-y: calc(calc(100% + 10px) * -1);
+  translate: var(--zen-translate-x) var(--zen-translate-y);
+  align-items: center;
+  gap: var(--space-1_5);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-inverse);
+  padding-inline: var(--space-3);
+  padding-block: var(--space-1_5);
+  font-size: var(--font-size-xs);
+  line-height: var(--font-leading-xs);
+  color: var(--text-on-inverse);
+}

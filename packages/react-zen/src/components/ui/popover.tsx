@@ -29,7 +29,7 @@ function PopoverContent({
       className={cn(
         popupMotion,
         popupSurface,
-        "flex w-72 flex-col gap-4 rounded-md",
+        "zen-popover-content",
         className
       )}
       {...props}
@@ -45,7 +45,7 @@ function PopoverHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="popover-header"
-      className={cn("flex flex-col gap-1 text-sm", className)}
+      className={cn("zen-popover-header", className)}
       {...props}
     />
   )
@@ -56,7 +56,10 @@ function PopoverTitle({
   ...props
 }: PartProps<typeof SDK.PopoverTitle>) {
   return (
-    <SDK.PopoverTitle className={cn("font-medium", className)} {...props} />
+    <SDK.PopoverTitle
+      className={cn("zen-popover-title", className)}
+      {...props}
+    />
   )
 }
 
@@ -66,7 +69,7 @@ function PopoverDescription({
 }: PartProps<typeof SDK.PopoverDescription>) {
   return (
     <SDK.PopoverDescription
-      className={cn("text-muted", className)}
+      className={cn("zen-popover-description", className)}
       {...props}
     />
   )

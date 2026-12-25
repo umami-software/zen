@@ -1,0 +1,256 @@
+.zen-input-group {
+  position: relative;
+  display: flex;
+  height: var(--control-height-md);
+  width: 100%;
+  min-width: var(--space-0);
+  align-items: center;
+  border-radius: var(--radius-md);
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--border-input);
+  --zen-shadow: var(--shadow-xs);
+  box-shadow: var(--zen-ring-shadow), var(--zen-shadow);
+  transition-property: color, box-shadow;
+  transition-timing-function: var(--zen-ease, var(--ease-in-out));
+  transition-duration: var(--zen-duration, var(--duration-normal));
+  outline-style: none;
+  :where([data-slot="combobox-content"]) & {
+    &:focus-within {
+      border-color: inherit;
+      --zen-ring-shadow: 0 0 transparent;
+      box-shadow: var(--zen-ring-shadow), var(--zen-shadow);
+    }
+  }
+  &:has(*:is(:is(input, textarea):focus-visible)) {
+    border-color: var(--border-focus);
+    --zen-ring-shadow: 0 0 0 3px var(--zen-ring-color, currentcolor);
+    box-shadow: var(--zen-ring-shadow), var(--zen-shadow);
+    --zen-ring-color: color-mix(in oklab, var(--border-focus) 50%, transparent);
+  }
+  &:has(*:is([data-slot][aria-invalid="true"])) {
+    border-color: var(--border-danger);
+    --zen-ring-shadow: 0 0 0 3px var(--zen-ring-color, currentcolor);
+    box-shadow: var(--zen-ring-shadow), var(--zen-shadow);
+    --zen-ring-color: color-mix(
+      in oklab,
+      var(--surface-danger) 20%,
+      transparent
+    );
+  }
+  &:has(> [data-align="block-end"]) {
+    height: auto;
+    flex-direction: column;
+    & > input {
+      padding-top: var(--space-3);
+    }
+  }
+  &:has(> [data-align="block-start"]) {
+    height: auto;
+    flex-direction: column;
+    & > input {
+      padding-bottom: var(--space-3);
+    }
+  }
+  &:has(> textarea) {
+    height: auto;
+  }
+  .dark & {
+    background-color: color-mix(in oklab, var(--border-input) 30%, transparent);
+    &:has(*:is([data-slot][aria-invalid="true"])) {
+      --zen-ring-color: color-mix(
+        in oklab,
+        var(--surface-danger) 40%,
+        transparent
+      );
+    }
+  }
+  &:has(> [data-align="inline-end"]) {
+    & > input {
+      padding-right: var(--space-1_5);
+    }
+  }
+  &:has(> [data-align="inline-start"]) {
+    & > input {
+      padding-left: var(--space-1_5);
+    }
+  }
+}
+
+.zen-input-group-addon {
+  display: flex;
+  height: auto;
+  cursor: text;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding-block: var(--space-1_5);
+  font-size: var(--font-size-sm);
+  line-height: var(--font-leading-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-muted);
+  -webkit-user-select: none;
+  user-select: none;
+  :where(.zen-input-group)[data-disabled="true"] & {
+    opacity: 50%;
+  }
+  & > kbd {
+    border-radius: calc(var(--radius) - 5px);
+  }
+  & > svg:not([class*="size-"]) {
+    width: var(--icon-size);
+    height: var(--icon-size);
+  }
+}
+
+.zen-input-group-addon--align-inline-start {
+  order: -9999;
+  padding-left: var(--space-2);
+  &:has(> button) {
+    margin-left: calc(-1 * var(--space-1));
+  }
+  &:has(> kbd) {
+    margin-left: -0.15rem;
+  }
+}
+
+.zen-input-group-addon--align-inline-end {
+  order: 9999;
+  padding-right: var(--space-2);
+  &:has(> button) {
+    margin-right: calc(-1 * var(--space-1));
+  }
+  &:has(> kbd) {
+    margin-right: -0.15rem;
+  }
+}
+
+.zen-input-group-addon--align-block-start {
+  order: -9999;
+  width: 100%;
+  justify-content: flex-start;
+  padding-inline: var(--space-2_5);
+  padding-top: var(--space-2);
+  :where(.zen-input-group):has(> input) & {
+    padding-top: var(--space-2);
+  }
+  &:is(.border-b) {
+    padding-bottom: var(--space-2);
+  }
+}
+
+.zen-input-group-addon--align-block-end {
+  order: 9999;
+  width: 100%;
+  justify-content: flex-start;
+  padding-inline: var(--space-2_5);
+  padding-bottom: var(--space-2);
+  :where(.zen-input-group):has(> input) & {
+    padding-bottom: var(--space-2);
+  }
+  &:is(.border-t) {
+    padding-top: var(--space-2);
+  }
+}
+
+.zen-input-group-button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  line-height: var(--font-leading-sm);
+  --zen-shadow: 0 0 #0000;
+  box-shadow: var(--zen-ring-shadow), var(--zen-shadow);
+}
+
+.zen-input-group-button--size-xs {
+  height: var(--control-height-xs);
+  gap: var(--space-1);
+  border-radius: calc(var(--radius) - 5px);
+  padding-inline: var(--space-1_5);
+  & > svg:not([class*="size-"]) {
+    width: var(--space-3_5);
+    height: var(--space-3_5);
+  }
+}
+
+.zen-input-group-button--size-icon-xs {
+  width: var(--control-height-xs);
+  height: var(--control-height-xs);
+  border-radius: calc(var(--radius) - 5px);
+  padding: var(--space-0);
+  &:has(> svg) {
+    padding: var(--space-0);
+  }
+}
+
+.zen-input-group-button--size-icon-sm {
+  width: var(--control-height-sm);
+  height: var(--control-height-sm);
+  padding: var(--space-0);
+  &:has(> svg) {
+    padding: var(--space-0);
+  }
+}
+
+.zen-input-group-text {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  line-height: var(--font-leading-sm);
+  color: var(--text-muted);
+  & svg {
+    pointer-events: none;
+  }
+  & svg:not([class*="size-"]) {
+    width: var(--icon-size);
+    height: var(--icon-size);
+  }
+}
+
+.zen-input-group-control {
+  flex: 1;
+  border-radius: 0;
+  border-style: solid;
+  border-width: 0px;
+  background-color: transparent;
+  --zen-shadow: 0 0 #0000;
+  --zen-ring-shadow: 0 0 transparent;
+  box-shadow: var(--zen-ring-shadow), var(--zen-shadow);
+  &:focus-visible {
+    --zen-ring-shadow: 0 0 transparent;
+    box-shadow: var(--zen-ring-shadow), var(--zen-shadow);
+  }
+  &[aria-invalid="true"] {
+    --zen-ring-shadow: 0 0 transparent;
+    box-shadow: var(--zen-ring-shadow), var(--zen-shadow);
+  }
+  .dark & {
+    background-color: transparent;
+  }
+}
+
+.zen-input-group-control-textarea {
+  flex: 1;
+  resize: none;
+  border-radius: 0;
+  border-style: solid;
+  border-width: 0px;
+  background-color: transparent;
+  padding-block: var(--space-2);
+  --zen-shadow: 0 0 #0000;
+  --zen-ring-shadow: 0 0 transparent;
+  box-shadow: var(--zen-ring-shadow), var(--zen-shadow);
+  &:focus-visible {
+    --zen-ring-shadow: 0 0 transparent;
+    box-shadow: var(--zen-ring-shadow), var(--zen-shadow);
+  }
+  &[aria-invalid="true"] {
+    --zen-ring-shadow: 0 0 transparent;
+    box-shadow: var(--zen-ring-shadow), var(--zen-shadow);
+  }
+  .dark & {
+    background-color: transparent;
+  }
+}

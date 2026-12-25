@@ -1,0 +1,53 @@
+.zen-field--stacked {
+  flex-direction: column;
+  & > .zen-visually-hidden {
+    width: auto;
+  }
+  & > :not([popover], .zen-visually-hidden) {
+    width: 100%;
+  }
+}
+
+.zen-field {
+  display: flex;
+  width: 100%;
+  gap: var(--space-3);
+  &[data-invalid="true"] {
+    color: var(--text-danger);
+  }
+}
+
+.zen-field--orientation-horizontal {
+  flex-direction: row;
+  align-items: center;
+  &:has(> [data-slot="field-content"]) {
+    align-items: flex-start;
+    & > [role="checkbox"],
+    [role="radio"] {
+      margin-top: 1px;
+    }
+  }
+  & > [data-slot="field-label"] {
+    flex: auto;
+  }
+}
+
+.zen-field--orientation-responsive {
+  @container field-group (width >= 28rem) {
+    flex-direction: row;
+    align-items: center;
+    &:has(> [data-slot="field-content"]) {
+      align-items: flex-start;
+      & > [role="checkbox"],
+      [role="radio"] {
+        margin-top: 1px;
+      }
+    }
+    & > [data-slot="field-label"] {
+      flex: auto;
+    }
+    & > :not([popover], .zen-visually-hidden) {
+      width: auto;
+    }
+  }
+}
