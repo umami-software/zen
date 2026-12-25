@@ -5,7 +5,7 @@ description: "Borders are always solid with a default border color."
 
 import { Example, ExampleBox, Label } from '../../../mdx-components';
 
-Borders are always solid and use the `border` theme token by default. You can control the `position`, `width`, `radius`, and `color` of borders.
+Borders are always solid and use the `--border-default` token by default. You can control the `position`, `width`, `radius`, and `color` of borders.
 
 ## Border position
 
@@ -87,21 +87,21 @@ Radius values are Tailwind's `rounded-*` utilities, which Zen derives from the `
 
 ## Border color
 
-Use a theme token (`border`, `input`, `ring`, `primary`, `destructive`, `success`, `warning`, `info`)
+Use a theme token (`default`, `muted`, `strong`, `input`, `focus`, `accent`, `danger`, `success`, `warning`, `info`)
 or a Tailwind palette color.
 
 <Example gap="5" direction="row">
   <ExampleBox />
   <ExampleBox borderColor="input" />
-  <ExampleBox borderColor="primary" />
-  <ExampleBox borderColor="destructive" />
+  <ExampleBox borderColor="accent" />
+  <ExampleBox borderColor="danger" />
   <ExampleBox borderColor="blue-500" />
 
   ```jsx
   <ExampleBox />
   <ExampleBox borderColor="input" />
-  <ExampleBox borderColor="primary" />
-  <ExampleBox borderColor="destructive" />
+  <ExampleBox borderColor="accent" />
+  <ExampleBox borderColor="danger" />
   <ExampleBox borderColor="blue-500" />
   ```
 </Example>
@@ -112,5 +112,5 @@ or a Tailwind palette color.
   <PropertiesTable.Row name="border" type="Responsive<Border>">true | "top" | "right" | "bottom" | "left" | "none"</PropertiesTable.Row>
   <PropertiesTable.Row name="borderWidth" type="Responsive<BorderWidth>">"sm" | "md" | "lg" | "xl"</PropertiesTable.Row>
   <PropertiesTable.Row name="borderRadius" type="Responsive<BorderRadius>">true | "none" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "full"</PropertiesTable.Row>
-  <PropertiesTable.Row name="borderColor" type="BorderColor">"border" | "input" | "ring" | "primary" | "destructive" | "success" | "warning" | "info" | PaletteColor | true</PropertiesTable.Row>
+  <PropertiesTable.Row name="borderColor" type="BorderColor">"default" | "muted" | "strong" | "handle" | "contrast" | "input" | "focus" | "accent" | "danger" | "success" | "warning" | "info" | PaletteColor | true</PropertiesTable.Row>
 </PropertiesTable>

@@ -1,6 +1,7 @@
 /* Entry for styles.full.css (pre-built utilities for apps that don't run Tailwind). */
 @import "@ui-sdk/core/layer.css";
 @import "tailwindcss";
+@import "./tokens.css";
 @import "./theme.css";
 @import "./utilities.css";
 @import "./zen.css";

@@ -205,7 +205,8 @@ const { state, open, setOpen, openMobile, setOpenMobile, isMobile, toggleSidebar
 
 ## Theming
 
-The sidebar has its own Zen tokens: `--sidebar`, `--sidebar-foreground`, `--sidebar-primary`, `--sidebar-primary-foreground`, `--sidebar-accent`, `--sidebar-accent-foreground`, `--sidebar-border` and `--sidebar-ring`. Its widths come from CSS variables on `SidebarProvider`, which you can override with `style`:
+The sidebar uses `--sidebar`, `--sidebar-foreground`, `--sidebar-border` and `--sidebar-ring`.
+Items use `--surface-hover` and `--surface-selected` for highlights and active links. Its widths come from CSS variables on `SidebarProvider`, which you can override with `style`:
 
 ```jsx
 <SidebarProvider style={{ '--sidebar-width': '20rem', '--sidebar-width-icon': '3.5rem' }}>

@@ -5,20 +5,20 @@
   }
   [data-slot="token-input-editor"][data-empty]::before {
     content: attr(aria-placeholder);
-    @apply pointer-events-none absolute text-muted-foreground;
+    @apply pointer-events-none absolute text-muted;
   }
   [data-slot="token-input-token"],
   [data-slot="token-input-host"]:not(:has([data-slot="token-input-token"])) {
-    @apply inline-flex items-center gap-1 rounded-md bg-secondary px-1.5 py-0.5 text-xs font-medium text-secondary-foreground;
+    @apply inline-flex items-center gap-1 rounded-md bg-muted px-1.5 py-0.5 text-xs font-medium text-on-muted;
     &[data-selected] {
-      @apply bg-primary text-primary-foreground;
+      @apply bg-accent text-on-accent;
     }
   }
   [data-slot="token-input-token-remove"] {
     @apply inline-flex cursor-pointer items-center;
   }
   [data-slot="trigger-menu-content"] {
-    @apply z-50 min-w-40 overflow-hidden rounded-md bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10;
+    @apply z-50 min-w-40 overflow-hidden rounded-md bg-elevated text-default shadow-md ring-1 ring-foreground/10;
     max-width: min(22rem, var(--available-width));
   }
   [data-slot="trigger-menu-list"] {
@@ -26,13 +26,13 @@
     max-height: min(16rem, var(--available-height));
   }
   [data-slot="trigger-menu-empty"]:not(:empty) {
-    @apply p-3 text-sm text-muted-foreground;
+    @apply p-3 text-sm text-muted;
   }
   [data-slot="trigger-menu-status"] {
     @apply sr-only;
   }
   [data-slot="trigger-menu-hint"] {
-    @apply text-xs text-muted-foreground;
+    @apply text-xs text-muted;
   }
 
   [data-slot="image-cropper"] {
@@ -46,24 +46,32 @@
     @apply max-w-none;
   }
   [data-slot="image-cropper-selection"] {
-    @apply cursor-move border-2 border-white focus-visible:outline-2 focus-visible:outline-ring;
-    box-shadow: 0 0 0 100vmax rgb(0 0 0 / 50%);
+    @apply cursor-move border-2 border-handle focus-visible:outline-2 focus-visible:outline-focus;
+    box-shadow: 0 0 0 100vmax color-mix(in oklab, var(--surface-scrim) 50%, transparent);
     &[data-shape="circle"] {
       border-radius: 50%;
     }
   }
   [data-slot="image-cropper-grid"][data-dragging] {
     background-image:
-      linear-gradient(to right, #ffffff88 1px, transparent 1px),
-      linear-gradient(to bottom, #ffffff88 1px, transparent 1px);
+      linear-gradient(
+        to right,
+        color-mix(in oklab, var(--border-handle) 53%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--border-handle) 53%, transparent) 1px,
+        transparent 1px
+      );
     background-size: calc(100% / 3) calc(100% / 3);
   }
   [data-slot="image-cropper-handle"] {
-    @apply size-3.5 rounded-full border border-black/25 bg-white shadow focus-visible:outline-2 focus-visible:outline-ring;
+    @apply size-3.5 rounded-full border border-contrast/25 bg-handle shadow focus-visible:outline-2 focus-visible:outline-focus;
     translate: -50% -50%;
   }
   [data-slot="image-cropper-zoom"] {
-    @apply w-full accent-primary;
+    @apply w-full accent-accent;
   }
 
   [data-slot="waterfall"] {
@@ -76,12 +84,12 @@
     grid-template-columns: var(--waterfall-columns);
   }
   [data-slot="waterfall-header-row"] {
-    @apply bg-muted text-xs font-medium text-muted-foreground;
+    @apply bg-muted text-xs font-medium text-muted;
   }
   [data-slot="waterfall-row"] {
-    @apply hover:bg-muted/50;
+    @apply hover:bg-hover/50;
     &[data-selected] {
-      @apply bg-accent;
+      @apply bg-selected text-on-selected hover:bg-selected-hover;
     }
   }
   [data-slot="waterfall-row-header"] {
@@ -92,7 +100,7 @@
     @apply relative h-3 rounded-xs bg-muted;
     &::before {
       content: "";
-      @apply absolute inset-y-0 min-w-px rounded-xs bg-primary;
+      @apply absolute inset-y-0 min-w-px rounded-xs bg-accent;
       inset-inline-start: var(--waterfall-start);
       width: var(--waterfall-size);
     }
@@ -116,7 +124,7 @@
     }
   }
   [data-slot="waterfall-mark"] {
-    @apply pointer-events-none absolute top-0 border-s border-dashed border-destructive text-xs;
+    @apply pointer-events-none absolute top-0 border-s border-dashed border-danger text-xs;
     inset-inline-start: var(--waterfall-mark);
   }
 }

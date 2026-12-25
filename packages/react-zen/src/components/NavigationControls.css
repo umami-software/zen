@@ -1,7 +1,7 @@
 @layer components {
   [data-slot="listbox"],
   [data-slot="tree"] {
-    @apply flex w-full flex-col overflow-auto rounded-md p-1 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50;
+    @apply flex w-full flex-col overflow-auto rounded-md p-1 text-sm outline-none focus-visible:ring-3 focus-visible:ring-focus/50;
   }
   [data-slot="tree"] {
     @apply border;
@@ -12,7 +12,7 @@
   [data-slot="listbox-item"],
   [data-slot="tree-label"],
   [data-slot="trigger-menu-item"] {
-    @apply flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none select-none hover:bg-accent;
+    @apply flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none select-none hover:bg-hover;
     &[data-disabled] {
       @apply pointer-events-none opacity-50;
     }
@@ -21,18 +21,18 @@
   [data-slot="trigger-menu-item"] {
     &[data-selected],
     &[data-current] {
-      @apply bg-accent font-medium text-accent-foreground;
+      @apply bg-selected font-medium text-on-selected hover:bg-selected-hover;
     }
     &[data-highlighted],
     &:focus-visible {
-      @apply bg-accent text-accent-foreground ring-1 ring-inset ring-ring/50;
+      @apply bg-hover text-on-hover ring-1 ring-inset ring-focus/50;
     }
   }
   [data-slot="listbox-item"] {
-    @apply relative pe-8 hover:text-accent-foreground;
+    @apply relative pe-8 hover:text-on-hover;
     &:focus-visible,
     [data-slot="listbox"]:focus-visible &[data-highlighted] {
-      @apply bg-accent text-accent-foreground;
+      @apply bg-hover text-on-hover;
     }
   }
   /* Use the same check as Select for both explicit and SDK-generated items. */
@@ -55,7 +55,7 @@
   }
   [data-slot="listbox-group-label"],
   [data-slot="trigger-menu-group-label"] {
-    @apply px-2 py-1.5 text-xs text-muted-foreground;
+    @apply px-2 py-1.5 text-xs text-muted;
   }
   [data-slot="listbox-separator"],
   [data-slot="trigger-menu-separator"] {
@@ -65,7 +65,7 @@
     @apply relative outline-none;
   }
   [data-slot="tree-item"]:focus-visible > [data-slot="tree-label"] {
-    @apply ring-2 ring-inset ring-ring;
+    @apply ring-2 ring-inset ring-focus;
   }
   [data-slot="tree-label"] {
     padding-inline-start: calc((var(--tree-level) - 1) * 1rem + 0.5rem);
@@ -91,7 +91,7 @@
     @apply inline-grid size-4 place-items-center rounded-sm border border-input text-xs;
     &[data-checked],
     &[data-indeterminate] {
-      @apply border-primary bg-primary text-primary-foreground;
+      @apply border-accent bg-accent text-on-accent;
     }
     &[data-checked]:empty::after {
       content: "✓";
@@ -117,13 +117,13 @@
     @apply relative flex flex-1 flex-col items-center gap-1 text-center;
   }
   [data-slot="stepper-trigger"] {
-    @apply rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50;
+    @apply rounded-full outline-none focus-visible:ring-3 focus-visible:ring-focus/50 disabled:opacity-50;
   }
   [data-slot="stepper-indicator"] {
-    @apply grid size-8 place-items-center rounded-full border bg-background text-sm font-medium text-muted-foreground;
+    @apply grid size-8 place-items-center rounded-full border bg-base text-sm font-medium text-muted;
     &[data-current],
     &[data-complete] {
-      @apply border-primary bg-primary text-primary-foreground;
+      @apply border-accent bg-accent text-on-accent;
     }
   }
   [data-slot="stepper-separator"] {
@@ -131,7 +131,7 @@
     inset-inline-start: calc(50% + 1.4rem);
     width: calc(100% - 2.8rem);
     &[data-complete] {
-      @apply bg-primary;
+      @apply bg-accent;
     }
   }
   [data-slot="stepper-title"],
@@ -141,10 +141,10 @@
   [data-slot="stepper-description"],
   [data-slot="timeline-time"],
   [data-slot="timeline-description"] {
-    @apply text-xs text-muted-foreground;
+    @apply text-xs text-muted;
   }
   [data-slot="stepper-title"][data-upcoming] {
-    @apply text-muted-foreground;
+    @apply text-muted;
   }
   [data-slot="stepper-list"][data-orientation="vertical"] {
     @apply flex-col gap-3;
@@ -159,17 +159,17 @@
     }
   }
   [data-slot="stepper-next"] {
-    @apply border-primary bg-primary text-primary-foreground hover:bg-primary/90;
+    @apply border-accent bg-accent text-on-accent hover:bg-accent-hover;
   }
 
   [data-slot="timeline"] {
     @apply flex flex-col;
   }
   [data-slot="timeline-item"] {
-    @apply relative flex flex-col gap-1 rounded-sm ps-6 pb-5 outline-none last:pb-0 focus-visible:ring-2 focus-visible:ring-ring;
+    @apply relative flex flex-col gap-1 rounded-sm ps-6 pb-5 outline-none last:pb-0 focus-visible:ring-2 focus-visible:ring-focus;
   }
   [data-slot="timeline-marker"] {
-    @apply absolute start-0.5 top-1 z-10 size-3 rounded-full border-2 border-background bg-primary ring-1 ring-border;
+    @apply absolute start-0.5 top-1 z-10 size-3 rounded-full border-2 border-background bg-accent ring-1 ring-border;
     &[data-upcoming] {
       @apply bg-muted-foreground/50;
     }

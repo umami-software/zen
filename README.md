@@ -17,8 +17,8 @@ before upgrading.
 - Zen maintains the interactive controls and their public parts
 - Layout and typography primitives with style props (Box, Row, Column, Grid, Text, Heading)
 - Fields, react-hook-form forms, DataTable, toasts and other Zen components
-- The shadcn theme tokens with seven palettes (neutral, stone, zinc, mauve, olive, mist, taupe),
-  `.dark` mode, and Zen's `success`, `warning` and `info` colors
+- Semantic surface, text and border colors with light and dark modes and seven palettes
+  (neutral, stone, zinc, mauve, olive, mist, taupe)
 
 ## Installation
 
@@ -63,10 +63,12 @@ export function App() {
 }
 ```
 
-Dark mode is the `.dark` class on `<html>`. Color props on layout components take theme token names
-(`<Text color="muted">`, `<Box backgroundColor="muted">`). Zen ships no font; components
-use your app's `--font-sans`. To customize the theme, override the Zen CSS variables
-(`--primary`, `--radius`, …); any shadcn theme works.
+Use `.dark` for dark mode. Color props supply the role, so
+`<Box backgroundColor="accent" color="on-accent" />` uses `--surface-accent` and
+`--text-on-accent`. Accent is the brand color. Use `hover` for highlights and `selected` for selection.
+Override the [semantic tokens](./packages/react-zen/src/styles/tokens.css) on `:root` and `.dark`.
+Both stylesheet options include them. For variables alone, import `@umami/react-zen/tokens.css`.
+Zen uses your app's `--font-sans`.
 
 See the [documentation](https://zen.umami.is/docs) for component APIs, the theme, and patterns.
 

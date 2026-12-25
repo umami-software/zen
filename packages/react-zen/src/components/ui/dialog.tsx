@@ -122,7 +122,7 @@ function DialogDescription({
   return (
     <SDK.DialogDescription
       className={cn(
-        "text-sm text-muted-foreground *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground",
+        "text-sm text-muted *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-default",
         className
       )}
       {...props}

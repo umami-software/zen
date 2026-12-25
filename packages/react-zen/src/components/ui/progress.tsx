@@ -64,7 +64,7 @@ function ProgressIndicator({
 }: PartProps<typeof SDK.ProgressIndicator>) {
   return (
     <SDK.ProgressIndicator
-      className={cn("h-full bg-primary transition-all", className)}
+      className={cn("h-full bg-accent transition-all", className)}
       {...props}
     />
   )
@@ -89,10 +89,7 @@ function ProgressValue({
 }: PartProps<typeof SDK.ProgressValue>) {
   return (
     <SDK.ProgressValue
-      className={cn(
-        "ml-auto text-sm text-muted-foreground tabular-nums",
-        className
-      )}
+      className={cn("ml-auto text-sm text-muted tabular-nums", className)}
       data-slot="progress-value"
       {...props}
     />

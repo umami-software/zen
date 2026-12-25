@@ -1,3 +1,5 @@
+import type { borderRoles, surfaceRoles, textRoles } from './colorTokens';
+
 export type Primitive = string | number | boolean | bigint | symbol | null | undefined;
 
 export {
@@ -48,14 +50,12 @@ export type ColorShade =
 // Tailwind color with shade (e.g., 'blue-500', 'red-300')
 export type TailwindColor = `${ColorName}-${ColorShade}`;
 
-// Theme token colors (shadcn tokens + Zen status extensions).
-// Prop value = token name; generated class = `${prefix}-${value}`.
-export type StatusColorToken = 'destructive' | 'success' | 'warning' | 'info';
+// The prop supplies the role (text, surface or border). Keep older names as aliases.
+export type StatusColorToken = 'destructive' | 'danger' | 'success' | 'warning' | 'info';
 
-// `muted` renders `text-muted-foreground`: a text color is always a foreground.
 export type TextColorToken =
+  | (typeof textRoles)[number]
   | 'foreground'
-  | 'muted'
   | 'primary'
   | 'primary-foreground'
   | 'secondary-foreground'
@@ -63,27 +63,30 @@ export type TextColorToken =
   | 'background'
   | 'card-foreground'
   | 'popover-foreground'
-  | StatusColorToken;
+  | 'destructive';
 
 export type BackgroundColorToken =
+  | (typeof surfaceRoles)[number]
   | 'background'
   | 'page'
-  | 'card'
   | 'popover'
   | 'primary'
   | 'secondary'
-  | 'muted'
-  | 'accent'
   | 'foreground'
   | 'sidebar'
-  | StatusColorToken;
+  | 'destructive';
 
-export type BorderColorToken = 'border' | 'input' | 'ring' | 'primary' | StatusColorToken;
+export type BorderColorToken =
+  | (typeof borderRoles)[number]
+  | 'border'
+  | 'ring'
+  | 'primary'
+  | 'destructive';
 
 // Tailwind palette colors: 'red' (default shade) or 'red-500', plus transparent
 export type PaletteColor = ColorName | TailwindColor | 'transparent';
 
-// `true` maps to the default token: text-foreground, bg-muted, border-border
+// `true` maps to the default token: text-default, bg-muted, border-default
 export type FontColor = TextColorToken | PaletteColor | true;
 export type BackgroundColor = BackgroundColorToken | PaletteColor | true;
 export type BorderColor = BorderColorToken | PaletteColor | true;

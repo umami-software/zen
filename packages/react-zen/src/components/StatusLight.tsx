@@ -13,7 +13,7 @@ export interface StatusLightProps extends HTMLAttributes<HTMLSpanElement> {
 const variantClasses: Record<StatusLightVariant, string> = {
   success: 'bg-success',
   warning: 'bg-warning',
-  destructive: 'bg-destructive',
+  destructive: 'bg-danger',
   info: 'bg-info',
   muted: 'bg-muted-foreground/50',
 };

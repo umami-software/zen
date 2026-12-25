@@ -9,15 +9,15 @@
       [data-slot="token-input-editor"],
       [data-slot="trigger-menu-input"]
     ) {
-    @apply min-w-0 rounded-md border border-input bg-background px-3 py-2 text-sm shadow-xs dark:bg-input/30;
-    @apply focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 outline-none;
-    @apply aria-invalid:border-destructive aria-invalid:ring-destructive/20;
+    @apply min-w-0 rounded-md border border-input bg-base px-3 py-2 text-sm shadow-xs dark:bg-input/30;
+    @apply focus-within:border-focus focus-within:ring-3 focus-within:ring-focus/50 outline-none;
+    @apply aria-invalid:border-danger aria-invalid:ring-danger/20;
   }
   :is([data-slot="date-input"], [data-slot="time-input"]) {
     @apply inline-flex h-9 items-center whitespace-pre tabular-nums;
   }
   :is(input[data-slot="date-input-segment"], input[data-slot="time-input-segment"]) {
-    @apply min-w-0 rounded-xs bg-transparent text-center outline-none focus:bg-accent;
+    @apply min-w-0 rounded-xs bg-transparent text-center outline-none focus:bg-hover;
     width: 2.4ch;
     &[data-type="year"] {
       width: 4.5ch;
@@ -55,7 +55,7 @@
   }
   [data-slot="color-picker-slider-thumb"],
   [data-slot="color-picker-area-thumb"] {
-    @apply size-4 rounded-full border-2 border-white shadow-md ring-1 ring-black/20 focus-visible:outline-2 focus-visible:outline-ring;
+    @apply size-4 rounded-full border-2 border-handle shadow-md ring-1 ring-contrast/20 focus-visible:outline-2 focus-visible:outline-focus;
     background: var(--color-picker-color);
     translate: -50% -50%;
     &:dir(rtl) {
@@ -70,10 +70,10 @@
   }
   [data-slot="color-picker-swatch"],
   [data-slot="color-picker-swatch-item"] {
-    @apply size-8 shrink-0 rounded-md border border-black/10;
+    @apply size-8 shrink-0 rounded-md border border-contrast/10;
     background: var(--color-picker-color);
     &[data-selected] {
-      @apply ring-2 ring-ring ring-offset-2 ring-offset-background;
+      @apply ring-2 ring-focus ring-offset-2 ring-offset-background;
     }
   }
   [data-slot="color-picker-swatches"] {
@@ -89,10 +89,10 @@
   [data-slot="file-input-dropzone"] {
     @apply flex flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-input p-6 text-center;
     &[data-dragging] {
-      @apply border-ring bg-accent;
+      @apply border-focus bg-selected;
     }
     &[data-drag-reject] {
-      @apply border-destructive text-destructive;
+      @apply border-danger text-danger;
     }
   }
   [data-slot="file-input-list"]:empty {
@@ -102,7 +102,7 @@
     @apply flex items-center gap-3 border-b px-2 py-1 last:border-0;
   }
   [data-slot="file-input-item-remove"] {
-    @apply grid size-7 place-items-center rounded-sm hover:bg-accent;
+    @apply grid size-7 place-items-center rounded-sm hover:bg-hover;
   }
   :is(
       [data-slot="file-input-trigger"],
@@ -112,13 +112,13 @@
       [data-slot="image-cropper-rotate"],
       [data-slot="image-cropper-flip"]
     ) {
-    @apply inline-flex h-9 items-center justify-center gap-2 rounded-md border border-input bg-background px-3 text-sm font-medium shadow-xs hover:bg-accent disabled:opacity-50 focus-visible:ring-3 focus-visible:ring-ring/50;
+    @apply inline-flex h-9 items-center justify-center gap-2 rounded-md border border-input bg-base px-3 text-sm font-medium shadow-xs hover:bg-hover disabled:opacity-50 focus-visible:ring-3 focus-visible:ring-focus/50;
   }
   [data-slot="rating"] {
-    @apply inline-flex gap-1 text-amber-500;
+    @apply inline-flex gap-1 text-rating;
   }
   [data-slot="rating-item"] {
-    @apply inline-flex size-6 rounded-sm has-focus-visible:ring-2 has-focus-visible:ring-ring;
+    @apply inline-flex size-6 rounded-sm has-focus-visible:ring-2 has-focus-visible:ring-focus;
   }
   [data-slot="rating-radio"] {
     @apply cursor-pointer outline-none;
@@ -133,7 +133,7 @@
     }
   }
   [data-slot="segmented-control"] {
-    @apply relative isolate inline-flex w-fit shrink-0 items-center rounded-lg bg-muted p-px text-muted-foreground;
+    @apply relative isolate inline-flex w-fit shrink-0 items-center rounded-lg bg-muted p-px text-muted;
     &[data-orientation="vertical"] {
       @apply flex-col items-stretch;
       [data-slot="segmented-control-item"] {
@@ -149,13 +149,13 @@
     }
   }
   [data-slot="segmented-control-item"] {
-    @apply relative inline-flex h-[calc(--spacing(9)-2px)] min-w-[calc(--spacing(9)-2px)] shrink-0 items-center justify-center gap-1.5 rounded-md border border-transparent px-2.5 text-sm font-medium whitespace-nowrap text-foreground/60 dark:text-muted-foreground outline-none;
-    @apply transition-[color,background-color,box-shadow] motion-reduce:transition-none hover:text-foreground dark:hover:text-foreground focus-visible:z-10 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50;
+    @apply relative inline-flex h-[calc(--spacing(9)-2px)] min-w-[calc(--spacing(9)-2px)] shrink-0 items-center justify-center gap-1.5 rounded-md border border-transparent px-2.5 text-sm font-medium whitespace-nowrap text-default/60 dark:text-muted outline-none;
+    @apply transition-[color,background-color,box-shadow] motion-reduce:transition-none hover:text-default dark:hover:text-default focus-visible:z-10 focus-visible:border-focus focus-visible:ring-3 focus-visible:ring-focus/50;
     &[data-disabled] {
       @apply pointer-events-none opacity-50;
     }
     &[data-checked] {
-      @apply text-foreground dark:text-foreground;
+      @apply text-default dark:text-default;
     }
     svg {
       @apply pointer-events-none shrink-0;
@@ -168,7 +168,7 @@
   [data-slot="segmented-control"]:not(:has([data-slot="segmented-control-indicator"][data-visible]))
     [data-slot="segmented-control-item"][data-checked],
   [data-slot="segmented-control-indicator"] {
-    @apply border border-border bg-background bg-clip-padding shadow-xs dark:border-input dark:bg-input/30;
+    @apply border border-default bg-base bg-clip-padding shadow-xs dark:border-input dark:bg-input/30;
   }
   [data-slot="segmented-control-indicator"] {
     @apply pointer-events-none absolute rounded-md duration-200 ease-out transition-[translate,width,height] motion-reduce:transition-none;

@@ -17,26 +17,23 @@ A text element with comprehensive typography controls including size, color, wei
 
 ## Colors
 
-`color` takes a theme token or a Tailwind palette color. The value becomes the class:
-`color="primary"` renders `text-primary`, and `color="muted"` renders `text-muted-foreground`. The
-theme tokens are `foreground`, `muted`, `primary`, `primary-foreground`, `secondary-foreground`,
-`accent-foreground`, `background`, `card-foreground`, `popover-foreground`, `destructive`,
-`success`, `warning` and `info`.
+`color` takes a [text token](/docs/design/colors) or a Tailwind palette color.
+Use `accent` for brand text, `on-accent` for text on a brand fill and `muted` for secondary text.
 Palette colors are a name (`"red"`, the 500 shade) or a name with a shade (`"red-500"`).
 
 <Example>
   <Text>Normal text</Text>
   <Text color="muted">Muted text</Text>
-  <Text color="primary">Primary text</Text>
-  <Text color="destructive">Destructive text</Text>
+  <Text color="accent">Primary text</Text>
+  <Text color="danger">Destructive text</Text>
   <Text color="success">Success text</Text>
   <Text color="red-500">Colored text</Text>
 
   ```jsx
   <Text>Normal text</Text>
   <Text color="muted">Muted text</Text>
-  <Text color="primary">Primary text</Text>
-  <Text color="destructive">Destructive text</Text>
+  <Text color="accent">Primary text</Text>
+  <Text color="danger">Destructive text</Text>
   <Text color="success">Success text</Text>
   <Text color="red-500">Colored text</Text>
   ```

@@ -270,48 +270,50 @@ const defaultsVariables: CSSVariable[] = [
   { name: '--font-mono', label: 'Font Mono', type: 'select', options: fontMonoOptions },
 ];
 
-// Brand color for default buttons, badges, switches and sliders
-const primaryVariables: CSSVariable[] = [
-  colorVariable('--primary', 'Primary'),
-  colorVariable('--primary-foreground', 'Primary foreground'),
+const accentVariables: CSSVariable[] = [
+  colorVariable('--surface-accent', 'Surface accent'),
+  colorVariable('--surface-accent-hover', 'Surface accent hover'),
+  colorVariable('--text-on-accent', 'Text on accent'),
+  colorVariable('--text-accent', 'Text accent'),
+  colorVariable('--border-accent', 'Border accent'),
 ];
 
-// Backgrounds
 const surfaceVariables: CSSVariable[] = [
-  colorVariable('--background', 'Background'),
-  colorVariable('--card', 'Card'),
-  colorVariable('--popover', 'Popover'),
-  colorVariable('--secondary', 'Secondary'),
-  colorVariable('--muted', 'Muted'),
-  colorVariable('--accent', 'Accent'),
+  colorVariable('--surface-base', 'Surface base'),
+  colorVariable('--surface-card', 'Surface card'),
+  colorVariable('--surface-elevated', 'Surface elevated'),
+  colorVariable('--surface-muted', 'Surface muted'),
+  colorVariable('--surface-hover', 'Surface hover'),
+  colorVariable('--surface-selected', 'Surface selected'),
 ];
 
-// Text colors
 const textVariables: CSSVariable[] = [
-  colorVariable('--foreground', 'Foreground'),
-  colorVariable('--muted-foreground', 'Muted foreground'),
-  colorVariable('--secondary-foreground', 'Secondary foreground'),
-  colorVariable('--accent-foreground', 'Accent foreground'),
+  colorVariable('--text-default', 'Text default'),
+  colorVariable('--text-muted', 'Text muted'),
+  colorVariable('--text-on-hover', 'Text on hover'),
+  colorVariable('--text-on-selected', 'Text on selected'),
 ];
 
-// Borders, inputs and focus rings
 const borderVariables: CSSVariable[] = [
-  colorVariable('--border', 'Border'),
-  colorVariable('--input', 'Input'),
-  colorVariable('--ring', 'Ring'),
+  colorVariable('--border-default', 'Border default'),
+  colorVariable('--border-input', 'Border input'),
+  colorVariable('--border-focus', 'Border focus'),
 ];
 
-// Status colors (destructive is shadcn, the rest are Zen extensions)
 const statusVariables: CSSVariable[] = [
-  colorVariable('--destructive', 'Destructive'),
-  colorVariable('--success', 'Success'),
-  colorVariable('--warning', 'Warning'),
-  colorVariable('--info', 'Info'),
+  colorVariable('--surface-danger', 'Surface danger'),
+  colorVariable('--surface-success', 'Surface success'),
+  colorVariable('--surface-warning', 'Surface warning'),
+  colorVariable('--surface-info', 'Surface info'),
+  colorVariable('--text-danger', 'Text danger'),
+  colorVariable('--text-success', 'Text success'),
+  colorVariable('--text-warning', 'Text warning'),
+  colorVariable('--text-info', 'Text info'),
 ];
 
 const allVariables = [
   ...defaultsVariables,
-  ...primaryVariables,
+  ...accentVariables,
   ...surfaceVariables,
   ...textVariables,
   ...borderVariables,
@@ -507,8 +509,8 @@ export function PlaygroundExample() {
   return (
     <Box
       ref={containerRef}
-      backgroundColor="background"
-      color="foreground"
+      backgroundColor="base"
+      color="default"
       borderRadius="lg"
       border
       overflow="hidden"
@@ -537,7 +539,7 @@ export function PlaygroundExample() {
               </Row>
             </Row>
 
-            <Accordion multiple defaultValue={['Defaults', 'Primary']}>
+            <Accordion multiple defaultValue={['Defaults', 'Accent']}>
               <VariableSection
                 title="Defaults"
                 variables={defaultsVariables}
@@ -545,8 +547,8 @@ export function PlaygroundExample() {
                 onChange={handleChange}
               />
               <VariableSection
-                title="Primary"
-                variables={primaryVariables}
+                title="Accent"
+                variables={accentVariables}
                 values={values}
                 onChange={handleChange}
               />
@@ -646,7 +648,7 @@ export function PlaygroundExample() {
                 Muted text provides supporting context and secondary information.
               </Text>
               <Text>
-                Inline values such as <Code>--muted-foreground</Code> use the monospace font.
+                Inline values such as <Code>--text-muted</Code> use the monospace font.
               </Text>
               <Blockquote>
                 Good design makes the relationship between content and action feel obvious.
@@ -657,7 +659,7 @@ export function PlaygroundExample() {
             <Column gap="3">
               <SectionTitle>LAYOUT, SURFACES & DEFAULTS</SectionTitle>
               <Grid columns={{ base: '1', xl: '3' }} gap="3">
-                <Box backgroundColor="background" border borderRadius padding="3" minWidth="100px">
+                <Box backgroundColor="base" border borderRadius padding="3" minWidth="100px">
                   <Column gap="1">
                     <Text size="xs" color="muted">
                       Background
@@ -670,7 +672,7 @@ export function PlaygroundExample() {
                     <Text size="xs" color="muted">
                       Card
                     </Text>
-                    <Text color="card-foreground">Card foreground</Text>
+                    <Text color="default">Card foreground</Text>
                   </Column>
                 </Box>
                 <Box backgroundColor="muted" border borderRadius padding="3" minWidth="100px">

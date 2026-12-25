@@ -16,6 +16,7 @@ async function getCssFiles() {
     .map(file => `./src/components/${file}`);
   return [
     './src/styles/theme.css',
+    './src/styles/tokens.css',
     './src/styles/utilities.css',
     './src/styles/zen.css',
     './src/styles/safelist.css',
@@ -121,6 +122,7 @@ async function watchCSS() {
     return (
       file.endsWith('.css') ||
       file.endsWith('lib/tailwind.ts') ||
+      file.endsWith('colorTokens.ts') ||
       file.endsWith('breakpoints.ts')
     );
   };

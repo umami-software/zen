@@ -66,7 +66,7 @@ function PopoverDescription({
 }: PartProps<typeof SDK.PopoverDescription>) {
   return (
     <SDK.PopoverDescription
-      className={cn("text-muted-foreground", className)}
+      className={cn("text-muted", className)}
       {...props}
     />
   )

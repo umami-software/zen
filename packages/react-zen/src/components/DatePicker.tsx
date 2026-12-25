@@ -186,7 +186,7 @@ export function DatePicker(props: DatePickerProps) {
                     }
                   }}
                   className={cn(
-                    'w-full justify-start text-left font-normal data-empty:text-muted-foreground',
+                    'w-full justify-start text-left font-normal data-empty:text-muted',
                     triggerProps?.className as string | undefined,
                     className,
                   )}

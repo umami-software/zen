@@ -16,6 +16,29 @@ If you import `@umami/react-zen/styles.full.css`, keep that single import. For T
 @import "@umami/react-zen/styles.css";
 ```
 
+## Theme colors
+
+**Accent now means brand.** Change any existing use of `accent` for a neutral item highlight.
+Update both the surface and its text. The prop names supply the role, so use
+`backgroundColor="accent"`, `color="on-accent"` and `borderColor="accent"`.
+
+| Previous intent | CSS variables | Utilities |
+| --- | --- | --- |
+| Primary action | `--surface-accent`, `--text-on-accent` | `bg-accent text-on-accent` |
+| Primary action hover | `--surface-accent-hover` | `hover:bg-accent-hover` |
+| Highlighted option (formerly accent) | `--surface-hover`, `--text-on-hover` | `bg-hover text-on-hover` |
+| Selected option | `--surface-selected`, `--text-on-selected` | `bg-selected text-on-selected` |
+| Page and control backgrounds | `--surface-canvas`, `--surface-base` | `bg-canvas`, `bg-base` |
+| Card and popover | `--surface-card`, `--surface-elevated` | `bg-card`, `bg-elevated` |
+| Foreground and muted foreground | `--text-default`, `--text-muted` | `text-default`, `text-muted` |
+| Border, input and ring | `--border-default`, `--border-input`, `--border-focus` | `border-default`, `border-input`, `ring-focus` |
+| Destructive action | `--surface-danger`, `--text-on-danger` | `bg-danger text-on-danger` |
+
+Older props such as `primary` and `destructive` remain accepted. Legacy variables such as
+`--primary` read from the new tokens. Move custom overrides to the new names so they affect
+Zen controls. Replace old shadcn `hover:bg-accent` with `hover:bg-hover` in shared styles.
+Button and Badge variant names are unchanged.
+
 ## Component names
 
 Zen 2.0 removes the old names. Update imports, JSX and any references in types together. The table covers 21 renamed exports. The [menu](#menus) and [drawer](#sheets-and-drawers) sections cover the remaining 36.

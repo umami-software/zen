@@ -127,7 +127,7 @@ export const Autocomplete = forwardRef<HTMLInputElement, AutocompleteProps>(
                   'isolate z-50',
                   positionerProps?.className,
                   popupMotion,
-                  'relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) overflow-hidden rounded-md bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100',
+                  'relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) overflow-hidden rounded-md bg-elevated text-default shadow-md ring-1 ring-foreground/10 duration-100',
                 )}
               >
                 <SDK.AutocompleteList
@@ -139,14 +139,14 @@ export const Autocomplete = forwardRef<HTMLInputElement, AutocompleteProps>(
                       key={item}
                       value={item}
                       data-slot="autocomplete-item"
-                      className="relative flex w-full cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--icon-size)"
+                      className="relative flex w-full cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none data-highlighted:bg-hover data-highlighted:text-on-hover data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--icon-size)"
                     >
                       {renderItem ? renderItem(item) : item}
                     </SDK.AutocompleteItem>
                   ))}
                 </SDK.AutocompleteList>
                 <SDK.AutocompleteEmpty data-slot="autocomplete-empty">
-                  <div className="flex w-full justify-center py-2 text-center text-sm text-muted-foreground">
+                  <div className="flex w-full justify-center py-2 text-center text-sm text-muted">
                     {emptyMessage}
                   </div>
                 </SDK.AutocompleteEmpty>

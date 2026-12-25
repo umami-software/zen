@@ -49,7 +49,7 @@ function App({ children }) {
 |------|--------|-------------|
 | `theme` | `'light'` \| `'dark'` | Force a theme |
 | `colorScheme` | `'light'` \| `'dark'` \| `'system'` | Initial scheme when nothing is stored |
-| `palette` | `'neutral'` \| `'stone'` \| `'zinc'` \| `'mauve'` \| `'olive'` \| `'mist'` \| `'taupe'` | Color palette (shadcn base colors) |
+| `palette` | `'neutral'` \| `'stone'` \| `'zinc'` \| `'mauve'` \| `'olive'` \| `'mist'` \| `'taupe'` | Color palette |
 | `toast` | `{ duration?: number, position?: ... }` | Toast defaults |
 | `tooltip` | `TooltipProvider` props (`delay`, `closeDelay`) | Shared tooltip settings |
 
@@ -57,25 +57,22 @@ function App({ children }) {
 
 ## Theme
 
-- **Tokens** are the Zen CSS variables: `--background`, `--foreground`, `--card`, `--popover`,
-  `--primary`, `--secondary`, `--muted`, `--muted-foreground`, `--accent`, `--destructive`,
-  `--border`, `--input`, `--ring`, `--chart-1..5`, `--sidebar-*`, `--radius`. Zen adds
-  `--success`, `--warning` and `--info`. Each is also a Tailwind color (`bg-muted`,
-  `text-muted-foreground`, `bg-success/10`).
+- Use semantic CSS variables such as `--surface-canvas`, `--text-default` and `--border-default`.
+  Accent means brand. Pair `--surface-accent` with `--text-on-accent`. Use `--surface-hover` for
+  highlights and `--surface-selected` for selection. Keep raw palette values out of components.
 - **Dark mode** is the `.dark` class (on `<html>`, or any ancestor). `data-theme` is not used.
 - **Palettes** are selected with `<html data-palette="zinc">` (or `ZenProvider palette`).
 - **Fonts**: Zen ships none. Components inherit the app font; set `--font-sans` / `--font-mono`
   in your Tailwind `@theme`.
-- **Customize** by overriding the shadcn variables on `:root` and `.dark` after importing Zen's
-  stylesheet. Any shadcn theme works.
+- Override the semantic variables on `:root` and `.dark` after importing Zen's stylesheet.
 
 ```css
 :root {
-  --primary: oklch(0.546 0.245 262.881);
+  --surface-accent: oklch(0.546 0.245 262.881);
   --radius: 0.5rem;
 }
 .dark {
-  --primary: oklch(0.707 0.165 254.624);
+  --surface-accent: oklch(0.707 0.165 254.624);
 }
 ```
 
@@ -140,16 +137,13 @@ Most style props take a responsive object. Breakpoints: `base`, `sm`, `md`, `lg`
 
 `color`, `backgroundColor`, `borderColor` (and their `hover`/`focus`/`active` versions),
 `decorationColor`, and Icon `strokeColor`/`fillColor` take **a theme token name or a Tailwind palette
-color**. The value becomes the class: `backgroundColor="muted"` → `bg-muted`. The exception is text
-`color="muted"`, which renders `text-muted-foreground`.
+color**. Use the role suffix, for example `color="muted"` gives `text-muted`.
 
-- Text: `foreground`, `muted`, `primary`, `primary-foreground`, `secondary-foreground`,
-  `accent-foreground`, `background`, `card-foreground`, `popover-foreground`
-- Background: `background`, `card`, `popover`, `primary`, `secondary`, `muted`, `accent`,
-  `foreground`, `sidebar`
-- Border: `border`, `input`, `ring`, `primary`
-- All three: `destructive`, `success`, `warning`, `info`, `transparent`, any Tailwind color
-  (`red`, `blue-500`), or `true` for the default (`foreground` / `muted` / `border`)
+- Text includes `default`, `muted`, `disabled`, `on-hover`, `on-selected` and `on-inverse`.
+- Background includes `canvas`, `base`, `card`, `elevated`, `muted`, `hover`, `selected` and `inverse`.
+- Borders include `default`, `input`, `focus`, `muted` and `strong`.
+- Each supports `accent`, `danger`, `success`, `warning` and `info`. Pair a solid or tinted
+  background with matching text, e.g. `accent` with `on-accent`, `danger-tint` with `on-danger-tint`.
 
 ```tsx
 <Text color="muted">Muted text</Text>
@@ -618,7 +612,7 @@ type TextColor = TextProps['color'];
 1. **Use theme tokens** (`muted`, `border`) rather than palette colors so UI
    follows dark mode and the palette.
 2. **Prefer component props over raw `className`** on Zen layout components
-   (`<Text color="muted">` rather than `<Text className="text-muted-foreground">`).
+   (`<Text color="muted">` rather than `<Text className="text-muted">`).
    Zen components are styled with `variant`, `size` and `className`.
 3. **Use responsive props** for mobile-first responsive design.
 4. **Use FormField** for form inputs to get labels, descriptions and error handling.

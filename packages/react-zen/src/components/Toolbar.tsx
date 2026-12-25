@@ -16,7 +16,7 @@ export function Toolbar({ className, children, ...props }: ToolbarProps) {
       {...props}
       data-slot="toolbar"
       className={cn(
-        'flex w-fit items-center gap-1 rounded-lg border bg-background p-1 shadow-xs',
+        'flex w-fit items-center gap-1 rounded-lg border bg-base p-1 shadow-xs',
         'data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch',
         className,
       )}

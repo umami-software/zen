@@ -36,7 +36,7 @@ export function Loading({
       aria-label={props['aria-label'] ?? 'Loading'}
       data-slot="loading"
       className={cn(
-        'relative flex justify-center items-center flex-1 pointer-events-none text-muted-foreground',
+        'relative flex justify-center items-center flex-1 pointer-events-none text-muted',
         placementClasses[placement],
         className,
       )}

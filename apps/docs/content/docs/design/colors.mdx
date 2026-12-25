@@ -1,84 +1,64 @@
 ---
 title: Colors
-description: "Colors are shadcn/ui theme tokens, plus the full Tailwind CSS palette."
+description: "Choose a surface, text or border color by its role."
 ---
 
-import { AccentColorsExample, ColorSwatchesExample, Example, Icon, Lucide, Text } from '../../../mdx-components';
+import { AccentColorsExample, Box, ColorSwatchesExample, Example, Icon, Lucide, Text } from '../../../mdx-components';
 import { ThemeTokensExample } from '../../../app/examples/ThemeTokensExample';
 
-Zen uses the [shadcn/ui](https://ui.shadcn.com/docs/theming) color system. There are two kinds of
-colors:
-
-- **Theme tokens** such as `background`, `foreground`, `primary` and `muted`. They are CSS variables
-  that change with [dark mode and the palette](/docs/design/themes), and you can
-  [override them](/docs/design/customization). Use them for almost everything.
-- **Tailwind palette colors** such as `blue-500`. They are fixed and don't change with the theme.
+**Accent is the brand color.** Use it for primary actions, links and checked controls.
+Use `hover` to highlight an item under the pointer or keyboard cursor and `selected` for
+a persistent selection. These colors can change independently.
 
 ## Theme tokens
-
-Most tokens come in pairs: a background color and the foreground color for text on top of it.
 
 <Example>
   <ThemeTokensExample />
 </Example>
 
-| Token | Usage |
-| --- | --- |
-| background / foreground | The base surface color and default text color. |
-| page | Zen extension (not part of shadcn): the page background, white in light mode and black in dark mode. Also the sidebar background. |
-| card / card-foreground | Cards and other raised panels. |
-| popover / popover-foreground | Menus, popovers, select lists and other floating surfaces. |
-| primary / primary-foreground | The brand color: default buttons, badges and selected states. |
-| secondary / secondary-foreground | Secondary buttons and badges. |
-| muted / muted-foreground | Subtle backgrounds, and secondary text such as descriptions and placeholders. |
-| accent / accent-foreground | Hover and highlighted states of menu items and list options. |
-| destructive | Errors and destructive actions. |
-| border | Default border color. |
-| input | Borders of form controls. |
-| ring | Focus rings. |
-| chart-1 … chart-5 | Chart series colors. |
-| sidebar, sidebar-\* | The Sidebar component and its parts. |
-| success, warning, info | Zen extension (not part of shadcn): status colors for StatusLight, Toast and your own UI. |
+Each color prop supplies the first part of the CSS variable name. The same role works
+in [light and dark modes](/docs/design/themes).
 
-Each token is a CSS variable (`--primary`) and a Tailwind color (`bg-primary`, `text-primary`,
-`border-primary`), so it also works with opacity modifiers: `bg-success/10` is a soft success
-background.
+| Prop | Example | CSS variable | Tailwind class |
+| --- | --- | --- | --- |
+| `backgroundColor` | `accent` | `--surface-accent` | `bg-accent` |
+| `color` | `on-accent` | `--text-on-accent` | `text-on-accent` |
+| `borderColor` | `accent` | `--border-accent` | `border-accent` |
 
 ## Color props
 
-Layout and typography components take colors through props: `color`, `backgroundColor`,
-`borderColor`, their `hover`/`focus`/`active` versions, `decorationColor`, and Icon's
-`strokeColor`/`fillColor`. The value is the token name, and it becomes the Tailwind class of the same
-name: `backgroundColor="muted"` renders `bg-muted`. The exception is `color="muted"`, which renders
-`text-muted-foreground`, since a text color is always a foreground.
-
 <Example direction="row" gap="4">
-  <Text color="foreground">Foreground</Text>
-  <Text color="muted">Muted</Text>
-  <Text color="primary">Primary</Text>
-  <Text color="destructive">Destructive</Text>
-  <Text color="success">Success</Text>
+  <Box backgroundColor="accent" color="on-accent" padding="3" borderRadius>Brand</Box>
+  <Box backgroundColor="selected" color="on-selected" padding="3" borderRadius>Selected</Box>
+  <Box backgroundColor="danger-tint" color="on-danger-tint" padding="3" borderRadius>Error</Box>
 
   ```jsx
-  <Text color="foreground">Foreground</Text>
-  <Text color="muted">Muted</Text>
-  <Text color="primary">Primary</Text>
-  <Text color="destructive">Destructive</Text>
-  <Text color="success">Success</Text>
+  <Box backgroundColor="accent" color="on-accent" padding="3" borderRadius>Brand</Box>
+  <Box backgroundColor="selected" color="on-selected" padding="3" borderRadius>Selected</Box>
+  <Box backgroundColor="danger-tint" color="on-danger-tint" padding="3" borderRadius>Error</Box>
   ```
 </Example>
 
-Each prop accepts the tokens that make sense for it:
+| Role | Values |
+| --- | --- |
+| Surface | `canvas`, `base`, `card`, `elevated`, `muted`, `hover`, `hover-strong`, `selected`, `selected-hover`, `inverse`, `scrim`, `handle` |
+| Text and icons | `default`, `muted`, `disabled`, `rating`, `on-muted`, `on-inverse`, `on-hover`, `on-selected` |
+| Border | `default`, `muted`, `strong`, `input`, `focus`, `contrast`, `handle` |
 
-<PropertiesTable>
-  <PropertiesTable.Row name="color" type="FontColor">"foreground" | "muted" | "primary" | "primary-foreground" | "secondary-foreground" | "accent-foreground" | "background" | "card-foreground" | "popover-foreground" | "destructive" | "success" | "warning" | "info" | PaletteColor | true</PropertiesTable.Row>
-  <PropertiesTable.Row name="backgroundColor" type="BackgroundColor">"background" | "page" | "card" | "popover" | "primary" | "secondary" | "muted" | "accent" | "foreground" | "sidebar" | "destructive" | "success" | "warning" | "info" | PaletteColor | true</PropertiesTable.Row>
-  <PropertiesTable.Row name="borderColor" type="BorderColor">"border" | "input" | "ring" | "primary" | "destructive" | "success" | "warning" | "info" | PaletteColor | true</PropertiesTable.Row>
-</PropertiesTable>
+All three roles also accept `accent`, `danger`, `success`, `warning` and `info`.
+For each, use the matching text and surface together.
 
-`true` picks the default token: `foreground` for text, `muted` for backgrounds and `border` for
-borders. `PaletteColor` is a Tailwind color name (`red`), a color with a shade (`red-300`) or
-`transparent`.
+| Intent | Background | Text |
+| --- | --- | --- |
+| Solid action | `accent` | `on-accent` |
+| Hovered action | `accent-hover` | `on-accent` |
+| Tinted panel | `accent-tint` | `on-accent-tint` |
+| Link on the page | `canvas` | `accent` |
+
+The same names work inside `hover`, `focus` and `active`. Text colors also work for
+`decorationColor`, `strokeColor` and `fillColor`. Passing `true` selects `default` for text
+and borders or `muted` for backgrounds. See [Customization](/docs/design/customization)
+to override the variables.
 
 ## Tailwind palette colors
 

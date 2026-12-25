@@ -26,7 +26,7 @@
     [data-slot="otp-input-slot"],
     .group\/input-group:not([data-variant="quiet"])
   ):not(.dark *) {
-  background-color: var(--background);
+  background-color: var(--surface-base);
 }
 
 /* Tabs, line variant: the underline spans the label only. Tabs have no
@@ -59,9 +59,9 @@
 [data-slot="dialog-content"] [data-slot="dialog-footer"] {
   margin: 0 calc(var(--spacing) * -6) calc(var(--spacing) * -6);
   padding: calc(var(--spacing) * 4) calc(var(--spacing) * 6);
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--border-default);
   border-radius: 0 0 calc(var(--radius) * 1.4) calc(var(--radius) * 1.4);
-  background-color: color-mix(in oklab, var(--muted) 50%, transparent);
+  background-color: color-mix(in oklab, var(--surface-muted) 50%, transparent);
 }
 
 /* Card: the footer is a shaded band with a top border, like the dialog footer.
@@ -71,8 +71,8 @@
 [data-slot="card"] > [data-slot="card-footer"]:last-child {
   margin-bottom: calc(var(--card-spacing) * -1);
   padding-block: calc(var(--spacing) * 4);
-  border-top: 1px solid var(--border);
-  background-color: color-mix(in oklab, var(--muted) 50%, transparent);
+  border-top: 1px solid var(--border-default);
+  background-color: color-mix(in oklab, var(--surface-muted) 50%, transparent);
 }
 
 /* Chart: the tooltip jumps to the cursor instead of easing after it. Recharts

@@ -20,7 +20,7 @@ export function DataCard({ data = [], labelWidth = 'auto', className, ...props }
       border
       borderRadius="lg"
       {...props}
-      className={cn('overflow-hidden bg-card text-sm text-card-foreground', className)}
+      className={cn('overflow-hidden bg-card text-sm text-default', className)}
     >
       {data.map((row, index) => {
         const isLast = index === data.length - 1;
@@ -31,7 +31,7 @@ export function DataCard({ data = [], labelWidth = 'auto', className, ...props }
             <div
               data-slot="data-card-label"
               className={cn(
-                'flex items-center border-r bg-muted/50 py-2 pr-6 pl-4 font-medium text-foreground',
+                'flex items-center border-r bg-muted/50 py-2 pr-6 pl-4 font-medium text-default',
                 !isLast && 'border-b',
               )}
             >

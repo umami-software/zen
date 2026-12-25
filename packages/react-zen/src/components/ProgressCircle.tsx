@@ -52,7 +52,7 @@ export function ProgressCircle({
         />
         <circle
           data-slot="progress-circle-indicator"
-          className="stroke-primary transition-[stroke-dashoffset]"
+          className="stroke-accent transition-[stroke-dashoffset]"
           cx="50"
           cy="50"
           r={RADIUS}

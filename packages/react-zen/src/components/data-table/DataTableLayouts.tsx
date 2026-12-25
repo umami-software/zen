@@ -32,7 +32,7 @@ function DataTableEmpty({ emptyState }: { emptyState: ReactNode }) {
     <div
       data-slot="data-table-empty"
       style={{ gridColumn: '1 / -1' }}
-      className="py-10 text-center text-sm text-muted-foreground"
+      className="py-10 text-center text-sm text-muted"
     >
       {emptyState}
     </div>
@@ -47,7 +47,7 @@ function DataTablePagination<TData>({ model }: { model: DataTableModel<TData> })
     <div
       data-slot="data-table-pagination"
       style={{ gridColumn: '1 / -1' }}
-      className="flex w-full items-center justify-between gap-4 py-3 text-sm text-muted-foreground"
+      className="flex w-full items-center justify-between gap-4 py-3 text-sm text-muted"
     >
       <span>
         Page {pagination.pageIndex + 1} of {pagination.pageCount}
@@ -121,14 +121,14 @@ export function DataTableTableLayout<TData>({
       aria-busy={isLoading || tableProps['aria-busy']}
       // Preflight sets `table { border-color: inherit }`, so the border color is set explicitly.
       className={cn(
-        'grid overflow-hidden rounded-lg border border-border bg-card text-card-foreground',
+        'grid overflow-hidden rounded-lg border border-default bg-card text-default',
         className,
       )}
     >
       <TableHeader role="rowgroup" className="contents">
         <TableRow
           role="row"
-          className={cn(ROW_CLASS, 'bg-muted/50 hover:bg-muted/50')}
+          className={cn(ROW_CLASS, 'bg-muted/50 hover:bg-hover/50')}
           style={rowStyle}
         >
           {selection.isSelectable && (
@@ -170,12 +170,12 @@ export function DataTableTableLayout<TData>({
                     type="button"
                     data-slot="data-table-sort"
                     onClick={columnSort?.toggle}
-                    className="-mx-2 inline-flex h-7 cursor-pointer items-center gap-1 rounded-md px-2 font-medium outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+                    className="-mx-2 inline-flex h-7 cursor-pointer items-center gap-1 rounded-md px-2 font-medium outline-none hover:bg-hover focus-visible:ring-3 focus-visible:ring-focus/50"
                   >
                     {column.label}
                     <SortIcon
                       aria-hidden="true"
-                      className={cn('size-3.5', !sorted && 'text-muted-foreground')}
+                      className={cn('size-3.5', !sorted && 'text-muted')}
                     />
                   </button>
                 ) : (

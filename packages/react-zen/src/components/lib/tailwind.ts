@@ -1,6 +1,7 @@
 import { cn } from 'cn';
 import type { CSSProperties } from 'react';
 import { type Breakpoint, Breakpoints, type Responsive } from '../../lib/breakpoints';
+import { borderRoles, surfaceRoles, textRoles } from '../../lib/colorTokens';
 import type {
   AlignContent,
   AlignItems,
@@ -513,12 +514,12 @@ const gridColumnsMap = buildPrefixedMap('grid-cols', gridTrackValues);
 const gridRowsMap = buildPrefixedMap('grid-rows', gridTrackValues);
 
 const borderMap: Record<string, string> = {
-  true: 'border border-border',
+  true: 'border border-default',
   none: 'border-0',
-  top: 'border-t border-border',
-  right: 'border-r border-border',
-  bottom: 'border-b border-border',
-  left: 'border-l border-border',
+  top: 'border-t border-default',
+  right: 'border-r border-default',
+  bottom: 'border-b border-default',
+  left: 'border-l border-default',
 };
 
 const borderWithoutColorMap: Record<string, string> = {
@@ -625,17 +626,9 @@ const maxHeightMap = buildPrefixedMap('max-h', [
 // Theme & palette colors
 // ---------------------------------------------------------------------------
 
-const statusColorTokens = ['destructive', 'success', 'warning', 'info'] as const;
-
-// Text color props already mean "foreground", so `muted` resolves to the
-// `muted-foreground` token rather than the `muted` background shade.
-const textColorAliases: Record<string, string> = {
-  muted: 'muted-foreground',
-};
-
 const textColorTokens = new Set<string>([
+  ...textRoles,
   'foreground',
-  'muted',
   'primary',
   'primary-foreground',
   'secondary-foreground',
@@ -643,36 +636,34 @@ const textColorTokens = new Set<string>([
   'background',
   'card-foreground',
   'popover-foreground',
-  ...statusColorTokens,
+  'destructive',
 ]);
 
 const backgroundColorTokens = new Set<string>([
+  ...surfaceRoles,
   'background',
   'page',
-  'card',
   'popover',
   'primary',
   'secondary',
-  'muted',
-  'accent',
   'foreground',
   'sidebar',
-  ...statusColorTokens,
+  'destructive',
 ]);
 
 const borderColorTokens = new Set<string>([
+  ...borderRoles,
   'border',
-  'input',
   'ring',
   'primary',
-  ...statusColorTokens,
+  'destructive',
 ]);
 
 const defaultColorToken = {
-  text: 'foreground',
+  text: 'default',
   bg: 'muted',
-  border: 'border',
-  decoration: 'foreground',
+  border: 'default',
+  decoration: 'default',
 } as const;
 
 const tailwindColorHex: Record<string, Record<string, string>> = {
@@ -986,13 +977,12 @@ function resolveColorClass(
   value: string | boolean | undefined,
   prefix: ColorPrefix,
   tokens: Set<string>,
-  aliases: Record<string, string> = {},
 ): string {
   const normalized = normalizeColorProp(value);
   if (!normalized) return '';
   if (normalized === 'true') return `${prefix}-${defaultColorToken[prefix]}`;
   if (normalized === 'transparent') return `${prefix}-transparent`;
-  if (tokens.has(normalized)) return `${prefix}-${aliases[normalized] ?? normalized}`;
+  if (tokens.has(normalized)) return `${prefix}-${normalized}`;
   if (isTailwindColor(normalized)) {
     return tailwindColors.has(normalized)
       ? `${prefix}-${normalized}-500`
@@ -1005,10 +995,11 @@ function resolveColorClass(
 export function getCssColorValue(value: FontColor | string | undefined): string | undefined {
   const normalized = normalizeColorProp(value);
   if (!normalized) return undefined;
-  if (normalized === 'true') return `var(--${defaultColorToken.text})`;
+  if (normalized === 'true') return `var(--text-${defaultColorToken.text})`;
   if (normalized === 'transparent') return 'transparent';
+  if (textRoles.some(role => role === normalized)) return `var(--text-${normalized})`;
   if (textColorTokens.has(normalized)) {
-    return `var(--${textColorAliases[normalized] ?? normalized})`;
+    return `var(--${normalized})`;
   }
 
   const parts = normalized.split('-');
@@ -1311,7 +1302,7 @@ function resolveStateStyles(prefix: StatePrefix, styles: StateStyles | undefined
   const classes: string[] = [];
 
   if (styles.color !== undefined) {
-    const colorClass = resolveColorClass(styles.color, 'text', textColorTokens, textColorAliases);
+    const colorClass = resolveColorClass(styles.color, 'text', textColorTokens);
     if (colorClass) classes.push(prefixTokens(prefix, colorClass));
   }
 
@@ -1458,7 +1449,7 @@ export function resolveStyleProps(
   };
 
   push(resolveResponsiveMap(props.display, displayMap));
-  push(resolveColorClass(props.color, 'text', textColorTokens, textColorAliases));
+  push(resolveColorClass(props.color, 'text', textColorTokens));
   push(resolveColorClass(props.backgroundColor, 'bg', backgroundColorTokens));
   push(
     resolveResponsiveMap(
@@ -1547,7 +1538,7 @@ export function resolveStyleProps(
   push(resolveResponsiveBoolean(props.italic, BOOLEAN_TEXT_SPECS.italic));
   push(resolveTextDecorations(props.underline, props.strikethrough));
   push(resolveResponsiveMap(props.decorationStyle, textDecorationStyleMap));
-  push(resolveColorClass(props.decorationColor, 'decoration', textColorTokens, textColorAliases));
+  push(resolveColorClass(props.decorationColor, 'decoration', textColorTokens));
 
   // Direct inline style props
   if (props.top) inlineStyles.top = props.top;
@@ -1648,7 +1639,16 @@ const RESPONSIVE_MAPS: Record<string, Record<string, string>> = {
 export function getStyleSafelist(): string[] {
   const bpVariants = `{${Breakpoints.map(bp => (bp === 'base' ? '' : `${bp}:`)).join(',')}}`;
   const stateVariants = '{,hover:,focus:,active:}';
-  const lines: string[] = [];
+  // Property-specific namespaces let bg-accent, text-accent and border-accent
+  // use independent values. Inline references also honor scoped overrides.
+  const lines = [
+    '@theme inline {',
+    ...surfaceRoles.map(role => `  --background-color-${role}: var(--surface-${role});`),
+    ...textRoles.map(role => `  --text-color-${role}: var(--text-${role});`),
+    ...textRoles.map(role => `  --text-decoration-color-${role}: var(--text-${role});`),
+    ...borderRoles.map(role => `  --border-color-${role}: var(--border-${role});`),
+    '}',
+  ];
 
   for (const [name, map] of Object.entries(RESPONSIVE_MAPS)) {
     const classes = new Set(
@@ -1693,7 +1693,7 @@ export function getStyleSafelist(): string[] {
   lines.push(`@source inline("${bpVariants}{${keywordUtilities.join(',')}}");`);
 
   // Theme token and Tailwind palette colors (+ hover/focus/active state variants)
-  const resolvedTextTokens = [...textColorTokens].map(t => textColorAliases[t] ?? t);
+  const resolvedTextTokens = [...textColorTokens];
   const bgTokens = [...backgroundColorTokens];
   const borderTokens = [...borderColorTokens];
   const paletteNames = [...tailwindColors].join(',');

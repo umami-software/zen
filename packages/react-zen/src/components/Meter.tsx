@@ -21,7 +21,7 @@ export function Meter({ label, showValue, className, ...props }: MeterProps) {
           {showValue && (
             <SDK.MeterValue
               data-slot="meter-value"
-              className="ml-auto text-sm text-muted-foreground tabular-nums"
+              className="ml-auto text-sm text-muted tabular-nums"
             />
           )}
         </div>
@@ -32,7 +32,7 @@ export function Meter({ label, showValue, className, ...props }: MeterProps) {
       >
         <SDK.MeterIndicator
           data-slot="meter-indicator"
-          className="h-full bg-primary transition-all"
+          className="h-full bg-accent transition-all"
         />
       </SDK.MeterTrack>
     </SDK.Meter>

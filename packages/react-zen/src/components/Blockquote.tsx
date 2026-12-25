@@ -11,7 +11,7 @@ export function Blockquote({ className, children, ...props }: BlockquoteProps) {
     <Text
       {...props}
       as="blockquote"
-      className={cn('border-l-2 border-border pl-6 italic', className)}
+      className={cn('border-l-2 border-default pl-6 italic', className)}
     >
       {children}
     </Text>

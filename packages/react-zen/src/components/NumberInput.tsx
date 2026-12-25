@@ -20,7 +20,7 @@ export interface NumberInputProps extends PartProps<typeof SDK.NumberInput> {
 
 const stepperClassName = cn(
   buttonVariants({ variant: 'ghost', size: 'icon-xs' }),
-  'rounded-[calc(var(--radius)-5px)] text-muted-foreground',
+  'rounded-[calc(var(--radius)-5px)] text-muted',
 );
 
 export const NumberInput = forwardRef<HTMLDivElement, NumberInputProps>(function NumberInput(

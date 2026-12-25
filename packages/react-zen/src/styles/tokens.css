@@ -1,0 +1,260 @@
+/* Zen primitives. The base ramp follows data-palette. Keep raw colors out of components. */
+:root {
+  --color-white: #fff;
+  --color-black: #000;
+  --color-red-600: oklch(0.577 0.245 27.325);
+  --color-red-400: oklch(0.704 0.191 22.216);
+  --color-green-600: oklch(0.627 0.194 149.214);
+  --color-green-400: oklch(0.792 0.209 151.711);
+  --color-amber-500: oklch(0.769 0.188 70.08);
+  --color-amber-600: oklch(0.666 0.179 58.318);
+  --color-amber-400: oklch(0.828 0.189 84.429);
+  --color-blue-600: oklch(0.546 0.245 262.881);
+  --color-blue-400: oklch(0.707 0.165 254.624);
+  --color-white-10: oklch(1 0 0 / 10%);
+  --color-white-15: oklch(1 0 0 / 15%);
+}
+
+:root,
+[data-palette="neutral"] {
+  --color-base-50: oklch(0.985 0 0);
+  --color-base-100: oklch(0.97 0 0);
+  --color-base-200: oklch(0.922 0 0);
+  --color-base-300: oklch(0.87 0 0);
+  --color-base-400: oklch(0.708 0 0);
+  --color-base-500: oklch(0.556 0 0);
+  --color-base-600: oklch(0.439 0 0);
+  --color-base-700: oklch(0.371 0 0);
+  --color-base-800: oklch(0.269 0 0);
+  --color-base-900: oklch(0.205 0 0);
+  --color-base-950: oklch(0.145 0 0);
+}
+
+[data-palette="stone"] {
+  --color-base-50: oklch(0.985 0.001 106.423);
+  --color-base-100: oklch(0.97 0.001 106.424);
+  --color-base-200: oklch(0.923 0.003 48.717);
+  --color-base-300: oklch(0.869 0.005 56.366);
+  --color-base-400: oklch(0.709 0.01 56.259);
+  --color-base-500: oklch(0.553 0.013 58.071);
+  --color-base-600: oklch(0.444 0.011 73.639);
+  --color-base-700: oklch(0.374 0.01 67.558);
+  --color-base-800: oklch(0.268 0.007 34.298);
+  --color-base-900: oklch(0.216 0.006 56.043);
+  --color-base-950: oklch(0.147 0.004 49.25);
+}
+
+[data-palette="zinc"] {
+  --color-base-50: oklch(0.985 0 0);
+  --color-base-100: oklch(0.967 0.001 286.375);
+  --color-base-200: oklch(0.92 0.004 286.32);
+  --color-base-300: oklch(0.871 0.006 286.286);
+  --color-base-400: oklch(0.705 0.015 286.067);
+  --color-base-500: oklch(0.552 0.016 285.938);
+  --color-base-600: oklch(0.442 0.017 285.786);
+  --color-base-700: oklch(0.37 0.013 285.805);
+  --color-base-800: oklch(0.274 0.006 286.033);
+  --color-base-900: oklch(0.21 0.006 285.885);
+  --color-base-950: oklch(0.141 0.005 285.823);
+}
+
+[data-palette="mauve"] {
+  --color-base-50: oklch(0.985 0 0);
+  --color-base-100: oklch(0.96 0.003 325.6);
+  --color-base-200: oklch(0.922 0.005 325.62);
+  --color-base-300: oklch(0.865 0.012 325.68);
+  --color-base-400: oklch(0.711 0.019 323.02);
+  --color-base-500: oklch(0.542 0.034 322.5);
+  --color-base-600: oklch(0.435 0.029 321.78);
+  --color-base-700: oklch(0.364 0.029 323.89);
+  --color-base-800: oklch(0.263 0.024 320.12);
+  --color-base-900: oklch(0.212 0.019 322.12);
+  --color-base-950: oklch(0.145 0.008 326);
+}
+
+[data-palette="olive"] {
+  --color-base-50: oklch(0.988 0.003 106.5);
+  --color-base-100: oklch(0.966 0.005 106.5);
+  --color-base-200: oklch(0.93 0.007 106.5);
+  --color-base-300: oklch(0.88 0.011 106.6);
+  --color-base-400: oklch(0.737 0.021 106.9);
+  --color-base-500: oklch(0.58 0.031 107.3);
+  --color-base-600: oklch(0.466 0.025 107.3);
+  --color-base-700: oklch(0.394 0.023 107.4);
+  --color-base-800: oklch(0.286 0.016 107.4);
+  --color-base-900: oklch(0.228 0.013 107.4);
+  --color-base-950: oklch(0.153 0.006 107.1);
+}
+
+[data-palette="mist"] {
+  --color-base-50: oklch(0.987 0.002 197.1);
+  --color-base-100: oklch(0.963 0.002 197.1);
+  --color-base-200: oklch(0.925 0.005 214.3);
+  --color-base-300: oklch(0.872 0.007 219.6);
+  --color-base-400: oklch(0.723 0.014 214.4);
+  --color-base-500: oklch(0.56 0.021 213.5);
+  --color-base-600: oklch(0.45 0.017 213.2);
+  --color-base-700: oklch(0.378 0.015 216);
+  --color-base-800: oklch(0.275 0.011 216.9);
+  --color-base-900: oklch(0.218 0.008 223.9);
+  --color-base-950: oklch(0.148 0.004 228.8);
+}
+
+[data-palette="taupe"] {
+  --color-base-50: oklch(0.986 0.002 67.8);
+  --color-base-100: oklch(0.96 0.002 17.2);
+  --color-base-200: oklch(0.922 0.005 34.3);
+  --color-base-300: oklch(0.868 0.007 39.5);
+  --color-base-400: oklch(0.714 0.014 41.2);
+  --color-base-500: oklch(0.547 0.021 43.1);
+  --color-base-600: oklch(0.438 0.017 39.3);
+  --color-base-700: oklch(0.367 0.016 35.7);
+  --color-base-800: oklch(0.268 0.011 36.5);
+  --color-base-900: oklch(0.214 0.009 43.1);
+  --color-base-950: oklch(0.147 0.004 49.3);
+}
+
+/* Resolve references at every theme boundary, including a dark Box inside a palette. */
+:root,
+[data-palette],
+.dark {
+  --color-brand-900: var(--color-base-900);
+  --color-brand-200: var(--color-base-200);
+
+  /* These stay legible over arbitrary image and swatch colors. */
+  --surface-scrim: var(--color-black);
+  --surface-handle: var(--color-white);
+  --border-handle: var(--color-white);
+  --border-contrast: var(--color-black);
+  --text-rating: var(--color-amber-500);
+
+  --surface-accent-hover: color-mix(in oklab, var(--surface-accent) 80%, transparent);
+  --surface-accent-tint: color-mix(in oklab, var(--surface-accent) 10%, transparent);
+  --text-accent: var(--surface-accent);
+  --text-on-accent-tint: var(--text-accent);
+  --border-accent: var(--surface-accent);
+
+  --surface-selected: var(--surface-accent-tint);
+  --surface-selected-hover: color-mix(in oklab, var(--surface-accent) 15%, transparent);
+  --text-on-selected: var(--text-accent);
+
+  --surface-danger-hover: color-mix(in oklab, var(--surface-danger) 92%, var(--text-default));
+  --surface-danger-tint: color-mix(in oklab, var(--surface-danger) 10%, transparent);
+  --text-on-danger-tint: var(--text-danger);
+  --border-danger: var(--surface-danger);
+
+  --surface-success-hover: color-mix(in oklab, var(--surface-success) 92%, var(--text-default));
+  --surface-success-tint: color-mix(in oklab, var(--surface-success) 10%, transparent);
+  --text-on-success-tint: var(--text-success);
+  --border-success: var(--surface-success);
+
+  --surface-warning-hover: color-mix(in oklab, var(--surface-warning) 92%, var(--text-default));
+  --surface-warning-tint: color-mix(in oklab, var(--surface-warning) 10%, transparent);
+  --text-on-warning-tint: var(--text-warning);
+  --border-warning: var(--surface-warning);
+
+  --surface-info-hover: color-mix(in oklab, var(--surface-info) 92%, var(--text-default));
+  --surface-info-tint: color-mix(in oklab, var(--surface-info) 10%, transparent);
+  --text-on-info-tint: var(--text-info);
+  --border-info: var(--surface-info);
+}
+
+/* The canvas stays white or black. Controls and panels use the tinted base ramp. */
+:root,
+[data-palette] {
+  color-scheme: light;
+  --surface-canvas: var(--color-white);
+  --surface-base: var(--color-white);
+  --surface-card: var(--color-white);
+  --surface-elevated: var(--color-white);
+  --surface-muted: var(--color-base-100);
+  --surface-hover: var(--color-base-100);
+  --surface-hover-strong: var(--color-base-200);
+  --surface-inverse: var(--color-base-950);
+
+  --text-default: var(--color-base-950);
+  --text-muted: var(--color-base-500);
+  --text-disabled: var(--color-base-400);
+  --text-on-muted: var(--color-base-900);
+  --text-on-hover: var(--color-base-900);
+  --text-on-inverse: var(--color-white);
+
+  --border-muted: var(--color-base-100);
+  --border-default: var(--color-base-200);
+  --border-input: var(--color-base-200);
+  --border-strong: var(--color-base-300);
+  --border-focus: var(--color-base-400);
+
+  --surface-accent: var(--color-brand-900);
+  --text-on-accent: var(--color-base-50);
+
+  --surface-danger: var(--color-red-600);
+  --text-danger: color-mix(in oklab, var(--surface-danger) 80%, var(--color-black));
+  --text-on-danger: var(--color-white);
+
+  --surface-success: var(--color-green-600);
+  --text-success: color-mix(in oklab, var(--surface-success) 80%, var(--color-black));
+  --text-on-success: var(--color-black);
+
+  --surface-warning: var(--color-amber-600);
+  --text-warning: color-mix(in oklab, var(--surface-warning) 80%, var(--color-black));
+  --text-on-warning: var(--color-black);
+
+  --surface-info: var(--color-blue-600);
+  --text-info: color-mix(in oklab, var(--surface-info) 80%, var(--color-black));
+  --text-on-info: var(--color-white);
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+}
+
+/* ZenProvider resolves system preference and explicit mode to the same class. */
+.dark,
+:where(.dark) [data-palette] {
+  color-scheme: dark;
+  --surface-canvas: var(--color-black);
+  --surface-base: var(--color-base-950);
+  --surface-card: var(--color-base-900);
+  --surface-elevated: var(--color-base-900);
+  --surface-muted: var(--color-base-800);
+  --surface-hover: var(--color-base-800);
+  --surface-hover-strong: var(--color-base-700);
+  --surface-inverse: var(--color-base-50);
+
+  --text-default: var(--color-base-50);
+  --text-muted: var(--color-base-400);
+  --text-disabled: var(--color-base-500);
+  --text-on-muted: var(--color-base-50);
+  --text-on-hover: var(--color-base-50);
+  --text-on-inverse: var(--color-base-950);
+
+  --border-muted: var(--color-base-800);
+  --border-default: var(--color-white-10);
+  --border-input: var(--color-white-15);
+  --border-strong: var(--color-base-600);
+  --border-focus: var(--color-base-500);
+
+  --surface-accent: var(--color-brand-200);
+  --text-on-accent: var(--color-base-900);
+
+  --surface-danger: var(--color-red-400);
+  --text-danger: var(--surface-danger);
+  --text-on-danger: var(--color-base-950);
+
+  --surface-success: var(--color-green-400);
+  --text-success: var(--surface-success);
+  --text-on-success: var(--color-base-950);
+
+  --surface-warning: var(--color-amber-400);
+  --text-warning: var(--surface-warning);
+  --text-on-warning: var(--color-base-950);
+
+  --surface-info: var(--color-blue-400);
+  --text-info: var(--surface-info);
+  --text-on-info: var(--color-base-950);
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.5), 0 2px 4px -2px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.6), 0 4px 6px -4px rgb(0 0 0 / 0.5);
+}

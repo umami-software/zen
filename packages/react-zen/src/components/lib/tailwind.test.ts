@@ -52,12 +52,12 @@ describe('resolveStyleProps', () => {
     const border = resolveStyleProps({
       border: { base: true, lg: 'none' },
     });
-    assert.equal(border.className, 'border border-border lg:border-0');
+    assert.equal(border.className, 'border border-default lg:border-0');
 
     const borderTop = resolveStyleProps({
       border: { sm: 'top' },
     });
-    assert.equal(borderTop.className, 'sm:border-t sm:border-border');
+    assert.equal(borderTop.className, 'sm:border-t sm:border-default');
   });
 
   it('handles responsive boolean typography props without leaking base classes', () => {
@@ -163,8 +163,27 @@ describe('resolveStyleProps', () => {
 
     assert.equal(
       result.className,
-      'text-muted-foreground bg-blue-500 border-red-500 hover:text-foreground hover:bg-accent hover:opacity-80 focus:border-ring active:opacity-90',
+      'text-muted bg-blue-500 border-red-500 hover:text-default hover:bg-accent hover:opacity-80 focus:border-ring active:opacity-90',
     );
+  });
+
+  it('distinguishes brand, highlighted items and selected items across color roles', () => {
+    const result = resolveStyleProps({
+      backgroundColor: 'accent',
+      color: 'on-accent',
+      borderColor: 'accent',
+      hover: { backgroundColor: 'hover', color: 'on-hover' },
+      focus: { borderColor: 'focus' },
+      active: { backgroundColor: 'selected', color: 'on-selected' },
+      decorationColor: 'accent',
+    });
+
+    assert.equal(
+      result.className,
+      'text-on-accent bg-accent border-accent hover:text-on-hover hover:bg-hover focus:border-focus active:text-on-selected active:bg-selected decoration-accent',
+    );
+    assert.equal(getCssColorValue('accent'), 'var(--text-accent)');
+    assert.equal(getCssColorValue('on-danger-tint'), 'var(--text-on-danger-tint)');
   });
 
   it('merges base className and style without dropping caller overrides', () => {
@@ -180,8 +199,8 @@ describe('resolveStyleProps', () => {
 
 describe('getCssColorValue', () => {
   it('resolves semantic tokens, aliases, transparent, and Tailwind palette hex values', () => {
-    assert.equal(getCssColorValue(true), 'var(--foreground)');
-    assert.equal(getCssColorValue('muted'), 'var(--muted-foreground)');
+    assert.equal(getCssColorValue(true), 'var(--text-default)');
+    assert.equal(getCssColorValue('muted'), 'var(--text-muted)');
     assert.equal(getCssColorValue('transparent'), 'transparent');
     assert.equal(getCssColorValue('blue'), '#3b82f6');
     assert.equal(getCssColorValue('red-600'), '#dc2626');
@@ -197,7 +216,7 @@ describe('getStyleSafelist', () => {
     assert.match(safelist, /not-italic/);
     assert.match(safelist, /w-\(--zen-w\)/);
     assert.match(safelist, /lg:grid-cols-\(--zen-cols-lg\)/);
-    assert.match(safelist, /text-\{transparent,foreground,muted-foreground/);
+    assert.match(safelist, /text-\{transparent,default,muted/);
     assert.match(safelist, /hover:,focus:,active:/);
   });
 });

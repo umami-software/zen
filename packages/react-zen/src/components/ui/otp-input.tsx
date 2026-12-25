@@ -84,7 +84,7 @@ function OTPInputGroup({
   return (
     <SDK.OTPInputGroup
       className={cn(
-        "flex items-center rounded-md has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20 dark:has-aria-invalid:ring-destructive/40",
+        "flex items-center rounded-md has-aria-invalid:border-danger has-aria-invalid:ring-3 has-aria-invalid:ring-danger/20 dark:has-aria-invalid:ring-danger/40",
         className
       )}
       {...props}
@@ -99,7 +99,7 @@ function OTPInputSlot({
   return (
     <SDK.OTPInputSlot
       className={cn(
-        "relative flex size-9 items-center justify-center border-y border-r border-input text-sm shadow-xs transition-all outline-none first:rounded-l-md first:border-l last:rounded-r-md aria-invalid:border-destructive data-active:z-10 data-active:border-ring data-active:ring-3 data-active:ring-ring/50 data-active:aria-invalid:border-destructive data-active:aria-invalid:ring-destructive/20 dark:bg-input/30 dark:data-active:aria-invalid:ring-destructive/40",
+        "relative flex size-9 items-center justify-center border-y border-r border-input text-sm shadow-xs transition-all outline-none first:rounded-l-md first:border-l last:rounded-r-md aria-invalid:border-danger data-active:z-10 data-active:border-focus data-active:ring-3 data-active:ring-focus/50 data-active:aria-invalid:border-danger data-active:aria-invalid:ring-danger/20 dark:bg-input/30 dark:data-active:aria-invalid:ring-danger/40",
         className
       )}
       {...props}
@@ -108,7 +108,7 @@ function OTPInputSlot({
         <>
           {char}
           {hasFakeCaret && (
-            <div className="pointer-events-none absolute h-4 w-px animate-caret-blink bg-foreground duration-1000" />
+            <div className="pointer-events-none absolute h-4 w-px animate-caret-blink bg-inverse duration-1000" />
           )}
         </>
       )}

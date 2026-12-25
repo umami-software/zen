@@ -3,13 +3,13 @@
 import { Box, Column, Row, Text } from '@umami/react-zen';
 
 const TOKENS = [
-  'background',
-  'muted',
-  'border',
-  'ring',
-  'muted-foreground',
-  'primary',
-  'foreground',
+  'surface-base',
+  'surface-muted',
+  'border-default',
+  'border-focus',
+  'text-muted',
+  'surface-accent',
+  'text-default',
 ] as const;
 
 /** The current palette's neutral tokens. Updates live when the palette or theme changes. */

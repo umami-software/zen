@@ -8,13 +8,13 @@ import { cn } from '@/lib/utils';
 const TOAST_CLOSE_ACTION = 'close';
 
 const toastVariants = cva(
-  'pointer-events-auto flex w-full min-w-72 max-w-sm items-center gap-3 rounded-lg border bg-popover p-4 text-sm text-popover-foreground shadow-lg',
+  'pointer-events-auto flex w-full min-w-72 max-w-sm items-center gap-3 rounded-lg border bg-elevated p-4 text-sm text-default shadow-lg',
   {
     variants: {
       variant: {
         default: '',
         success: 'text-success **:data-[slot=toast-description]:text-success/90',
-        destructive: 'text-destructive **:data-[slot=toast-description]:text-destructive/90',
+        destructive: 'text-danger **:data-[slot=toast-description]:text-danger/90',
       },
     },
     defaultVariants: {
@@ -64,7 +64,7 @@ export function Toast({
         {message && (
           <div
             data-slot="toast-description"
-            className={cn(title && variant === 'default' && 'text-muted-foreground')}
+            className={cn(title && variant === 'default' && 'text-muted')}
           >
             {message}
           </div>
@@ -85,7 +85,7 @@ export function Toast({
           size="icon-xs"
           aria-label="Close"
           data-slot="toast-close"
-          className="shrink-0 self-start text-muted-foreground hover:text-foreground"
+          className="shrink-0 self-start text-muted hover:text-default"
           onClick={() => onClose?.(TOAST_CLOSE_ACTION)}
         >
           <X />

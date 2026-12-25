@@ -138,7 +138,7 @@ export function CalendarDayButton({
     <SDK.CalendarDay
       {...props}
       className={cn(
-        "size-8 cursor-pointer rounded-md p-0 text-center text-sm font-normal outline-none select-none hover:bg-muted focus-visible:relative focus-visible:ring-3 focus-visible:ring-ring/50 data-outside:text-muted-foreground data-disabled:cursor-default data-disabled:opacity-50 data-today:bg-muted data-selected:bg-primary! data-selected:text-primary-foreground! data-range-middle:rounded-none data-range-middle:bg-muted! data-range-middle:text-foreground!",
+        "size-8 cursor-pointer rounded-md p-0 text-center text-sm font-normal outline-none select-none hover:bg-hover focus-visible:relative focus-visible:ring-3 focus-visible:ring-focus/50 data-outside:text-muted data-disabled:cursor-default data-disabled:opacity-50 data-today:bg-muted data-selected:bg-accent! data-selected:text-on-accent! data-range-middle:rounded-none data-range-middle:bg-muted! data-range-middle:text-default!",
         className
       )}
     />
@@ -243,7 +243,7 @@ export function Calendar(props: CalendarProps) {
     <SDK.Calendar
       {...root}
       className={cn(
-        "w-fit shrink-0 bg-background p-3 in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent",
+        "w-fit shrink-0 bg-base p-3 in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent",
         className
       )}
       mode={mode}
@@ -284,7 +284,7 @@ export function Calendar(props: CalendarProps) {
           <ChevronLeftIcon className="rtl:rotate-180" />
         </SDK.CalendarPrevious>
         {captionLayout !== "label" && captionLayout !== "dropdown-years" && (
-          <SDK.CalendarMonthSelect className="rounded-md bg-background text-sm" />
+          <SDK.CalendarMonthSelect className="rounded-md bg-base text-sm" />
         )}
         <SDK.CalendarHeading
           className={
@@ -302,7 +302,7 @@ export function Calendar(props: CalendarProps) {
           }}
         </SDK.CalendarHeading>
         {captionLayout !== "label" && captionLayout !== "dropdown-months" && (
-          <SDK.CalendarYearSelect className="rounded-md bg-background text-sm" />
+          <SDK.CalendarYearSelect className="rounded-md bg-base text-sm" />
         )}
         <SDK.CalendarNext className={nav}>
           <ChevronRightIcon className="rtl:rotate-180" />
@@ -332,7 +332,7 @@ export function Calendar(props: CalendarProps) {
                       )}
                       <SDK.CalendarWeekday
                         index={index}
-                        className="size-8 text-xs font-normal text-muted-foreground"
+                        className="size-8 text-xs font-normal text-muted"
                       />
                     </>
                   )}
@@ -343,7 +343,7 @@ export function Calendar(props: CalendarProps) {
                       <tr key={week[0].date}>
                         <th
                           scope="row"
-                          className="text-xs font-normal text-muted-foreground"
+                          className="text-xs font-normal text-muted"
                         >
                           {weekNumber(
                             week[0].date,

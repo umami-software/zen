@@ -63,8 +63,8 @@ function DrawerBackdrop({
       className={cn(
         "fixed inset-0 z-50",
         swipeable
-          ? "bg-black/30"
-          : "bg-black/10 supports-backdrop-filter:backdrop-blur-xs",
+          ? "bg-scrim/30"
+          : "bg-scrim/10 supports-backdrop-filter:backdrop-blur-xs",
         className
       )}
       {...props}
@@ -103,7 +103,7 @@ function DrawerContent({
       <SDK.DrawerContent
         data-drawer-no-drag={swipeable ? undefined : ""}
         className={cn(
-          "group/drawer fixed z-50 flex flex-col overflow-auto overscroll-contain bg-popover text-sm text-popover-foreground shadow-lg outline-none data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:max-h-[90dvh] data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:max-h-[90dvh] data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:w-3/4 data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:w-3/4",
+          "group/drawer fixed z-50 flex flex-col overflow-auto overscroll-contain bg-elevated text-sm text-default shadow-lg outline-none data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:max-h-[90dvh] data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:max-h-[90dvh] data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:w-3/4 data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:w-3/4",
           swipeable
             ? "data-[side=bottom]:rounded-t-xl data-[side=top]:rounded-b-xl"
             : "gap-4 bg-clip-padding data-[side=bottom]:border-t data-[side=top]:border-b data-[side=left]:border-r data-[side=right]:border-l data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm",
@@ -169,7 +169,7 @@ function DrawerTitle({
 }: PartProps<typeof SDK.DrawerTitle>) {
   return (
     <SDK.DrawerTitle
-      className={cn("font-medium text-foreground", className)}
+      className={cn("font-medium text-default", className)}
       {...props}
     />
   )
@@ -181,7 +181,7 @@ function DrawerDescription({
 }: PartProps<typeof SDK.DrawerDescription>) {
   return (
     <SDK.DrawerDescription
-      className={cn("text-sm text-balance text-muted-foreground", className)}
+      className={cn("text-sm text-balance text-muted", className)}
       {...props}
     />
   )

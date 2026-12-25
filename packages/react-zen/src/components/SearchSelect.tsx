@@ -215,7 +215,7 @@ export function SearchSelect(props: SearchSelectProps) {
   );
 
   const hasOwnShell = Boolean(label || description || error);
-  const placeholderContent = <span className="truncate text-muted-foreground">{placeholder}</span>;
+  const placeholderContent = <span className="truncate text-muted">{placeholder}</span>;
 
   let rootValue: string | string[] | null;
   let handleValueChange: (next: string | string[] | null) => void;
@@ -240,7 +240,7 @@ export function SearchSelect(props: SearchSelectProps) {
                 <span
                   key={item.id}
                   data-slot="search-select-badge"
-                  className="flex h-5.5 max-w-full min-w-0 items-center gap-0.5 rounded-sm bg-muted pl-1.5 text-xs font-medium text-foreground"
+                  className="flex h-5.5 max-w-full min-w-0 items-center gap-0.5 rounded-sm bg-muted pl-1.5 text-xs font-medium text-default"
                 >
                   <span className="truncate">{item.name}</span>
                   <button
@@ -248,7 +248,7 @@ export function SearchSelect(props: SearchSelectProps) {
                     data-slot="search-select-badge-remove"
                     aria-label={removeLabel(item)}
                     disabled={disabled}
-                    className="pointer-events-auto flex size-5 shrink-0 items-center justify-center rounded-sm opacity-50 outline-none hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none"
+                    className="pointer-events-auto flex size-5 shrink-0 items-center justify-center rounded-sm opacity-50 outline-none hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-focus/50 disabled:pointer-events-none"
                     onPointerDown={stopPropagation}
                     onMouseDown={stopPropagation}
                     onClick={event => {
@@ -267,7 +267,7 @@ export function SearchSelect(props: SearchSelectProps) {
               ))}
             </span>
           ) : (
-            <span className="flex-1 truncate text-left text-muted-foreground">{placeholder}</span>
+            <span className="flex-1 truncate text-left text-muted">{placeholder}</span>
           )));
   } else {
     const currentId = singleId;

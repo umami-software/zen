@@ -5,11 +5,10 @@ description: "Light and dark mode, plus seven built-in color palettes."
 
 import { Example, PaletteSwatchesExample, PaletteSwitcher } from '../../../mdx-components';
 
-Zen ships the [shadcn/ui](https://ui.shadcn.com/docs/theming) theme. Every color is a CSS variable,
-and two switches change them all at once:
+Zen resolves semantic CSS variables using two settings.
 
-- **Dark mode** is the `.dark` class, exactly as in shadcn.
-- **Palettes** are the shadcn base colors, selected with the `data-palette` attribute.
+- **Dark mode** follows the `.dark` class on the document or a local container.
+- **Palettes** use the `data-palette` attribute to set the neutral ramp.
 
 ## Setup
 
@@ -61,7 +60,7 @@ function Preview() {
   const [dark, setDark] = useState(false);
 
   return (
-    <Box theme={dark ? 'dark' : undefined} backgroundColor="background" color="foreground">
+    <Box theme={dark ? 'dark' : undefined} backgroundColor="base" color="default">
       <Button aria-pressed={dark} onClick={() => setDark(!dark)}>Dark preview</Button>
     </Box>
   );
@@ -115,7 +114,7 @@ function Appearance() {
 ## Color palettes
 
 The palette sets the tint of every neutral color: backgrounds, text, borders, muted surfaces and the
-primary color. There are seven, all shadcn base colors.
+default accent color. There are seven palettes.
 
 <Example>
   <PaletteSwitcher />

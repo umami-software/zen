@@ -153,7 +153,7 @@ function AlertDialogDescription({
   return (
     <SDK.AlertDialogDescription
       className={cn(
-        "text-sm text-balance text-muted-foreground md:text-pretty *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground",
+        "text-sm text-balance text-muted md:text-pretty *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-default",
         className
       )}
       {...props}

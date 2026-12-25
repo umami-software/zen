@@ -23,11 +23,11 @@ export const popupMotion = [
 ].join(' ');
 
 export const popupSurface =
-  'z-50 origin-(--transform-origin) bg-popover p-4 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden duration-100';
+  'z-50 origin-(--transform-origin) bg-elevated p-4 text-sm text-default shadow-md ring-1 ring-foreground/10 outline-hidden duration-100';
 
 export const dialogBackdrop =
-  'fixed inset-0 isolate z-50 bg-black/50 duration-100 data-open:animate-in data-open:fade-in-0 data-ending-style:animate-out data-ending-style:fade-out-0';
+  'fixed inset-0 isolate z-50 bg-scrim/50 duration-100 data-open:animate-in data-open:fade-in-0 data-ending-style:animate-out data-ending-style:fade-out-0';
 export const dialogSurface = [
   zoom,
-  'fixed top-1/2 left-1/2 z-50 grid w-full -translate-x-1/2 -translate-y-1/2 gap-6 rounded-xl bg-popover p-6 text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none',
+  'fixed top-1/2 left-1/2 z-50 grid w-full -translate-x-1/2 -translate-y-1/2 gap-6 rounded-xl bg-elevated p-6 text-default ring-1 ring-foreground/10 duration-100 outline-none',
 ].join(' ');

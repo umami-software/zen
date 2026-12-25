@@ -41,7 +41,7 @@ function Command({
             : filter
       }
       className={cn(
-        "flex size-full flex-col overflow-hidden rounded-xl! bg-popover p-1 text-popover-foreground",
+        "flex size-full flex-col overflow-hidden rounded-xl! bg-elevated p-1 text-default",
         className
       )}
       {...props}
@@ -140,11 +140,11 @@ function CommandGroup({
 }: PartProps<typeof SDK.CommandGroup> & { heading?: React.ReactNode }) {
   return (
     <SDK.CommandGroup
-      className={cn("overflow-hidden p-1 text-foreground", className)}
+      className={cn("overflow-hidden p-1 text-default", className)}
       {...props}
     >
       {heading != null && (
-        <SDK.CommandGroupLabel className="px-2 py-1.5 text-xs font-medium text-muted-foreground">
+        <SDK.CommandGroupLabel className="px-2 py-1.5 text-xs font-medium text-muted">
           {heading}
         </SDK.CommandGroupLabel>
       )}
@@ -198,7 +198,7 @@ function CommandItem({
       label={label ?? key}
       onSelect={() => onSelect?.(key)}
       className={cn(
-        "group/command-item relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none in-data-[slot=dialog-content]:rounded-lg! data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-muted data-highlighted:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-highlighted:**:[svg]:text-foreground",
+        "group/command-item relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none in-data-[slot=dialog-content]:rounded-lg! data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-muted data-highlighted:text-default [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-highlighted:**:[svg]:text-default",
         className
       )}
       {...props}
@@ -216,7 +216,7 @@ function CommandShortcut({
   return (
     <SDK.CommandShortcut
       className={cn(
-        "ml-auto text-xs tracking-widest text-muted-foreground group-data-highlighted/command-item:text-foreground",
+        "ml-auto text-xs tracking-widest text-muted group-data-highlighted/command-item:text-default",
         className
       )}
       {...props}

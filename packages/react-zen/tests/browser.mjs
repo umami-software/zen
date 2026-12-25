@@ -56,6 +56,40 @@ try {
   await page.route('https://zen.test/', route =>
     route.fulfill({ body: '<!doctype html><main></main>', contentType: 'text/html' }),
   );
+  // A highlighted option must never pick up the solid brand fill.
+  await fixture(`
+    <Z.Button>Brand</Z.Button>
+    <Z.Box id="accent" backgroundColor="accent" color="on-accent" border borderColor="accent"/>
+    <Z.Box id="selection" backgroundColor="selected" color="on-selected"/>
+    <Z.Menu><Z.MenuTrigger>Actions</Z.MenuTrigger>
+      <Z.MenuContent><Z.MenuItem>Save</Z.MenuItem></Z.MenuContent>
+    </Z.Menu>
+  `);
+  await page.addStyleTag({
+    content: `button { transition: none; }
+    :root {
+      --surface-accent: #123456;
+      --text-on-accent: #ffffff;
+      --border-accent: #abcdef;
+      --surface-hover: #ddeeff;
+      --text-on-hover: #112233;
+      --surface-selected: #ffeecc;
+    }`,
+  });
+  const colors = locator =>
+    locator.evaluate(el => {
+      const style = getComputedStyle(el);
+      return [style.backgroundColor, style.color, style.borderTopColor];
+    });
+  const brand = ['rgb(18, 52, 86)', 'rgb(255, 255, 255)'];
+  assert.deepEqual((await colors(page.getByRole('button', { name: 'Brand' }))).slice(0, 2), brand);
+  assert.deepEqual(await colors(page.locator('#accent')), [...brand, 'rgb(171, 205, 239)']);
+  assert.equal((await colors(page.locator('#selection')))[0], 'rgb(255, 238, 204)');
+  await click('Actions');
+  const saveItem = page.getByRole('menuitem', { name: 'Save' });
+  await saveItem.hover();
+  assert.deepEqual((await colors(saveItem)).slice(0, 2), ['rgb(221, 238, 255)', 'rgb(17, 34, 51)']);
+
   await fixture(`
     <form onSubmit={event => { event.preventDefault(); window.password = new FormData(event.currentTarget).get('password') }}>
       <Z.PasswordInput label="Secret" name="password" defaultValue="initial"

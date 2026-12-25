@@ -11,7 +11,7 @@ export function FileInput({
       {children ?? (
         <>
           <SDK.FileInputDropzone>
-            <UploadIcon className="size-5 text-muted-foreground" aria-hidden />
+            <UploadIcon className="size-5 text-muted" aria-hidden />
             <span>
               Drop or paste {props.multiple ? "files" : "a file"} here
             </span>
@@ -24,7 +24,7 @@ export function FileInput({
               {({ file }) => (
                 <>
                   <span className="min-w-0 flex-1 truncate">{file.name}</span>
-                  <span className="text-xs text-muted-foreground">
+                  <span className="text-xs text-muted">
                     {SDK.formatFileSize(file.size)}
                   </span>
                   <SDK.FileInputItemRemove aria-label={`Remove ${file.name}`}>

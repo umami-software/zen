@@ -17,6 +17,7 @@
   ],
   "files": [
     "dist",
+    "src/styles/tokens.css",
     "styles.css",
     "layer.css",
     "styles.full.css"
@@ -27,6 +28,7 @@
       "import": "./dist/index.mjs",
       "require": "./dist/index.js"
     },
+    "./tokens.css": "./src/styles/tokens.css",
     "./layer.css": "./layer.css",
     "./styles.css": "./styles.css",
     "./styles.full.css": "./styles.full.css"

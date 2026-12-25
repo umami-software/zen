@@ -11,7 +11,7 @@ function ScrollArea({
 }: PartProps<typeof SDK.ScrollArea> & { scrollToEnd?: React.ReactNode }) {
   return (
     <SDK.ScrollArea className={cn("relative", className)} {...props}>
-      <SDK.ScrollAreaViewport className="size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1">
+      <SDK.ScrollAreaViewport className="size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:ring-focus/50 focus-visible:outline-1">
         <SDK.ScrollAreaContent>{children}</SDK.ScrollAreaContent>
       </SDK.ScrollAreaViewport>
       <ScrollAreaScrollbar />
