@@ -65,7 +65,6 @@ try {
       <Z.Button type="reset">Reset</Z.Button>
     </form>
     <Z.Button loading>Saving</Z.Button>
-    <Z.LoadingButton loading>Waiting</Z.LoadingButton>
     <Z.Progress variant="circular" aria-label="Upload" value={42} showPercentage />
     <Z.Popover><Z.PopoverTrigger>Options</Z.PopoverTrigger><Z.PopoverContent>
       <Z.PopoverTitle>Choices</Z.PopoverTitle><Z.PopoverClose render={<Z.Button/>}>Done</Z.PopoverClose>
@@ -94,12 +93,10 @@ try {
   await page.locator('input[name=password][type=password]').waitFor();
   assert.equal(await secret.inputValue(), 'initial');
   assert.equal(await secret.getAttribute('type'), 'password');
-  for (const name of ['Saving', 'Waiting']) {
-    const button = page.getByRole('button', { name });
-    assert(await button.isDisabled());
-    assert.equal(await button.getAttribute('aria-busy'), 'true');
-    assert.equal(await button.locator('[data-slot=spinner]').count(), 1);
-  }
+  const saving = page.getByRole('button', { name: 'Saving' });
+  assert(await saving.isDisabled());
+  assert.equal(await saving.getAttribute('aria-busy'), 'true');
+  assert.equal(await saving.locator('[data-slot=spinner]').count(), 1);
   await page.getByText('42%').waitFor();
   await click('Options');
   await click('Done');
@@ -116,7 +113,7 @@ try {
 
   await fixture(`<Z.Pagination pageCount={12} onPageChange={n=>window.pageNumber=n}/>
     <Z.Pagination aria-label="Articles" total={22} pageSize={10} getHref={page=>'#page-'+page} />
-    <Z.Pagination aria-label="Legacy"><Z.PaginationList><Z.PaginationItem>
+    <Z.Pagination aria-label="Manual links"><Z.PaginationList><Z.PaginationItem>
       <Z.PaginationLink isActive href="#manual">Manual</Z.PaginationLink>
     </Z.PaginationItem></Z.PaginationList></Z.Pagination>`);
   const pages = page.getByRole('navigation', { name: 'pagination', exact: true });
@@ -706,9 +703,10 @@ try {
       <Z.DrawerClose>Done</Z.DrawerClose>
     </Z.DrawerContent>
   </Z.Drawer>
-  <Z.Sheet><Z.SheetTrigger>Legacy</Z.SheetTrigger>
-    <Z.SheetContent side="left"><Z.SheetTitle>Legacy panel</Z.SheetTitle></Z.SheetContent>
-  </Z.Sheet>`);
+  <Z.Drawer side="left" swipeable={false} showCloseButton>
+    <Z.DrawerTrigger>Open filters</Z.DrawerTrigger>
+    <Z.DrawerContent><Z.DrawerTitle>Filters</Z.DrawerTitle></Z.DrawerContent>
+  </Z.Drawer>`);
   await click('Fixed panel');
   const fixed = page.getByRole('dialog', { name: 'Fixed' });
   await fixed.hover();
@@ -723,13 +721,13 @@ try {
   await page.mouse.up();
   await click('Done');
   await fixed.waitFor({ state: 'hidden' });
-  await click('Legacy');
-  const legacy = page.getByRole('dialog', { name: 'Legacy panel' });
-  await legacy.waitFor();
-  assert.equal(await legacy.getAttribute('data-side'), 'left');
-  assert.equal(await legacy.getAttribute('data-drawer-no-drag'), '');
-  await legacy.getByRole('button', { name: 'Close' }).click();
-  await legacy.waitFor({ state: 'hidden' });
+  await click('Open filters');
+  const filterDrawer = page.getByRole('dialog', { name: 'Filters' });
+  await filterDrawer.waitFor();
+  assert.equal(await filterDrawer.getAttribute('data-side'), 'left');
+  assert.equal(await filterDrawer.getAttribute('data-drawer-no-drag'), '');
+  await filterDrawer.getByRole('button', { name: 'Close' }).click();
+  await filterDrawer.waitFor({ state: 'hidden' });
 
   // Field layout must preserve both anchor-sized and content-sized popups.
   await fixture(`<div style={{width:300, margin:'24px auto'}}>
@@ -1067,7 +1065,7 @@ try {
   assert.deepEqual(await page.evaluate(() => window.completed), ['1234']);
   assert.equal(await page.evaluate(() => new FormData(window.codeInput.form).get('otp')), '1234');
 
-  await fixture(`<Z.Carousel style={{width:240,margin:60}} opts={{loop:true}} setApi={api=>{window.carousel=api}}>
+  await fixture(`<Z.Carousel style={{width:240,margin:60}} loop setApi={api=>{window.carousel=api}}>
     <Z.CarouselContent>{['First','Second','Third'].map(s=><Z.CarouselItem key={s}>{s}</Z.CarouselItem>)}</Z.CarouselContent>
     <Z.CarouselPrevious/><Z.CarouselNext/></Z.Carousel>`);
   await page.waitForFunction(() => window.carousel?.getPageCount() === 3);

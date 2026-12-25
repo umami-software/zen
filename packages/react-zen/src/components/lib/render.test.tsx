@@ -9,8 +9,7 @@ import { BreadcrumbLink } from '../ui/breadcrumb';
 import { ButtonGroupText } from '../ui/button-group';
 import { Drawer, DrawerContent, DrawerHandle } from '../ui/drawer';
 import { Item } from '../ui/item';
-import { ContextMenuTrigger, Menu, MenuContent, MenuContextTrigger, MenuTrigger } from '../ui/menu';
-import { Sheet, SheetContent } from '../ui/sheet';
+import { Menu, MenuContent, MenuContextTrigger, MenuTrigger } from '../ui/menu';
 import { Tabs, TabsList, TabsPanel, TabsTab } from '../ui/tabs';
 import { mergeProps, resolveRender } from './render';
 
@@ -103,45 +102,34 @@ describe('Zen render composition', () => {
       );
     assert.match(menu(<MenuTrigger />), /w-\(--anchor-width\)/);
     assert.match(menu(<MenuContextTrigger />), /min-w-36/);
-    assert.equal(ContextMenuTrigger, MenuContextTrigger);
   });
-  it('keeps legacy Drawer props and gives the new props precedence', () => {
+  it('renders the default bottom drawer and optional top handle', () => {
     const drawer = (props: React.ComponentProps<typeof Drawer>) =>
       renderToStaticMarkup(
         <Drawer defaultOpen {...props}>
           <DrawerContent />
         </Drawer>,
       );
-    const legacy = drawer({ swipeDirection: 'up', showSwipeHandle: true });
-    assert.match(legacy, /data-side="top"/);
-    assert.match(legacy, /data-slot="drawer-handle"/);
-    const current = drawer({
-      side: 'right',
-      swipeDirection: 'up',
-      showHandle: false,
-      showSwipeHandle: true,
-    });
-    assert.match(current, /data-side="right"/);
-    assert.doesNotMatch(current, /data-slot="drawer-handle"/);
+    const bottom = drawer({});
+    assert.match(bottom, /data-side="bottom"/);
+    assert.doesNotMatch(bottom, /data-slot="drawer-handle"|data-drawer-no-drag|>Close</);
+    const top = drawer({ side: 'top', showHandle: true });
+    assert.match(top, /data-side="top"/);
+    assert.match(top, /data-slot="drawer-handle"/);
   });
-  it('renders legacy sheets as fixed drawers with the original defaults and overrides', () => {
-    const sheet = (props: React.ComponentProps<typeof SheetContent>) =>
-      renderToStaticMarkup(
-        <Sheet defaultOpen>
-          <SheetContent {...props}>
-            <DrawerHandle />
-          </SheetContent>
-        </Sheet>,
-      );
-    const initial = sheet({});
-    assert.match(initial, /data-side="right"/);
-    assert.match(initial, /data-slot="drawer-content"/);
-    assert.match(initial, /data-drawer-no-drag/);
-    assert.doesNotMatch(initial, /data-slot="drawer-handle"/);
-    assert.match(initial, />Close</);
-    const left = sheet({ side: 'left', showCloseButton: false });
-    assert.match(left, /data-side="left"/);
-    assert.doesNotMatch(left, />Close</);
+  it('renders a fixed side drawer with a close button and no drag handle', () => {
+    const panel = renderToStaticMarkup(
+      <Drawer defaultOpen side="right" swipeable={false} showCloseButton>
+        <DrawerContent>
+          <DrawerHandle />
+        </DrawerContent>
+      </Drawer>,
+    );
+    assert.match(panel, /data-side="right"/);
+    assert.match(panel, /data-slot="drawer-content"/);
+    assert.match(panel, /data-drawer-no-drag/);
+    assert.doesNotMatch(panel, /data-slot="drawer-handle"/);
+    assert.match(panel, />Close</);
   });
   it('renders explicit initial tab selection and controlled null on the server', () => {
     const tabs = (props: React.ComponentProps<typeof Tabs>) =>

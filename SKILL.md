@@ -630,7 +630,7 @@ type TextColor = TextProps['color'];
 | Category | Components |
 |----------|------------|
 | Layout | Box, Flexbox, Row, Column, Grid, Container, Navbar, Sidebar, Separator, ScrollArea, Resizable, AspectRatio |
-| Buttons | Button, ButtonGroup, LoadingButton, CopyButton, Toggle, Toolbar |
+| Buttons | Button, ButtonGroup, CopyButton, Toggle, Toolbar |
 | Typography | Text, Heading, Code, Blockquote, Label, Kbd |
 | Forms | Form, FormField, FormFieldArray, FormController, FormButtons, FormSubmitButton, FormResetButton, Field |
 | Inputs | TextInput, PasswordInput, SearchInput, NumberInput, DatePicker, DateInput, TimeInput, ColorPicker, FileInput, Rating, TokenInput, Input, InputGroup, Textarea, OTPInput, Checkbox, CheckboxGroup, RadioGroup, Radio, Switch, Slider |

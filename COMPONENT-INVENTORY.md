@@ -25,22 +25,21 @@ The [HoverCard example](apps/docs/content/docs/components/hover-card.mdx) uses t
 
 [Shared styles](packages/react-zen/src/components/lib/overlay.ts) handle the surface and animation in [popover.tsx](packages/react-zen/src/components/ui/popover.tsx) and [hover-card.tsx](packages/react-zen/src/components/ui/hover-card.tsx). They retain separate SDK roots, focus behavior and layout defaults. Popover uses `w-72` and an alignment offset of 0. HoverCard uses `w-64` and an offset of 4.
 
-## Cleanup and compatibility
+## Removed in 2.0
 
-| When | Candidate | Recommendation |
-| --- | --- | --- |
-| Removed | Unused `ui/spinner.tsx` | The public [Spinner](packages/react-zen/src/components/Spinner.tsx) retains its animation and `quiet` option. |
-| After the promised 2.0 compatibility window | 28 `DropdownMenu*` and `ContextMenu*` exports | Retire both sets of aliases. Use Menu with MenuTrigger or MenuContextTrigger. Keep the context-menu example as a Menu recipe. |
-| Same window | 8 `Sheet*` exports | Use Drawer. Move `side` and `showCloseButton` to its root. For the old defaults use `side="right" swipeable={false} showCloseButton`. |
-| Same window | 21 other deprecated names | Retire the old panel, tab, radio, backdrop, handle, scrollbar, group label, select arrow, OTP, loading button and pagination names together. The [migration table](MIGRATION-2.0.md#component-names) gives each replacement. |
+Zen removed 57 deprecated component exports. The [migration guide](MIGRATION-2.0.md#component-names) lists replacements.
 
-Of those 57 deprecated exports, **55 are exact aliases** in the built package. Only [Sheet and SheetContent](packages/react-zen/src/components/ui/sheet.tsx) adapt props. Removing aliases primarily simplifies imports and autocomplete. Check downstream imports before a breaking release.
+| Removed | Count | Current API |
+| --- | ---: | --- |
+| Dropdown and context menu aliases | 28 | Menu with MenuTrigger or MenuContextTrigger |
+| Sheet components | 8 | Drawer with `side`, `swipeable` and `showCloseButton` on the root |
+| Loading button alias and renamed parts | 21 | Button with `loading` and the current part names |
 
 ## Shared implementations
 
 | Components | Behavior |
 | --- | --- |
-| Button, LoadingButton, FormSubmitButton | Button owns the spinner, disabled state, `aria-busy` and `data-loading`. LoadingButton is a compatibility alias. FormSubmitButton provides form validity and submission state. |
+| Button, FormSubmitButton | Button owns the spinner, disabled state, `aria-busy` and `data-loading`. FormSubmitButton provides form validity and submission state. |
 | CopyButton, CodeBlockCopyButton, TextInput | [useClipboard](packages/react-zen/src/components/hooks/useClipboard.ts) handles clipboard writes, failures and copied-state timers. |
 | Popover, HoverCard, Tooltip, Menu, Menubar, Select, Combobox, Autocomplete | The popup components share directional animations. Menubar inherits them from Menu. Dialog and AlertDialog share backdrop and panel styles. |
 | SearchSelect and Select | [Select](packages/react-zen/src/components/ui/select.tsx) accepts SelectInput and SelectEmpty above an explicit SelectList. [SearchSelect](packages/react-zen/src/components/SearchSelect.tsx) adds cached labels, server filtering, ordered multiple IDs, removable badges, loading and form integration. |
@@ -95,12 +94,12 @@ The names below are Zen's public entry points. A row can include several Zen com
 | Layout and navigation | AspectRatio, Box, Column, Container, Flexbox, Grid, Row, Breadcrumb, Sidebar |
 | Typography and media | Blockquote, Code, CodeBlock, Heading, Icon, Image, Kbd, Text |
 | Data and content | Badge, Card, Chart (ChartContainer and parts), DataCard, DataTable + DataColumn, Empty, Item, Table, TagGroup + Tag |
-| Controls and overlays | ButtonGroup, CopyButton, LoadingButton, ConfirmationDialog, FloatingTooltip, InputGroup, SearchInput, SearchSelect, TextInput |
+| Controls and overlays | ButtonGroup, CopyButton, ConfirmationDialog, FloatingTooltip, InputGroup, SearchInput, SearchSelect, TextInput |
 | Forms | Form, FormButtons, FormController, FormField, FormFieldArray, FormResetButton, FormSubmitButton |
 | Feedback and setup | Alert, Dots, Loading, Skeleton, Spinner, StatusLight, ZenProvider |
 
 ## How this was checked
 
-Compared the installed SDK's 56 component guides with imports and re-exports under `packages/react-zen/src`. Checked the public barrel against the built runtime. Its 511 exports comprise 424 current component and part names, 57 deprecated component names and 30 utilities, hooks, constants or contexts. The inventory groups compound parts under their family. Coverage counts functional counterparts, so it does not imply prop parity.
+Compared the installed SDK's 56 component guides with imports and re-exports under `packages/react-zen/src`. Checked the public barrel against the built runtime. Its 454 exports comprise 424 component and part names and 30 utilities, hooks, constants or contexts. The inventory groups compound parts under their family. Coverage counts functional counterparts, so it does not imply prop parity.
 
 The [browser tests](packages/react-zen/tests/browser.mjs) exercise the built components in isolated fixtures. They cover keyboard navigation, controlled state, form submission and reset, clipboard feedback, selection order and remote results. No external consumer audit, physical touch or screen reader testing was performed.

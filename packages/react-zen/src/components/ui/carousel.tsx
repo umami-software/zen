@@ -16,14 +16,6 @@ export {
 export type CarouselApi = SDK.CarouselController
 
 type CarouselProps = PartProps<typeof SDK.Carousel> & {
-  opts?: Pick<
-    SDK.CarouselOptions,
-    "loop" | "align" | "skipSnaps" | "dragFree"
-  > & {
-    startIndex?: number
-    watchDrag?: boolean
-    slidesToScroll?: SDK.CarouselSlidesPerPage
-  }
   setApi?: (api: CarouselApi) => void
 }
 
@@ -45,7 +37,6 @@ export function useCarousel() {
 
 export function Carousel({
   controller,
-  opts,
   setApi,
   className,
   children,
@@ -60,13 +51,6 @@ export function Carousel({
   return (
     <SDK.Carousel
       aria-label="Slides"
-      loop={opts?.loop}
-      align={opts?.align}
-      dragFree={opts?.dragFree}
-      drag={opts?.watchDrag}
-      skipSnaps={opts?.skipSnaps}
-      slidesPerPage={opts?.slidesToScroll}
-      defaultPage={(opts?.startIndex ?? 0) + 1}
       {...props}
       controller={api}
       className={cn("relative", className)}

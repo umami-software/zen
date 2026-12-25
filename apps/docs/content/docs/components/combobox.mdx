@@ -130,8 +130,8 @@ container as the popup `anchor` so the list lines up with it.
 
 ## Empty state
 
-`ComboboxEmpty` is shown when nothing matches. Control the query with `inputValue` and
-`onInputValueChange` to mention it in the message.
+`ComboboxEmpty` is shown when nothing matches. Control the query with `query` and
+`onQueryChange` to mention it in the message.
 
 <Example>
   <ComboBoxEmptyExample />
@@ -141,7 +141,7 @@ container as the popup `anchor` so the list lines up with it.
     const [query, setQuery] = useState('');
 
     return (
-      <Combobox items={fruits} inputValue={query} onInputValueChange={setQuery}>
+      <Combobox items={fruits} query={query} onQueryChange={setQuery}>
         <ComboboxInput placeholder="Search fruit..." />
         <ComboboxContent>
           <ComboboxEmpty>No fruit matches "{query}".</ComboboxEmpty>
@@ -212,13 +212,12 @@ container as the popup `anchor` so the list lines up with it.
   <PropertiesTable.Row name="onValueChange" type="(value, eventDetails) => void">Called when the selection changes</PropertiesTable.Row>
   <PropertiesTable.Row name="query" type="string">Controlled search text</PropertiesTable.Row>
   <PropertiesTable.Row name="onQueryChange" type="(query, details) => void">Called when the search text changes</PropertiesTable.Row>
-  <PropertiesTable.Row name="inputValue" type="string">The query typed in the input (controlled)</PropertiesTable.Row>
-  <PropertiesTable.Row name="onInputValueChange" type="(inputValue: string) => void">Called when the query changes</PropertiesTable.Row>
   <PropertiesTable.Row name="multiple" type="boolean">Allows several values to be selected</PropertiesTable.Row>
   <PropertiesTable.Row name="autoHighlight" type="boolean">Highlights the first match while typing</PropertiesTable.Row>
   <PropertiesTable.Row name="open" type="boolean">Controlled open state of the popup</PropertiesTable.Row>
   <PropertiesTable.Row name="onOpenChange" type="(open, eventDetails) => void">Called when the popup opens or closes</PropertiesTable.Row>
-  <PropertiesTable.Row name="itemToStringLabel" type="(item) => string">Converts an object item to its text label</PropertiesTable.Row>
+  <PropertiesTable.Row name="itemToLabel" type="(item) => string">Converts an object item to its text label</PropertiesTable.Row>
+  <PropertiesTable.Row name="itemToValue" type="(item) => string">Converts an object item to its submitted value</PropertiesTable.Row>
   <PropertiesTable.Row name="disabled" type="boolean">Disables the combobox</PropertiesTable.Row>
 </PropertiesTable>
 

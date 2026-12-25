@@ -389,7 +389,7 @@ export function SearchSelect(props: SearchSelectProps) {
             filter={filter ? filterIds : false}
             disabled={fieldControl.disabled}
             open={isOpen}
-            itemToStringLabel={(itemId: string) => getItem(itemId)?.name ?? ''}
+            itemToLabel={(itemId: string) => getItem(itemId)?.name ?? ''}
             onValueChange={(next: string | string[] | null) => handleValueChange(next)}
             query={search}
             onQueryChange={handleSearch}

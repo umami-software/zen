@@ -203,6 +203,3 @@ export {
   AlertDialogTitle,
   AlertDialogTrigger,
 }
-
-/** @deprecated Use AlertDialogBackdrop instead. */
-export const AlertDialogOverlay = AlertDialogBackdrop

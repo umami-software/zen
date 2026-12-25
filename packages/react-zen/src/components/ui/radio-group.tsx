@@ -25,6 +25,3 @@ function Radio({ className, ...props }: PartProps<typeof SDK.Radio>) {
 }
 
 export { RadioGroup, Radio }
-
-/** @deprecated Use Radio instead. */
-export const RadioGroupItem = Radio

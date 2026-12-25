@@ -134,12 +134,3 @@ function OTPInputSeparator({
 }
 
 export { OTPInput, OTPInputGroup, OTPInputSlot, OTPInputSeparator }
-
-/** @deprecated Use OTPInput instead. */
-export const InputOTP = OTPInput
-/** @deprecated Use OTPInputGroup instead. */
-export const InputOTPGroup = OTPInputGroup
-/** @deprecated Use OTPInputSlot instead. */
-export const InputOTPSlot = OTPInputSlot
-/** @deprecated Use OTPInputSeparator instead. */
-export const InputOTPSeparator = OTPInputSeparator

@@ -19,24 +19,14 @@ type DrawerProps = SDK.DrawerProps & {
   showHandle?: boolean
   /** Add a close button in the top-right corner of the panel. */
   showCloseButton?: boolean
-  /** @deprecated Use showHandle instead. */
-  showSwipeHandle?: boolean
-  /** @deprecated Use side instead, with top or bottom for up or down. */
-  swipeDirection?: "up" | "down" | "left" | "right"
 }
 
 function Drawer({
   modal = true,
   swipeable = true,
-  showSwipeHandle,
-  showHandle = showSwipeHandle ?? false,
+  showHandle = false,
   showCloseButton = false,
-  swipeDirection = "down",
-  side = swipeDirection === "up"
-    ? "top"
-    : swipeDirection === "down"
-      ? "bottom"
-      : swipeDirection,
+  side = "bottom",
   driver,
   ...props
 }: DrawerProps) {
@@ -210,8 +200,3 @@ export {
   DrawerTitle,
   DrawerDescription,
 }
-
-/** @deprecated Use DrawerBackdrop instead. */
-export const DrawerOverlay = DrawerBackdrop
-/** @deprecated Use DrawerHandle instead. */
-export const DrawerSwipeHandle = DrawerHandle

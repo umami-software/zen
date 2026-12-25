@@ -18,6 +18,3 @@ function CollapsiblePanel({
 }
 
 export { Collapsible, CollapsibleTrigger, CollapsiblePanel }
-
-/** @deprecated Use CollapsiblePanel instead. */
-export const CollapsibleContent = CollapsiblePanel

@@ -164,9 +164,7 @@ function MenuSubContent({
   const context = React.useContext(ContextPlacement)
   return (
     <SDK.MenuSubContent
-      data-zen={
-        context ? "context-menu-sub-content" : "dropdown-menu-sub-content"
-      }
+      data-zen="menu-sub-content"
       className={cn(
         !context && "w-auto min-w-[96px]",
         popupMotion,
@@ -203,7 +201,7 @@ function MenuCheckboxItem({
     >
       <span
         className="pointer-events-none absolute right-2 flex items-center justify-center"
-        data-slot="dropdown-menu-checkbox-item-indicator"
+        data-slot="menu-checkbox-item-indicator"
       >
         <SDK.MenuItemIndicator>
           <CheckIcon />
@@ -237,7 +235,7 @@ function MenuRadioItem({
     >
       <span
         className="pointer-events-none absolute right-2 flex items-center justify-center"
-        data-slot="dropdown-menu-radio-item-indicator"
+        data-slot="menu-radio-item-indicator"
       >
         <SDK.MenuItemIndicator>
           <CheckIcon />
@@ -261,10 +259,9 @@ function MenuSeparator({
 }
 
 function MenuShortcut({ className, ...props }: React.ComponentProps<"span">) {
-  const context = React.useContext(ContextPlacement)
   return (
     <span
-      data-slot={context ? "context-menu-shortcut" : "dropdown-menu-shortcut"}
+      data-slot="menu-shortcut"
       className={cn(
         "ml-auto text-xs tracking-widest text-muted-foreground group-focus/menu-item:text-accent-foreground",
         className
@@ -291,60 +288,3 @@ export {
   MenuSubTrigger,
   MenuSubContent,
 }
-
-/** @deprecated Use Menu instead. */
-export const DropdownMenu = Menu
-/** @deprecated Use MenuTrigger instead. */
-export const DropdownMenuTrigger = MenuTrigger
-/** @deprecated Use MenuContent instead. */
-export const DropdownMenuContent = MenuContent
-/** @deprecated Use MenuGroup instead. */
-export const DropdownMenuGroup = MenuGroup
-/** @deprecated Use MenuGroupLabel instead. */
-export const DropdownMenuLabel = MenuGroupLabel
-/** @deprecated Use MenuItem instead. */
-export const DropdownMenuItem = MenuItem
-/** @deprecated Use MenuCheckboxItem instead. */
-export const DropdownMenuCheckboxItem = MenuCheckboxItem
-/** @deprecated Use MenuRadioGroup instead. */
-export const DropdownMenuRadioGroup = MenuRadioGroup
-/** @deprecated Use MenuRadioItem instead. */
-export const DropdownMenuRadioItem = MenuRadioItem
-/** @deprecated Use MenuSeparator instead. */
-export const DropdownMenuSeparator = MenuSeparator
-/** @deprecated Use MenuShortcut instead. */
-export const DropdownMenuShortcut = MenuShortcut
-/** @deprecated Use MenuSub instead. */
-export const DropdownMenuSub = MenuSub
-/** @deprecated Use MenuSubTrigger instead. */
-export const DropdownMenuSubTrigger = MenuSubTrigger
-/** @deprecated Use MenuSubContent instead. */
-export const DropdownMenuSubContent = MenuSubContent
-/** @deprecated Use Menu instead. */
-export const ContextMenu = Menu
-/** @deprecated Use MenuContextTrigger instead. */
-export const ContextMenuTrigger = MenuContextTrigger
-/** @deprecated Use MenuContent instead. */
-export const ContextMenuContent = MenuContent
-/** @deprecated Use MenuGroup instead. */
-export const ContextMenuGroup = MenuGroup
-/** @deprecated Use MenuGroupLabel instead. */
-export const ContextMenuLabel = MenuGroupLabel
-/** @deprecated Use MenuItem instead. */
-export const ContextMenuItem = MenuItem
-/** @deprecated Use MenuCheckboxItem instead. */
-export const ContextMenuCheckboxItem = MenuCheckboxItem
-/** @deprecated Use MenuRadioGroup instead. */
-export const ContextMenuRadioGroup = MenuRadioGroup
-/** @deprecated Use MenuRadioItem instead. */
-export const ContextMenuRadioItem = MenuRadioItem
-/** @deprecated Use MenuSeparator instead. */
-export const ContextMenuSeparator = MenuSeparator
-/** @deprecated Use MenuShortcut instead. */
-export const ContextMenuShortcut = MenuShortcut
-/** @deprecated Use MenuSub instead. */
-export const ContextMenuSub = MenuSub
-/** @deprecated Use MenuSubTrigger instead. */
-export const ContextMenuSubTrigger = MenuSubTrigger
-/** @deprecated Use MenuSubContent instead. */
-export const ContextMenuSubContent = MenuSubContent

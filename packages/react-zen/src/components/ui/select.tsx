@@ -10,24 +10,7 @@ import {
 import type { PartProps } from "@/components/lib/parts"
 import { Input } from "@/components/ui/input"
 
-function Select<T = string, M extends boolean = false>({
-  itemToStringLabel,
-  itemToStringValue,
-  ...props
-}: SDK.SelectProps<T, M> & {
-  itemToStringLabel?: (value: T) => string
-  itemToStringValue?: (value: T) => string
-}) {
-  return (
-    <SDK.Select<T, M>
-      {...({
-        itemToLabel: itemToStringLabel,
-        itemToValue: itemToStringValue,
-        ...props,
-      } as SDK.SelectProps<T, M>)}
-    />
-  )
-}
+const Select = SDK.Select
 
 function SelectGroup({
   className,
@@ -275,10 +258,3 @@ export {
   SelectTrigger,
   SelectValue,
 }
-
-/** @deprecated Use SelectGroupLabel instead. */
-export const SelectLabel = SelectGroupLabel
-/** @deprecated Use SelectScrollUpArrow instead. */
-export const SelectScrollUpButton = SelectScrollUpArrow
-/** @deprecated Use SelectScrollDownArrow instead. */
-export const SelectScrollDownButton = SelectScrollDownArrow

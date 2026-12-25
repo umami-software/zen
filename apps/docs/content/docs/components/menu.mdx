@@ -8,6 +8,7 @@ import {
   Menu,
   MenuCheckboxItem,
   MenuContent,
+  MenuContextTrigger,
   MenuGroup,
   MenuItem,
   MenuGroupLabel,
@@ -23,7 +24,7 @@ import {
   Lucide,
 } from '../../../mdx-components';
 
-Use `MenuTrigger` for a button or `MenuContextTrigger` for a [context menu](/docs/components/context-menu). Both use the same `MenuContent` and items.
+Use `MenuTrigger` for a button or `MenuContextTrigger` for a [context menu](#context-menu). Both use the same `MenuContent` and items.
 
 <Example>
   <Menu>
@@ -114,6 +115,45 @@ Use `MenuTrigger` for a button or `MenuContextTrigger` for a [context menu](/doc
 </Example>
 
 `MenuGroupLabel` must be placed inside a `MenuGroup` (or a `MenuRadioGroup`).
+
+## Context menu
+
+Use `MenuContextTrigger` to open actions at the pointer on right-click or long press.
+Set `tabIndex={0}` so keyboard users can focus the trigger. Shift+F10 opens the menu
+in browsers that send a context menu event for that shortcut. For actions that
+everyone needs, also provide a visible button using `MenuTrigger`.
+
+<Example>
+  <Menu>
+    <MenuContextTrigger tabIndex={0}>
+      <div className="rounded-md border border-dashed px-8 py-6 text-sm">
+        Right-click or long press
+      </div>
+    </MenuContextTrigger>
+    <MenuContent>
+      <MenuItem>Open</MenuItem>
+      <MenuItem>Duplicate</MenuItem>
+      <MenuSeparator />
+      <MenuItem variant="destructive">Delete</MenuItem>
+    </MenuContent>
+  </Menu>
+
+  ```jsx
+  <Menu>
+    <MenuContextTrigger tabIndex={0}>
+      <div className="rounded-md border border-dashed px-8 py-6 text-sm">
+        Right-click or long press
+      </div>
+    </MenuContextTrigger>
+    <MenuContent>
+      <MenuItem>Open</MenuItem>
+      <MenuItem>Duplicate</MenuItem>
+      <MenuSeparator />
+      <MenuItem variant="destructive">Delete</MenuItem>
+    </MenuContent>
+  </Menu>
+  ```
+</Example>
 
 ## Icons and destructive items
 
@@ -279,6 +319,12 @@ Use `render` to make an item a link or a router link.
   <PropertiesTable.Row name="defaultOpen" type="boolean">Initial open state when uncontrolled (default: false)</PropertiesTable.Row>
   <PropertiesTable.Row name="onOpenChange" type="(open, eventDetails) => void">Called when the menu opens or closes</PropertiesTable.Row>
   <PropertiesTable.Row name="modal" type="boolean">Locks page scroll and outside pointer events while open (default: true)</PropertiesTable.Row>
+</PropertiesTable>
+
+### MenuContextTrigger
+
+<PropertiesTable>
+  <PropertiesTable.Row name="disabled" type="boolean">Prevents the menu from opening</PropertiesTable.Row>
 </PropertiesTable>
 
 ### MenuContent

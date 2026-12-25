@@ -1,4 +1,4 @@
-import { useCallback, useContext, useRef, useSyncExternalStore } from 'react';
+import { useCallback, useContext } from 'react';
 import {
   ToastContext,
   type ToastOptions,
@@ -9,8 +9,6 @@ import {
 
 export type { ToastOptions, ToastState, ToastVariant };
 
-const UNSUBSCRIBED_SNAPSHOT: ToastState[] = [];
-
 export function removeToast(id: string, action?: string) {
   toastManager.dismiss(id, action);
 }
@@ -20,32 +18,9 @@ export function useToasts(): ToastState[] {
   return toastManager.useStore(state => state.toasts);
 }
 
-/**
- * Returns `toast` and `dismiss` helpers (plus a lazy `toasts` getter for compatibility).
- * Callers that only destructure `{ toast }` or `{ toast, dismiss }` do not re-render when
- * toasts are added or dismissed; callers that read `.toasts` subscribe automatically.
- */
+/** Returns stable actions without subscribing to the queue. */
 export function useToast() {
-  const config = useContext(ToastContext);
-  const defaultDuration = config.duration;
-  const readsToastsRef = useRef(false);
-
-  const subscribe = useCallback(
-    (onStoreChange: () => void) =>
-      toastManager.useStore.subscribe(() => {
-        if (readsToastsRef.current) {
-          onStoreChange();
-        }
-      }),
-    [],
-  );
-
-  const getSnapshot = useCallback(
-    () => (readsToastsRef.current ? toastManager.getToasts() : UNSUBSCRIBED_SNAPSHOT),
-    [],
-  );
-
-  const subscribedToasts = useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
+  const { duration: defaultDuration } = useContext(ToastContext);
 
   const toast = useCallback(
     (message: string, options?: ToastOptions) => {
@@ -55,18 +30,5 @@ export function useToast() {
     [defaultDuration],
   );
 
-  const dismiss = useCallback((id: string, action?: string) => {
-    toastManager.dismiss(id, action);
-  }, []);
-
-  return {
-    toast,
-    dismiss,
-    get toasts(): ToastState[] {
-      readsToastsRef.current = true;
-      return subscribedToasts === UNSUBSCRIBED_SNAPSHOT
-        ? toastManager.getToasts()
-        : subscribedToasts;
-    },
-  };
+  return { toast, dismiss: removeToast };
 }

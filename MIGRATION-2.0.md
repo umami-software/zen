@@ -18,9 +18,9 @@ If you import `@umami/react-zen/styles.full.css`, keep that single import. For T
 
 ## Component names
 
-Update named imports and JSX together. The previous names in this first table remain available as deprecated aliases in 2.0. They use the same implementations and props as the new names.
+Zen 2.0 removes the old names. Update imports, JSX and any references in types together. The table covers 21 renamed exports. The [menu](#menus) and [drawer](#sheets-and-drawers) sections cover the remaining 36.
 
-| Previous name | Preferred name |
+| Removed name | Replacement |
 | --- | --- |
 | `AccordionContent`, `CollapsibleContent` | `AccordionPanel`, `CollapsiblePanel` |
 | `TabsTrigger`, `TabsContent` | `TabsTab`, `TabsPanel` |
@@ -34,7 +34,16 @@ Update named imports and JSX together. The previous names in this first table re
 | `PaginationContent` | `PaginationList` |
 | `LoadingButton` | `Button` with the same `loading` prop |
 
-Use `SelectGroupLabel` and `ComboboxGroupLabel` for headings inside option groups. Keep using `FieldLabel` for the field itself.
+Replace `LoadingButtonProps` with `ComponentProps<typeof Button>` from React. Use `SelectGroupLabel` and `ComboboxGroupLabel` for headings inside option groups. Keep using `FieldLabel` for the field itself.
+
+### Toast subscriptions
+
+Replace `const { toast, dismiss, toasts } = useToast()` with separate calls. Only subscribe to the queue in components that display it.
+
+```tsx
+const { toast, dismiss } = useToast();
+const toasts = useToasts();
+```
 
 ### Theme controls
 
@@ -108,9 +117,9 @@ Use `Drawer` for both fixed and swipeable panels. Change the `Sheet` prefix to `
 </Drawer>
 ```
 
-By default, `Drawer` opens from the bottom, allows swiping and hides both the handle and the close button. Replace `showSwipeHandle` with `showHandle` and `swipeDirection` with `side`. Use `top` for `up`, `bottom` for `down`, and keep `left` and `right`. The new props take precedence. With `swipeable={false}`, Zen hides the handle and uses the pointer driver to disable dragging on touch screens too.
+By default, `Drawer` opens from the bottom, allows swiping and hides both the handle and the close button. Replace `showSwipeHandle` with `showHandle` and `swipeDirection` with `side`. Use `top` for `up`, `bottom` for `down`, and keep `left` and `right`. With `swipeable={false}`, Zen hides the handle and uses the pointer driver to disable dragging on touch screens too.
 
-The `Sheet*` exports and old Drawer props are deprecated. Existing Sheet markup now renders Drawer parts, so check custom CSS, render callbacks and controllers that rely on Dialog-specific behavior.
+Remove all `Sheet*` imports. Check custom CSS, render callbacks and controllers for assumptions about the previous panel markup.
 
 ## Widget APIs
 
@@ -150,7 +159,7 @@ Move controlled search from `<CommandInput value={query} onValueChange={setQuery
 </Carousel>
 ```
 
-Embla plugins and engine methods are no longer supported. The compatibility `opts` prop accepts `loop`, `align`, `startIndex`, `slidesToScroll`, `skipSnaps`, `dragFree` and boolean `watchDrag`. Prefer top-level props for new code.
+Remove `opts` and pass `loop`, `align`, `skipSnaps` and `dragFree` directly to `Carousel`. Replace `startIndex` with `defaultPage={startIndex + 1}`, `slidesToScroll` with `slidesPerPage` and `watchDrag` with `drag`. Embla plugins and engine methods are no longer supported.
 
 ### OTPInput and Resizable
 
@@ -278,7 +287,9 @@ For free text, replace `Autocomplete.mode` with `inlineComplete` and `filter`. T
 <Autocomplete items={cities} inlineComplete autoHighlight />
 ```
 
-`Combobox` still accepts raw items, `itemToStringLabel`, `itemToStringValue` and `filter={null}` for server filtering. Use `query` and `onQueryChange` for search text or keep the `inputValue` and `onInputValueChange` aliases. Use `onQueryChange` for the additional change details. Keep `ComboboxCollection` inside a `ComboboxList`. Give each removable chip its value so the correct selection is removed.
+On both `Select` and `Combobox`, replace `itemToStringLabel` and `itemToStringValue` with `itemToLabel` and `itemToValue`. On `Combobox`, replace `inputValue` and `onInputValueChange` with `query` and `onQueryChange`. Raw items and `filter={null}` for server filtering still work.
+
+Keep `ComboboxCollection` inside a `ComboboxList`. Give each removable chip its value so the correct selection is removed.
 
 ```tsx
 // 1.x
@@ -333,8 +344,10 @@ UI SDK supplies `data-slot` for its parts. Prefer accessible role and name queri
 | Selected segment | `[data-slot="segmented-control-item"][data-checked]` |
 | Pressed toggle | `[data-slot="toggle"][data-pressed]` |
 | Dropdown, context or menubar item | `[data-slot="menu-item"]` |
+| Menu shortcuts and submenus | `[data-slot="menu-shortcut"]` and `[data-zen="menu-sub-content"]` |
+| Menu checkbox and radio indicators | `[data-slot="menu-checkbox-item-indicator"]` and `[data-slot="menu-radio-item-indicator"]` |
 | Dialog backdrop and content | `[data-slot="dialog-backdrop"]` and `[data-slot="dialog-content"]` |
-| Drawer content, including deprecated Sheet content | `[data-slot="drawer-content"]` |
+| Drawer content | `[data-slot="drawer-content"]` |
 | Number input | `[data-slot="number-input-control"]` |
 | Listbox and options | `[data-slot="listbox"]` and `[data-slot="listbox-item"]` |
 | SearchSelect badges | `[data-slot="search-select-badge"]` |

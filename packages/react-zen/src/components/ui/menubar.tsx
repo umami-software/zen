@@ -259,6 +259,3 @@ export {
   MenubarSubTrigger,
   MenubarSubContent,
 }
-
-/** @deprecated Use MenubarGroupLabel instead. */
-export const MenubarLabel = MenubarGroupLabel

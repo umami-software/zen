@@ -141,6 +141,3 @@ export {
   DialogTitle,
   DialogTrigger,
 }
-
-/** @deprecated Use DialogBackdrop instead. */
-export const DialogOverlay = DialogBackdrop

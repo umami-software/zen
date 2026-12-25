@@ -75,8 +75,3 @@ function TabsPanel({ className, ...props }: PartProps<typeof SDK.TabsPanel>) {
 }
 
 export { Tabs, TabsList, TabsTab, TabsPanel, tabsListVariants }
-
-/** @deprecated Use TabsTab instead. */
-export const TabsTrigger = TabsTab
-/** @deprecated Use TabsPanel instead. */
-export const TabsContent = TabsPanel

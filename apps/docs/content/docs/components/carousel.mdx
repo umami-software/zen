@@ -195,6 +195,8 @@ Use `setApi` to read the current page and page count. Pages start at 1. The cont
   <PropertiesTable.Row name="slidesPerPage" type="number | 'auto'">Slides to advance per page (default 1)</PropertiesTable.Row>
   <PropertiesTable.Row name="defaultPlaying" type="boolean">Start autoplay unless reduced motion is enabled. Include a `CarouselPlayToggle` so people can pause.</PropertiesTable.Row>
   <PropertiesTable.Row name="interval" type="number">Milliseconds between pages during autoplay</PropertiesTable.Row>
-  <PropertiesTable.Row name="opts" type="object">Compatibility options include `loop`, `align`, `startIndex`, `slidesToScroll`, `skipSnaps`, `dragFree` and `watchDrag`</PropertiesTable.Row>
+  <PropertiesTable.Row name="drag" type="boolean">Enables dragging the slides</PropertiesTable.Row>
+  <PropertiesTable.Row name="dragFree" type="boolean">Allows free scrolling between snap points</PropertiesTable.Row>
+  <PropertiesTable.Row name="skipSnaps" type="boolean">Allows a drag to skip snap points</PropertiesTable.Row>
   <PropertiesTable.Row name="setApi" type="(api: CarouselApi) => void">Receives the UI SDK controller with `next()`, `previous()` and `setPage(page)`</PropertiesTable.Row>
 </PropertiesTable>

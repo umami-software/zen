@@ -29,28 +29,20 @@ type ComboboxProps<T, M extends boolean> = Omit<
   ) => void
   items?: readonly T[]
   filter?: ((value: T, query: string) => boolean) | null
-  itemToStringLabel?: (value: T) => string
-  itemToStringValue?: (value: T) => string
-  inputValue?: string
-  onInputValueChange?: (value: string) => void
 }
 function Combobox<T = string, M extends boolean = false>({
   items,
   filter,
-  itemToStringLabel,
-  itemToStringValue,
-  inputValue,
-  onInputValueChange,
+  itemToLabel,
   ...props
 }: ComboboxProps<T, M>) {
-  const label = props.itemToLabel ?? itemToStringLabel
   const data = React.useMemo(
     () =>
       items?.map((value) => ({
         value,
-        label: label?.(value) ?? String(value),
+        label: itemToLabel?.(value) ?? String(value),
       })),
-    [items, label]
+    [items, itemToLabel]
   )
   const options = {
     items: data,
@@ -59,10 +51,7 @@ function Combobox<T = string, M extends boolean = false>({
         ? false
         : filter &&
           ((item: SDK.ListItem<T>, query: string) => filter(item.value, query)),
-    itemToLabel: label,
-    itemToValue: itemToStringValue,
-    query: inputValue,
-    onQueryChange: onInputValueChange,
+    itemToLabel,
     ...props,
   }
   // Rest destructuring loses the SDK's conditional relationship between multiple and value.
@@ -378,6 +367,3 @@ export {
   ComboboxValue,
   useComboboxAnchor,
 }
-
-/** @deprecated Use ComboboxGroupLabel instead. */
-export const ComboboxLabel = ComboboxGroupLabel

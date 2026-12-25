@@ -19,18 +19,14 @@ export const selections = (
     />
     <Select
       items={[{ label: 'Paris', value: cities[0] }]}
-      itemToStringLabel={city => city.name}
+      itemToLabel={city => city.name}
       onValueChange={city => city?.id}
     />
-    <Combobox
-      items={cities}
-      itemToStringLabel={item => item.name}
-      onValueChange={item => item?.id}
-    />
+    <Combobox items={cities} itemToLabel={item => item.name} onValueChange={item => item?.id} />
     <Combobox
       multiple
       items={cities}
-      itemToStringValue={item => item.id}
+      itemToValue={item => item.id}
       onValueChange={values => values.map(city => city.name)}
     />
     <SearchSelect

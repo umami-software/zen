@@ -75,6 +75,3 @@ function AccordionPanel({
 }
 
 export { Accordion, AccordionItem, AccordionTrigger, AccordionPanel }
-
-/** @deprecated Use AccordionPanel instead. */
-export const AccordionContent = AccordionPanel

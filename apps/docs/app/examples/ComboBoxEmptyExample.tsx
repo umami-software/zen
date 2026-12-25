@@ -15,7 +15,7 @@ export function ComboBoxEmptyExample() {
   const [query, setQuery] = useState('');
 
   return (
-    <Combobox items={fruits} inputValue={query} onInputValueChange={setQuery}>
+    <Combobox items={fruits} query={query} onQueryChange={setQuery}>
       <ComboboxInput placeholder="Search fruit..." />
       <ComboboxContent>
         <ComboboxEmpty>No fruit matches "{query}".</ComboboxEmpty>

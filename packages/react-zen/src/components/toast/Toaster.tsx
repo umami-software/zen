@@ -1,5 +1,6 @@
 import { bindPersistentLayer } from '@ui-sdk/core';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { useToasts } from '@/components/hooks/useToast';
 import { Toast } from '@/components/toast/Toast';
 import { type ToastConfig, type ToastPosition, toastManager } from '@/components/toast/toastStore';
 import { cn } from '@/lib/utils';
@@ -31,7 +32,7 @@ export function Toaster({ duration = 0, position = 'bottom-right' }: ToasterProp
       element.hidePopover?.();
     };
   }, []);
-  const toasts = toastManager.useStore(state => state.toasts);
+  const toasts = useToasts();
 
   useEffect(() => {
     toastManager.setDefaultDuration(duration);

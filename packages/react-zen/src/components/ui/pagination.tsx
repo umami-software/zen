@@ -195,6 +195,3 @@ export {
   PaginationNext,
   PaginationPrevious,
 }
-
-/** @deprecated Use PaginationList instead. */
-export const PaginationContent = PaginationList

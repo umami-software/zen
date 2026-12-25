@@ -49,6 +49,3 @@ function ScrollAreaScrollbar({
 }
 
 export { ScrollArea, ScrollAreaScrollbar }
-
-/** @deprecated Use ScrollAreaScrollbar instead. */
-export const ScrollBar = ScrollAreaScrollbar

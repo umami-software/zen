@@ -14,10 +14,7 @@
 		{ "source": "/docs/components/password-field", "destination": "/docs/components/password-input" },
 		{ "source": "/docs/components/search-field", "destination": "/docs/components/search-input" },
 		{ "source": "/docs/components/text-field", "destination": "/docs/components/text-input" },
-		{ "source": "/docs/components/list", "destination": "/docs/components/listbox" },
-		{ "source": "/docs/components/sheet", "destination": "/docs/components/drawer" },
-		{ "source": "/docs/components/dropdown-menu", "destination": "/docs/components/menu" },
-		{ "source": "/docs/components/input-otp", "destination": "/docs/components/otp-input" }
+		{ "source": "/docs/components/list", "destination": "/docs/components/listbox" }
 	],
 	"pages": [{
 		"path": "/",
@@ -165,8 +162,6 @@
 				"components/button",
 				"components/button-group",
 				"components/command",
-				"components/context-menu",
-				"components/loading-button",
 				"components/menu",
 				"components/menubar",
 				"components/navbar",

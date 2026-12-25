@@ -78,6 +78,10 @@ rendered by the `Toaster` inside `ZenProvider` (or a standalone `ToastProvider`)
   ```
 </Example>
 
+## Reading the queue
+
+`useToast()` returns `toast` and `dismiss`. Use `const toasts = useToasts()` to subscribe to the active notifications.
+
 ## Provider
 
 `ZenProvider` renders the toaster for you. Configure it with the `toast` prop, or use
