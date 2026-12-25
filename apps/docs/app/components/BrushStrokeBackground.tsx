@@ -296,8 +296,8 @@ function createStroke(width: number, height: number, gesture: number, scale: num
     seed,
     start: 0,
     paint: range(1.2, 1.8) * Math.sqrt(total / 6),
-    hold: range(5, 9),
-    fade: range(2, 3.5),
+    hold: range(3, 5),
+    fade: range(0.5, 0.9),
   };
 }
 
