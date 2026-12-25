@@ -43,7 +43,7 @@ closes when the promise resolves and stays open if it rejects, so the user can r
 
 ## Component props
 
-Other UI SDK `AlertDialog` root props (`open`, `defaultOpen`, `onOpenChange`) are passed through.
+Other Zen `AlertDialog` root props (`open`, `defaultOpen`, `onOpenChange`) are passed through.
 
 <PropertiesTable>
   <PropertiesTable.Row name="value" type="string">Text the user must type to confirm (required)</PropertiesTable.Row>
@@ -55,7 +55,8 @@ Other UI SDK `AlertDialog` root props (`open`, `defaultOpen`, `onOpenChange`) ar
   <PropertiesTable.Row name="cancelLabel" type="ReactNode">Cancel button text (default: "Cancel")</PropertiesTable.Row>
   <PropertiesTable.Row name="variant" type="string">Button variant of the confirm button (default: "destructive")</PropertiesTable.Row>
   <PropertiesTable.Row name="onConfirm" type="() => unknown">Called on confirm. Return a promise to keep the dialog open until it resolves</PropertiesTable.Row>
-  <PropertiesTable.Row name="onCancel" type="() => void">Called when cancelled</PropertiesTable.Row>
+  <PropertiesTable.Row name="onCancel" type="() => void">Called when the user clicks Cancel</PropertiesTable.Row>
+  <PropertiesTable.Row name="closeOnOutsidePress" type="boolean">Close without confirming when the user clicks the backdrop (default: true). Ignored while confirmation is pending.</PropertiesTable.Row>
   <PropertiesTable.Row name="open" type="boolean">Controlled open state</PropertiesTable.Row>
   <PropertiesTable.Row name="onOpenChange" type="(open: boolean, details) => void">Called when the open state changes</PropertiesTable.Row>
   <PropertiesTable.Row name="children" type="ReactNode">Extra content between the description and the confirmation input</PropertiesTable.Row>

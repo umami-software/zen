@@ -215,6 +215,8 @@ Remove the six portal exports from imports and JSX. They were `DialogPortal`, `A
 </DialogContent>
 ```
 
+`AlertDialog` and `ConfirmationDialog` now close on backdrop clicks by default, like `Dialog`. Pass `closeOnOutsidePress={false}` to keep the previous behavior.
+
 Use controlled state in place of `actionsRef.current.close()`. Where a change callback receives details, `details.reason` explains the request and `details.cancel()` vetoes it. Recheck any old reason strings and remove Base UI event types. Zen callbacks such as `SearchSelect.onValueChange` still receive the selected ID or IDs.
 
 ```tsx

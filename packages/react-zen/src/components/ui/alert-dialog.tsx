@@ -1,13 +1,45 @@
 import * as SDK from "@ui-sdk/react/alert-dialog"
 import { cn } from "cn"
 
-import type * as React from "react"
+import * as React from "react"
 import type { PartProps } from "@/components/lib/parts"
 
 import { Button } from "@/components/ui/button"
 
-function AlertDialog({ ...props }: PartProps<typeof SDK.AlertDialog>) {
-  return <SDK.AlertDialog {...props} />
+export type AlertDialogProps = PartProps<typeof SDK.AlertDialog> & {
+  /** Close on backdrop clicks. Defaults to true. */
+  closeOnOutsidePress?: boolean
+}
+
+function AlertDialog({
+  closeOnOutsidePress = true,
+  controller,
+  onDismissAttempt,
+  ...props
+}: AlertDialogProps) {
+  const [localController] = React.useState(() =>
+    SDK.createAlertDialogController()
+  )
+  const dialog = controller ?? localController
+
+  return (
+    <SDK.AlertDialog
+      {...props}
+      controller={dialog}
+      onDismissAttempt={(details) => {
+        // The SDK always refuses outside presses on alerts. Treat them like Cancel.
+        if (
+          details.reason === "outside-press" &&
+          closeOnOutsidePress &&
+          props.dismissible !== false
+        ) {
+          dialog.close({ reason: "close-press", event: details.event })
+          return
+        }
+        onDismissAttempt?.(details)
+      }}
+    />
+  )
 }
 
 function AlertDialogTrigger({

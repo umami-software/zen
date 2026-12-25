@@ -1,4 +1,4 @@
-import { type AlertDialogProps, createAlertDialogController } from '@ui-sdk/react/alert-dialog';
+import { createAlertDialogController } from '@ui-sdk/react/alert-dialog';
 import type { VariantProps } from 'class-variance-authority';
 import { type ReactElement, type ReactNode, useEffect, useId, useRef, useState } from 'react';
 import {
@@ -8,6 +8,7 @@ import {
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
+  type AlertDialogProps,
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
@@ -48,6 +49,7 @@ export function ConfirmationDialog({
   onConfirm,
   onCancel,
   onOpenChange,
+  closeOnOutsidePress = true,
   className,
   children,
   ...props
@@ -69,12 +71,12 @@ export function ConfirmationDialog({
   const canConfirm = input === value && !pending;
 
   const handleOpenChange: ConfirmationDialogProps['onOpenChange'] = (open, details) => {
-    if (!open) {
+    onOpenChange?.(open, details);
+    if (!open && !details.canceled) {
       request.current++;
       setPending(false);
       setInput('');
     }
-    onOpenChange?.(open, details);
   };
 
   const handleConfirm = async () => {
@@ -92,7 +94,12 @@ export function ConfirmationDialog({
   };
 
   return (
-    <AlertDialog {...props} controller={controller} onOpenChange={handleOpenChange}>
+    <AlertDialog
+      {...props}
+      controller={controller}
+      closeOnOutsidePress={closeOnOutsidePress && !pending}
+      onOpenChange={handleOpenChange}
+    >
       {trigger && <AlertDialogTrigger render={trigger} />}
       <AlertDialogContent data-zen="confirmation-dialog" className={cn(className)}>
         {(title || description) && (

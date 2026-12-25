@@ -129,12 +129,40 @@ try {
   await key('Escape');
   await click('Delete');
   await page.getByRole('textbox').fill('yes');
+  await page.mouse.click(10, 10);
+  await page.getByRole('alertdialog').waitFor({ state: 'hidden' });
+  assert.equal(await page.evaluate(() => window.attempts), undefined);
+  await click('Delete');
+  assert.equal(await page.getByRole('textbox').inputValue(), '');
+  await page.getByRole('textbox').fill('yes');
   await click('Confirm');
   await click('Confirm');
   await page.getByRole('alertdialog').waitFor({ state: 'hidden' });
   await click('Delete');
   assert.equal(await page.getByRole('textbox').inputValue(), '');
   await click('Cancel');
+
+  await fixture(`<Z.AlertDialog>
+    <Z.AlertDialogTrigger>Review</Z.AlertDialogTrigger>
+    <Z.AlertDialogContent><Z.AlertDialogTitle>Review changes</Z.AlertDialogTitle>
+      <Z.AlertDialogCancel>Cancel</Z.AlertDialogCancel>
+    </Z.AlertDialogContent>
+  </Z.AlertDialog>
+  <Z.ConfirmationDialog title="Really?" value="yes" trigger={<Z.Button>Remove</Z.Button>}
+    closeOnOutsidePress={false} onDismissAttempt={d=>window.refused=d.reason}/>`);
+  await click('Review');
+  await page.getByText('Review changes').click();
+  assert(await page.getByRole('alertdialog').isVisible());
+  await page.mouse.click(10, 10);
+  await page.getByRole('alertdialog').waitFor({ state: 'hidden' });
+  await page.locator('[data-slot=alert-dialog-trigger]:focus').waitFor();
+  await click('Remove');
+  await page.getByRole('textbox').fill('yes');
+  await page.mouse.click(10, 10);
+  assert.equal(await page.evaluate(() => window.refused), 'outside-press');
+  assert.equal(await page.getByRole('textbox').inputValue(), 'yes');
+  await key('Escape');
+  await page.getByRole('alertdialog').waitFor({ state: 'hidden' });
 
   await fixture(
     `<form onSubmit={e=>{e.preventDefault(); window.submitted=true}}>
