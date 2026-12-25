@@ -56,7 +56,10 @@ try {
   await page.route('https://zen.test/', route =>
     route.fulfill({ body: '<!doctype html><main></main>', contentType: 'text/html' }),
   );
-  await fixture(`<Z.ThemeButton/><Z.Button onClick={()=>{
+  await fixture(`<Z.Button onClick={()=>{
+    const { theme, setTheme } = Z.useTheme.getState();
+    setTheme(theme === 'dark' ? 'light' : 'dark');
+  }}>Toggle theme</Z.Button><Z.Button onClick={()=>{
     window.closedActions=[];
     const onClose = action => window.closedActions.push(action || 'auto');
     toast('Fast',{duration:80,onClose});
@@ -65,6 +68,7 @@ try {
   }}>Notify</Z.Button>`);
   for (let i = 0; i < 5; i++) await click('Toggle theme');
   assert.equal(await page.locator('html.dark').count(), 1);
+  assert.equal(await page.evaluate(() => localStorage.getItem('theme')), 'dark');
   await click('Notify');
   await page.getByText('Fast').waitFor({ state: 'detached' });
   await click('Undo');
@@ -300,7 +304,6 @@ try {
     ['SearchSelect'],
     ['ConfirmationDialog'],
     ['DataTableSorting', 'DataTable'],
-    ['ThemeButton'],
     ['Toast'],
     ['OTPInput'],
     ['CarouselApi', 'Carousel'],
@@ -744,6 +747,39 @@ try {
   const crop = await page.evaluate(() => window.crop);
   await page.getByRole('slider', { name: 'Crop', exact: true }).press('ArrowRight');
   assert.notDeepEqual(await page.evaluate(() => window.crop), crop);
+
+  await fixture(`<Z.Navbar delay={0} style={{ margin: 100 }}>
+    <Z.NavbarItem label="Product"><Z.NavbarLink href="#features">Features</Z.NavbarLink></Z.NavbarItem>
+    <Z.NavbarItem label="Resources"><Z.NavbarLink href="#docs">Documentation</Z.NavbarLink>
+      <Z.NavbarLink href="#support">Support</Z.NavbarLink></Z.NavbarItem>
+  </Z.Navbar>`);
+  const product = page.getByRole('button', { name: 'Product' });
+  const resources = page.getByRole('button', { name: 'Resources' });
+  const viewport = page.locator('[data-slot=navigation-menu-viewport]');
+  await product.hover();
+  await viewport.getByText('Features').waitFor();
+  await viewport.locator('[data-starting-style]').waitFor({ state: 'detached' });
+  // Measure during the swap. After the exiting panel unmounts, even stacked panels look correct.
+  await viewport.evaluate(async el => {
+    await Promise.all(el.getAnimations({ subtree: true }).map(animation => animation.finished));
+    const observer = new MutationObserver(() => {
+      const panels = el.querySelectorAll('[data-zen=navbar-content]');
+      if (panels.length !== 2) return;
+      window.panelTops = Array.from(panels, panel => panel.offsetTop);
+      observer.disconnect();
+    });
+    observer.observe(el, { childList: true });
+  });
+  await resources.hover();
+  await viewport.getByText('Documentation').waitFor();
+  assert.deepEqual(await page.evaluate(() => window.panelTops), [0, 0]);
+  await viewport.getByText('Features').waitFor({ state: 'detached' });
+  await resources.focus();
+  await key('ArrowLeft');
+  await key('ArrowDown');
+  assert.equal(await viewport.locator('a:focus').innerText(), 'Features');
+  await key('Escape');
+  assert(await product.evaluate(el => document.activeElement === el));
 
   // UI SDK widget interactions against the public Zen API.
   const day = iso => page.locator(`[data-slot=calendar-day][data-value="${iso}"]`);

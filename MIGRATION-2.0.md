@@ -35,6 +35,32 @@ Update named imports and JSX together. The previous names in this first table re
 
 Use `SelectGroupLabel` and `ComboboxGroupLabel` for headings inside option groups. Keep using `FieldLabel` for the field itself.
 
+### Theme controls
+
+Remove imports of `ThemeButton`, `ThemeSwitcher` and their props types. Use `useTheme` inside your own controls. `ZenProvider` still applies the saved preference and follows system changes.
+
+```tsx
+function ThemeToggle() {
+  const { theme, setTheme } = useTheme();
+  return (
+    <Button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>Toggle theme</Button>
+  );
+}
+
+function Appearance() {
+  const { mode, setMode } = useTheme();
+  return (
+    <SegmentedControl aria-label="Theme" value={mode} onValueChange={next => next && setMode(next)}>
+      <SegmentedControlItem value="light">Light</SegmentedControlItem>
+      <SegmentedControlItem value="dark">Dark</SegmentedControlItem>
+      <SegmentedControlItem value="system">System</SegmentedControlItem>
+    </SegmentedControl>
+  );
+}
+```
+
+For a scoped `target`, use local state and `<Box theme={dark ? 'dark' : undefined}>` to switch between dark mode and the inherited theme.
+
 ### Inputs
 
 Rename these imports, JSX tags and prop types together. The old input names have no aliases in 2.0. The props and ref targets stay the same.

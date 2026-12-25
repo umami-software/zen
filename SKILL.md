@@ -188,7 +188,6 @@ Zen Button. Variants: `default` (primary, the default), `secondary`, `outline`, 
 // Zen buttons take the same props
 <LoadingButton loading={saving}>Submit</LoadingButton>
 <CopyButton value="text to copy" />
-<ThemeButton />            // toggles .dark; `target` scopes it to one element
 ```
 
 Icons come from `lucide-react` (`import { Settings } from 'lucide-react'`). Wrap them in `Icon` for
@@ -582,7 +581,7 @@ function ThemeControls() {
 }
 ```
 
-`ThemeSwitcher` is a ready-made light/dark switch.
+For a light, dark and system selector, bind `SegmentedControl` to `useTheme().mode` and call `setMode` with the selected preference.
 
 ## Utility Hooks
 
@@ -631,7 +630,7 @@ type TextColor = TextProps['color'];
 | Category | Components |
 |----------|------------|
 | Layout | Box, Flexbox, Row, Column, Grid, Container, Navbar, Sidebar, Separator, ScrollArea, Resizable, AspectRatio |
-| Buttons | Button, ButtonGroup, LoadingButton, CopyButton, ThemeButton, Toggle, Toolbar |
+| Buttons | Button, ButtonGroup, LoadingButton, CopyButton, Toggle, Toolbar |
 | Typography | Text, Heading, Code, Blockquote, Label, Kbd |
 | Forms | Form, FormField, FormFieldArray, FormController, FormButtons, FormSubmitButton, FormResetButton, Field |
 | Inputs | TextInput, PasswordInput, SearchInput, NumberInput, DatePicker, DateInput, TimeInput, ColorPicker, FileInput, Rating, TokenInput, Input, InputGroup, Textarea, OTPInput, Checkbox, CheckboxGroup, RadioGroup, Radio, Switch, Slider |
@@ -640,4 +639,4 @@ type TextColor = TextProps['color'];
 | Overlays | Dialog, AlertDialog, ConfirmationDialog, Drawer, Popover, HoverCard, Tooltip, FloatingTooltip, Menu, Menubar, TriggerMenu |
 | Data | Table, DataTable, DataCard, Card, Chart, Item, ItemGroup, ItemSeparator, Breadcrumb, Pagination, Carousel, Calendar, Accordion, Collapsible, Tabs, Stepper, Timeline, Waterfall |
 | Media | Image, ImageCropper, Icon, Avatar |
-| Theme | ZenProvider, ThemeButton, ThemeSwitcher, useTheme |
+| Theme | ZenProvider, useTheme |

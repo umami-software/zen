@@ -120,7 +120,7 @@ describe('theme preference store', () => {
     assert.equal(env.store.getState().theme, 'dark');
     assert.equal(env.classes.has('dark'), true);
 
-    // ThemeButton toggles to light -> mode updates to 'light', listener unsubscribes
+    // Choosing light mode stops the system listener.
     env.store.getState().setTheme('light');
     assert.equal(env.store.getState().mode, 'light');
     assert.equal(env.store.getState().theme, 'light');

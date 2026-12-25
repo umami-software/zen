@@ -31,20 +31,21 @@ const contentLinkClassName = cn(
   'data-active:bg-muted/50 [&_svg:not([class*=size-])]:size-(--icon-size)',
 );
 
+// The SDK keeps both panels mounted during a switch. They share the viewport origin.
 const contentClassName = cn(
-  'flex w-max min-w-40 flex-col gap-0.5 p-1',
-  'transition-[opacity,transform,translate] duration-150 ease-out',
+  'absolute start-0 top-0 flex w-max min-w-40 flex-col gap-0.5 p-1',
+  'transition-[opacity,translate] duration-150 ease-out motion-reduce:transition-none',
   'data-starting-style:opacity-0 data-ending-style:opacity-0',
-  'data-starting-style:data-[activation-direction=left]:translate-x-[-50%]',
-  'data-starting-style:data-[activation-direction=right]:translate-x-[50%]',
-  'data-ending-style:data-[activation-direction=left]:translate-x-[50%]',
-  'data-ending-style:data-[activation-direction=right]:translate-x-[-50%]',
+  'data-starting-style:data-[motion=from-start]:-translate-x-1/2 rtl:data-starting-style:data-[motion=from-start]:translate-x-1/2',
+  'data-starting-style:data-[motion=from-end]:translate-x-1/2 rtl:data-starting-style:data-[motion=from-end]:-translate-x-1/2',
+  'data-ending-style:data-[motion=to-start]:-translate-x-1/2 rtl:data-ending-style:data-[motion=to-start]:translate-x-1/2',
+  'data-ending-style:data-[motion=to-end]:translate-x-1/2 rtl:data-ending-style:data-[motion=to-end]:-translate-x-1/2',
 );
 
 const popupClassName = cn(
   'z-50 h-(--viewport-height) w-(--viewport-width) origin-(--transform-origin) overflow-hidden',
   'rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-none',
-  'transition-[opacity,transform,width,height,scale,translate] duration-150 ease-out',
+  'transition-[opacity,width,height,scale,left,top] duration-150 ease-out motion-reduce:transition-none',
   'data-starting-style:scale-95 data-starting-style:opacity-0',
   'data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-150 data-ending-style:ease-[ease]',
 );

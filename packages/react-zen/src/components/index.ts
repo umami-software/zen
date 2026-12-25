@@ -57,8 +57,6 @@ export * from './StatusLight';
 export * from './TagGroup';
 export * from './Text';
 export * from './TextInput';
-export * from './ThemeButton';
-export * from './ThemeSwitcher';
 export * from './Toolbar';
 export * from './toast/Toast';
 export * from './toast/Toaster';

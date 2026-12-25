@@ -10,7 +10,6 @@ export const PALETTES: Palette[] = ['neutral', 'stone', 'zinc', 'mauve', 'olive'
 const VALID_MODES = new Set<ThemeMode>(['light', 'dark', 'system']);
 
 // Use 'theme' key to sync with next-themes (used by Nextra).
-// LEGACY_MODE_STORAGE_KEY is migrated once from older ThemeSwitcher builds and then retired.
 const THEME_STORAGE_KEY = 'theme';
 const LEGACY_MODE_STORAGE_KEY = 'theme-mode';
 const PALETTE_STORAGE_KEY = 'zen.palette';
@@ -57,7 +56,7 @@ export interface ThemeState {
   syncTheme: () => void;
   /** Resolves initial theme with precedence: explicit `preferred` > stored preference > `colorScheme` > `'system'`. */
   initTheme: (preferred?: Theme, colorScheme?: ThemeMode) => void;
-  /** Initializes the store once when used standalone (e.g. `ThemeSwitcher` without `ZenProvider`). */
+  /** Initializes the store once when used without `ZenProvider`. */
   ensureInitialized: () => void;
   initPalette: (preferred?: Palette) => void;
 }
@@ -128,7 +127,7 @@ export function createThemeStore(env: ThemeEnvironment = {}) {
   };
 
   const getStoredMode = (migrateLegacy = false): ThemeMode | undefined => {
-    // Older ThemeSwitcher stored both `theme-mode` (the preference, e.g. 'system')
+    // Older versions stored both `theme-mode` (the preference, e.g. 'system')
     // and `theme` (the resolved 'light' | 'dark'). Migrate `theme-mode` once and retire it.
     const legacy = readStorage(LEGACY_MODE_STORAGE_KEY);
     if (isThemeMode(legacy)) {

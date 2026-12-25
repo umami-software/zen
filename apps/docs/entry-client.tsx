@@ -1,5 +1,5 @@
-import { ShisoApp } from '@umami/shiso/client';
 import { type Theme, ToastContext, Toaster, useTheme } from '@umami/react-zen';
+import { ShisoApp } from '@umami/shiso/client';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import './styles.css';
 
@@ -41,7 +41,7 @@ function syncFromShiso(theme: Theme, isUserChange: boolean) {
   }
 }
 
-// Keep Shiso's data-theme attribute aligned when Zen controls (ThemeSwitcher / ThemeButton) change theme.
+// Keep Shiso's data-theme attribute aligned with the Zen theme store.
 useTheme.subscribe((state, prevState) => {
   if (state.theme !== prevState.theme) {
     if (document.documentElement.getAttribute('data-theme') !== state.theme) {

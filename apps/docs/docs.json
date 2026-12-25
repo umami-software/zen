@@ -7,6 +7,8 @@
 	"search": { "provider": "pagefind" },
 	"appearance": { "default": "system" },
 	"redirects": [
+		{ "source": "/docs/components/theme-button", "destination": "/docs/design/themes" },
+		{ "source": "/docs/components/theme-switcher", "destination": "/docs/design/themes" },
 		{ "source": "/docs/components/toggle-group", "destination": "/docs/components/segmented-control" },
 		{ "source": "/docs/components/number-field", "destination": "/docs/components/number-input" },
 		{ "source": "/docs/components/password-field", "destination": "/docs/components/password-input" },
@@ -173,8 +175,6 @@
 				"components/stepper",
 				"components/tabs",
 				"components/toolbar",
-				"components/theme-button",
-				"components/theme-switcher",
 				"components/tree",
 				"components/trigger-menu"
 			]

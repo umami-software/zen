@@ -53,7 +53,6 @@ export {
   SidebarVariantsExample,
 } from './SidebarExample';
 export { RemovableTagGroupExample } from './TagGroupExample';
-export { ThemeButtonExample } from './ThemeButtonExample';
 export { ThemeTokensExample } from './ThemeTokensExample';
 export {
   ToastActionExample,

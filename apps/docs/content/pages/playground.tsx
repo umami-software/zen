@@ -1,4 +1,5 @@
-import { Box, Column, Heading, Row, Text, ThemeButton } from '@umami/react-zen';
+import { Box, Button, Column, Heading, Row, Text, useTheme } from '@umami/react-zen';
+import { Moon, Sun } from 'lucide-react';
 import { PaletteSwitcher } from '../../app/components/PaletteSwitcher';
 import { PlaygroundExample } from '../../app/examples';
 
@@ -8,6 +9,8 @@ export const frontmatter = {
 };
 
 export default function PlaygroundPage() {
+  const { theme, setTheme } = useTheme();
+
   return (
     <Box paddingY="8">
       <Column gap="6" maxWidth="980px" marginX="auto">
@@ -31,7 +34,14 @@ export default function PlaygroundPage() {
             <Text size="sm" color="muted">
               Theme
             </Text>
-            <ThemeButton variant="outline" />
+            <Button
+              variant="outline"
+              size="icon"
+              aria-label="Toggle theme"
+              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+            >
+              {theme === 'dark' ? <Moon /> : <Sun />}
+            </Button>
           </Row>
         </Row>
         <PlaygroundExample />
