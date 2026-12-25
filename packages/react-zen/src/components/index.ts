@@ -108,7 +108,6 @@ export * from './ui/sheet';
 export * from './ui/sidebar';
 export * from './ui/skeleton';
 export * from './ui/slider';
-// ui/spinner is superseded by Zen's Spinner (same API, custom animation).
 export * from './ui/switch';
 export * from './ui/table';
 export * from './ui/tabs';

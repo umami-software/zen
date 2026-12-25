@@ -5,9 +5,21 @@ description: "Pagination with page navigation, next and previous links."
 
 import { Example, Pagination, PaginationList, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious, PaginationExample } from '../../../mdx-components';
 
-Pagination with page navigation, next and previous links. The parts are presentational: you render
-the links and decide which page each one points to. `PaginationLink` renders an `a` styled as a
-`Button`, and `isActive` marks the current page.
+Pass `pageCount` to generate the page numbers, ellipses and navigation buttons. Pages start at 1.
+You can also provide `total` and `pageSize` to calculate the count. Use `defaultPage` for the
+initial page, `siblings` and `boundaries` to adjust the range, or `getHref` to generate links.
+
+<Example>
+  <Pagination pageCount={12} defaultPage={3} />
+
+  ```jsx
+  <Pagination pageCount={12} defaultPage={3} />
+  ```
+</Example>
+
+## Manual links
+
+For a custom layout, omit the count and supply the parts. Use `isActive` on the current link.
 
 <Example>
   <Pagination>
@@ -65,8 +77,7 @@ the links and decide which page each one points to. `PaginationLink` renders an 
 
 ## Controlled
 
-For client-side paging, keep the page in state and handle `onClick` on each link. This example
-also disables Previous and Next at the ends.
+Use `page` and `onPageChange` to keep the current page in your application state.
 
 <Example>
   <PaginationExample />
@@ -74,48 +85,13 @@ also disables Previous and Next at the ends.
   ```jsx
   const [page, setPage] = useState(1);
 
-  const go = next => event => {
-    event.preventDefault();
-    setPage(Math.min(Math.max(next, 1), pageCount));
-  };
-
-  <Pagination>
-    <PaginationList>
-      <PaginationItem>
-        <PaginationPrevious
-          href="#"
-          onClick={go(page - 1)}
-          aria-disabled={page === 1}
-          className={page === 1 ? 'pointer-events-none opacity-50' : undefined}
-        />
-      </PaginationItem>
-      {pages.map((value, index) =>
-        value === null ? (
-          <PaginationItem key={`ellipsis-${index}`}>
-            <PaginationEllipsis />
-          </PaginationItem>
-        ) : (
-          <PaginationItem key={value}>
-            <PaginationLink href="#" isActive={value === page} onClick={go(value)}>
-              {value}
-            </PaginationLink>
-          </PaginationItem>
-        ),
-      )}
-      <PaginationItem>
-        <PaginationNext
-          href="#"
-          onClick={go(page + 1)}
-          aria-disabled={page === pageCount}
-          className={page === pageCount ? 'pointer-events-none opacity-50' : undefined}
-        />
-      </PaginationItem>
-    </PaginationList>
-  </Pagination>
+  <Pagination pageCount={10} page={page} onPageChange={setPage} />
   ```
 </Example>
 
 ## Links
+
+For generated links, use `<Pagination pageCount={10} getHref={page => "/posts?page=" + page} />`.
 
 `PaginationLink` spreads its props onto the `a`, so for server-rendered paging pass the URL of each
 page as `href`.

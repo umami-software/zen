@@ -6,7 +6,8 @@ import type {
   Ref,
   TextareaHTMLAttributes,
 } from 'react';
-import { forwardRef, useEffect, useRef, useState } from 'react';
+import { forwardRef, useRef, useState } from 'react';
+import { useClipboard } from '@/components/hooks/useClipboard';
 import { assignRef, FieldAdapter } from '@/components/lib/field';
 import {
   InputGroup,
@@ -45,8 +46,6 @@ const resizeClasses = {
   none: 'resize-none',
 };
 
-const COPY_TIMEOUT = 2000;
-
 export const TextInput = forwardRef<FieldElement, TextInputProps>(function TextInput(
   {
     label,
@@ -75,10 +74,7 @@ export const TextInput = forwardRef<FieldElement, TextInputProps>(function TextI
     const initial = props.value ?? props.defaultValue;
     return initial !== undefined && initial !== null && initial !== '';
   });
-  const [copied, setCopied] = useState(false);
-  const copyTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-
-  useEffect(() => () => clearTimeout(copyTimer.current), []);
+  const { copied, copy } = useClipboard();
 
   const handleChange = (event: ChangeEvent<FieldElement>) => {
     if (allowCopy) {
@@ -88,17 +84,9 @@ export const TextInput = forwardRef<FieldElement, TextInputProps>(function TextI
     onValueChange?.(event.target.value);
   };
 
-  const handleCopy = async () => {
+  const handleCopy = () => {
     const text = innerRef.current?.value;
-
-    if (!text) {
-      return;
-    }
-
-    await navigator.clipboard.writeText(text);
-    setCopied(true);
-    clearTimeout(copyTimer.current);
-    copyTimer.current = setTimeout(() => setCopied(false), COPY_TIMEOUT);
+    if (text) return copy(text);
   };
 
   const isQuiet = variant === 'quiet';

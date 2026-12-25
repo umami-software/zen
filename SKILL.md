@@ -186,7 +186,7 @@ Zen Button. Variants: `default` (primary, the default), `secondary`, `outline`, 
 <Button disabled onClick={handleClick}>Disabled</Button>
 
 // Zen buttons take the same props
-<LoadingButton loading={saving}>Submit</LoadingButton>
+<Button loading={saving}>Submit</Button>
 <CopyButton value="text to copy" />
 ```
 
@@ -294,7 +294,7 @@ Checkbox and Switch take no label children. Pair them with `Field` + `FieldLabel
 </Select>
 ```
 
-For a searchable select use the `Combobox` parts.
+For searchable options, put `SelectInput`, `SelectEmpty` and `SelectList` directly inside `SelectContent`. Put the items inside `SelectList`. Use `SearchSelect` for an array of `{ id, name }` options and optional remote search. Use `Combobox` for an editable trigger.
 
 ### Dynamic Field Arrays
 
@@ -634,7 +634,7 @@ type TextColor = TextProps['color'];
 | Typography | Text, Heading, Code, Blockquote, Label, Kbd |
 | Forms | Form, FormField, FormFieldArray, FormController, FormButtons, FormSubmitButton, FormResetButton, Field |
 | Inputs | TextInput, PasswordInput, SearchInput, NumberInput, DatePicker, DateInput, TimeInput, ColorPicker, FileInput, Rating, TokenInput, Input, InputGroup, Textarea, OTPInput, Checkbox, CheckboxGroup, RadioGroup, Radio, Switch, Slider |
-| Selection | Select, Combobox, Autocomplete, Command, Listbox, SegmentedControl, Tree, TagGroup |
+| Selection | Select, SearchSelect, Combobox, Autocomplete, Command, Listbox, SegmentedControl, Tree, TagGroup |
 | Feedback | Alert, Badge, Empty, Toast, Loading, Spinner, Skeleton, Progress, ProgressCircle, Meter, StatusLight |
 | Overlays | Dialog, AlertDialog, ConfirmationDialog, Drawer, Popover, HoverCard, Tooltip, FloatingTooltip, Menu, Menubar, TriggerMenu |
 | Data | Table, DataTable, DataCard, Card, Chart, Item, ItemGroup, ItemSeparator, Breadcrumb, Pagination, Carousel, Calendar, Accordion, Collapsible, Tabs, Stepper, Timeline, Waterfall |

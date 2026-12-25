@@ -7,7 +7,7 @@ import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-  Button,
+  buttonVariants,
   Column,
   Example,
   HoverCard,
@@ -17,13 +17,13 @@ import {
   Text,
 } from '../../../mdx-components';
 
-Shows a preview of content behind a link when the user hovers over it, for sighted mouse users. It
-is built on the UI SDK `HoverCard`. Keep essential information out of a hover card, since touch
-and keyboard users may never see it. Use a `Popover` for content that opens on click.
+Hover over a link or focus it with the keyboard to preview its destination. Clicking or tapping
+the link still navigates. Keep essential information on the destination page. For an interactive
+panel opened by a button, use [Popover](/docs/components/popover).
 
 <Example>
   <HoverCard>
-    <HoverCardTrigger href="https://github.com/umami-software" render={<Button variant="link" />}>
+    <HoverCardTrigger href="https://github.com/umami-software" className={buttonVariants({ variant: "link" })}>
       @umami-software
     </HoverCardTrigger>
     <HoverCardContent>
@@ -43,7 +43,7 @@ and keyboard users may never see it. Use a `Popover` for content that opens on c
 
   ```jsx
   <HoverCard>
-    <HoverCardTrigger href="https://github.com/umami-software" render={<Button variant="link" />}>
+    <HoverCardTrigger href="https://github.com/umami-software" className={buttonVariants({ variant: "link" })}>
       @umami-software
     </HoverCardTrigger>
     <HoverCardContent>
@@ -69,8 +69,8 @@ Set `delay` and `closeDelay` on `HoverCard`, in milliseconds.
 
 <Example>
   <HoverCard delay={100} closeDelay={100}>
-    <HoverCardTrigger render={<Button variant="outline" />}>
-      Hover me
+    <HoverCardTrigger href="/docs/components/popover" className={buttonVariants({ variant: "outline" })}>
+      Popover docs
     </HoverCardTrigger>
     <HoverCardContent>
       <Text size="sm">Opens after 100ms and closes 100ms after the pointer leaves.</Text>
@@ -79,8 +79,8 @@ Set `delay` and `closeDelay` on `HoverCard`, in milliseconds.
 
   ```jsx
   <HoverCard delay={100} closeDelay={100}>
-    <HoverCardTrigger render={<Button variant="outline" />}>
-      Hover me
+    <HoverCardTrigger href="/docs/components/popover" className={buttonVariants({ variant: "outline" })}>
+      Popover docs
     </HoverCardTrigger>
     <HoverCardContent>
       <Text size="sm">Opens after 100ms and closes 100ms after the pointer leaves.</Text>
@@ -95,13 +95,13 @@ Use `side` and `align` on `HoverCardContent` to position the card.
 
 <Example direction="row">
   <HoverCard>
-    <HoverCardTrigger render={<Button variant="outline" />}>Top</HoverCardTrigger>
+    <HoverCardTrigger href="/docs/components/popover" className={buttonVariants({ variant: "outline" })}>Popover docs (top)</HoverCardTrigger>
     <HoverCardContent side="top">
       <Text size="sm">Shown above the trigger.</Text>
     </HoverCardContent>
   </HoverCard>
   <HoverCard>
-    <HoverCardTrigger render={<Button variant="outline" />}>Right</HoverCardTrigger>
+    <HoverCardTrigger href="/docs/components/popover" className={buttonVariants({ variant: "outline" })}>Popover docs (right)</HoverCardTrigger>
     <HoverCardContent side="right">
       <Text size="sm">Shown to the right of the trigger.</Text>
     </HoverCardContent>
@@ -109,13 +109,13 @@ Use `side` and `align` on `HoverCardContent` to position the card.
 
   ```jsx
   <HoverCard>
-    <HoverCardTrigger render={<Button variant="outline" />}>Top</HoverCardTrigger>
+    <HoverCardTrigger href="/docs/components/popover" className={buttonVariants({ variant: "outline" })}>Popover docs (top)</HoverCardTrigger>
     <HoverCardContent side="top">
       <Text size="sm">Shown above the trigger.</Text>
     </HoverCardContent>
   </HoverCard>
   <HoverCard>
-    <HoverCardTrigger render={<Button variant="outline" />}>Right</HoverCardTrigger>
+    <HoverCardTrigger href="/docs/components/popover" className={buttonVariants({ variant: "outline" })}>Popover docs (right)</HoverCardTrigger>
     <HoverCardContent side="right">
       <Text size="sm">Shown to the right of the trigger.</Text>
     </HoverCardContent>
@@ -126,7 +126,7 @@ Use `side` and `align` on `HoverCardContent` to position the card.
 ## Parts
 
 - `HoverCard` is the root. It holds the open state.
-- `HoverCardTrigger` is the element that opens the card on hover. It renders a link by default; use `render` to change the element.
+- `HoverCardTrigger` is a link. Pass `href` and keep the link semantics when customizing `render`.
 - `HoverCardContent` is the card, displayed in the browser top layer.
 
 ## Component props

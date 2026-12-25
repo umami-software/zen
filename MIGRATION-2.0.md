@@ -32,6 +32,7 @@ Update named imports and JSX together. The previous names in this first table re
 | `SelectScrollUpButton`, `SelectScrollDownButton` | `SelectScrollUpArrow`, `SelectScrollDownArrow` |
 | `InputOTP`, `InputOTPGroup`, `InputOTPSlot`, `InputOTPSeparator` | `OTPInput`, `OTPInputGroup`, `OTPInputSlot`, `OTPInputSeparator` |
 | `PaginationContent` | `PaginationList` |
+| `LoadingButton` | `Button` with the same `loading` prop |
 
 Use `SelectGroupLabel` and `ComboboxGroupLabel` for headings inside option groups. Keep using `FieldLabel` for the field itself.
 
@@ -73,6 +74,8 @@ Rename these imports, JSX tags and prop types together. The old input names have
 | `NumberField`, `NumberFieldProps` | `NumberInput`, `NumberInputProps` | `[data-zen="number-input"]` |
 
 The stepper buttons now use `data-zen="number-input-decrement"` and `data-zen="number-input-increment"`. Keep `Input` for the basic native control. `Field`, `FieldLabel`, `FormField` and `FormFieldArray` keep their names.
+
+`PasswordInput` now hides revealed values on form submit, reset and page hide. If you control `revealed`, handle `onRevealedChange(false)` for these events as well as toggle presses.
 
 ### Menus
 
@@ -284,6 +287,8 @@ For free text, replace `Autocomplete.mode` with `inlineComplete` and `filter`. T
 // 2.0
 <ComboboxChip key={city.id} value={city}>{city.name}</ComboboxChip>
 ```
+
+`SearchSelect` now uses `Select`. Update `contentProps` types from `ComboboxContent` to `SelectContent`. Switch popup selectors from `combobox-content`, `combobox-input` and `combobox-item` to `select-content`, `select-input` and `select-item`. The trigger now has the combobox role. If you compose your own searchable Select, put `SelectInput`, `SelectEmpty` and `SelectList` directly inside `SelectContent` and put options inside the list.
 
 `SearchSelect` keeps `onSearch`, cached labels and ordered ID arrays. Its badge buttons now sit beside the trigger. Avoid selectors that assume buttons are nested. Keep `SelectTrigger` inside `FormField`'s `Select` so the label and invalid-field focus target the visible control. Use `NumberInput.inputRef` to focus the input and `ref` for the wrapper. Use `null` for an empty number.
 

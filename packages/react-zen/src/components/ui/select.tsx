@@ -1,8 +1,14 @@
 import * as SDK from "@ui-sdk/react/select"
 import { cn } from "cn"
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react"
-import type * as React from "react"
+import * as React from "react"
+import {
+  type PopupAnchor,
+  popupMotion,
+  resolveAnchor,
+} from "@/components/lib/overlay"
 import type { PartProps } from "@/components/lib/parts"
+import { Input } from "@/components/ui/input"
 
 function Select<T = string, M extends boolean = false>({
   itemToStringLabel,
@@ -74,6 +80,47 @@ function SelectTrigger({
   )
 }
 
+function SelectInput({
+  className,
+  render = <Input />,
+  ...props
+}: PartProps<typeof SDK.SelectInput>) {
+  return (
+    <SDK.SelectInput
+      render={render}
+      className={cn(
+        "shrink-0 rounded-none border-0 border-b shadow-none focus-visible:ring-0",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function SelectEmpty({
+  className,
+  ...props
+}: PartProps<typeof SDK.SelectEmpty>) {
+  return (
+    <SDK.SelectEmpty
+      className={cn(
+        "p-2 text-center text-sm text-muted-foreground empty:hidden",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function SelectList({ className, ...props }: PartProps<typeof SDK.SelectList>) {
+  return (
+    <SDK.SelectList
+      className={cn("min-h-0 overflow-y-auto overscroll-contain", className)}
+      {...props}
+    />
+  )
+}
+
 function SelectContent({
   className,
   children,
@@ -81,26 +128,45 @@ function SelectContent({
   sideOffset = 4,
   align = "center",
   alignOffset = 0,
-  alignItemWithTrigger = true,
+  alignItemWithTrigger,
+  anchor,
   ...props
-}: PartProps<typeof SDK.SelectContent>) {
+}: Omit<PartProps<typeof SDK.SelectContent>, "anchor"> & {
+  anchor?: PopupAnchor
+}) {
+  // Existing markup supplies only options. An explicit list leaves room for a fixed search field.
+  const explicitList = React.Children.toArray(children).some(
+    (child) => React.isValidElement(child) && child.type === SelectList
+  )
+  const overlap = alignItemWithTrigger ?? !explicitList
   return (
     <SDK.SelectContent
       side={side}
       sideOffset={sideOffset}
       align={align}
       alignOffset={alignOffset}
-      alignItemWithTrigger={alignItemWithTrigger}
-      data-align-trigger={alignItemWithTrigger}
+      anchor={resolveAnchor(anchor)}
+      alignItemWithTrigger={overlap}
+      data-align-trigger={overlap}
       className={cn(
-        "relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-ending-style:animate-out data-ending-style:fade-out-0 data-ending-style:zoom-out-95",
+        popupMotion,
+        explicitList
+          ? "flex flex-col overflow-hidden"
+          : "overflow-x-hidden overflow-y-auto",
+        "relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) rounded-md bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100",
         className
       )}
       {...props}
     >
-      <SelectScrollUpArrow />
-      <SDK.SelectList>{children}</SDK.SelectList>
-      <SelectScrollDownArrow />
+      {explicitList ? (
+        children
+      ) : (
+        <>
+          <SelectScrollUpArrow />
+          <SDK.SelectList>{children}</SDK.SelectList>
+          <SelectScrollDownArrow />
+        </>
+      )}
     </SDK.SelectContent>
   )
 }
@@ -124,14 +190,18 @@ function SelectItem({
 }: PartProps<typeof SDK.SelectItem>) {
   return (
     <SDK.SelectItem
+      // Keep the accessible name intact when the SDK wraps matches in <mark>.
+      aria-label={typeof children === "string" ? children : undefined}
       className={cn(
-        "relative flex w-full cursor-default items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
+        "relative flex w-full cursor-default items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm outline-hidden select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
         className
       )}
       {...props}
     >
       <SDK.SelectItemText className="flex flex-1 shrink-0 gap-2 whitespace-nowrap">
-        {children}
+        {typeof children === "string" || children == null
+          ? children
+          : () => children}
       </SDK.SelectItemText>
       <SDK.SelectItemIndicator
         render={
@@ -193,6 +263,9 @@ function SelectScrollDownArrow({
 export {
   Select,
   SelectContent,
+  SelectInput,
+  SelectEmpty,
+  SelectList,
   SelectGroup,
   SelectItem,
   SelectGroupLabel,

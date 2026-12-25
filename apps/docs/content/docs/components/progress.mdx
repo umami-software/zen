@@ -18,6 +18,18 @@ bar. `Progress` renders its own track and indicator; pass a `value` from 0 to 10
   ```
 </Example>
 
+## Circular
+
+Set `variant="circular"` for a ring. `showPercentage` works with both variants.
+
+<Example>
+  <Progress aria-label="Upload" variant="circular" value={65} showPercentage />
+
+  ```jsx
+  <Progress aria-label="Upload" variant="circular" value={65} showPercentage />
+  ```
+</Example>
+
 ## With label
 
 Children render above the track. Add a `ProgressLabel` and a `ProgressValue`, which shows the

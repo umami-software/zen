@@ -11,8 +11,8 @@ import {
   SearchSelectServerExample,
 } from "../../../mdx-components";
 
-A select with a search field inside its popup. Use it instead of [Select](/docs/components/select)
-when the list is long enough to need searching, or when the options come from a server-side search.
+Use `SearchSelect` for a searchable list of IDs and names, remote results or removable badges.
+For custom groups and options, compose [Select](/docs/components/select#search) with `SelectInput`.
 For free-text input with suggestions, use [Autocomplete](/docs/components/autocomplete).
 
 ## Filtering
@@ -159,11 +159,9 @@ item, or with `multiple`, an array of ids.
 | `name` | `string` | Form field name for the selected id |
 | `className` | `string` | Applied to the field wrapper when `label` is set, otherwise to the trigger |
 | `maxHeight` | `CSSProperties['maxHeight']` | Maximum height of the option list |
-| `triggerProps` | `Button` props | Trigger button props, such as `variant`, `size`, and `className`. With `multiple` the trigger renders as a `div`, since the badges hold their own buttons |
-| `contentProps` | `ComboboxContent` props | Popup props, such as `side`, `align`, `className`, and `style` |
+| `triggerProps` | `Button` props | Trigger button props, such as `variant`, `size`, and `className`. Badge removal buttons sit beside the trigger |
+| `contentProps` | `SelectContent` props | Popup props, such as `side`, `align`, `className`, and `style` |
 
-`SearchSelect` is built on [Combobox](/docs/components/combobox). Its outer element has the
-`search-select` data slot (the field wrapper when `label` is set, otherwise the trigger), and the
-popup uses the Combobox content, list, item, and empty slots. With `multiple`, each badge has the
+The popup uses `select-content`, `select-input` and `select-item`. With `multiple`, each badge has the
 `search-select-badge` slot and its remove button the `search-select-badge-remove` slot. The loading
 rows have the `search-select-loading` slot.

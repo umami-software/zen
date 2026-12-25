@@ -1,13 +1,14 @@
 import * as SDK from "@ui-sdk/react/scroll-area"
 import { cn } from "cn"
-
 import type { PartProps } from "@/components/lib/parts"
+import { Button } from "@/components/ui/button"
 
 function ScrollArea({
   className,
   children,
+  scrollToEnd,
   ...props
-}: PartProps<typeof SDK.ScrollArea>) {
+}: PartProps<typeof SDK.ScrollArea> & { scrollToEnd?: React.ReactNode }) {
   return (
     <SDK.ScrollArea className={cn("relative", className)} {...props}>
       <SDK.ScrollAreaViewport className="size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1">
@@ -15,6 +16,14 @@ function ScrollArea({
       </SDK.ScrollAreaViewport>
       <ScrollAreaScrollbar />
       <SDK.ScrollAreaCorner />
+      {scrollToEnd && (
+        <SDK.ScrollAreaScrollToEnd
+          className="absolute bottom-3 left-1/2 -translate-x-1/2 not-data-visible:hidden"
+          render={<Button size="sm" variant="outline" />}
+        >
+          {scrollToEnd}
+        </SDK.ScrollAreaScrollToEnd>
+      )}
     </SDK.ScrollArea>
   )
 }

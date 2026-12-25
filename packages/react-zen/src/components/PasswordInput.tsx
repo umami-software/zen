@@ -1,7 +1,7 @@
+import * as SDK from '@ui-sdk/react/password-input';
 import { EyeIcon, EyeOffIcon } from 'lucide-react';
 import type { ChangeEvent, InputHTMLAttributes, ReactNode } from 'react';
 import { forwardRef } from 'react';
-import { useControllableState } from '@/components/hooks/useControllableState';
 import { assignRef, FieldAdapter, useFieldWiring } from '@/components/lib/field';
 import {
   InputGroup,
@@ -30,7 +30,13 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
       description,
       error,
       className,
-      revealed: revealedProp,
+      revealed,
+      value,
+      defaultValue,
+      name,
+      form,
+      required,
+      readOnly,
       defaultRevealed,
       onRevealedChange,
       onChange,
@@ -44,21 +50,9 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
       ...props
     } = allProps;
     const outerField = useFieldWiring();
-    const [revealed, setRevealed] = useControllableState<boolean>({
-      value: revealedProp,
-      controlled: 'revealed' in allProps,
-      defaultValue: defaultRevealed,
-      hasDefault: 'defaultRevealed' in allProps,
-      fallback: false,
-      onChange: onRevealedChange,
-    });
     const isLabelled = Boolean(
       label || outerField?.hasLabel || props['aria-label'] || ariaLabelledBy,
     );
-
-    const toggleRevealed = () => {
-      setRevealed(prev => !prev);
-    };
 
     const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
       onChange?.(event);
@@ -83,18 +77,26 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
           };
 
           return (
-            <InputGroup
-              data-slot="password-input"
-              data-disabled={fieldControl.disabled ? 'true' : undefined}
+            <SDK.PasswordInput
+              render={<InputGroup />}
               className={className}
+              name={name}
+              form={form}
+              value={value == null ? undefined : String(value)}
+              defaultValue={defaultValue == null ? undefined : String(defaultValue)}
+              disabled={fieldControl.disabled}
+              required={required}
+              readOnly={readOnly}
+              autoComplete={autoComplete}
+              visible={revealed}
+              defaultVisible={defaultRevealed}
+              onVisibleChange={next => onRevealedChange?.(next)}
             >
-              <InputGroupInput
+              <SDK.PasswordInputControl
+                render={<InputGroupInput />}
                 {...props}
                 ref={handleRef}
                 id={fieldControl.id}
-                type={revealed ? 'text' : 'password'}
-                disabled={fieldControl.disabled}
-                autoComplete={autoComplete}
                 aria-invalid={fieldControl['aria-invalid']}
                 aria-describedby={fieldControl['aria-describedby']}
                 aria-labelledby={fieldControl['aria-labelledby']}
@@ -102,17 +104,23 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
                 onChange={handleChange}
               />
               <InputGroupAddon align="inline-end">
-                <InputGroupButton
-                  size="icon-xs"
-                  disabled={fieldControl.disabled}
-                  aria-label={revealed ? 'Hide password' : 'Show password'}
-                  aria-pressed={revealed}
-                  onClick={toggleRevealed}
-                >
-                  {revealed ? <EyeOffIcon /> : <EyeIcon />}
-                </InputGroupButton>
+                <SDK.PasswordInputToggle render={<InputGroupButton size="icon-xs" />}>
+                  {({ visible }) =>
+                    visible ? (
+                      <>
+                        <EyeOffIcon />
+                        <span className="sr-only">Hide password</span>
+                      </>
+                    ) : (
+                      <>
+                        <EyeIcon />
+                        <span className="sr-only">Show password</span>
+                      </>
+                    )
+                  }
+                </SDK.PasswordInputToggle>
               </InputGroupAddon>
-            </InputGroup>
+            </SDK.PasswordInput>
           );
         }}
       </FieldAdapter>

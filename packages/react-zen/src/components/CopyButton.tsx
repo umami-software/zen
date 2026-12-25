@@ -1,9 +1,8 @@
-import { type ComponentProps, useEffect, useRef, useState } from 'react';
+import type { ComponentProps } from 'react';
+import { useClipboard } from '@/components/hooks/useClipboard';
 import { Check, Copy } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-
-const TIMEOUT = 2000;
 
 export interface CopyButtonProps
   extends Omit<ComponentProps<typeof Button>, 'children' | 'value' | 'type'> {
@@ -15,35 +14,18 @@ export interface CopyButtonProps
 
 export function CopyButton({
   value,
-  timeout = TIMEOUT,
+  timeout,
   variant = 'ghost',
   size = 'icon-xs',
   className,
   onClick,
   ...props
 }: CopyButtonProps) {
-  const [copied, setCopied] = useState(false);
-  const timeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-
-  useEffect(() => {
-    return () => {
-      clearTimeout(timeoutRef.current);
-    };
-  }, []);
-
-  const handleClick: CopyButtonProps['onClick'] = async event => {
+  const { copied, copy } = useClipboard(timeout);
+  const handleClick: CopyButtonProps['onClick'] = event => {
     onClick?.(event);
-
     const text = typeof value === 'function' ? value() : value;
-    if (text) {
-      await navigator.clipboard.writeText(text);
-
-      setCopied(true);
-
-      clearTimeout(timeoutRef.current);
-
-      timeoutRef.current = setTimeout(() => setCopied(false), timeout);
-    }
+    if (text) return copy(text);
   };
 
   return (

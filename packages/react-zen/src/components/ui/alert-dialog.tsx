@@ -1,7 +1,7 @@
 import * as SDK from "@ui-sdk/react/alert-dialog"
 import { cn } from "cn"
-
 import * as React from "react"
+import { dialogBackdrop, dialogSurface } from "@/components/lib/overlay"
 import type { PartProps } from "@/components/lib/parts"
 
 import { Button } from "@/components/ui/button"
@@ -54,10 +54,7 @@ function AlertDialogBackdrop({
 }: PartProps<typeof SDK.AlertDialogBackdrop>) {
   return (
     <SDK.AlertDialogBackdrop
-      className={cn(
-        "fixed inset-0 isolate z-50 bg-black/50 duration-100 data-open:animate-in data-open:fade-in-0 data-ending-style:animate-out data-ending-style:fade-out-0",
-        className
-      )}
+      className={cn(dialogBackdrop, className)}
       {...props}
     />
   )
@@ -76,7 +73,8 @@ function AlertDialogContent({
       <SDK.AlertDialogContent
         data-size={size}
         className={cn(
-          "group/alert-dialog-content fixed top-1/2 left-1/2 z-50 grid w-full -translate-x-1/2 -translate-y-1/2 gap-6 rounded-xl bg-popover p-6 text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-lg data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-ending-style:animate-out data-ending-style:fade-out-0 data-ending-style:zoom-out-95",
+          dialogSurface,
+          "group/alert-dialog-content data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-lg",
           className
         )}
         {...props}

@@ -52,7 +52,6 @@ import {
   Label,
   Listbox,
   ListboxItem,
-  LoadingButton,
   Menu,
   MenuContent,
   MenuGroup,
@@ -721,7 +720,7 @@ export function PlaygroundExample() {
                 <Button variant="ghost">Ghost</Button>
                 <Button variant="destructive">Destructive</Button>
                 <Button variant="link">Link</Button>
-                <LoadingButton loading>Loading</LoadingButton>
+                <Button loading>Loading</Button>
               </Row>
               <Row gap="3" wrap="wrap">
                 <Button variant="outline" onClick={() => toast('The toast component is working')}>
@@ -841,7 +840,9 @@ export function PlaygroundExample() {
                     ]}
                   />
                   <Field>
-                    <Text id="playground-projects" size="sm" weight="medium">Recent projects</Text>
+                    <Text id="playground-projects" size="sm" weight="medium">
+                      Recent projects
+                    </Text>
                     <Listbox aria-labelledby="playground-projects" defaultValue="analytics">
                       <ListboxItem value="analytics">Analytics dashboard</ListboxItem>
                       <ListboxItem value="commerce">Commerce storefront</ListboxItem>

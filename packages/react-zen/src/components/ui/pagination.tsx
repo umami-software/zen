@@ -1,3 +1,4 @@
+import * as SDK from "@ui-sdk/react/pagination"
 import { cn } from "cn"
 import {
   ChevronLeftIcon,
@@ -5,17 +6,85 @@ import {
   MoreHorizontalIcon,
 } from "lucide-react"
 import type * as React from "react"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 
-function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
+type NavProps = React.ComponentProps<"nav">
+
+type PaginationProps = NavProps &
+  (
+    | { pageCount?: never; total?: never }
+    | (SDK.PaginationOptions & { children?: never } & (
+          | { pageCount: number }
+          | { total: number; pageSize: number }
+        ))
+  )
+
+function Pagination({
+  className,
+  "aria-label": label = "pagination",
+  ...props
+}: PaginationProps) {
+  const styles = cn("mx-auto flex w-full justify-center", className)
+  if (props.pageCount === undefined && props.total === undefined) {
+    return (
+      <nav
+        role="navigation"
+        aria-label={label}
+        data-slot="pagination"
+        className={styles}
+        {...props}
+      />
+    )
+  }
+
+  const step = buttonVariants({
+    variant: "ghost",
+    className: "aria-disabled:opacity-50",
+  })
   return (
-    <nav
-      role="navigation"
-      aria-label="pagination"
-      data-slot="pagination"
-      className={cn("mx-auto flex w-full justify-center", className)}
-      {...props}
-    />
+    <SDK.Pagination aria-label={label} className={styles} {...props}>
+      <SDK.PaginationList className="flex items-center gap-1">
+        {({ items }) => (
+          <>
+            <SDK.PaginationItem>
+              <SDK.PaginationPrevious
+                className={cn(step, "pl-2!")}
+                aria-label="Go to previous page"
+              >
+                <ChevronLeftIcon />
+                <span className="hidden sm:block">Previous</span>
+              </SDK.PaginationPrevious>
+            </SDK.PaginationItem>
+            {items.map((item) => (
+              <SDK.PaginationItem key={item}>
+                {typeof item === "number" ? (
+                  <SDK.PaginationLink
+                    page={item}
+                    className={({ current }) =>
+                      buttonVariants({
+                        size: "icon",
+                        variant: current ? "outline" : "ghost",
+                      })
+                    }
+                  />
+                ) : (
+                  <PaginationEllipsis />
+                )}
+              </SDK.PaginationItem>
+            ))}
+            <SDK.PaginationItem>
+              <SDK.PaginationNext
+                className={cn(step, "pr-2!")}
+                aria-label="Go to next page"
+              >
+                <span className="hidden sm:block">Next</span>
+                <ChevronRightIcon />
+              </SDK.PaginationNext>
+            </SDK.PaginationItem>
+          </>
+        )}
+      </SDK.PaginationList>
+    </SDK.Pagination>
   )
 }
 

@@ -1,6 +1,5 @@
+import { cn } from 'cn';
 import type { ComponentProps } from 'react';
-import { cn } from './lib/tailwind';
-import './Spinner.css';
 
 export interface SpinnerProps extends ComponentProps<'svg'> {
   /** Hides the faint track behind the spinning arc. */

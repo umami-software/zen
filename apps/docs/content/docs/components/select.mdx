@@ -3,7 +3,7 @@ title: Select
 description: "Displays a list of options for the user to pick from, triggered by a button."
 ---
 
-import { Box, Example, Select, SelectContent, SelectGroup, SelectItem, SelectGroupLabel, SelectSeparator, SelectTrigger, SelectValue, SelectValueExample } from '../../../mdx-components';
+import { Box, Example, Select, SelectContent, SelectInput, SelectList, SelectEmpty, SelectGroup, SelectItem, SelectGroupLabel, SelectSeparator, SelectTrigger, SelectValue, SelectValueExample } from '../../../mdx-components';
 
 Displays a list of options for the user to pick from, triggered by a button. Pass `items` to
 `Select`, a map of value to label, so `SelectValue` can show the label of the selected value.
@@ -35,6 +35,42 @@ Displays a list of options for the user to pick from, triggered by a button. Pas
       <SelectItem value="blueberry">Blueberry</SelectItem>
       <SelectItem value="grapes">Grapes</SelectItem>
       <SelectItem value="pineapple">Pineapple</SelectItem>
+    </SelectContent>
+  </Select>
+  ```
+</Example>
+
+## Search
+
+Put `SelectInput`, `SelectEmpty` and `SelectList` directly inside `SelectContent`. Only the list scrolls. Use `query` and `onQueryChange` for controlled search and `filter={false}` for server-filtered results.
+
+<Example>
+  <Select>
+    <SelectTrigger aria-label="City" className="w-48">
+      <SelectValue placeholder="Choose a city" />
+    </SelectTrigger>
+    <SelectContent>
+      <SelectInput aria-label="Search cities" placeholder="Search cities" />
+      <SelectEmpty>No cities found</SelectEmpty>
+      <SelectList>
+        <SelectItem value="paris" label="Paris">Paris</SelectItem>
+        <SelectItem value="tokyo" label="Tokyo">Tokyo</SelectItem>
+      </SelectList>
+    </SelectContent>
+  </Select>
+
+  ```jsx
+  <Select>
+    <SelectTrigger aria-label="City" className="w-48">
+      <SelectValue placeholder="Choose a city" />
+    </SelectTrigger>
+    <SelectContent>
+      <SelectInput aria-label="Search cities" placeholder="Search cities" />
+      <SelectEmpty>No cities found</SelectEmpty>
+      <SelectList>
+        <SelectItem value="paris" label="Paris">Paris</SelectItem>
+        <SelectItem value="tokyo" label="Tokyo">Tokyo</SelectItem>
+      </SelectList>
     </SelectContent>
   </Select>
   ```
@@ -259,7 +295,7 @@ To filter the options as the user types, use [Combobox](/docs/components/combobo
 ### SelectContent
 
 <PropertiesTable>
-  <PropertiesTable.Row name="alignItemWithTrigger" type="boolean">Aligns the selected item with the trigger (default: true)</PropertiesTable.Row>
+  <PropertiesTable.Row name="alignItemWithTrigger" type="boolean">Aligns the selected item with the trigger. Defaults to false with an explicit SelectList and true otherwise.</PropertiesTable.Row>
   <PropertiesTable.Row name="side" type="string">"top" | "right" | "bottom" | "left" (default: "bottom")</PropertiesTable.Row>
   <PropertiesTable.Row name="align" type="string">"start" | "center" | "end" (default: "center")</PropertiesTable.Row>
   <PropertiesTable.Row name="sideOffset" type="number">Distance from the trigger in pixels (default: 4)</PropertiesTable.Row>
@@ -268,6 +304,9 @@ To filter the options as the user types, use [Combobox](/docs/components/combobo
 ### Other parts
 
 <PropertiesTable>
+  <PropertiesTable.Row name="SelectInput" type="input">Searches the options in the popup</PropertiesTable.Row>
+  <PropertiesTable.Row name="SelectEmpty" type="div">Shown when the search has no matches</PropertiesTable.Row>
+  <PropertiesTable.Row name="SelectList" type="div">Scrollable list of options below the search field</PropertiesTable.Row>
   <PropertiesTable.Row name="SelectItem" type="UI SDK SelectItem">An option. `value` is required; `disabled` disables it</PropertiesTable.Row>
   <PropertiesTable.Row name="SelectGroup" type="UI SDK SelectGroup">Groups related items</PropertiesTable.Row>
   <PropertiesTable.Row name="SelectGroupLabel" type="UI SDK SelectGroupLabel">Heading for a group</PropertiesTable.Row>

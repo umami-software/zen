@@ -3,6 +3,7 @@ import type { VariantProps } from 'class-variance-authority';
 import type { ReactNode } from 'react';
 import type { PartProps } from '@/components/lib/parts';
 import { buttonVariants } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 
 export interface ToolbarProps extends PartProps<typeof SDK.Toolbar> {
@@ -86,6 +87,10 @@ export function ToolbarLink({ className, children, ...props }: ToolbarLinkProps)
       {children}
     </SDK.ToolbarLink>
   );
+}
+
+export function ToolbarInput({ render = <Input />, ...props }: PartProps<typeof SDK.ToolbarInput>) {
+  return <SDK.ToolbarInput render={render} {...props} />;
 }
 
 export interface ToolbarSeparatorProps extends PartProps<typeof SDK.ToolbarSeparator> {}

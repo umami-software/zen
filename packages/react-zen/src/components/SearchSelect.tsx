@@ -1,4 +1,3 @@
-import { ComboboxInput } from '@ui-sdk/react/combobox';
 import { XIcon } from 'lucide-react';
 import {
   type ComponentProps,
@@ -12,17 +11,18 @@ import {
   useState,
 } from 'react';
 import { useControllableState } from '@/components/hooks/useControllableState';
-import { assignRef, FieldAdapter, FieldWiringReset } from '@/components/lib/field';
+import { assignRef, FieldAdapter, FieldWiringReset, useFieldWiring } from '@/components/lib/field';
 import { SearchInput } from '@/components/SearchInput';
 import { Button } from '@/components/ui/button';
 import {
-  Combobox,
-  ComboboxContent,
-  ComboboxEmpty,
-  ComboboxItem,
-  ComboboxList,
-  ComboboxTrigger,
-} from '@/components/ui/combobox';
+  Select,
+  SelectContent,
+  SelectEmpty,
+  SelectInput,
+  SelectItem,
+  SelectList,
+  SelectTrigger,
+} from '@/components/ui/select';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
 
@@ -69,7 +69,7 @@ interface SearchSelectBaseProps {
   /** Maximum height of the option list. */
   maxHeight?: CSSProperties['maxHeight'];
   triggerProps?: Omit<ComponentProps<typeof Button>, 'children'>;
-  contentProps?: Omit<ComponentProps<typeof ComboboxContent>, 'children'>;
+  contentProps?: Omit<ComponentProps<typeof SelectContent>, 'children'>;
 }
 
 export interface SearchSelectSingleProps extends SearchSelectBaseProps {
@@ -149,7 +149,7 @@ export function SearchSelect(props: SearchSelectProps) {
     triggerProps,
     contentProps,
   } = props;
-  const ids = useMemo(() => items.map(item => item.id), [items]);
+  const outerField = useFieldWiring();
   const itemsById = useMemo(() => new Map(items.map(item => [item.id, item])), [items]);
   const [search, setSearch] = useState('');
   const [singleId, setSingleId] = useControllableState<string | null>({
@@ -207,8 +207,8 @@ export function SearchSelect(props: SearchSelectProps) {
   };
 
   const filterIds = useCallback(
-    (itemId: string, query: string) => {
-      const item = itemsById.get(itemId);
+    ({ value }: { value: string }, query: string) => {
+      const item = itemsById.get(value);
       return !query || !item || !filter || filter(item, query);
     },
     [itemsById, filter],
@@ -323,6 +323,13 @@ export function SearchSelect(props: SearchSelectProps) {
 
         const sharedTriggerAttrs = {
           id: fieldControl.id,
+          'aria-label':
+            triggerProps?.['aria-label'] ??
+            (fieldControl['aria-labelledby'] || label || outerField?.hasLabel
+              ? undefined
+              : typeof placeholder === 'string'
+                ? placeholder
+                : searchPlaceholder),
           'aria-invalid': fieldControl['aria-invalid'],
           'aria-describedby': fieldControl['aria-describedby'],
           'aria-labelledby': fieldControl['aria-labelledby'],
@@ -334,21 +341,13 @@ export function SearchSelect(props: SearchSelectProps) {
           <div
             className={cn('relative grid min-h-9 min-w-0 items-center', !hasOwnShell && className)}
           >
-            <ComboboxTrigger
+            <SelectTrigger
               render={
                 <Button
                   variant="outline"
                   data-zen="search-select"
                   {...triggerProps}
                   {...sharedTriggerAttrs}
-                  aria-label={
-                    triggerProps?.['aria-label'] ??
-                    (sharedTriggerAttrs['aria-labelledby']
-                      ? undefined
-                      : typeof placeholder === 'string'
-                        ? placeholder
-                        : searchPlaceholder)
-                  }
                   ref={handleTriggerRef}
                   className={cn(
                     'col-start-1 row-start-1 h-full w-full justify-end',
@@ -362,7 +361,7 @@ export function SearchSelect(props: SearchSelectProps) {
             </div>
           </div>
         ) : (
-          <ComboboxTrigger
+          <SelectTrigger
             render={
               <Button
                 variant="outline"
@@ -379,16 +378,15 @@ export function SearchSelect(props: SearchSelectProps) {
             }
           >
             {triggerContent}
-          </ComboboxTrigger>
+          </SelectTrigger>
         );
 
         return (
-          <Combobox<string, boolean>
+          <Select<string, boolean>
             name={name}
-            items={ids}
             multiple={Boolean(props.multiple)}
             value={rootValue}
-            filter={filter ? filterIds : null}
+            filter={filter ? filterIds : false}
             disabled={fieldControl.disabled}
             open={isOpen}
             itemToStringLabel={(itemId: string) => getItem(itemId)?.name ?? ''}
@@ -417,17 +415,21 @@ export function SearchSelect(props: SearchSelectProps) {
             }}
           >
             {trigger}
-            <ComboboxContent
-              anchor={triggerRef}
+            <SelectContent
+              align="start"
+              sideOffset={6}
               {...contentProps}
               ref={node => {
                 contentRef.current = node;
                 assignRef(contentProps?.ref, node);
               }}
-              className={cn('min-w-(--anchor-width)', contentProps?.className)}
+              className={cn(
+                'min-w-(--anchor-width) max-w-(--available-width)',
+                contentProps?.className,
+              )}
             >
               <FieldWiringReset>
-                <ComboboxInput
+                <SelectInput
                   autoFocus
                   aria-label={searchPlaceholder}
                   render={
@@ -439,7 +441,7 @@ export function SearchSelect(props: SearchSelectProps) {
                   }
                 />
               </FieldWiringReset>
-              {isLoading ? (
+              {isLoading && (
                 <div
                   data-slot="search-select-loading"
                   role="status"
@@ -452,29 +454,29 @@ export function SearchSelect(props: SearchSelectProps) {
                     </div>
                   ))}
                 </div>
-              ) : (
-                <>
-                  <ComboboxEmpty data-slot="search-select-empty">{emptyMessage}</ComboboxEmpty>
-                  <ComboboxList
-                    data-slot="search-select-list"
-                    style={maxHeight === undefined ? undefined : { maxHeight }}
-                  >
-                    {(itemId: string) => {
-                      const item = itemsById.get(itemId);
-
-                      return (
-                        item && (
-                          <ComboboxItem key={item.id} value={item.id} disabled={item.disabled}>
-                            {renderItem ? renderItem(item) : item.name}
-                          </ComboboxItem>
-                        )
-                      );
-                    }}
-                  </ComboboxList>
-                </>
               )}
-            </ComboboxContent>
-          </Combobox>
+              {!isLoading && (
+                <SelectEmpty data-slot="search-select-empty">{emptyMessage}</SelectEmpty>
+              )}
+              <SelectList
+                data-slot="search-select-list"
+                className="max-h-63 scroll-py-1 p-1 empty:p-0"
+                style={{ maxHeight }}
+              >
+                {!isLoading &&
+                  items.map(item => (
+                    <SelectItem
+                      key={item.id}
+                      value={item.id}
+                      label={item.name}
+                      disabled={item.disabled}
+                    >
+                      {renderItem ? renderItem(item) : item.name}
+                    </SelectItem>
+                  ))}
+              </SelectList>
+            </SelectContent>
+          </Select>
         );
       }}
     </FieldAdapter>

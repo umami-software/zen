@@ -3,7 +3,7 @@ title: Toolbar
 description: "A toolbar groups a set of buttons and controls with keyboard navigation between them."
 ---
 
-import { Example, Lucide, Toggle, Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator } from '../../../mdx-components';
+import { Example, Lucide, Toggle, Toolbar, ToolbarButton, ToolbarGroup, ToolbarInput, ToolbarSeparator } from '../../../mdx-components';
 
 A toolbar groups a set of buttons and controls with keyboard navigation between them. It is built on
 UI SDK's `Toolbar`, and `ToolbarButton` takes the Zen `Button` variants and sizes.
@@ -68,6 +68,24 @@ UI SDK's `Toolbar`, and `ToolbarButton` takes the Zen `Button` variants and size
     <ToolbarButton size="icon-sm" aria-label="Link" disabled>
       <Lucide.Link />
     </ToolbarButton>
+  </Toolbar>
+  ```
+</Example>
+
+## Text input
+
+Arrow keys move the caret inside `ToolbarInput`. At the edge of the text they move to the adjacent toolbar control.
+
+<Example>
+  <Toolbar aria-label="Find in page">
+    <ToolbarInput aria-label="Find" placeholder="Find" />
+    <ToolbarButton>Next</ToolbarButton>
+  </Toolbar>
+
+  ```jsx
+  <Toolbar aria-label="Find in page">
+    <ToolbarInput aria-label="Find" placeholder="Find" />
+    <ToolbarButton>Next</ToolbarButton>
   </Toolbar>
   ```
 </Example>

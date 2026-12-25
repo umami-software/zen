@@ -1,6 +1,5 @@
 import type { ComponentProps } from 'react';
 import { useFormContext } from 'react-hook-form';
-import { Spinner } from '@/components/Spinner';
 import { Button } from '@/components/ui/button';
 
 export interface FormSubmitButtonProps extends Omit<ComponentProps<typeof Button>, 'type'> {
@@ -18,7 +17,6 @@ export function FormSubmitButton({
   disabled,
   loading,
   requireValid = false,
-  children,
   ...props
 }: FormSubmitButtonProps) {
   const {
@@ -29,16 +27,5 @@ export function FormSubmitButton({
   const isDisabled =
     disabled ?? (requireValid ? !isDirty || !isValid || isSubmitting : isSubmitting);
 
-  return (
-    <Button
-      {...props}
-      type="submit"
-      data-loading={isLoading || undefined}
-      aria-busy={isLoading || undefined}
-      disabled={isDisabled || isLoading}
-    >
-      {isLoading && <Spinner data-icon="inline-start" />}
-      {children}
-    </Button>
-  );
+  return <Button {...props} type="submit" loading={isLoading} disabled={isDisabled} />;
 }

@@ -12,6 +12,7 @@ const CIRCUMFERENCE = RADIUS * 2 * Math.PI;
 export function ProgressCircle({
   className,
   showPercentage,
+  children,
   value,
   min = 0,
   max = 100,
@@ -32,6 +33,7 @@ export function ProgressCircle({
       max={max}
       className={cn('relative flex items-center justify-center', className)}
     >
+      {children}
       <svg
         viewBox="0 0 100 100"
         xmlns="http://www.w3.org/2000/svg"

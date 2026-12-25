@@ -2,6 +2,7 @@ import * as SDK from "@ui-sdk/react/dialog"
 import { cn } from "cn"
 import { XIcon } from "lucide-react"
 import type * as React from "react"
+import { dialogBackdrop, dialogSurface } from "@/components/lib/overlay"
 import type { PartProps } from "@/components/lib/parts"
 import { Button } from "@/components/ui/button"
 
@@ -22,13 +23,7 @@ function DialogBackdrop({
   ...props
 }: PartProps<typeof SDK.DialogBackdrop>) {
   return (
-    <SDK.DialogBackdrop
-      className={cn(
-        "fixed inset-0 isolate z-50 bg-black/50 duration-100 data-open:animate-in data-open:fade-in-0 data-ending-style:animate-out data-ending-style:fade-out-0",
-        className
-      )}
-      {...props}
-    />
+    <SDK.DialogBackdrop className={cn(dialogBackdrop, className)} {...props} />
   )
 }
 
@@ -45,7 +40,8 @@ function DialogContent({
       <DialogBackdrop />
       <SDK.DialogContent
         className={cn(
-          "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-6 rounded-xl bg-popover p-6 text-sm text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none sm:max-w-md data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-ending-style:animate-out data-ending-style:fade-out-0 data-ending-style:zoom-out-95",
+          dialogSurface,
+          "max-w-[calc(100%-2rem)] text-sm sm:max-w-md",
           className
         )}
         {...props}

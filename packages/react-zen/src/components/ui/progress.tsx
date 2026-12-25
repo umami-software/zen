@@ -1,13 +1,31 @@
 import * as SDK from "@ui-sdk/react/progress"
 import { cn } from "cn"
 import type { PartProps } from "@/components/lib/parts"
+import { ProgressCircle } from "@/components/ProgressCircle"
 
 function Progress({
   className,
   children,
   value,
+  variant = "linear",
+  showPercentage,
   ...props
-}: PartProps<typeof SDK.Progress>) {
+}: PartProps<typeof SDK.Progress> & {
+  variant?: "linear" | "circular"
+  showPercentage?: boolean
+}) {
+  if (variant === "circular") {
+    return (
+      <ProgressCircle
+        {...props}
+        value={value}
+        className={className}
+        showPercentage={showPercentage}
+      >
+        {children}
+      </ProgressCircle>
+    )
+  }
   return (
     <SDK.Progress
       value={value}
@@ -16,6 +34,7 @@ function Progress({
       {...props}
     >
       {children}
+      {showPercentage && value != null && <ProgressValue />}
       <ProgressTrack>
         <ProgressIndicator />
       </ProgressTrack>

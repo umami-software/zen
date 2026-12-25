@@ -3,7 +3,7 @@ title: Button
 description: "Displays a button or a component that looks like a button."
 ---
 
-import { Button, Example, Lucide, Spinner } from '../../../mdx-components';
+import { Button, Example, Lucide } from '../../../mdx-components';
 
 Displays a button or a component that looks like a button. `Button` is the Zen wrapper for the UI SDK `Button` primitive.
 
@@ -118,20 +118,13 @@ the padding on that side.
 
 ## Loading
 
-Render a `Spinner` and disable the button while an action is pending. `LoadingButton` wraps this
-pattern.
+Pass `loading` to disable the button and show a spinner while keeping its label.
 
 <Example direction="row">
-  <Button variant="outline" disabled>
-    <Spinner data-icon="inline-start" />
-    Submitting
-  </Button>
+  <Button variant="outline" loading>Submitting</Button>
 
   ```jsx
-  <Button variant="outline" disabled>
-    <Spinner data-icon="inline-start" />
-    Submitting
-  </Button>
+  <Button variant="outline" loading>Submitting</Button>
   ```
 </Example>
 
@@ -178,6 +171,7 @@ To style another element as a button without rendering `Button`, use `buttonVari
 <PropertiesTable>
   <PropertiesTable.Row name="variant" type="string">"default" | "secondary" | "outline" | "ghost" | "destructive" | "link" (default: "default")</PropertiesTable.Row>
   <PropertiesTable.Row name="size" type="string">"xs" | "sm" | "default" | "lg" | "icon" | "icon-xs" | "icon-sm" | "icon-lg" (default: "default")</PropertiesTable.Row>
+  <PropertiesTable.Row name="loading" type="boolean">Shows a spinner, sets aria-busy and disables the button</PropertiesTable.Row>
   <PropertiesTable.Row name="disabled" type="boolean">Disables the button</PropertiesTable.Row>
   <PropertiesTable.Row name="onClick" type="(event) => void">Called when the button is clicked</PropertiesTable.Row>
   <PropertiesTable.Row name="render" type="ReactElement | function">Replaces the rendered element, e.g. a link or a router link</PropertiesTable.Row>

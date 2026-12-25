@@ -56,6 +56,167 @@ try {
   await page.route('https://zen.test/', route =>
     route.fulfill({ body: '<!doctype html><main></main>', contentType: 'text/html' }),
   );
+  await fixture(`
+    <form onSubmit={event => { event.preventDefault(); window.password = new FormData(event.currentTarget).get('password') }}>
+      <Z.PasswordInput label="Secret" name="password" defaultValue="initial"
+        onChange={e=>window.changed=e.target.value} onValueChange={v=>window.value=v}
+        onRevealedChange={v=>(window.reveals??=[]).push(v)} />
+      <Z.Button type="submit">Sign in</Z.Button>
+      <Z.Button type="reset">Reset</Z.Button>
+    </form>
+    <Z.Button loading>Saving</Z.Button>
+    <Z.LoadingButton loading>Waiting</Z.LoadingButton>
+    <Z.Progress variant="circular" aria-label="Upload" value={42} showPercentage />
+    <Z.Popover><Z.PopoverTrigger>Options</Z.PopoverTrigger><Z.PopoverContent>
+      <Z.PopoverTitle>Choices</Z.PopoverTitle><Z.PopoverClose render={<Z.Button/>}>Done</Z.PopoverClose>
+    </Z.PopoverContent></Z.Popover>
+    <Z.HoverCard delay={0}><Z.HoverCardTrigger href="#profile" className={Z.buttonVariants({variant:"link"})}>Profile</Z.HoverCardTrigger>
+      <Z.HoverCardContent>Member details</Z.HoverCardContent></Z.HoverCard>
+    <Z.Toolbar aria-label="Tools"><Z.ToolbarButton>Find</Z.ToolbarButton><Z.ToolbarInput aria-label="Filter" /></Z.Toolbar>
+  `);
+  const secret = page.getByLabel('Secret', { exact: true });
+  await secret.fill('test123');
+  await secret.evaluate(el => el.setSelectionRange(2, 4));
+  await click('Show password');
+  assert.deepEqual(await secret.evaluate(el => [el.type, el.selectionStart, el.selectionEnd]), [
+    'text',
+    2,
+    4,
+  ]);
+  await click('Sign in');
+  assert.equal(await secret.getAttribute('type'), 'password');
+  assert.deepEqual(
+    await page.evaluate(() => [window.password, window.value, window.changed, window.reveals]),
+    ['test123', 'test123', 'test123', [true, false]],
+  );
+  await click('Show password');
+  await click('Reset');
+  await page.locator('input[name=password][type=password]').waitFor();
+  assert.equal(await secret.inputValue(), 'initial');
+  assert.equal(await secret.getAttribute('type'), 'password');
+  for (const name of ['Saving', 'Waiting']) {
+    const button = page.getByRole('button', { name });
+    assert(await button.isDisabled());
+    assert.equal(await button.getAttribute('aria-busy'), 'true');
+    assert.equal(await button.locator('[data-slot=spinner]').count(), 1);
+  }
+  await page.getByText('42%').waitFor();
+  await click('Options');
+  await click('Done');
+  await page.locator('[data-slot=popover-trigger]:focus').waitFor();
+  // WebKit skips links on plain Tab with its default keyboard settings.
+  await key(engine === 'webkit' ? 'Alt+Tab' : 'Tab');
+  await page.getByText('Member details').waitFor();
+  await key('Enter');
+  await page.waitForFunction(() => location.hash === '#profile');
+  await key('Escape');
+  await page.getByRole('button', { name: 'Find', exact: true }).focus();
+  await key('ArrowRight');
+  assert(await page.getByLabel('Filter').evaluate(el => el === document.activeElement));
+
+  await fixture(`<Z.Pagination pageCount={12} onPageChange={n=>window.pageNumber=n}/>
+    <Z.Pagination aria-label="Articles" total={22} pageSize={10} getHref={page=>'#page-'+page} />
+    <Z.Pagination aria-label="Legacy"><Z.PaginationList><Z.PaginationItem>
+      <Z.PaginationLink isActive href="#manual">Manual</Z.PaginationLink>
+    </Z.PaginationItem></Z.PaginationList></Z.Pagination>`);
+  const pages = page.getByRole('navigation', { name: 'pagination', exact: true });
+  assert(await pages.getByRole('button', { name: 'Go to previous page' }).isDisabled());
+  await click('Go to next page');
+  assert.equal(await pages.locator('[aria-current=page]').innerText(), '2');
+  assert.equal(await page.evaluate(() => window.pageNumber), 2);
+  await pages.getByText('12', { exact: true }).click();
+  assert(await pages.getByRole('button', { name: 'Go to next page' }).isDisabled());
+  assert.equal(
+    await page
+      .getByRole('navigation', { name: 'Articles' })
+      .getByText('3', { exact: true })
+      .getAttribute('href'),
+    '#page-3',
+  );
+  assert.equal(
+    await page.getByRole('link', { name: 'Manual' }).getAttribute('aria-current'),
+    'page',
+  );
+
+  await fixture(`<form><Z.Select name="city"><Z.SelectTrigger aria-label="City"><Z.SelectValue placeholder="City"/></Z.SelectTrigger>
+    <Z.SelectContent><Z.SelectInput aria-label="Search cities"/><Z.SelectEmpty>Nothing found</Z.SelectEmpty>
+      <Z.SelectList><Z.SelectItem value="pa" label="Paris">Paris</Z.SelectItem><Z.SelectItem value="ny" label="New York">New York</Z.SelectItem></Z.SelectList>
+    </Z.SelectContent></Z.Select>
+    <Z.SearchSelect multiple name="teams" placeholder="Teams" items={[{id:'b',name:'Beta'},{id:'a',name:'Alpha'}]}/>
+    </form>`);
+  await page.getByText('City', { exact: true }).click();
+  const citySearch = page.getByLabel('Search cities');
+  await citySearch.fill('none');
+  await page.getByText('Nothing found').waitFor();
+  await citySearch.fill('par');
+  await page.getByRole('option', { name: 'Paris', exact: true }).waitFor();
+  await key('ArrowDown');
+  await key('Enter');
+  await page.getByRole('combobox', { name: 'Teams' }).click();
+  await page.getByRole('option', { name: 'Alpha' }).click();
+  await page.getByRole('option', { name: 'Beta' }).click();
+  await key('Escape');
+  assert.deepEqual(await page.locator('form').evaluate(form => [...new FormData(form)]), [
+    ['city', 'pa'],
+    ['teams', 'a'],
+    ['teams', 'b'],
+  ]);
+  await fixture(
+    `
+    <Z.CopyButton value={() => 'button'} aria-label="Copy value" />
+    <Z.CodeBlockCopyButton value="code" aria-label="Copy code" />
+    <Z.TextInput label="Snippet" allowCopy defaultValue="original" />
+    <Z.ScrollArea className="h-32" scrollToEnd="Latest">
+      <div style={{height:800}}>Log</div>
+    </Z.ScrollArea>
+  `,
+    `Object.defineProperty(navigator, 'clipboard', { configurable:true, value:{writeText: async value => {
+    if(value === 'blocked') throw Error('Denied');
+    window.lastCopy = value;
+  }}})`,
+  );
+  await click('Copy value');
+  assert.equal(await page.evaluate(() => window.lastCopy), 'button');
+  await click('Copy code');
+  assert.equal(await page.evaluate(() => window.lastCopy), 'code');
+  await page.getByLabel('Snippet').fill('edited');
+  await click('Copy');
+  assert.equal(await page.evaluate(() => window.lastCopy), 'edited');
+  await page.getByLabel('Snippet').fill('blocked');
+  await click('Copy');
+  assert.equal(
+    await page.getByRole('button', { name: 'Copy', exact: true }).getAttribute('data-copied'),
+    null,
+  );
+  await click('Latest');
+  await page.waitForFunction(() => {
+    const viewport = document.querySelector('[data-slot=scroll-area-viewport]');
+    return (
+      viewport.scrollTop > 0 &&
+      viewport.scrollTop + viewport.clientHeight >= viewport.scrollHeight - 1
+    );
+  });
+  await page.getByText('Latest').waitFor({ state: 'hidden' });
+
+  await fixture(`
+    <Z.PasswordInput label="Locked" value="constant" revealed={false}
+      onRevealedChange={next=>window.visibilityRequest=next} />
+    <Z.Pagination pageCount={5} page={3} onPageChange={next=>window.pageRequest=next} />
+    <Z.SearchSelect label="Office" placeholder="Pick" items={[{id:'one',name:'North'},{id:'two',name:'South'}]}
+      renderItem={item=><strong>{item.name}</strong>} filter={(item,query)=>item.id.startsWith(query)} />
+  `);
+  await click('Show password');
+  assert.equal(await page.evaluate(() => window.visibilityRequest), true);
+  assert.equal(await page.getByLabel('Locked', { exact: true }).getAttribute('type'), 'password');
+  await click('Go to next page');
+  assert.equal(await page.evaluate(() => window.pageRequest), 4);
+  assert.equal(await page.locator('[aria-current=page]').innerText(), '3');
+  await page.getByRole('combobox', { name: 'Office' }).click();
+  await page.getByPlaceholder('Search').fill('tw');
+  await page.getByRole('option', { name: 'South' }).locator('strong').waitFor();
+  assert.equal(await page.getByRole('option').count(), 1);
+  await key('Escape');
+
   await fixture(`<Z.Button onClick={()=>{
     const { theme, setTheme } = Z.useTheme.getState();
     setTheme(theme === 'dark' ? 'light' : 'dark');
@@ -103,7 +264,7 @@ try {
   await page.getByText('City').click();
   await page.getByRole('option', { name: 'Athens' }).click();
   await page.getByText('Country').click();
-  const search = page.getByPlaceholder('Search');
+  const search = page.getByPlaceholder('Search').filter({ visible: true });
   await search.waitFor();
   assert(await search.evaluate(el => el === document.activeElement));
   await search.fill('ita');
@@ -188,7 +349,7 @@ try {
   }
   assert.equal(await page.evaluate(() => window.submitted), undefined);
   await page.getByText('Remote').click();
-  await page.getByPlaceholder('Search').fill('unmatched');
+  await page.getByPlaceholder('Search').filter({ visible: true }).fill('unmatched');
   assert.equal(await page.evaluate(() => window.query), 'unmatched');
   await page.getByRole('option', { name: 'Paris' }).click();
   await page.getByText('Paris', { exact: true }).first().waitFor();
@@ -440,7 +601,7 @@ try {
   await page.getByText('Find', { exact: true }).click();
   await page.getByRole('option', { name: 'First' }).waitFor();
   assert(await page.getByRole('option', { name: 'First' }).isDisabled());
-  await page.getByPlaceholder('Search').fill('absent');
+  await page.getByPlaceholder('Search').filter({ visible: true }).fill('absent');
   await page.getByText('No results found.').waitFor();
   await click('Clear search');
   await page.getByRole('option', { name: 'Second' }).waitFor();
@@ -604,7 +765,7 @@ try {
     await suggestions.waitFor({ state: 'hidden' });
 
     for (const [name, slot, expected] of [
-      ['Choose country', 'combobox-content', 300],
+      ['Choose country', 'select-content', 300],
       ['Choose city', 'select-content', 300],
       ['Select date', 'popover-content', 'calendar'],
       ['Details', 'popover-content', 288],
