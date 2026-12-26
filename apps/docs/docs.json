@@ -1,7 +1,7 @@
 {
 	"$schema": "./node_modules/@umami/shiso/docs.schema.json",
 	"name": "zen",
-	"description": "The design system and React components used by Umami.",
+	"description": "A modern UI foundation for React.",
 	"logo": { "light": "/logo.png", "invert": true },
 	"favicon": "/favicon.ico",
 	"search": { "provider": "pagefind" },

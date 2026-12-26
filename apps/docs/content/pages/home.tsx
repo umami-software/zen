@@ -4,7 +4,7 @@ import { BrushStrokeBackground } from '../../app/components/BrushStrokeBackgroun
 
 export const frontmatter = {
   title: 'Zen',
-  description: 'Umami’s design system for building consistent interfaces.',
+  description: 'A modern UI foundation for React.',
 };
 
 export default function HomePage() {
@@ -30,7 +30,7 @@ export default function HomePage() {
           align="center"
           style={{ maxWidth: '600px', textWrap: 'balance' }}
         >
-          Umami’s design system for building consistent interfaces.
+          A modern UI foundation for React.
         </Text>
         <Button render={<Link to="/docs" />}>
           Read the docs

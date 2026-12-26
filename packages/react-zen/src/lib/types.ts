@@ -1,4 +1,5 @@
 import type { borderRoles, surfaceRoles, textRoles } from './colorTokens';
+import type { ACCENT_COLORS, COLOR_SHADES } from './constants';
 
 export type Primitive = string | number | boolean | bigint | symbol | null | undefined;
 
@@ -10,42 +11,8 @@ export {
 } from './breakpoints';
 
 // Colors - semantic and Tailwind color names
-export type ColorName =
-  | 'gray'
-  | 'slate'
-  | 'zinc'
-  | 'neutral'
-  | 'stone'
-  | 'red'
-  | 'orange'
-  | 'amber'
-  | 'yellow'
-  | 'lime'
-  | 'green'
-  | 'emerald'
-  | 'teal'
-  | 'cyan'
-  | 'sky'
-  | 'blue'
-  | 'indigo'
-  | 'violet'
-  | 'purple'
-  | 'fuchsia'
-  | 'pink'
-  | 'rose';
-
-export type ColorShade =
-  | '50'
-  | '100'
-  | '200'
-  | '300'
-  | '400'
-  | '500'
-  | '600'
-  | '700'
-  | '800'
-  | '900'
-  | '950';
+export type ColorName = (typeof ACCENT_COLORS)[number];
+export type ColorShade = (typeof COLOR_SHADES)[number];
 
 // Tailwind color with shade (e.g., 'blue-500', 'red-300')
 export type TailwindColor = `${ColorName}-${ColorShade}`;

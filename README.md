@@ -1,8 +1,9 @@
 # Zen
 
-Zen is the design system and React component collection used by [Umami](https://umami.is).
-It contains the theme, layout primitives, controls, and interface patterns used across Umami
-products.
+A modern UI foundation for React.
+
+Zen brings together semantic theming, layout primitives, interactive controls and composed
+interface patterns in one cohesive package.
 
 Zen 2.0 uses React 19, [UI SDK](https://ui-sdk.dev/docs/react/components) and native CSS. Read the [2.0 migration guide](./MIGRATION-2.0.md)
 before upgrading.
@@ -16,8 +17,8 @@ before upgrading.
 - Zen maintains the interactive controls and their public parts
 - Layout and typography primitives with style props (Box, Row, Column, Grid, Text, Heading)
 - Fields, react-hook-form forms, DataTable, toasts and other Zen components
-- Semantic surface, text and border colors with light and dark modes and seven palettes
-  (neutral, stone, zinc, mauve, olive, mist, taupe)
+- Semantic surface, text and border colors with light and dark modes and nine palettes
+  (gray, slate, mauve, blush, taupe, sand, olive, sage, mist)
 
 ## Installation
 
@@ -56,7 +57,7 @@ import { Button, ZenProvider } from '@umami/react-zen';
 
 export function App() {
   return (
-    <ZenProvider palette="neutral">
+    <ZenProvider palette="gray">
       <Button>Save</Button>
     </ZenProvider>
   );
@@ -65,7 +66,7 @@ export function App() {
 
 Use `.dark` for dark mode. Color props supply the role, so
 `<Box backgroundColor="accent" color="on-accent" />` uses `--surface-accent` and
-`--text-on-accent`. Accent is the brand color. Use `hover` for highlights and `selected` for selection.
+`--text-on-accent`. Use `hover` for highlights and `selected` for selection.
 Override the [semantic tokens](./packages/react-zen/src/styles/tokens.css) on `:root` and `.dark`.
 Both stylesheet options include them. For variables alone, import `@umami/react-zen/tokens.css`.
 Zen uses your app's `--font-sans`.

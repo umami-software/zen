@@ -17,7 +17,7 @@ A text element with comprehensive typography controls including size, color, wei
 
 ## Colors
 
-`color` takes a [text token](/docs/design/colors) or a Tailwind palette color.
+`color` takes a [text token](/docs/design/colors) or a fixed palette color.
 Use `accent` for brand text, `on-accent` for text on a brand fill and `muted` for secondary text.
 Palette colors are a name (`"red"`, the 500 shade) or a name with a shade (`"red-500"`).
 
@@ -445,7 +445,7 @@ Text defaults to `size="sm"` (14px by default). Explicit `size="base"` uses `--f
 ## Component props
 
 <PropertiesTable>
-  <PropertiesTable.Row name="color" type="FontColor">true | TextColorToken | ColorName | TailwindColor | "transparent"</PropertiesTable.Row>
+  <PropertiesTable.Row name="color" type="FontColor">true | TextColorToken | PaletteColor</PropertiesTable.Row>
   <PropertiesTable.Row name="size" type="Responsive<FontSize>">"xs" | "sm" | "base" | "lg" | "xl" | ... | "9xl"</PropertiesTable.Row>
   <PropertiesTable.Row name="weight" type="Responsive<FontWeight>">"thin" | "light" | "normal" | "medium" | "semibold" | "bold" | ...</PropertiesTable.Row>
   <PropertiesTable.Row name="align" type="Responsive<TextAlign>">"left" | "center" | "right"</PropertiesTable.Row>
@@ -462,7 +462,7 @@ Text defaults to `size="sm"` (14px by default). Explicit `size="base"` uses `--f
   <PropertiesTable.Row name="underline" type="Responsive<boolean>">Underline text decoration</PropertiesTable.Row>
   <PropertiesTable.Row name="strikethrough" type="Responsive<boolean>">Line-through text decoration</PropertiesTable.Row>
   <PropertiesTable.Row name="decorationStyle" type="Responsive<TextDecorationStyle>">"solid" | "double" | "dotted" | "dashed" | "wavy"</PropertiesTable.Row>
-  <PropertiesTable.Row name="decorationColor" type="FontColor">TextColorToken | ColorName | TailwindColor</PropertiesTable.Row>
+  <PropertiesTable.Row name="decorationColor" type="FontColor">TextColorToken | PaletteColor</PropertiesTable.Row>
   <PropertiesTable.Row name="as" type="TextElement">"span" | "div" | "label" | "p" | "h1" | ... | "code" | "blockquote"</PropertiesTable.Row>
   <PropertiesTable.Row name="render" type="RenderProp">Render prop for polymorphism</PropertiesTable.Row>
 </PropertiesTable>

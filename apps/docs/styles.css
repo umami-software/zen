@@ -14,8 +14,14 @@
    in the correct order. */
 @source "./node_modules/@umami/shiso/dist";
 
-/* Shiso's navigation still uses
-   the old accent classes for transient highlights. Keep those rules out of demos. */
+/* Shiso's sidebar links change only the text on hover. Zen's accent text
+   assumes a brand background, so use the hover colors within docs navigation. */
+nav:not(.not-prose *) {
+  --sidebar-accent: var(--surface-hover);
+  --sidebar-accent-foreground: var(--text-on-hover);
+}
+
+/* Keep Shiso's other accent highlights out of live demos. */
 .hover\:bg-accent:hover:not(.not-prose *),
 .max-lg\:hover\:bg-accent:hover:not(.not-prose *),
 .focus\:bg-accent:focus:not(.not-prose *) {

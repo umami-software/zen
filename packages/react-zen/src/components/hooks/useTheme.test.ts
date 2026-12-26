@@ -205,14 +205,21 @@ describe('theme preference store', () => {
     assert.equal(env.store.getState().palette, 'olive');
   });
 
+  it('defaults to gray when a saved palette is no longer available', () => {
+    const env = createFakeEnv({ stored: { 'zen.palette': 'stone' } });
+    assert.equal(env.store.getState().palette, 'gray');
+    env.store.getState().initPalette();
+    assert.equal(env.attrs.get('data-palette'), 'gray');
+  });
+
   it('degrades gracefully when storage throws', () => {
     const env = createFakeEnv({ systemDark: true, throwingStorage: true });
     assert.doesNotThrow(() => {
       env.store.getState().initTheme();
       env.store.getState().setTheme('light');
-      env.store.getState().setPalette('zinc');
+      env.store.getState().setPalette('slate');
     });
     assert.equal(env.store.getState().theme, 'light');
-    assert.equal(env.store.getState().palette, 'zinc');
+    assert.equal(env.store.getState().palette, 'slate');
   });
 });

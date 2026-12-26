@@ -43,7 +43,7 @@ Wrap your app with `ZenProvider`:
 import { ZenProvider } from '@umami/react-zen';
 
 function App({ children }) {
-  return <ZenProvider palette="neutral">{children}</ZenProvider>;
+  return <ZenProvider palette="gray">{children}</ZenProvider>;
 }
 ```
 
@@ -53,7 +53,7 @@ function App({ children }) {
 |------|--------|-------------|
 | `theme` | `'light'` \| `'dark'` | Force a theme |
 | `colorScheme` | `'light'` \| `'dark'` \| `'system'` | Initial scheme when nothing is stored |
-| `palette` | `'neutral'` \| `'stone'` \| `'zinc'` \| `'mauve'` \| `'olive'` \| `'mist'` \| `'taupe'` | Color palette |
+| `palette` | `'gray'` \| `'slate'` \| `'mauve'` \| `'blush'` \| `'taupe'` \| `'sand'` \| `'olive'` \| `'sage'` \| `'mist'` | Color palette |
 | `toast` | `{ duration?: number, position?: ... }` | Toast defaults |
 | `tooltip` | `TooltipProvider` props (`delay`, `closeDelay`) | Shared tooltip settings |
 
@@ -62,10 +62,10 @@ function App({ children }) {
 ## Theme
 
 - Use semantic CSS variables such as `--surface-canvas`, `--text-default` and `--border-default`.
-  Accent means brand. Pair `--surface-accent` with `--text-on-accent`. Use `--surface-hover` for
+  Pair `--surface-accent` with `--text-on-accent`. Use `--surface-hover` for
   highlights and `--surface-selected` for selection. Keep raw palette values out of components.
 - **Dark mode** is the `.dark` class (on `<html>`, or any ancestor). `data-theme` is not used.
-- **Palettes** are selected with `<html data-palette="zinc">` (or `ZenProvider palette`).
+- **Palettes** are selected with `<html data-palette="slate">` (or `ZenProvider palette`).
 - **Fonts**: Zen ships none. Components inherit the app font; set `--font-sans` / `--font-mono`
   on `:root` after importing Zen.
 - Override the semantic variables on `:root` and `.dark` after importing Zen's stylesheet.

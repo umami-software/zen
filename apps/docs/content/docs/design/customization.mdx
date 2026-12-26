@@ -3,9 +3,12 @@ title: Customization
 description: "Customize Zen by overriding semantic CSS variables."
 ---
 
-Zen separates raw palette values from the roles components use. A palette provides
-`--color-base-50` through `--color-base-950`. Components read [semantic colors](/docs/design/colors)
-such as `--surface-card`, `--text-muted` and `--border-focus`.
+Zen is customized through standard CSS variables rather than theme objects or build-time
+configuration. Components read [semantic tokens](/docs/design/colors) instead of raw values,
+so overriding a small set of variables updates colors, radii, typography and elevation across
+every component at once. Derived values such as corner radius scales and interactive states
+recalculate automatically from those base tokens, and overrides can be scoped globally or to
+a single section of your app.
 
 ## Overriding variables
 
@@ -40,7 +43,7 @@ For a local override inside an existing theme, set each value the section needs.
 }
 ```
 
-Both Zen stylesheets include the tokens. For standalone CSS without components or Tailwind,
+Zen's stylesheet includes the tokens. For standalone tokens without components,
 import `@umami/react-zen/tokens.css` and apply `.dark` and `data-palette` yourself.
 
 ## Migrating existing themes

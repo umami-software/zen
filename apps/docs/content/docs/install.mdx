@@ -22,19 +22,6 @@ import '@umami/react-zen/styles.css';
 It includes the UI SDK layer, theme tokens, components and responsive style props.
 `styles.full.css` remains available as an alias. Use one of the two imports.
 
-### Optional Tailwind CSS v4 integration
-
-If your app uses Tailwind utilities, use this import order in your main stylesheet.
-The adapter maps utilities such as `bg-accent`, `text-on-accent` and `border-focus`
-to Zen tokens. Tailwind only needs to scan your application code.
-
-```css
-@import "@umami/react-zen/layer.css";
-@import "tailwindcss";
-@import "@umami/react-zen/styles.css";
-@import "@umami/react-zen/tailwind.css";
-```
-
 ## Add ZenProvider
 
 Wrap your application with `ZenProvider`. It applies the theme and palette, and provides toasts and
@@ -54,7 +41,7 @@ export default function App({ children }) {
 |------|------|---------|-------------|
 | `theme` | `'light' \| 'dark'` | | Force a theme. Otherwise the stored preference, then `colorScheme`, then the system preference is used. |
 | `colorScheme` | `'light' \| 'dark' \| 'system'` | | Initial color scheme when no theme is stored |
-| `palette` | `'neutral' \| 'stone' \| 'zinc' \| 'mauve' \| 'olive' \| 'mist' \| 'taupe'` | `'neutral'` | Color palette. See [Themes](/docs/design/themes). |
+| `palette` | `'gray' \| 'slate' \| 'mauve' \| 'blush' \| 'taupe' \| 'sand' \| 'olive' \| 'sage' \| 'mist'` | `'gray'` | Color palette. See [Themes](/docs/design/themes). |
 | `toast` | `ToasterProps` | `{ duration: 3000 }` | Toast notification settings |
 | `tooltip` | `TooltipProvider` props | | Shared tooltip settings (`delay`, `closeDelay`) |
 

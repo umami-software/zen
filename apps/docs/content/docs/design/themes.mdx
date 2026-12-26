@@ -1,14 +1,15 @@
 ---
 title: Themes
-description: "Light and dark mode, plus seven built-in color palettes."
+description: "Light and dark mode, plus nine built-in color palettes."
 ---
 
 import { Example, PaletteSwatchesExample, PaletteSwitcher } from '../../../mdx-components';
 
-Zen resolves semantic CSS variables using two settings.
-
-- **Dark mode** follows the `.dark` class on the document or a local container.
-- **Palettes** use the `data-palette` attribute to set the neutral ramp.
+Zen separates brightness from color tone so light mode, dark mode and neutral palettes can
+change independently without modifying components. Dark mode adjusts contrast across every
+surface, text and border token, while a palette shifts the undertone of the entire neutral
+scale. Because both are driven by CSS variables, themes can apply globally or to an isolated
+section of the page.
 
 ## Setup
 
@@ -30,7 +31,7 @@ function App() {
 ## Dark mode
 
 Dark mode is the `.dark` class on an ancestor element, usually `<html>`. Any element inside a `.dark`
-element uses the dark values of every token. The optional Tailwind adapter uses the same class for `dark:`.
+element uses the dark values of every token.
 
 ```html
 <html class="dark">
@@ -114,7 +115,7 @@ function Appearance() {
 ## Color palettes
 
 The palette sets the tint of every neutral color: backgrounds, text, borders, secondary surfaces and the
-default accent color. There are seven palettes.
+default accent color. There are nine palettes.
 
 <Example>
   <PaletteSwitcher />
@@ -123,13 +124,15 @@ default accent color. There are seven palettes.
 
 | Palette | Description |
 | --- | --- |
-| neutral | Pure gray with no tint (default) |
-| stone | Warm gray |
-| zinc | Cool gray with a slight blue undertone |
+| gray | Pure gray with no tint (default) |
+| slate | Gray with a blue undertone |
 | mauve | Gray with a purple undertone |
-| olive | Gray with a yellow-green undertone |
-| mist | Gray with a blue-teal undertone |
+| blush | Gray with a pink undertone |
 | taupe | Gray with a brown undertone |
+| sand | Gray with a golden undertone |
+| olive | Gray with a yellow-green undertone |
+| sage | Gray with a green undertone |
+| mist | Gray with a blue-teal undertone |
 
 ### Setting the palette
 
@@ -137,7 +140,7 @@ Set the palette with `ZenProvider`, with `useTheme`, or by writing the attribute
 
 ```jsx
 // Via provider
-<ZenProvider palette="zinc">
+<ZenProvider palette="slate">
   <YourApp />
 </ZenProvider>
 
@@ -147,7 +150,7 @@ setPalette('mauve');
 ```
 
 ```html
-<html data-palette="stone" class="dark">
+<html data-palette="taupe" class="dark">
 ```
 
 The palette is saved to `localStorage` under the key `zen.palette`. The exported `PALETTES` constant

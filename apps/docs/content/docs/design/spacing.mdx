@@ -5,7 +5,11 @@ description: "Spacing defines values that are used in margin, padding and gap pr
 
 import { Box, Column, Example, ExampleBox, Label, Row, Text } from '../../../mdx-components';
 
-Spacing defines values that are used in `margin`, `padding` and `gap` properties. The default unit is `--spacing` (0.25rem). For example, `padding="4"` uses `--space-4` (1rem) and `gap="1.5"` uses `--space-1_5` (0.375rem).
+Consistent spacing gives layouts a predictable visual rhythm and keeps components aligned
+without relying on arbitrary pixel values. Zen builds its spacing scale from a single base
+unit so padding, margins, gaps and control dimensions step up in uniform increments. All
+layout primitives share this scale and support responsive values, making it straightforward
+to adjust density across screen sizes.
 
 <Example>
   <Column gap="6">
@@ -62,6 +66,9 @@ Spacing defines values that are used in `margin`, `padding` and `gap` properties
 </Example>
 
 ## Spacing values
+
+Each step multiplies the base `--spacing` unit (`0.25rem`). For example, `padding="4"` uses
+`--space-4` (`1rem`) and `gap="1.5"` uses `--space-1_5` (`0.375rem`).
 
 | Value | Size |
 | --- | --- |

@@ -1,9 +1,17 @@
-export const ACCENT_COLORS = [
+export const PALETTES = [
   'gray',
   'slate',
-  'zinc',
-  'neutral',
-  'stone',
+  'mauve',
+  'blush',
+  'taupe',
+  'sand',
+  'olive',
+  'sage',
+  'mist',
+] as const;
+
+export const ACCENT_COLORS = [
+  ...PALETTES,
   'red',
   'orange',
   'amber',
@@ -21,6 +29,21 @@ export const ACCENT_COLORS = [
   'fuchsia',
   'pink',
   'rose',
+] as const;
+
+export const COLOR_SHADES = [
+  '50',
+  '75',
+  '100',
+  '200',
+  '300',
+  '400',
+  '500',
+  '600',
+  '700',
+  '800',
+  '900',
+  '950',
 ] as const;
 
 // shadcn theme color tokens plus Zen status extensions (see src/styles/theme.css)

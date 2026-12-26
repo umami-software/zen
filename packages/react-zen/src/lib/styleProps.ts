@@ -215,9 +215,10 @@ function colorValue(role: keyof typeof roleColors, value?: string | boolean, svg
   const token = value === true ? fallback : value;
   if (roles.some(name => name === token)) return `var(--${role}-${token})`;
   if (tokens.has(token)) return `var(--${token})`;
-  const [name, shade = '500', extra] = token.split('-');
-  if (extra !== undefined || !Object.hasOwn(palette, name) || !Object.hasOwn(palette[name], shade))
-    return;
+  const separator = Object.hasOwn(palette, token) ? -1 : token.lastIndexOf('-');
+  const name = separator < 0 ? token : token.slice(0, separator);
+  const shade = separator < 0 ? '500' : token.slice(separator + 1);
+  if (!Object.hasOwn(palette, name) || !Object.hasOwn(palette[name], shade)) return;
   return svg ? palette[name][shade] : `var(--color-${name}-${shade})`;
 }
 

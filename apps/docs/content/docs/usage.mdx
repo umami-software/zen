@@ -242,8 +242,7 @@ Most style props accept responsive objects. Use `base` for mobile-first styles:
 ### Using className
 
 Add application styles with `className`. Unlayered CSS overrides Zen's component and style
-prop layers. Inline `style` takes precedence over both. Tailwind utilities also work when
-your application builds them.
+prop layers. Inline `style` takes precedence over both.
 
 ```jsx
 <Box padding="4" border className="preview">Hover me</Box>
@@ -362,7 +361,7 @@ Color props take a [theme token](/docs/design/colors) name. Tokens adapt to dark
 | `border`, `input` | Borders and form control borders |
 | `destructive`, `success`, `warning`, `info` | Status colors |
 
-Tailwind palette colors such as `blue-500` work too, but don't change with the theme.
+Fixed palette colors such as `blue-500` work too, but don't change with the theme.
 
 ## Composition Examples
 

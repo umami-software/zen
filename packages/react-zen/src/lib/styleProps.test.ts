@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
+import { PALETTES } from '../components/hooks/useTheme';
 import { responsiveCSS } from '../styles/responsive';
 import { borderRoles, surfaceRoles, textRoles } from './colorTokens';
 import { palette } from './palette';
 import { getCssColorValue, resolveStyleProps } from './styleProps';
+import type { TailwindColor } from './types';
 
 describe('resolveStyleProps', () => {
   it('resolves secondary fills independently of muted text and borders', () => {
@@ -140,14 +142,17 @@ describe('resolveStyleProps', () => {
       '--zen-base-padding': 'var(--space-4)',
     });
   });
-  it('resolves SVG colors including compatibility aliases and fixed sRGB values', () => {
+  it('resolves SVG colors including compatibility aliases and fixed OKLCH values', () => {
     assert.equal(getCssColorValue(true), 'var(--text-default)');
     assert.equal(getCssColorValue('accent'), 'var(--text-accent)');
     assert.equal(getCssColorValue('on-danger-tint'), 'var(--text-on-danger-tint)');
     assert.equal(getCssColorValue('primary'), 'var(--primary)');
     assert.equal(getCssColorValue('transparent'), 'transparent');
-    assert.equal(getCssColorValue('blue'), '#3b82f6');
-    assert.equal(getCssColorValue('red-600'), '#dc2626');
+    assert.equal(getCssColorValue('blue'), 'oklch(62.3% 0.214 259.815)');
+    assert.equal(getCssColorValue('red-600'), 'oklch(57.7% 0.245 27.325)');
+    assert.equal(getCssColorValue('blush'), 'oklch(55.6% 0.0272 355)');
+    assert.equal(getCssColorValue('blush-75'), 'oklch(97.8% 0.0026 355)');
+    assert.equal(getCssColorValue('blush-75-100'), undefined);
     assert.equal(getCssColorValue(undefined), undefined);
   });
   it('provides CSS variables for the public palette and keeps the optional adapter in sync', () => {
@@ -157,7 +162,16 @@ describe('resolveStyleProps', () => {
     for (const [color, shades] of Object.entries(palette)) {
       for (const shade of Object.keys(shades)) {
         const token = `--color-${color}-${shade}`;
-        assert.ok(css.includes(`${token}:`), token);
+        assert.ok(css.includes(`${token}: ${shades[shade]};`), token);
+        assert.deepEqual(resolveStyleProps({ color: `${color}-${shade}` as TailwindColor }).style, {
+          '--zen-base-color': `var(${token})`,
+        });
+      }
+    }
+    for (const name of PALETTES) {
+      const block = css.split(`[data-palette="${name}"] {`)[1].split('}')[0];
+      for (const shade of Object.keys(palette[name])) {
+        assert.ok(block.includes(`--color-base-${shade}: var(--color-${name}-${shade});`));
       }
     }
     const adapter = read('tailwind');

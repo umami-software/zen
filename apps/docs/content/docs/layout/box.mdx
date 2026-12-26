@@ -124,7 +124,7 @@ For example, `backgroundColor="accent"` uses `--surface-accent` while `color="ac
 `--text-accent`. Pair a brand fill with `color="on-accent"`. Passing `true` uses
 `text-default`, `bg-secondary` or `border-default`.
 
-Any Tailwind palette color also works, either as a name (`"blue"`, the 500 shade) or with a shade
+Any fixed palette color also works, either as a name (`"blue"`, the 500 shade) or with a shade
 (`"blue-100"`), as does `"transparent"`.
 
 <Example>
@@ -175,11 +175,11 @@ regardless of the page theme.
   <PropertiesTable.Row name="spaceX" type="Responsive<Spacing>">Horizontal space between children</PropertiesTable.Row>
   <PropertiesTable.Row name="spaceY" type="Responsive<Spacing>">Vertical space between children</PropertiesTable.Row>
   <PropertiesTable.Row name="position" type="Responsive<Position>">"static" | "relative" | "absolute" | "fixed" | "sticky"</PropertiesTable.Row>
-  <PropertiesTable.Row name="color" type="FontColor">true | TextColorToken | ColorName | TailwindColor | "transparent"</PropertiesTable.Row>
-  <PropertiesTable.Row name="backgroundColor" type="BackgroundColor">true | BackgroundColorToken | ColorName | TailwindColor | "transparent"</PropertiesTable.Row>
+  <PropertiesTable.Row name="color" type="FontColor">true | TextColorToken | PaletteColor</PropertiesTable.Row>
+  <PropertiesTable.Row name="backgroundColor" type="BackgroundColor">true | BackgroundColorToken | PaletteColor</PropertiesTable.Row>
   <PropertiesTable.Row name="textAlign" type="Responsive<TextAlign>">"left" | "center" | "right"</PropertiesTable.Row>
   <PropertiesTable.Row name="border" type="Responsive<Border>">true | "top" | "right" | "bottom" | "left" | "none"</PropertiesTable.Row>
-  <PropertiesTable.Row name="borderColor" type="BorderColor">true | BorderColorToken | ColorName | TailwindColor | "transparent"</PropertiesTable.Row>
+  <PropertiesTable.Row name="borderColor" type="BorderColor">true | BorderColorToken | PaletteColor</PropertiesTable.Row>
   <PropertiesTable.Row name="borderWidth" type="Responsive<BorderWidth>">"sm" | "md" | "lg" | "xl"</PropertiesTable.Row>
   <PropertiesTable.Row name="borderRadius" type="Responsive<BorderRadius>">true | "none" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "full"</PropertiesTable.Row>
   <PropertiesTable.Row name="shadow" type="Responsive<BoxShadow>">true | "none" | "sm" | "md" | "lg" | "xl" | "2xl" | "inner"</PropertiesTable.Row>

@@ -34,7 +34,7 @@ export function SaveButton() {
 
 const configCode = `export default {
   name: 'zen',
-  theme: 'neutral',
+  theme: 'gray',
   darkMode: 'class',
   plugins: [],
 };

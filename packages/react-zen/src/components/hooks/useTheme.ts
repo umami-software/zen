@@ -1,11 +1,11 @@
 import { useEffect, useLayoutEffect } from 'react';
 import { create } from 'zustand';
+import { PALETTES } from '../../lib/constants';
 
 export type Theme = 'light' | 'dark';
 export type ThemeMode = 'light' | 'dark' | 'system';
-export type Palette = 'neutral' | 'stone' | 'zinc' | 'mauve' | 'olive' | 'mist' | 'taupe';
-
-export const PALETTES: Palette[] = ['neutral', 'stone', 'zinc', 'mauve', 'olive', 'mist', 'taupe'];
+export { PALETTES };
+export type Palette = (typeof PALETTES)[number];
 
 const VALID_MODES = new Set<ThemeMode>(['light', 'dark', 'system']);
 
@@ -144,7 +144,7 @@ export function createThemeStore(env: ThemeEnvironment = {}) {
 
   const getStoredPalette = (): Palette => {
     const stored = readStorage(PALETTE_STORAGE_KEY) as Palette | null;
-    return stored && PALETTES.includes(stored) ? stored : 'neutral';
+    return stored && PALETTES.includes(stored) ? stored : 'gray';
   };
 
   const getThemeFromDOM = (): Theme => {
@@ -153,7 +153,7 @@ export function createThemeStore(env: ThemeEnvironment = {}) {
 
   const getPaletteFromDOM = (): Palette => {
     const palette = getRootElement()?.getAttribute('data-palette') as Palette | null;
-    return palette && PALETTES.includes(palette) ? palette : 'neutral';
+    return palette && PALETTES.includes(palette) ? palette : 'gray';
   };
 
   const applyTheme = (theme: Theme) => {
@@ -207,7 +207,7 @@ export function createThemeStore(env: ThemeEnvironment = {}) {
     return {
       theme: 'light',
       mode: 'system',
-      palette: 'neutral',
+      palette: 'gray',
       setTheme: theme => {
         applyMode(theme, true);
       },

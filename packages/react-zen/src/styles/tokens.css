@@ -2,116 +2,261 @@
 :root {
   --color-white: #fff;
   --color-black: #000;
-  --color-red-600: oklch(0.577 0.245 27.325);
-  --color-red-400: oklch(0.704 0.191 22.216);
-  --color-green-600: oklch(0.627 0.194 149.214);
-  --color-green-400: oklch(0.792 0.209 151.711);
-  --color-amber-500: oklch(0.769 0.188 70.08);
-  --color-amber-600: oklch(0.666 0.179 58.318);
-  --color-amber-400: oklch(0.828 0.189 84.429);
-  --color-blue-600: oklch(0.546 0.245 262.881);
-  --color-blue-400: oklch(0.707 0.165 254.624);
+  --color-red-400: oklch(70.4% 0.191 22.216);
+  --color-red-600: oklch(57.7% 0.245 27.325);
+  --color-amber-400: oklch(82.8% 0.189 84.429);
+  --color-amber-500: oklch(76.9% 0.188 70.08);
+  --color-amber-600: oklch(66.6% 0.179 58.318);
+  --color-green-400: oklch(79.2% 0.209 151.711);
+  --color-green-600: oklch(62.7% 0.194 149.214);
+  --color-blue-400: oklch(70.7% 0.165 254.624);
+  --color-blue-600: oklch(54.6% 0.245 262.881);
+  --color-gray-50: oklch(98.5% 0 0);
+  --color-gray-75: oklch(97.8% 0 0);
+  --color-gray-100: oklch(97% 0 0);
+  --color-gray-200: oklch(92.2% 0 0);
+  --color-gray-300: oklch(87% 0 0);
+  --color-gray-400: oklch(70.8% 0 0);
+  --color-gray-500: oklch(55.6% 0 0);
+  --color-gray-600: oklch(43.9% 0 0);
+  --color-gray-700: oklch(37.1% 0 0);
+  --color-gray-800: oklch(26.9% 0 0);
+  --color-gray-900: oklch(20.5% 0 0);
+  --color-gray-950: oklch(14.5% 0 0);
+  --color-slate-50: oklch(98.5% 0.0024 255);
+  --color-slate-75: oklch(97.8% 0.0036 255);
+  --color-slate-100: oklch(97% 0.0048 255);
+  --color-slate-200: oklch(92.2% 0.0096 255);
+  --color-slate-300: oklch(87% 0.0156 255);
+  --color-slate-400: oklch(70.8% 0.0276 255);
+  --color-slate-500: oklch(55.6% 0.0384 255);
+  --color-slate-600: oklch(43.9% 0.0384 255);
+  --color-slate-700: oklch(37.1% 0.0348 255);
+  --color-slate-800: oklch(26.9% 0.0276 255);
+  --color-slate-900: oklch(20.5% 0.0216 255);
+  --color-slate-950: oklch(14.5% 0.0144 255);
+  --color-mauve-50: oklch(98.5% 0.002 305);
+  --color-mauve-75: oklch(97.8% 0.003 305);
+  --color-mauve-100: oklch(97% 0.004 305);
+  --color-mauve-200: oklch(92.2% 0.008 305);
+  --color-mauve-300: oklch(87% 0.013 305);
+  --color-mauve-400: oklch(70.8% 0.023 305);
+  --color-mauve-500: oklch(55.6% 0.032 305);
+  --color-mauve-600: oklch(43.9% 0.032 305);
+  --color-mauve-700: oklch(37.1% 0.029 305);
+  --color-mauve-800: oklch(26.9% 0.023 305);
+  --color-mauve-900: oklch(20.5% 0.018 305);
+  --color-mauve-950: oklch(14.5% 0.012 305);
+  --color-blush-50: oklch(98.5% 0.0017 355);
+  --color-blush-75: oklch(97.8% 0.0026 355);
+  --color-blush-100: oklch(97% 0.0034 355);
+  --color-blush-200: oklch(92.2% 0.0068 355);
+  --color-blush-300: oklch(87% 0.011 355);
+  --color-blush-400: oklch(70.8% 0.0195 355);
+  --color-blush-500: oklch(55.6% 0.0272 355);
+  --color-blush-600: oklch(43.9% 0.0272 355);
+  --color-blush-700: oklch(37.1% 0.0247 355);
+  --color-blush-800: oklch(26.9% 0.0195 355);
+  --color-blush-900: oklch(20.5% 0.0153 355);
+  --color-blush-950: oklch(14.5% 0.0102 355);
+  --color-taupe-50: oklch(98.5% 0.002 50);
+  --color-taupe-75: oklch(97.8% 0.003 50);
+  --color-taupe-100: oklch(97% 0.004 50);
+  --color-taupe-200: oklch(92.2% 0.008 50);
+  --color-taupe-300: oklch(87% 0.013 50);
+  --color-taupe-400: oklch(70.8% 0.023 50);
+  --color-taupe-500: oklch(55.6% 0.032 50);
+  --color-taupe-600: oklch(43.9% 0.032 50);
+  --color-taupe-700: oklch(37.1% 0.029 50);
+  --color-taupe-800: oklch(26.9% 0.023 50);
+  --color-taupe-900: oklch(20.5% 0.018 50);
+  --color-taupe-950: oklch(14.5% 0.012 50);
+  --color-sand-50: oklch(98.5% 0.002 90);
+  --color-sand-75: oklch(97.8% 0.003 90);
+  --color-sand-100: oklch(97% 0.004 90);
+  --color-sand-200: oklch(92.2% 0.008 90);
+  --color-sand-300: oklch(87% 0.013 90);
+  --color-sand-400: oklch(70.8% 0.023 90);
+  --color-sand-500: oklch(55.6% 0.032 90);
+  --color-sand-600: oklch(43.9% 0.032 90);
+  --color-sand-700: oklch(37.1% 0.029 90);
+  --color-sand-800: oklch(26.9% 0.023 90);
+  --color-sand-900: oklch(20.5% 0.018 90);
+  --color-sand-950: oklch(14.5% 0.012 90);
+  --color-olive-50: oklch(98.5% 0.002 120);
+  --color-olive-75: oklch(97.8% 0.003 120);
+  --color-olive-100: oklch(97% 0.004 120);
+  --color-olive-200: oklch(92.2% 0.008 120);
+  --color-olive-300: oklch(87% 0.013 120);
+  --color-olive-400: oklch(70.8% 0.023 120);
+  --color-olive-500: oklch(55.6% 0.032 120);
+  --color-olive-600: oklch(43.9% 0.032 120);
+  --color-olive-700: oklch(37.1% 0.029 120);
+  --color-olive-800: oklch(26.9% 0.023 120);
+  --color-olive-900: oklch(20.5% 0.018 120);
+  --color-olive-950: oklch(14.5% 0.012 120);
+  --color-sage-50: oklch(98.5% 0.002 155);
+  --color-sage-75: oklch(97.8% 0.003 155);
+  --color-sage-100: oklch(97% 0.004 155);
+  --color-sage-200: oklch(92.2% 0.008 155);
+  --color-sage-300: oklch(87% 0.013 155);
+  --color-sage-400: oklch(70.8% 0.023 155);
+  --color-sage-500: oklch(55.6% 0.032 155);
+  --color-sage-600: oklch(43.9% 0.032 155);
+  --color-sage-700: oklch(37.1% 0.029 155);
+  --color-sage-800: oklch(26.9% 0.023 155);
+  --color-sage-900: oklch(20.5% 0.018 155);
+  --color-sage-950: oklch(14.5% 0.012 155);
+  --color-mist-50: oklch(98.5% 0.002 205);
+  --color-mist-75: oklch(97.8% 0.003 205);
+  --color-mist-100: oklch(97% 0.004 205);
+  --color-mist-200: oklch(92.2% 0.008 205);
+  --color-mist-300: oklch(87% 0.013 205);
+  --color-mist-400: oklch(70.8% 0.023 205);
+  --color-mist-500: oklch(55.6% 0.032 205);
+  --color-mist-600: oklch(43.9% 0.032 205);
+  --color-mist-700: oklch(37.1% 0.029 205);
+  --color-mist-800: oklch(26.9% 0.023 205);
+  --color-mist-900: oklch(20.5% 0.018 205);
+  --color-mist-950: oklch(14.5% 0.012 205);
   --color-white-10: oklch(1 0 0 / 10%);
   --color-white-15: oklch(1 0 0 / 15%);
 }
 
 :root,
-[data-palette="neutral"] {
-  --color-base-50: oklch(0.985 0 0);
-  --color-base-100: oklch(0.97 0 0);
-  --color-base-200: oklch(0.922 0 0);
-  --color-base-300: oklch(0.87 0 0);
-  --color-base-400: oklch(0.708 0 0);
-  --color-base-500: oklch(0.556 0 0);
-  --color-base-600: oklch(0.439 0 0);
-  --color-base-700: oklch(0.371 0 0);
-  --color-base-800: oklch(0.269 0 0);
-  --color-base-900: oklch(0.205 0 0);
-  --color-base-950: oklch(0.145 0 0);
+[data-palette="gray"] {
+  --color-base-50: var(--color-gray-50);
+  --color-base-75: var(--color-gray-75);
+  --color-base-100: var(--color-gray-100);
+  --color-base-200: var(--color-gray-200);
+  --color-base-300: var(--color-gray-300);
+  --color-base-400: var(--color-gray-400);
+  --color-base-500: var(--color-gray-500);
+  --color-base-600: var(--color-gray-600);
+  --color-base-700: var(--color-gray-700);
+  --color-base-800: var(--color-gray-800);
+  --color-base-900: var(--color-gray-900);
+  --color-base-950: var(--color-gray-950);
 }
 
-[data-palette="stone"] {
-  --color-base-50: oklch(0.985 0.001 106.423);
-  --color-base-100: oklch(0.97 0.001 106.424);
-  --color-base-200: oklch(0.923 0.003 48.717);
-  --color-base-300: oklch(0.869 0.005 56.366);
-  --color-base-400: oklch(0.709 0.01 56.259);
-  --color-base-500: oklch(0.553 0.013 58.071);
-  --color-base-600: oklch(0.444 0.011 73.639);
-  --color-base-700: oklch(0.374 0.01 67.558);
-  --color-base-800: oklch(0.268 0.007 34.298);
-  --color-base-900: oklch(0.216 0.006 56.043);
-  --color-base-950: oklch(0.147 0.004 49.25);
-}
-
-[data-palette="zinc"] {
-  --color-base-50: oklch(0.985 0 0);
-  --color-base-100: oklch(0.967 0.001 286.375);
-  --color-base-200: oklch(0.92 0.004 286.32);
-  --color-base-300: oklch(0.871 0.006 286.286);
-  --color-base-400: oklch(0.705 0.015 286.067);
-  --color-base-500: oklch(0.552 0.016 285.938);
-  --color-base-600: oklch(0.442 0.017 285.786);
-  --color-base-700: oklch(0.37 0.013 285.805);
-  --color-base-800: oklch(0.274 0.006 286.033);
-  --color-base-900: oklch(0.21 0.006 285.885);
-  --color-base-950: oklch(0.141 0.005 285.823);
+[data-palette="slate"] {
+  --color-base-50: var(--color-slate-50);
+  --color-base-75: var(--color-slate-75);
+  --color-base-100: var(--color-slate-100);
+  --color-base-200: var(--color-slate-200);
+  --color-base-300: var(--color-slate-300);
+  --color-base-400: var(--color-slate-400);
+  --color-base-500: var(--color-slate-500);
+  --color-base-600: var(--color-slate-600);
+  --color-base-700: var(--color-slate-700);
+  --color-base-800: var(--color-slate-800);
+  --color-base-900: var(--color-slate-900);
+  --color-base-950: var(--color-slate-950);
 }
 
 [data-palette="mauve"] {
-  --color-base-50: oklch(0.985 0 0);
-  --color-base-100: oklch(0.96 0.003 325.6);
-  --color-base-200: oklch(0.922 0.005 325.62);
-  --color-base-300: oklch(0.865 0.012 325.68);
-  --color-base-400: oklch(0.711 0.019 323.02);
-  --color-base-500: oklch(0.542 0.034 322.5);
-  --color-base-600: oklch(0.435 0.029 321.78);
-  --color-base-700: oklch(0.364 0.029 323.89);
-  --color-base-800: oklch(0.263 0.024 320.12);
-  --color-base-900: oklch(0.212 0.019 322.12);
-  --color-base-950: oklch(0.145 0.008 326);
+  --color-base-50: var(--color-mauve-50);
+  --color-base-75: var(--color-mauve-75);
+  --color-base-100: var(--color-mauve-100);
+  --color-base-200: var(--color-mauve-200);
+  --color-base-300: var(--color-mauve-300);
+  --color-base-400: var(--color-mauve-400);
+  --color-base-500: var(--color-mauve-500);
+  --color-base-600: var(--color-mauve-600);
+  --color-base-700: var(--color-mauve-700);
+  --color-base-800: var(--color-mauve-800);
+  --color-base-900: var(--color-mauve-900);
+  --color-base-950: var(--color-mauve-950);
 }
 
-[data-palette="olive"] {
-  --color-base-50: oklch(0.988 0.003 106.5);
-  --color-base-100: oklch(0.966 0.005 106.5);
-  --color-base-200: oklch(0.93 0.007 106.5);
-  --color-base-300: oklch(0.88 0.011 106.6);
-  --color-base-400: oklch(0.737 0.021 106.9);
-  --color-base-500: oklch(0.58 0.031 107.3);
-  --color-base-600: oklch(0.466 0.025 107.3);
-  --color-base-700: oklch(0.394 0.023 107.4);
-  --color-base-800: oklch(0.286 0.016 107.4);
-  --color-base-900: oklch(0.228 0.013 107.4);
-  --color-base-950: oklch(0.153 0.006 107.1);
-}
-
-[data-palette="mist"] {
-  --color-base-50: oklch(0.987 0.002 197.1);
-  --color-base-100: oklch(0.963 0.002 197.1);
-  --color-base-200: oklch(0.925 0.005 214.3);
-  --color-base-300: oklch(0.872 0.007 219.6);
-  --color-base-400: oklch(0.723 0.014 214.4);
-  --color-base-500: oklch(0.56 0.021 213.5);
-  --color-base-600: oklch(0.45 0.017 213.2);
-  --color-base-700: oklch(0.378 0.015 216);
-  --color-base-800: oklch(0.275 0.011 216.9);
-  --color-base-900: oklch(0.218 0.008 223.9);
-  --color-base-950: oklch(0.148 0.004 228.8);
+[data-palette="blush"] {
+  --color-base-50: var(--color-blush-50);
+  --color-base-75: var(--color-blush-75);
+  --color-base-100: var(--color-blush-100);
+  --color-base-200: var(--color-blush-200);
+  --color-base-300: var(--color-blush-300);
+  --color-base-400: var(--color-blush-400);
+  --color-base-500: var(--color-blush-500);
+  --color-base-600: var(--color-blush-600);
+  --color-base-700: var(--color-blush-700);
+  --color-base-800: var(--color-blush-800);
+  --color-base-900: var(--color-blush-900);
+  --color-base-950: var(--color-blush-950);
 }
 
 [data-palette="taupe"] {
-  --color-base-50: oklch(0.986 0.002 67.8);
-  --color-base-100: oklch(0.96 0.002 17.2);
-  --color-base-200: oklch(0.922 0.005 34.3);
-  --color-base-300: oklch(0.868 0.007 39.5);
-  --color-base-400: oklch(0.714 0.014 41.2);
-  --color-base-500: oklch(0.547 0.021 43.1);
-  --color-base-600: oklch(0.438 0.017 39.3);
-  --color-base-700: oklch(0.367 0.016 35.7);
-  --color-base-800: oklch(0.268 0.011 36.5);
-  --color-base-900: oklch(0.214 0.009 43.1);
-  --color-base-950: oklch(0.147 0.004 49.3);
+  --color-base-50: var(--color-taupe-50);
+  --color-base-75: var(--color-taupe-75);
+  --color-base-100: var(--color-taupe-100);
+  --color-base-200: var(--color-taupe-200);
+  --color-base-300: var(--color-taupe-300);
+  --color-base-400: var(--color-taupe-400);
+  --color-base-500: var(--color-taupe-500);
+  --color-base-600: var(--color-taupe-600);
+  --color-base-700: var(--color-taupe-700);
+  --color-base-800: var(--color-taupe-800);
+  --color-base-900: var(--color-taupe-900);
+  --color-base-950: var(--color-taupe-950);
+}
+
+[data-palette="sand"] {
+  --color-base-50: var(--color-sand-50);
+  --color-base-75: var(--color-sand-75);
+  --color-base-100: var(--color-sand-100);
+  --color-base-200: var(--color-sand-200);
+  --color-base-300: var(--color-sand-300);
+  --color-base-400: var(--color-sand-400);
+  --color-base-500: var(--color-sand-500);
+  --color-base-600: var(--color-sand-600);
+  --color-base-700: var(--color-sand-700);
+  --color-base-800: var(--color-sand-800);
+  --color-base-900: var(--color-sand-900);
+  --color-base-950: var(--color-sand-950);
+}
+
+[data-palette="olive"] {
+  --color-base-50: var(--color-olive-50);
+  --color-base-75: var(--color-olive-75);
+  --color-base-100: var(--color-olive-100);
+  --color-base-200: var(--color-olive-200);
+  --color-base-300: var(--color-olive-300);
+  --color-base-400: var(--color-olive-400);
+  --color-base-500: var(--color-olive-500);
+  --color-base-600: var(--color-olive-600);
+  --color-base-700: var(--color-olive-700);
+  --color-base-800: var(--color-olive-800);
+  --color-base-900: var(--color-olive-900);
+  --color-base-950: var(--color-olive-950);
+}
+
+[data-palette="sage"] {
+  --color-base-50: var(--color-sage-50);
+  --color-base-75: var(--color-sage-75);
+  --color-base-100: var(--color-sage-100);
+  --color-base-200: var(--color-sage-200);
+  --color-base-300: var(--color-sage-300);
+  --color-base-400: var(--color-sage-400);
+  --color-base-500: var(--color-sage-500);
+  --color-base-600: var(--color-sage-600);
+  --color-base-700: var(--color-sage-700);
+  --color-base-800: var(--color-sage-800);
+  --color-base-900: var(--color-sage-900);
+  --color-base-950: var(--color-sage-950);
+}
+
+[data-palette="mist"] {
+  --color-base-50: var(--color-mist-50);
+  --color-base-75: var(--color-mist-75);
+  --color-base-100: var(--color-mist-100);
+  --color-base-200: var(--color-mist-200);
+  --color-base-300: var(--color-mist-300);
+  --color-base-400: var(--color-mist-400);
+  --color-base-500: var(--color-mist-500);
+  --color-base-600: var(--color-mist-600);
+  --color-base-700: var(--color-mist-700);
+  --color-base-800: var(--color-mist-800);
+  --color-base-900: var(--color-mist-900);
+  --color-base-950: var(--color-mist-950);
 }
 
 /* Resolve references at every theme boundary, including a dark Box inside a palette. */

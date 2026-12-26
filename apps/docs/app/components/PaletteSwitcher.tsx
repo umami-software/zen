@@ -8,13 +8,15 @@ interface PaletteSwitcherProps {
 }
 
 const PALETTE_LABELS: Record<Palette, string> = {
-  neutral: 'Neutral',
-  stone: 'Stone',
-  zinc: 'Zinc',
+  gray: 'Gray',
+  slate: 'Slate',
   mauve: 'Mauve',
-  olive: 'Olive',
-  mist: 'Mist',
+  blush: 'Blush',
   taupe: 'Taupe',
+  sand: 'Sand',
+  olive: 'Olive',
+  sage: 'Sage',
+  mist: 'Mist',
 };
 
 export function PaletteSwitcher({ className }: PaletteSwitcherProps) {
@@ -25,7 +27,7 @@ export function PaletteSwitcher({ className }: PaletteSwitcherProps) {
     setMounted(true);
   }, []);
 
-  const currentPalette = mounted ? palette : 'neutral';
+  const currentPalette = mounted ? palette : 'gray';
 
   return (
     <div

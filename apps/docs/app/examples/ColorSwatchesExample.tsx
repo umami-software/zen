@@ -1,54 +1,16 @@
 'use client';
 
 import { Box, Column, Row, Text } from '@umami/react-zen';
-
-const COLORS = [
-  'slate',
-  'gray',
-  'zinc',
-  'neutral',
-  'stone',
-  'red',
-  'orange',
-  'amber',
-  'yellow',
-  'lime',
-  'green',
-  'emerald',
-  'teal',
-  'cyan',
-  'sky',
-  'blue',
-  'indigo',
-  'violet',
-  'purple',
-  'fuchsia',
-  'pink',
-  'rose',
-] as const;
-
-const SHADES = [
-  '50',
-  '100',
-  '200',
-  '300',
-  '400',
-  '500',
-  '600',
-  '700',
-  '800',
-  '900',
-  '950',
-] as const;
+import { ACCENT_COLORS, COLOR_SHADES } from '../../../../packages/react-zen/src/lib/constants';
 
 export function ColorSwatchesExample() {
   return (
     <Column gap="3">
-      {COLORS.map(color => (
+      {ACCENT_COLORS.map(color => (
         <Row key={color} gap="1" alignItems="center">
-          <Text style={{ width: 70 }}>{color}</Text>
+          <Text style={{ width: 85 }}>{color}</Text>
           <Row gap="1">
-            {SHADES.map(shade => (
+            {COLOR_SHADES.map(shade => (
               <Box
                 key={shade}
                 width="8"

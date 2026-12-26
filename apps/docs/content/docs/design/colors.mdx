@@ -6,9 +6,10 @@ description: "Choose a surface, text or border color by its role."
 import { AccentColorsExample, Box, ColorSwatchesExample, Example, Icon, Lucide, Text } from '../../../mdx-components';
 import { ThemeTokensExample } from '../../../app/examples/ThemeTokensExample';
 
-**Accent is the brand color.** Use it for primary actions, links and checked controls.
-Use `hover` to highlight an item under the pointer or keyboard cursor and `selected` for
-a persistent selection. These colors can change independently.
+Zen organizes colors by role for surfaces, text and borders rather than raw color values.
+Theme tokens map each role to a CSS variable that adapts automatically to light mode,
+dark mode and the active palette. When a color should stay the same across themes,
+Zen also provides a fixed palette of named colors and shades.
 
 ## Theme tokens
 
@@ -19,11 +20,11 @@ a persistent selection. These colors can change independently.
 Each color prop supplies the first part of the CSS variable name. The same role works
 in [light and dark modes](/docs/design/themes).
 
-| Prop | Example | CSS variable | Optional Tailwind utility |
-| --- | --- | --- | --- |
-| `backgroundColor` | `accent` | `--surface-accent` | `bg-accent` |
-| `color` | `on-accent` | `--text-on-accent` | `text-on-accent` |
-| `borderColor` | `accent` | `--border-accent` | `border-accent` |
+| Prop | Example | CSS variable |
+| --- | --- | --- |
+| `backgroundColor` | `accent` | `--surface-accent` |
+| `color` | `on-accent` | `--text-on-accent` |
+| `borderColor` | `accent` | `--border-accent` |
 
 ## Color props
 
@@ -48,7 +49,7 @@ in [light and dark modes](/docs/design/themes).
 Use `elevated` for floating panels such as dialogs and menus. Use `secondary` for fills such as
 secondary buttons and dialog footers. Pair it with `on-secondary` for readable text.
 Your theme determines how the secondary surface looks in each mode.
-Reserve `hover` for interactive highlights.
+Reserve `hover` for interactive highlights and `selected` for persistent selections.
 
 All three roles also accept `accent`, `danger`, `success`, `warning` and `info`.
 For each, use the matching text and surface together.
@@ -67,8 +68,8 @@ to override the variables.
 
 ## Fixed palette colors
 
-A named palette color works in a color prop, with or without a shade (50–950). Without a shade, 500 is
-used.
+Each of the 26 colors has 12 shades from 50 to 950, including 75 between 50 and 100.
+Use a name like `blush` for shade 500 or specify a shade like `blush-75`.
 
 <Example direction="row" wrap="wrap">
   <AccentColorsExample />
