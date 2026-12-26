@@ -17,7 +17,7 @@ Status lights are used to color code categories and labels commonly found in dat
 
 ## Variants
 
-The variants use the theme's `success`, `warning`, `destructive` and `info` tokens.
+The `destructive` variant uses `--surface-danger`. The other status colors use the matching success, warning and info surfaces.
 
 <Example direction="column">
   <StatusLight variant="success">Success</StatusLight>
@@ -39,11 +39,11 @@ The variants use the theme's `success`, `warning`, `destructive` and `info` toke
 
 <Example direction="column">
   <StatusLight color="#8b5cf6">Purple</StatusLight>
-  <StatusLight color="var(--chart-2)">Chart 2</StatusLight>
+  <StatusLight color="var(--color-base-500)">Base 500</StatusLight>
 
   ```jsx
   <StatusLight color="#8b5cf6">Purple</StatusLight>
-  <StatusLight color="var(--chart-2)">Chart 2</StatusLight>
+  <StatusLight color="var(--color-base-500)">Base 500</StatusLight>
   ```
 </Example>
 

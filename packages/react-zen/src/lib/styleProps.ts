@@ -29,7 +29,6 @@ import type {
   GridColumns,
   GridDisplay,
   GridRows,
-  GridTemplateAreas,
   Height,
   JustifyContent,
   JustifyItems,
@@ -132,7 +131,7 @@ export interface StyleProps {
   autoFlow?: Responsive<GridAutoFlow>;
   rows?: Responsive<GridRows | string>;
   columns?: Responsive<GridColumns | string>;
-  areas?: GridTemplateAreas;
+  areas?: string;
   gridArea?: string;
   gridRow?: string;
   gridColumn?: string;
@@ -170,51 +169,18 @@ export interface ResolvedStyles {
   style?: CSSProperties;
 }
 
-const textColorTokens = new Set<string>([
-  ...textRoles,
-  'foreground',
-  'primary',
-  'primary-foreground',
-  'secondary-foreground',
-  'accent-foreground',
-  'background',
-  'card-foreground',
-  'popover-foreground',
-  'destructive',
-]);
-
-const backgroundColorTokens = new Set<string>([
-  ...surfaceRoles,
-  'background',
-  'page',
-  'popover',
-  'primary',
-  'foreground',
-  'sidebar',
-  'destructive',
-]);
-
-const borderColorTokens = new Set<string>([
-  ...borderRoles,
-  'border',
-  'ring',
-  'primary',
-  'destructive',
-]);
-
 const roleColors = {
-  text: { roles: textRoles, tokens: textColorTokens, fallback: 'default' },
-  surface: { roles: surfaceRoles, tokens: backgroundColorTokens, fallback: 'secondary' },
-  border: { roles: borderRoles, tokens: borderColorTokens, fallback: 'default' },
+  text: { roles: textRoles, fallback: 'default' },
+  surface: { roles: surfaceRoles, fallback: 'secondary' },
+  border: { roles: borderRoles, fallback: 'default' },
 };
 
 function colorValue(role: keyof typeof roleColors, value?: string | boolean, svg = false) {
   if (!value) return;
   if (value === 'transparent') return value;
-  const { roles, tokens, fallback } = roleColors[role];
+  const { roles, fallback } = roleColors[role];
   const token = value === true ? fallback : value;
   if (roles.some(name => name === token)) return `var(--${role}-${token})`;
-  if (tokens.has(token)) return `var(--${token})`;
   const separator = Object.hasOwn(palette, token) ? -1 : token.lastIndexOf('-');
   const name = separator < 0 ? token : token.slice(0, separator);
   const shade = separator < 0 ? '500' : token.slice(separator + 1);
@@ -222,7 +188,7 @@ function colorValue(role: keyof typeof roleColors, value?: string | boolean, svg
   return svg ? palette[name][shade] : `var(--color-${name}-${shade})`;
 }
 
-export function getCssColorValue(value: FontColor | string | undefined) {
+export function getCssColorValue(value: FontColor | undefined) {
   return colorValue('text', value, true);
 }
 

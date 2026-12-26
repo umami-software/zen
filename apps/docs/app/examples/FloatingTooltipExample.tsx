@@ -15,7 +15,7 @@ export function FloatingTooltipExample() {
         onMouseLeave={() => setShow(false)}
       />
       <FloatingTooltip open={show}>
-        <Text color="background">Hello</Text>
+        <Text color="on-inverse">Hello</Text>
       </FloatingTooltip>
     </>
   );

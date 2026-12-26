@@ -26,7 +26,7 @@ The codemod fixes the changes that would otherwise **compile but behave differen
 
 ## Setup
 
-- **Styles:** keep importing `@umami/react-zen/styles.css` (Tailwind apps) or `styles.full.css`.
+- **Styles:** Tailwind apps on 1.x should import `@umami/react-zen/styles.css`.
   The `@umami/react-zen/tailwind-preset` export is removed. Tailwind apps must `@source` the zen
   `dist` folder.
 - **Tokens:** shadcn variables (`--background`, `--foreground`, `--primary`, `--muted`,

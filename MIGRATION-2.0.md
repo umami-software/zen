@@ -15,7 +15,6 @@ import '@umami/react-zen/styles.css';
 ```
 
 It includes the UI SDK layer, theme tokens, components and responsive style props.
-`styles.full.css` remains available as an alias. Use one of the two imports.
 
 ### Optional Tailwind CSS v4 integration
 
@@ -75,10 +74,19 @@ Update both the surface and its text. The prop names supply the role, so use
 | Border, input and ring | `--border-default`, `--border-input`, `--border-focus` | `border-default`, `border-input`, `ring-focus` |
 | Destructive action | `--surface-danger`, `--text-on-danger` | `bg-danger text-on-danger` |
 
-Older props such as `primary` and `destructive` remain accepted. Legacy variables such as
-`--primary` read from the new tokens. Move custom overrides to the new names so they affect
-Zen controls. Replace old shadcn `hover:bg-accent` with `hover:bg-hover` in shared styles.
-Button and Badge variant names are unchanged.
+Use the role names in color props, CSS overrides and Tailwind utilities. The old names are
+removed. For example, replace `color="primary"` with `color="accent"`, `color="destructive"`
+with `color="danger"`, and `borderColor="ring"` with `borderColor="focus"`.
+Component variants such as `<Button variant="destructive">` are independent of color props.
+
+For chart series, replace `--chart-1` through `--chart-5` with the corresponding
+`--color-base-300`, `--color-base-500`, `--color-base-600`, `--color-base-700` and
+`--color-base-800`. Sidebar colors use the standard surface, text and border variables.
+
+## Layout types
+
+Use `Breakpoint` for responsive keys. Replace `GridTemplateColumns`, `GridTemplateRows` and
+`GridTemplateAreas` with `GridProps['columns']`, `GridProps['rows']` and `GridProps['areas']`.
 
 ## Component names
 
@@ -111,7 +119,7 @@ const toasts = useToasts();
 
 ### Theme controls
 
-Remove imports of `ThemeButton`, `ThemeSwitcher` and their props types. Use `useTheme` inside your own controls. Use `useInitTheme()` or keep `ZenProvider` to restore saved preferences.
+Remove imports of `ThemeButton`, `ThemeSwitcher` and their props types. Use `useTheme` inside your own controls. Call `useInitTheme()` once or use `ZenProvider` to restore saved preferences. The store no longer exposes `ensureInitialized()`. It reads the mode from `theme` and ignores `theme-mode`.
 
 ```tsx
 function ThemeToggle() {

@@ -68,7 +68,7 @@ function SidebarFrame({ className, ...props }: ComponentProps<typeof SidebarProv
     <SidebarProvider
       {...props}
       className={[
-        'relative h-[28rem] min-h-0 w-full overflow-hidden rounded-lg border border-border text-left',
+        'relative h-[28rem] min-h-0 w-full overflow-hidden rounded-lg border border-default text-left',
         className,
       ]
         .filter(Boolean)
@@ -93,12 +93,12 @@ function DemoSidebar({
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" tooltip="Acme Inc">
-              <div className="flex aspect-square size-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
+              <div className="flex aspect-square size-8 items-center justify-center rounded-md bg-accent text-on-accent">
                 <Globe />
               </div>
               <div className="grid flex-1 text-left leading-tight">
                 <span className="truncate font-medium">Acme Inc</span>
-                <span className="truncate text-xs text-muted-foreground">Analytics</span>
+                <span className="truncate text-xs text-muted">Analytics</span>
               </div>
               <ChevronsUpDown className="ml-auto" />
             </SidebarMenuButton>
@@ -185,7 +185,7 @@ function DemoSidebar({
               </div>
               <div className="grid flex-1 text-left leading-tight">
                 <span className="truncate font-medium">Jane Doe</span>
-                <span className="truncate text-xs text-muted-foreground">jane@example.com</span>
+                <span className="truncate text-xs text-muted">jane@example.com</span>
               </div>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -199,7 +199,7 @@ function DemoSidebar({
 function DemoInset({ active, ...props }: ComponentProps<typeof SidebarInset> & { active: string }) {
   return (
     <SidebarInset {...props}>
-      <header className="flex h-12 shrink-0 items-center gap-2 border-b border-border px-3">
+      <header className="flex h-12 shrink-0 items-center gap-2 border-b border-default px-3">
         <SidebarTrigger />
         <Separator orientation="vertical" className="data-vertical:h-4 data-vertical:self-center" />
         <span className="text-sm font-medium">{active}</span>
@@ -315,7 +315,7 @@ export function SidebarSkeletonExample() {
     <SidebarProvider className="min-h-0 w-auto">
       <Sidebar
         collapsible="none"
-        className="h-auto rounded-lg border border-border bg-background text-left"
+        className="h-auto rounded-lg border border-default bg-base text-left"
       >
         <SidebarContent>
           <SidebarGroup>

@@ -20,8 +20,8 @@ const visits = [
 ];
 
 const visitsConfig = {
-  desktop: { label: 'Desktop', color: 'var(--chart-1)' },
-  mobile: { label: 'Mobile', color: 'var(--chart-2)' },
+  desktop: { label: 'Desktop', color: 'var(--color-base-300)' },
+  mobile: { label: 'Mobile', color: 'var(--color-base-500)' },
 } satisfies ChartConfig;
 
 const shortMonth = (value: string) => value.slice(0, 3);

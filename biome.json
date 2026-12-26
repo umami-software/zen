@@ -6,7 +6,13 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!!**/dist", "!styles.full.css", "!packages/react-zen/src/components/hooks/use-highlighted-code.ts", "!packages/react-zen/src/lib/highlighter.tsx", "!packages/react-zen/codemods/__fixtures__"]
+    "includes": [
+      "**",
+      "!!**/dist",
+      "!packages/react-zen/src/components/hooks/use-highlighted-code.ts",
+      "!packages/react-zen/src/lib/highlighter.tsx",
+      "!packages/react-zen/codemods/__fixtures__"
+    ]
   },
   "overrides": [
     {

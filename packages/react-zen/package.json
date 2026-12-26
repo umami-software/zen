@@ -21,7 +21,6 @@
     "src/styles/tailwind.css",
     "styles.css",
     "layer.css",
-    "styles.full.css",
     "THIRD_PARTY_NOTICES"
   ],
   "exports": {
@@ -33,7 +32,6 @@
     "./tokens.css": "./src/styles/tokens.css",
     "./layer.css": "./layer.css",
     "./styles.css": "./styles.css",
-    "./styles.full.css": "./styles.full.css",
     "./tailwind.css": "./src/styles/tailwind.css"
   },
   "scripts": {

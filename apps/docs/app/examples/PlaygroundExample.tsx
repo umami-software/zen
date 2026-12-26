@@ -707,8 +707,8 @@ export function PlaygroundExample() {
                 <Box borderColor="input" border borderRadius padding="3">
                   <Text>Input border</Text>
                 </Box>
-                <Box borderColor="ring" border borderRadius padding="3">
-                  <Text>Ring border</Text>
+                <Box borderColor="focus" border borderRadius padding="3">
+                  <Text>Focus border</Text>
                 </Box>
               </Row>
             </Column>

@@ -28,10 +28,6 @@ function createFakeEnv(
       if (options.throwingStorage) throw new Error('Storage denied');
       data.set(key, value);
     },
-    removeItem: key => {
-      if (options.throwingStorage) throw new Error('Storage denied');
-      data.delete(key);
-    },
   };
 
   const mediaQuery: ThemeMediaQueryLike = {
@@ -134,20 +130,17 @@ describe('theme preference store', () => {
     assert.equal(env.classes.has('dark'), false);
   });
 
-  it('migrates legacy two-key theme-mode=system + theme=light format and retires theme-mode', () => {
+  it('uses only the theme key and leaves unrelated preferences untouched', () => {
     const env = createFakeEnv({
       stored: { 'theme-mode': 'system', theme: 'light' },
       systemDark: true,
     });
     env.store.getState().initTheme();
-
-    assert.equal(env.store.getState().mode, 'system');
-    assert.equal(env.store.getState().theme, 'dark');
-    assert.equal(env.classes.has('dark'), true);
-    assert.equal(env.data.get('theme'), 'system');
-    assert.equal(env.data.has('theme-mode'), false);
-    assert.equal(env.listeners.size, 1);
-    env.store.dispose();
+    assert.equal(env.store.getState().mode, 'light');
+    assert.equal(env.listeners.size, 0);
+    env.store.getState().setMode('dark');
+    assert.equal(env.data.get('theme'), 'dark');
+    assert.equal(env.data.get('theme-mode'), 'system');
   });
 
   it('reconciles external preference change from system to explicit dark even when colors match', () => {
@@ -170,20 +163,10 @@ describe('theme preference store', () => {
     assert.equal(env.classes.has('dark'), true);
   });
 
-  it('releases the system listener when the last retained provider unmounts and initializes standalone controls once', () => {
+  it('releases the system listener when the last subscriber unmounts', () => {
     const env = createFakeEnv({ systemDark: true });
     const releaseA = env.store.retain();
-    env.store.getState().ensureInitialized();
-    assert.equal(env.store.getState().theme, 'dark');
-    assert.equal(env.listeners.size, 1);
-
-    // A second ensureInitialized call must not override an explicit theme set in between
-    env.store.getState().setTheme('light');
-    env.store.getState().ensureInitialized();
-    assert.equal(env.store.getState().theme, 'light');
-
-    // Re-enter system mode with two retainers; only releasing both stops the listener
-    env.store.getState().setMode('system');
+    env.store.getState().initTheme();
     const releaseB = env.store.retain();
     assert.equal(env.listeners.size, 1);
     releaseA();

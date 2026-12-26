@@ -17,37 +17,11 @@ export type ColorShade = (typeof COLOR_SHADES)[number];
 // Tailwind color with shade (e.g., 'blue-500', 'red-300')
 export type TailwindColor = `${ColorName}-${ColorShade}`;
 
-// The prop supplies the role (text, surface or border). Keep older names as aliases.
-export type StatusColorToken = 'destructive' | 'danger' | 'success' | 'warning' | 'info';
-
-export type TextColorToken =
-  | (typeof textRoles)[number]
-  | 'foreground'
-  | 'primary'
-  | 'primary-foreground'
-  | 'secondary-foreground'
-  | 'accent-foreground'
-  | 'background'
-  | 'card-foreground'
-  | 'popover-foreground'
-  | 'destructive';
-
-export type BackgroundColorToken =
-  | (typeof surfaceRoles)[number]
-  | 'background'
-  | 'page'
-  | 'popover'
-  | 'primary'
-  | 'foreground'
-  | 'sidebar'
-  | 'destructive';
-
-export type BorderColorToken =
-  | (typeof borderRoles)[number]
-  | 'border'
-  | 'ring'
-  | 'primary'
-  | 'destructive';
+// The prop supplies the role (text, surface or border).
+export type StatusColorToken = 'danger' | 'success' | 'warning' | 'info';
+export type TextColorToken = (typeof textRoles)[number];
+export type BackgroundColorToken = (typeof surfaceRoles)[number];
+export type BorderColorToken = (typeof borderRoles)[number];
 
 // Tailwind palette colors: 'red' (default shade) or 'red-500', plus transparent
 export type PaletteColor = ColorName | TailwindColor | 'transparent';
@@ -300,11 +274,6 @@ export type GridRows =
   | '12'
   | 'none'
   | 'subgrid';
-
-// Legacy string types for custom templates (non-responsive, uses inline styles)
-export type GridTemplateRows = string;
-export type GridTemplateColumns = string;
-export type GridTemplateAreas = string;
 
 export type JustifyContent =
   | 'center'

@@ -9,8 +9,7 @@ Zen 2.0 uses React 19, [UI SDK](https://ui-sdk.dev/docs/react/components) and na
 before upgrading.
 
 [Documentation](https://zen.umami.is/) ·
-[Component source](./packages/react-zen/src/components) ·
-[Migrating from 0.x](./MIGRATION-1.0.md)
+[Component source](./packages/react-zen/src/components)
 
 ## Contents
 
@@ -33,7 +32,6 @@ import '@umami/react-zen/styles.css';
 ```
 
 It includes the UI SDK layer, theme tokens, components and responsive style props.
-`styles.full.css` remains available as an alias. Use one of the two imports.
 
 ### Optional Tailwind CSS v4 integration
 
@@ -69,20 +67,10 @@ Use `.dark` for dark mode. Color props supply the role, so
 `<Box backgroundColor="accent" color="on-accent" />` uses `--surface-accent` and
 `--text-on-accent`. Use `hover` for highlights and `selected` for selection.
 Override the [semantic tokens](./packages/react-zen/src/styles/tokens.css) on `:root` and `.dark`.
-Both stylesheet options include them. For variables alone, import `@umami/react-zen/tokens.css`.
+For variables alone, import `@umami/react-zen/tokens.css`.
 Zen uses your app's `--font-sans`.
 
 See the [documentation](https://zen.umami.is/docs) for component APIs, the theme, and patterns.
-
-## Migrating from 0.x
-
-1.0 has no backward compatibility layer. Read [MIGRATION-1.0.md](./MIGRATION-1.0.md) and run the
-codemod once:
-
-```shell
-pnpm dlx tsx packages/react-zen/codemods/zen-1.0.ts <your-src-dir> --dry   # preview
-pnpm dlx tsx packages/react-zen/codemods/zen-1.0.ts <your-src-dir>
-```
 
 ## Development
 

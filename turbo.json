@@ -7,12 +7,7 @@
     },
     "@umami/react-zen#build": {
       "dependsOn": ["^build"],
-      "outputs": [
-        "dist/**",
-        "layer.css",
-        "styles.css",
-        "styles.full.css"
-      ]
+      "outputs": ["dist/**", "layer.css", "styles.css"]
     },
     "dev": {
       "cache": false,

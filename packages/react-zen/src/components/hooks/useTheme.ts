@@ -9,15 +9,12 @@ export type Palette = (typeof PALETTES)[number];
 
 const VALID_MODES = new Set<ThemeMode>(['light', 'dark', 'system']);
 
-// Use 'theme' key to sync with next-themes (used by Nextra).
 const THEME_STORAGE_KEY = 'theme';
-const LEGACY_MODE_STORAGE_KEY = 'theme-mode';
 const PALETTE_STORAGE_KEY = 'zen.palette';
 
 export interface ThemeStorageLike {
   getItem: (key: string) => string | null;
   setItem: (key: string, value: string) => void;
-  removeItem?: (key: string) => void;
 }
 
 export interface ThemeMediaQueryLike {
@@ -56,8 +53,6 @@ export interface ThemeState {
   syncTheme: () => void;
   /** Resolves initial theme with precedence: explicit `preferred` > stored preference > `colorScheme` > `'system'`. */
   initTheme: (preferred?: Theme, colorScheme?: ThemeMode) => void;
-  /** Initializes the store once when used without `ZenProvider`. */
-  ensureInitialized: () => void;
   initPalette: (preferred?: Palette) => void;
 }
 
@@ -91,7 +86,6 @@ export function createThemeStore(env: ThemeEnvironment = {}) {
 
   let activeMediaQuery: ThemeMediaQueryLike | null = null;
   let activeMediaListener: (() => void) | null = null;
-  let initialized = false;
   let subscriberCount = 0;
 
   const readStorage = (key: string): string | null => {
@@ -110,14 +104,6 @@ export function createThemeStore(env: ThemeEnvironment = {}) {
     }
   };
 
-  const removeStorage = (key: string): void => {
-    try {
-      getStorage()?.removeItem?.(key);
-    } catch {
-      // Ignore storage errors.
-    }
-  };
-
   const getSystemTheme = (): Theme => {
     return matchMedia('(prefers-color-scheme: dark)')?.matches ? 'dark' : 'light';
   };
@@ -126,17 +112,7 @@ export function createThemeStore(env: ThemeEnvironment = {}) {
     return mode === 'system' ? getSystemTheme() : mode;
   };
 
-  const getStoredMode = (migrateLegacy = false): ThemeMode | undefined => {
-    // Older versions stored both `theme-mode` (the preference, e.g. 'system')
-    // and `theme` (the resolved 'light' | 'dark'). Migrate `theme-mode` once and retire it.
-    const legacy = readStorage(LEGACY_MODE_STORAGE_KEY);
-    if (isThemeMode(legacy)) {
-      if (migrateLegacy) {
-        writeStorage(THEME_STORAGE_KEY, legacy);
-        removeStorage(LEGACY_MODE_STORAGE_KEY);
-      }
-      return legacy;
-    }
+  const getStoredMode = (): ThemeMode | undefined => {
     const stored = readStorage(THEME_STORAGE_KEY);
     if (isThemeMode(stored)) return stored;
     return undefined;
@@ -193,13 +169,9 @@ export function createThemeStore(env: ThemeEnvironment = {}) {
     };
 
     const applyMode = (mode: ThemeMode, persist: boolean) => {
-      initialized = true;
       const theme = resolveMode(mode);
       set({ mode, theme });
-      if (persist) {
-        writeStorage(THEME_STORAGE_KEY, mode);
-        removeStorage(LEGACY_MODE_STORAGE_KEY);
-      }
+      if (persist) writeStorage(THEME_STORAGE_KEY, mode);
       applyTheme(theme);
       syncSystemListener(mode);
     };
@@ -223,7 +195,7 @@ export function createThemeStore(env: ThemeEnvironment = {}) {
         if (!getRootElement()) return;
         const domTheme = getThemeFromDOM();
         const domPalette = getPaletteFromDOM();
-        const storedMode = getStoredMode(false);
+        const storedMode = getStoredMode();
         const state = get();
         const updates: Partial<ThemeState> = {};
 
@@ -254,12 +226,8 @@ export function createThemeStore(env: ThemeEnvironment = {}) {
         if (!getRootElement() && !getStorage() && !matchMedia('(prefers-color-scheme: dark)')) {
           return;
         }
-        const initialMode: ThemeMode = preferred ?? getStoredMode(true) ?? colorScheme;
+        const initialMode: ThemeMode = preferred ?? getStoredMode() ?? colorScheme;
         applyMode(initialMode, false);
-      },
-      ensureInitialized: () => {
-        if (initialized) return;
-        get().initTheme();
       },
       initPalette: (preferred?: Palette) => {
         if (!getRootElement() && !getStorage()) return;

@@ -25,8 +25,8 @@ pnpm add recharts@^3.8.0
   import { Bar, BarChart, CartesianGrid, XAxis } from 'recharts';
 
   const config = {
-    desktop: { label: 'Desktop', color: 'var(--chart-1)' },
-    mobile: { label: 'Mobile', color: 'var(--chart-2)' },
+    desktop: { label: 'Desktop', color: 'var(--color-base-300)' },
+    mobile: { label: 'Mobile', color: 'var(--color-base-500)' },
   } satisfies ChartConfig;
 
   <ChartContainer config={config} className="min-h-[200px] w-full">
@@ -46,9 +46,9 @@ pnpm add recharts@^3.8.0
 
 The `config` maps each data key to a `label`, shown in the tooltip and legend, and a `color`.
 `ChartContainer` turns each color into a CSS variable named after its key, so
-`desktop: { color: 'var(--chart-1)' }` becomes `var(--color-desktop)` for use in `fill` and
-`stroke`. Use the theme's `--chart-1` to `--chart-5` tokens so charts follow the palette and dark
-mode, or any CSS color. Pass `theme: { light, dark }` instead of `color` to set each mode
+`desktop: { color: 'var(--color-base-300)' }` becomes `var(--color-desktop)` for use in `fill` and
+`stroke`. Use shades such as `--color-base-300` and `--color-base-500` to follow the active
+palette, or supply any CSS color. Pass `theme: { light, dark }` instead of `color` to set each mode
 separately. A key can also have an `icon`, shown in the legend.
 
 Give `ChartContainer` a height, e.g. `min-h-[200px]`, or an aspect ratio (the default is

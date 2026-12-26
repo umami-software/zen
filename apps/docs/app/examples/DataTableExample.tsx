@@ -108,7 +108,7 @@ export function DataTableCustomCardExample() {
         loading={loading}
         loadingRows={4}
         renderCard={(member: Member, { isSelected, toggleSelected, cells }) => (
-          <Card size="sm" className={isSelected ? 'ring-2 ring-primary' : undefined}>
+          <Card size="sm" className={isSelected ? 'ring-2 ring-accent' : undefined}>
             <CardContent>
               <Row gap="3" alignItems="center">
                 <Avatar>
@@ -116,7 +116,7 @@ export function DataTableCustomCardExample() {
                 </Avatar>
                 <Column flexGrow="1" minWidth="0">
                   <span className="font-medium">{member.name}</span>
-                  <span className="text-muted-foreground">{member.title}</span>
+                  <span className="text-muted">{member.title}</span>
                 </Column>
                 <Checkbox
                   aria-label={`Select ${member.name}`}

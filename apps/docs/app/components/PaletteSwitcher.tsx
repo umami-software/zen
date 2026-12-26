@@ -32,7 +32,7 @@ export function PaletteSwitcher({ className }: PaletteSwitcherProps) {
   return (
     <div
       className={cn(
-        'inline-flex flex-wrap items-center overflow-hidden rounded-md border border-border bg-background',
+        'inline-flex flex-wrap items-center overflow-hidden rounded-md border border-default bg-base',
         className,
       )}
     >
@@ -45,12 +45,10 @@ export function PaletteSwitcher({ className }: PaletteSwitcherProps) {
           aria-pressed={currentPalette === paletteOption}
           className={cn(
             'flex h-9 cursor-pointer items-center justify-center px-3 text-sm outline-none transition-colors',
-            '[&:not(:first-child)]:border-l [&:not(:first-child)]:border-border',
+            '[&:not(:first-child)]:border-l [&:not(:first-child)]:border-default',
             'hover:bg-hover',
-            'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset',
-            currentPalette === paletteOption
-              ? 'bg-secondary text-foreground'
-              : 'text-muted-foreground',
+            'focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-inset',
+            currentPalette === paletteOption ? 'bg-secondary text-on-secondary' : 'text-muted',
           )}
         >
           {PALETTE_LABELS[paletteOption]}

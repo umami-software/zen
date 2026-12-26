@@ -2,12 +2,10 @@ import { useCallback, useEffect, useState } from 'react';
 import { BREAKPOINT_MIN_WIDTHS, type Breakpoint } from '@/lib/breakpoints';
 import { debounce } from '@/lib/utils';
 
-export type BreakpointKey = Breakpoint;
-
 const DEBOUNCE_DELAY_MS = 150;
 
 export function useBreakpoint() {
-  const [breakpoint, setBreakpoint] = useState<BreakpointKey | null>(null);
+  const [breakpoint, setBreakpoint] = useState<Breakpoint | null>(null);
 
   const calculateBreakpoint = useCallback(() => {
     if (typeof window === 'undefined') {
@@ -17,10 +15,10 @@ export function useBreakpoint() {
     const width = window.innerWidth;
 
     // Find the largest breakpoint that the current width satisfies (mobile-first)
-    let currentBreakpoint: BreakpointKey = 'base';
+    let currentBreakpoint: Breakpoint = 'base';
     for (const [key, minWidth] of Object.entries(BREAKPOINT_MIN_WIDTHS)) {
       if (width >= minWidth) {
-        currentBreakpoint = key as BreakpointKey;
+        currentBreakpoint = key as Breakpoint;
       }
     }
 

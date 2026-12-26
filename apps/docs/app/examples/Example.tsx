@@ -77,7 +77,7 @@ export function Example({
   wrap = 'wrap',
   position = 'relative',
   overflow = 'hidden',
-  backgroundColor = 'background',
+  backgroundColor = 'base',
   className,
   children,
   ...props

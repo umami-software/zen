@@ -6,7 +6,6 @@ import type {
   GridColumns,
   GridDisplay,
   GridRows,
-  GridTemplateAreas,
   JustifyContent,
   JustifyItems,
   Responsive,
@@ -26,7 +25,7 @@ export interface GridProps extends Omit<BoxProps, 'display'> {
   autoFlow?: Responsive<GridAutoFlow>;
   rows?: Responsive<GridRows | string>;
   columns?: Responsive<GridColumns | string>;
-  areas?: GridTemplateAreas;
+  areas?: string;
 }
 
 export function Grid({

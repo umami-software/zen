@@ -6,16 +6,7 @@
 	"favicon": "/favicon.ico",
 	"search": { "provider": "pagefind" },
 	"appearance": { "default": "system" },
-	"redirects": [
-		{ "source": "/docs/components/theme-button", "destination": "/docs/design/themes" },
-		{ "source": "/docs/components/theme-switcher", "destination": "/docs/design/themes" },
-		{ "source": "/docs/components/toggle-group", "destination": "/docs/components/segmented-control" },
-		{ "source": "/docs/components/number-field", "destination": "/docs/components/number-input" },
-		{ "source": "/docs/components/password-field", "destination": "/docs/components/password-input" },
-		{ "source": "/docs/components/search-field", "destination": "/docs/components/search-input" },
-		{ "source": "/docs/components/text-field", "destination": "/docs/components/text-input" },
-		{ "source": "/docs/components/list", "destination": "/docs/components/listbox" }
-	],
+	"colors": { "primary": "var(--surface-accent)", "light": "var(--surface-accent)" },
 	"pages": [{
 		"path": "/",
 		"page": "home"

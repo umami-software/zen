@@ -142,18 +142,33 @@ describe('resolveStyleProps', () => {
       '--zen-base-padding': 'var(--space-4)',
     });
   });
-  it('resolves SVG colors including compatibility aliases and fixed OKLCH values', () => {
+  it('resolves SVG colors using text roles and fixed OKLCH values', () => {
     assert.equal(getCssColorValue(true), 'var(--text-default)');
     assert.equal(getCssColorValue('accent'), 'var(--text-accent)');
     assert.equal(getCssColorValue('on-danger-tint'), 'var(--text-on-danger-tint)');
-    assert.equal(getCssColorValue('primary'), 'var(--primary)');
     assert.equal(getCssColorValue('transparent'), 'transparent');
     assert.equal(getCssColorValue('blue'), 'oklch(62.3% 0.214 259.815)');
     assert.equal(getCssColorValue('red-600'), 'oklch(57.7% 0.245 27.325)');
     assert.equal(getCssColorValue('blush'), 'oklch(55.6% 0.0272 355)');
     assert.equal(getCssColorValue('blush-75'), 'oklch(97.8% 0.0026 355)');
-    assert.equal(getCssColorValue('blush-75-100'), undefined);
     assert.equal(getCssColorValue(undefined), undefined);
+  });
+  it('rejects obsolete color names in props, states and SVGs', () => {
+    const { style } = resolveStyleProps({
+      // @ts-expect-error Use default text.
+      color: 'foreground',
+      // @ts-expect-error Use the base surface.
+      backgroundColor: 'background',
+      // @ts-expect-error Use the focus border.
+      borderColor: 'ring',
+      // @ts-expect-error Use danger for status colors.
+      hover: { color: 'destructive' },
+    });
+    assert.equal(style, undefined);
+    // @ts-expect-error Use accent for the brand color.
+    assert.equal(getCssColorValue('primary'), undefined);
+    // @ts-expect-error Invalid palette shade.
+    assert.equal(getCssColorValue('blush-75-100'), undefined);
   });
   it('provides CSS variables for the public palette and keeps the optional adapter in sync', () => {
     const read = (name: string) =>

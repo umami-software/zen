@@ -5,8 +5,6 @@ This guide covers how to use the zen component library in your React application
 Zen uses React 19, UI SDK and native CSS. Import controls and their parts from Zen.
 See [MIGRATION-2.0.md](./MIGRATION-2.0.md) for changes to timing, slots, events and portals.
 
-Upgrading from 0.x? Read `MIGRATION-1.0.md` and run its codemod once.
-
 ## Installation
 
 ```bash
@@ -20,7 +18,6 @@ import '@umami/react-zen/styles.css';
 ```
 
 It includes the UI SDK layer, theme tokens, components and responsive style props.
-`styles.full.css` remains available as an alias. Use one of the two imports.
 
 ### Optional Tailwind CSS v4 integration
 
@@ -167,7 +164,7 @@ color**. Use the role suffix, for example `color="muted"` gives `text-muted`.
 
 <Text>Default text</Text>
 <Text size="sm" color="muted">Small muted text</Text>
-<Text weight="bold" color="destructive">Bold error text</Text>
+<Text weight="bold" color="danger">Bold error text</Text>
 
 <Code>inline code</Code>
 <Blockquote>Quoted text</Blockquote>
@@ -623,7 +620,7 @@ type TextColor = TextProps['color'];
 
 ## Best Practices
 
-1. **Use theme tokens** (`muted`, `border`) rather than palette colors so UI
+1. **Use theme tokens** (`muted`, `default`) rather than palette colors so UI
    follows dark mode and the palette.
 2. **Prefer component props over raw `className`** on Zen layout components
    (`<Text color="muted">` rather than `<Text className="text-muted">`).

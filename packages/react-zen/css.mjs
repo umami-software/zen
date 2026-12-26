@@ -53,7 +53,6 @@ async function build(fresh = false) {
     layer('base', await read('src/styles/base.css')),
     await read('src/styles/palette.css'),
     await read('src/styles/tokens.css'),
-    await read('src/styles/aliases.css'),
     await read('src/styles/animations.css'),
     ...components,
     layer('zen.adjustments', await read('src/styles/zen.css')),
@@ -64,7 +63,6 @@ async function build(fresh = false) {
   await Promise.all([
     fs.writeFile('layer.css', `${order}\n${sdk}`),
     fs.writeFile('styles.css', result.code),
-    fs.writeFile('styles.full.css', result.code),
   ]);
 }
 

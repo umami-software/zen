@@ -14,14 +14,7 @@
    in the correct order. */
 @source "./node_modules/@umami/shiso/dist";
 
-/* Shiso's sidebar links change only the text on hover. Zen's accent text
-   assumes a brand background, so use the hover colors within docs navigation. */
-nav:not(.not-prose *) {
-  --sidebar-accent: var(--surface-hover);
-  --sidebar-accent-foreground: var(--text-on-hover);
-}
-
-/* Keep Shiso's other accent highlights out of live demos. */
+/* Use hover colors for Shiso highlights outside live demos. */
 .hover\:bg-accent:hover:not(.not-prose *),
 .max-lg\:hover\:bg-accent:hover:not(.not-prose *),
 .focus\:bg-accent:focus:not(.not-prose *) {
@@ -49,7 +42,7 @@ html[data-theme='dark'] .dark\:hidden {
    loads after shiso's side-specific `.border-b-primary`, erasing the active
    tab underline in the top nav. Restore it. */
 .border-b-primary {
-  border-bottom-color: var(--primary);
+  border-bottom-color: var(--border-accent);
 }
 
 /* Zen ships no font. The docs use shiso's --font-sans / --font-mono. */
@@ -68,16 +61,13 @@ pre {
   font-family: var(--font-mono), ui-monospace, monospace;
 }
 
-/* Shiso's code blocks use `bg-card`, but Zen's theme redefines `--card` (white,
-   shadcn's value) after shiso's tokens load, so the blocks lost their tint.
-   Give them shiso's own card colors back. Skip live demos (`.not-prose`) so
-   Zen's own CodeBlock keeps its styles. */
+/* Shiso and Zen both generate bg-card. Keep the docs examples distinct from the page. */
 [data-slot="code-block"]:not(.not-prose *) {
-  background-color: #fafafa;
+  background-color: var(--color-base-50);
 }
 
-html[data-theme="dark"] [data-slot="code-block"]:not(.not-prose *) {
-  background-color: #171717;
+.dark [data-slot="code-block"]:not(.not-prose *) {
+  background-color: var(--surface-card);
 }
 
 /* Remove border radius from code blocks inside Example */

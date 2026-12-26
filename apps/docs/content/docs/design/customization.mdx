@@ -46,12 +46,6 @@ For a local override inside an existing theme, set each value the section needs.
 Zen's stylesheet includes the tokens. For standalone tokens without components,
 import `@umami/react-zen/tokens.css` and apply `.dark` and `data-palette` yourself.
 
-## Migrating existing themes
-
-Move old overrides to the new roles. For example, move `--primary` to `--surface-accent`
-and the old shadcn highlight `--accent` to `--surface-hover`. Legacy names read from the
-new variables. Overriding an alias only changes styles still using that alias.
-
 ## Radius
 
 `--radius` is the base corner radius. Zen's radius scale is derived from it, so one variable
@@ -75,7 +69,7 @@ The default is `0.625rem`.
 | --- | --- |
 | `--icon-size` | Default size for unsized icons |
 | `--shadow-sm`, `--shadow-md`, `--shadow-lg` | Elevation values for custom CSS |
-| `--chart-1` through `--chart-5` | Chart series |
+| `--color-base-300`, `--color-base-500` | Palette shades for chart series |
 | `--surface-canvas`, `--text-default` | Sidebar panel and text |
 
 ### Fonts
@@ -98,5 +92,3 @@ version of a color by raising its lightness.
 - Always override both `:root` and `.dark`, and check contrast in both.
 - Override the matching `--text-on-*` value along with its background so text stays readable.
 - Use browser DevTools to experiment with variables live.
-- Migrating from 0.x? The old `--zen-*` variables are removed. See the token mapping in the
-  [migration guide](https://github.com/umami-software/react-zen/blob/master/MIGRATION-1.0.md).

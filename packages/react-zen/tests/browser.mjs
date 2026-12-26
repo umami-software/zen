@@ -15,7 +15,7 @@ page.on('pageerror', error => errors.push(error.message));
 page.on('console', msg => {
   if (['error', 'warning'].includes(msg.type())) errors.push(msg.text());
 });
-const css = readFileSync('styles.full.css', 'utf8');
+const css = readFileSync(new URL(import.meta.resolve('@umami/react-zen/styles.css')), 'utf8');
 const click = name => page.getByRole('button', { name, exact: true }).click();
 const key = code => page.keyboard.press(code);
 
@@ -61,6 +61,11 @@ try {
   await page.getByRole('button', { name: 'Save' }).waitFor();
   assert.equal(await page.locator('html.dark[data-palette="slate"]').count(), 1);
   assert.equal(await page.locator('[data-slot=toaster]').count(), 0);
+  // Zen must leave the host's unprefixed theme variables alone.
+  assert.doesNotMatch(
+    css,
+    /--(primary|foreground|background|destructive|ring|sidebar|chart-1)\s*:/,
+  );
 
   // Exercise the standalone sheet with application CSS and no utility compiler.
   await fixture(`
