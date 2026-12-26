@@ -5,7 +5,8 @@ description: "An image component with built-in support for responsive sizing, ob
 
 import { Box, Column, Example, Image, Label } from '../../../mdx-components';
 
-An image component with built-in support for responsive sizing, object-fit modes, and border radius. Handles common image display patterns while maintaining aspect ratios and proper scaling.
+Use `objectFit="contain"` to show the entire image or `objectFit="cover"` to fill the frame and
+crop the edges as needed. Both preserve the aspect ratio.
 
 <Example>
   <Box maxWidth="480px">

@@ -20,9 +20,8 @@ import {
   Lucide,
 } from '../../../mdx-components';
 
-A modal dialog that interrupts the user with important content and expects a response.
-Clicking the backdrop closes it by default. Set `closeOnOutsidePress={false}` to keep it open
-on backdrop clicks, or `dismissible={false}` to also disable Escape.
+Clicking the backdrop closes `AlertDialog` by default. Set `closeOnOutsidePress={false}` to keep
+it open on backdrop clicks, or `dismissible={false}` to also disable Escape.
 
 `AlertDialogCancel` closes the dialog. `AlertDialogAction` is a plain `Button` and does not close it
 on its own, so control the dialog with `open` and `onOpenChange` and close it once the action is

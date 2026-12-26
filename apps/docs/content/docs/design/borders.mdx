@@ -1,15 +1,12 @@
 ---
 title: Borders
-description: "Borders are always solid with a default border color."
+description: "Style element edges and corners with border position, width, radius, and color props."
 ---
 
 import { Example, ExampleBox, Label } from '../../../mdx-components';
 
-Borders in Zen define structure and separate surfaces cleanly without adding visual noise.
-By default, borders are solid and pull from theme-aware border tokens so edges stay legible
-in both light and dark modes. Corner radii derive proportionally from a single base radius,
-giving components and containers a cohesive shape across the interface while still letting
-you adjust position, width, radius and color independently.
+Borders are solid by default and use a theme-aware color that adapts to light and dark modes.
+Corner radii derive proportionally from a single base `--radius` token.
 
 ## Border position
 

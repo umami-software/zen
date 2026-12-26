@@ -1,15 +1,12 @@
 ---
 title: Breakpoints
-description: "Breakpoints allow you to build responsive layouts by reacting to screen size changes."
+description: "Mobile-first viewport thresholds for building responsive layouts and styles."
 ---
 
 import { BreakpointExample, Example, Heading } from '../../../mdx-components';
 
-Zen approaches responsive design mobile-first, starting with a clean layout for small screens
-and progressively adapting as more viewport width becomes available. Rather than scattering
-custom media queries across stylesheets, layout and typography props accept values mapped to
-a shared set of viewport thresholds. Those same breakpoints are exposed to both style props
-and hooks so visual styles and responsive logic always stay in sync.
+Layout and typography props accept responsive objects instead of custom media queries, and the
+same breakpoints are exposed through the `useBreakpoint` hook so styles and logic stay in sync.
 
 Zen defines five min-width breakpoints on top of `base`, which applies from the smallest
 screen up.

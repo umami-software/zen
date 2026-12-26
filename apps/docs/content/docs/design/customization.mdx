@@ -3,12 +3,9 @@ title: Customization
 description: "Customize Zen by overriding semantic CSS variables."
 ---
 
-Zen is customized through standard CSS variables rather than theme objects or build-time
-configuration. Components read [semantic tokens](/docs/design/colors) instead of raw values,
-so overriding a small set of variables updates colors, radii, typography and elevation across
-every component at once. Derived values such as corner radius scales and interactive states
-recalculate automatically from those base tokens, and overrides can be scoped globally or to
-a single section of your app.
+Apply overrides globally or scope them to one section of your app. Components read
+[semantic tokens](/docs/design/colors) for colors, radii, typography and shadows.
+Derived values such as corner radii and interactive states update automatically.
 
 ## Overriding variables
 

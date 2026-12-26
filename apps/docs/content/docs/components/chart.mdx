@@ -6,10 +6,9 @@ description: "Charts built with Recharts, styled with your theme's chart colors.
 import { Example } from '../../../mdx-components';
 import { ChartAreaExample, ChartBarExample, ChartLineExample } from '../../../app/examples/ChartExample';
 
-Charts built with [Recharts](https://recharts.org). This is the Zen `Chart` component: it does
-not wrap Recharts, so you compose charts from Recharts components (`BarChart`, `Bar`, `XAxis`,
-…) inside a `ChartContainer`, and Zen adds theming, a tooltip and a legend that match the other
-components.
+Wrap a [Recharts](https://recharts.org) chart such as `BarChart` in `ChartContainer`. Compose
+the chart with Recharts components like `Bar` and `XAxis`. Use `ChartTooltipContent` and
+`ChartLegendContent` to match the rest of your theme.
 
 Import the Recharts components from `recharts`. Zen depends on Recharts 3 (`^3.8.0`); add it to your
 app with a compatible version so your charts and Zen share a single copy.
