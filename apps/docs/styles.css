@@ -86,6 +86,23 @@ html[data-theme="dark"] [data-slot="code-block"]:not(.not-prose *) {
   border-radius: 0;
 }
 
+/* Shiso fixes PropertiesTable columns to 30% / 15% / 55% with
+   overflow-wrap: anywhere, making Name too wide and breaking Type
+   identifiers mid-word. Let columns size naturally to their content. */
+[data-slot="properties-table"] > table {
+  table-layout: auto;
+  overflow-wrap: break-word;
+}
+
+[data-slot="properties-table"] > table > thead > tr > th:nth-child(1),
+[data-slot="properties-table"] > table > thead > tr > th:nth-child(2) {
+  width: auto;
+}
+
+[data-slot="properties-table"] > table > tbody > tr > td:nth-child(1):not([colspan]) {
+  white-space: nowrap;
+}
+
 /* Shiso's Markdown table styles also match React Zen's grid-based tables.
    Let Table and DataTable own their borders and spacing. */
 @layer components {
