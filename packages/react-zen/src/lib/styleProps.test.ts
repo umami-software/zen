@@ -178,11 +178,9 @@ describe('resolveStyleProps', () => {
     for (const name of ACCENT_PALETTES) {
       if (name === 'base') continue;
       const block = tokens.split(`[data-accent-palette="${name}"] {`)[1].split('}')[0];
-      for (const mode of ['light', 'dark']) {
-        const shade = block.match(
-          new RegExp(`--accent-${mode}: var\\(--color-${name}-(\\d+)\\)`),
-        )?.[1];
-        assert.ok(shade && tokens.includes(`--color-${name}-${shade}:`), `${name} ${mode}`);
+      assert.ok(block.includes(`--accent-color: var(--color-${name}-500);`), name);
+      for (const [, color] of block.matchAll(/var\((--color-[\w-]+)\)/g)) {
+        assert.ok(tokens.includes(`${color}:`), color);
       }
     }
     for (const [color, shades] of Object.entries(palette)) {

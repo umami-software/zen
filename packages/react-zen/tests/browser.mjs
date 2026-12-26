@@ -126,6 +126,8 @@ try {
       <Z.Box id="brand" data-accent-palette="blue">
         <Z.Box id="nested" data-base-palette="sage">
           <Z.Box id="dark" theme="dark">
+            <Z.Box id="red" data-accent-palette="red" />
+            <Z.Box id="yellow" data-accent-palette="yellow" />
             <Z.Box id="reset" data-accent-palette="base" />
           </Z.Box>
         </Z.Box>
@@ -137,11 +139,22 @@ try {
       .locator(`#${id}`)
       .evaluate((el, key) => getComputedStyle(el).getPropertyValue(`--${key}`).trim(), name);
   assert.equal(await token('neutral', 'surface-accent'), await token('neutral', 'color-slate-900'));
+  assert.equal(await token('neutral', 'text-on-accent'), await token('neutral', 'color-slate-50'));
   assert.equal(await token('brand', 'text-default'), await token('neutral', 'text-default'));
-  assert.equal(await token('brand', 'surface-accent'), await token('brand', 'color-blue-700'));
+  assert.equal(await token('brand', 'surface-accent'), await token('brand', 'color-blue-500'));
+  assert.equal(await token('brand', 'text-on-accent'), await token('brand', 'color-slate-50'));
+  assert.equal(await token('brand', 'text-accent'), await token('brand', 'color-blue-700'));
   assert.equal(await token('nested', 'border-accent'), await token('brand', 'surface-accent'));
-  assert.equal(await token('dark', 'text-on-selected'), await token('dark', 'color-blue-300'));
+  assert.equal(await token('dark', 'surface-accent'), await token('dark', 'color-blue-500'));
+  assert.equal(await token('dark', 'text-on-accent'), await token('brand', 'text-on-accent'));
+  assert.notEqual(await token('dark', 'text-accent'), await token('brand', 'text-accent'));
+  assert.equal(await token('red', 'surface-accent'), await token('red', 'color-red-500'));
+  assert.equal(await token('red', 'text-on-accent'), await token('red', 'color-sage-50'));
+  assert.equal(await token('yellow', 'text-on-accent'), await token('red', 'text-on-accent'));
+  assert.equal(await token('red', 'text-on-selected'), await token('red', 'text-accent'));
+  assert.notEqual(await token('red', 'text-accent'), await token('red', 'surface-accent'));
   assert.equal(await token('reset', 'surface-accent'), await token('reset', 'color-sage-200'));
+  assert.equal(await token('reset', 'text-on-accent'), await token('reset', 'color-sage-900'));
 
   // A highlighted option must never pick up the solid brand fill.
   await fixture(`
