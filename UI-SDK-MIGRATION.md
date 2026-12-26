@@ -4,7 +4,7 @@
 
 Migrate `@umami/react-zen` and its documentation to [UI SDK for React](https://ui-sdk.dev/docs/react/components). Finish the migration across the package, including the React Spring removal. The first five components are an integration check. Continue through the remaining components, packaging, tests and documentation in this plan.
 
-The desired result is a React 19 design system with Zen's existing look, import paths, component names and common JSX patterns. Applications should install Zen, import its CSS and use `ZenProvider` as before. Keep UI SDK behind Zen's components. Treat the React peer change and unavoidable API changes as a **Zen 2.0** migration. Leave versioning and publishing to the maintainer.
+The desired result is a React 19 design system with Zen's existing look, import paths, component names and common JSX patterns. Applications should be able to use components after installing Zen and importing its CSS. Keep `ZenProvider` available for apps that use it. Keep UI SDK behind Zen's components. Treat the React peer change and unavoidable API changes as a **Zen 2.0** migration. Leave versioning and publishing to the maintainer.
 
 Work from the current checkout. Follow the repository instructions, use pnpm, preserve unrelated work and use the existing docs server if available. Do not start a dev server, run destructive shell commands, commit, push or publish. Use patches for source changes. Mark the checkboxes as you finish and record any unresolved behavior with a reproducible example.
 

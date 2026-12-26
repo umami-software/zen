@@ -316,13 +316,9 @@ function MyForm() {
 
 ### Light and Dark Mode
 
-Dark mode is the `.dark` class on `<html>`, as in compatible themes. `ZenProvider` sets it up:
-
-```jsx
-<ZenProvider colorScheme="system">
-  <App />
-</ZenProvider>
-```
+Set the `.dark` class on `<html>` to use dark mode. To restore saved preferences and follow
+the system theme, call [`useInitTheme()`](/docs/design/themes#setup) once at the app root.
+Skip this step if you use `ZenProvider`.
 
 Build a toggle with [`useTheme`](/docs/design/themes#usetheme-hook) and a regular button.
 

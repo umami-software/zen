@@ -50,19 +50,20 @@ to Zen tokens. Tailwind only needs to scan your application code.
 
 ## Usage
 
-Wrap the application with `ZenProvider`, then import components from the package:
+After importing the stylesheet, use components directly. No app provider is required.
 
 ```jsx
-import { Button, ZenProvider } from '@umami/react-zen';
+import { Button } from '@umami/react-zen';
 
 export function App() {
-  return (
-    <ZenProvider palette="gray">
-      <Button>Save</Button>
-    </ZenProvider>
-  );
+  return <Button>Save</Button>;
 }
 ```
+
+For optional features, call [`useInitTheme()`](https://zen.umami.is/docs/design/themes) once to
+restore saved preferences, mount a [`Toaster`](https://zen.umami.is/docs/components/toast) for
+notifications, or use [`TooltipProvider`](https://zen.umami.is/docs/components/tooltip) to share
+tooltip delays. [`ZenProvider`](https://zen.umami.is/docs/install#optional-configuration) combines all three.
 
 Use `.dark` for dark mode. Color props supply the role, so
 `<Box backgroundColor="accent" color="on-accent" />` uses `--surface-accent` and

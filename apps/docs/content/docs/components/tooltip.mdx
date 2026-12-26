@@ -123,12 +123,19 @@ A disabled button doesn't fire pointer events. Wrap it in a `span` so the toolti
   ```
 </Example>
 
-## Provider
+## Shared delays
 
-`ZenProvider` wraps the app in a `TooltipProvider`, which shares the open delay across tooltips so
-moving between them opens the next one instantly. Configure it with `ZenProvider`'s `tooltip` prop,
-for example `<ZenProvider tooltip={{ delay: 300 }}>`. Set `delay` and `closeDelay` on a single
-`Tooltip` to override it.
+Tooltips work without a provider. Both `delay` and `closeDelay` default to zero milliseconds.
+Set them on a single `Tooltip` or use `TooltipProvider` to share defaults across a subtree.
+
+```jsx
+<TooltipProvider delay={300} closeDelay={100}>
+  <Toolbar />
+</TooltipProvider>
+```
+
+If you use `ZenProvider`, pass the same settings in its `tooltip` prop. Props on individual
+tooltips take precedence. Nearby tooltips are grouped automatically.
 
 ## Floating
 
@@ -181,5 +188,3 @@ for example `<ZenProvider tooltip={{ delay: 300 }}>`. Set `delay` and `closeDela
   <PropertiesTable.Row name="sideOffset" type="number">Distance from the trigger in pixels (default: 4)</PropertiesTable.Row>
   <PropertiesTable.Row name="alignOffset" type="number">Offset along the alignment axis in pixels (default: 0)</PropertiesTable.Row>
 </PropertiesTable>
-
-`TooltipProvider` is also exported, for apps that don't use `ZenProvider`.

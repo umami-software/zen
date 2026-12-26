@@ -31,17 +31,14 @@ Zen maintains the public controls and styles them with native CSS and semantic t
 
 ## Basic usage
 
-After [installing the package](/docs/install), wrap the application with `ZenProvider` and import
-the components you need.
+[Install Zen](/docs/install) and import the stylesheet once. You can use components directly
+without an app provider.
 
 ```jsx
-import { Button, ZenProvider } from '@umami/react-zen';
+import '@umami/react-zen/styles.css';
+import { Button } from '@umami/react-zen';
 
 export function App() {
-  return (
-    <ZenProvider>
-      <Button>Save</Button>
-    </ZenProvider>
-  );
+  return <Button>Save</Button>;
 }
 ```

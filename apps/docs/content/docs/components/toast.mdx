@@ -5,8 +5,23 @@ description: "A succinct message that is displayed temporarily."
 
 import { Button, Example, ToastActionExample, ToastExample, ToastTitleExample, ToastVariantsExample } from '../../../mdx-components';
 
-A succinct message that is displayed temporarily. Call `toast` from the `useToast` hook. Toasts are
-rendered by the `Toaster` inside `ZenProvider` (or a standalone `ToastProvider`).
+Mount one `Toaster` near the root of your app, then call `toast` from `useToast()` in any component.
+If you already use `ZenProvider` or `ToastProvider`, skip this step. Both include a toaster.
+
+```jsx
+import { Toaster } from '@umami/react-zen';
+
+export function App({ children }) {
+  return (
+    <>
+      {children}
+      <Toaster duration={3000} />
+    </>
+  );
+}
+```
+
+This example dismisses toasts after three seconds. Omit `duration` to keep them open until dismissed.
 
 <Example>
   <ToastExample />
@@ -82,10 +97,10 @@ rendered by the `Toaster` inside `ZenProvider` (or a standalone `ToastProvider`)
 
 `useToast()` returns `toast` and `dismiss`. Use `const toasts = useToasts()` to subscribe to the active notifications.
 
-## Provider
+## Optional providers
 
-`ZenProvider` renders the toaster for you. Configure it with the `toast` prop, or use
-`ToastProvider` directly.
+If you use `ZenProvider`, pass the toaster settings in its `toast` prop.
+`ToastProvider` accepts the same settings directly as props.
 
 ```jsx
 <ZenProvider toast={{ duration: 5000, position: 'top-right' }}>
@@ -98,15 +113,16 @@ rendered by the `Toaster` inside `ZenProvider` (or a standalone `ToastProvider`)
 `toast(message, options)` accepts:
 
 <PropertiesTable>
+  <PropertiesTable.Row name="duration" type="number">Override the toaster duration for this notification in milliseconds. Use `0` to keep it open.</PropertiesTable.Row>
   <PropertiesTable.Row name="title" type="string">Optional toast title</PropertiesTable.Row>
   <PropertiesTable.Row name="variant" type="string">"default" | "success" | "destructive" (default: "default")</PropertiesTable.Row>
   <PropertiesTable.Row name="actions" type="string[]">Action button labels. Replaces the close button</PropertiesTable.Row>
   <PropertiesTable.Row name="allowClose" type="boolean">Shows a close button when there are no actions (default: true)</PropertiesTable.Row>
 </PropertiesTable>
 
-## Provider props
+## Toaster props
 
 <PropertiesTable>
-  <PropertiesTable.Row name="duration" type="number">Time in ms before a toast is removed. `0` keeps it until closed. `ZenProvider` defaults to 3000</PropertiesTable.Row>
+  <PropertiesTable.Row name="duration" type="number">Milliseconds before dismissal. `Toaster` and `ToastProvider` default to `0` (until closed). `ZenProvider` defaults to `3000`.</PropertiesTable.Row>
   <PropertiesTable.Row name="position" type="string">"top-left" | "top" | "top-right" | "bottom-left" | "bottom" | "bottom-right" | "left" | "right" (default: "bottom-right")</PropertiesTable.Row>
 </PropertiesTable>

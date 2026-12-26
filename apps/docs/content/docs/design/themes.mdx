@@ -13,20 +13,23 @@ section of the page.
 
 ## Setup
 
-Wrap your application with `ZenProvider`. It applies the stored or preferred theme and palette to
-`<html>` and keeps the `useTheme` store in sync.
+Zen defaults to light mode and the gray palette. If your app manages its own appearance, set
+`class="dark"` and `data-palette` on `<html>` as needed. No provider or hook is required.
+
+To have Zen manage preferences, call `useInitTheme()` once in a component at the root of your app.
 
 ```jsx
-import { ZenProvider } from '@umami/react-zen';
+import { useInitTheme } from '@umami/react-zen';
 
-function App() {
-  return (
-    <ZenProvider>
-      <YourApp />
-    </ZenProvider>
-  );
+export function App({ children }) {
+  useInitTheme();
+  return children;
 }
 ```
+
+The hook restores the saved theme and palette, applies them to `<html>` and keeps `useTheme()`
+in sync. In system mode it also follows changes to the operating system's appearance.
+[`ZenProvider`](/docs/install#optional-configuration) already calls this hook, so use either approach.
 
 ## Dark mode
 
@@ -37,19 +40,13 @@ element uses the dark values of every token.
 <html class="dark">
 ```
 
-You can configure the initial theme with the `theme` or `colorScheme` props.
+With `useInitTheme(theme, colorScheme, palette)`, the first argument sets an explicit initial
+theme (`'light'` or `'dark'`). Otherwise Zen uses the saved preference, then `colorScheme`, which
+defaults to `'system'`. For example, `useInitTheme(undefined, 'light')` starts in light mode
+when there is no saved preference. The same options are available as props on `ZenProvider`.
 
-```jsx
-// Force a specific theme
-<ZenProvider theme="dark">
-
-// Follow the system preference
-<ZenProvider colorScheme="system">
-```
-
-Without either prop, Zen uses the stored preference, then the system preference. The preference is
-saved to `localStorage` under the key `theme`, which is the same key `next-themes` uses, so the two
-can be used together.
+Zen saves changes from `setTheme` and `setMode` under the `theme` key in `localStorage`,
+the same key used by `next-themes`.
 
 ## Local themes
 
@@ -70,7 +67,8 @@ function Preview() {
 
 ## useTheme hook
 
-Read and change the theme and palette programmatically with the `useTheme` hook.
+Use `useTheme()` to read and change the theme and palette. On its own, this hook does not
+restore saved preferences. For that, initialize the store as shown in [Setup](#setup).
 
 ```jsx
 import { Button, useTheme } from '@umami/react-zen';
@@ -136,25 +134,25 @@ default accent color. There are nine palettes.
 
 ### Setting the palette
 
-Set the palette with `ZenProvider`, with `useTheme`, or by writing the attribute yourself.
-
-```jsx
-// Via provider
-<ZenProvider palette="slate">
-  <YourApp />
-</ZenProvider>
-
-// Programmatically
-const { palette, setPalette } = useTheme();
-setPalette('mauve');
-```
+Set the palette directly on the document or a section of the page.
 
 ```html
 <html data-palette="taupe" class="dark">
 ```
 
-The palette is saved to `localStorage` under the key `zen.palette`. The exported `PALETTES` constant
-lists every value.
+When Zen manages preferences, `useInitTheme()` restores the saved palette or falls back to
+`gray`. To specify an initial palette, use `useInitTheme(undefined, undefined, 'slate')` or
+`<ZenProvider palette="slate">`.
+
+```jsx
+function PaletteButton() {
+  const { setPalette } = useTheme();
+  return <Button onClick={() => setPalette('mauve')}>Use mauve</Button>;
+}
+```
+
+`setPalette` saves the selection to `localStorage` under the key `zen.palette`.
+The exported `PALETTES` constant lists every value.
 
 ## Tokens
 

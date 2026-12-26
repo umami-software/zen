@@ -1,6 +1,6 @@
 # Migrating React Zen from 1.x to 2.0
 
-Keep importing components from `@umami/react-zen` and wrapping the app in `ZenProvider`. Zen now uses UI SDK for behavior and CSS for theme and toast motion. Zen installs matching versions of `@ui-sdk/core` and `@ui-sdk/react` (currently `0.1.0-beta.26`). You can remove Base UI and React Spring from your app if nothing else uses them.
+Keep importing components from `@umami/react-zen`. Existing `ZenProvider` setups continue to work. Zen now uses UI SDK for behavior and CSS for theme and toast motion. Zen installs matching versions of `@ui-sdk/core` and `@ui-sdk/react` (currently `0.1.0-beta.26`). You can remove Base UI and React Spring from your app if nothing else uses them.
 
 ## React and CSS
 
@@ -41,6 +41,17 @@ to Zen tokens. Tailwind only needs to scan your application code.
 - Replace selectors targeting internal utility classes with public `data-slot` selectors.
   Set typography via `--font-size-sm`, `--font-leading-sm` and `--font-weight-medium`.
   Use `--space-4` for a spacing step or `--spacing` for the base unit.
+
+## Optional app provider
+
+You can use Zen components directly after importing the stylesheet. If you remove `ZenProvider`,
+keep the features your app uses.
+
+- Call `useInitTheme()` once at the app root to restore saved preferences and follow system changes.
+  Pass any existing provider settings as `useInitTheme(theme, colorScheme, palette)`.
+- Mount one `<Toaster duration={3000} />` for notifications. Copy any custom `duration` and
+  `position` from the provider's `toast` prop. A standalone `Toaster` defaults to persistent toasts.
+- Tooltips work without setup. Move custom `delay` and `closeDelay` settings to `TooltipProvider`.
 
 ## Theme colors
 
@@ -100,7 +111,7 @@ const toasts = useToasts();
 
 ### Theme controls
 
-Remove imports of `ThemeButton`, `ThemeSwitcher` and their props types. Use `useTheme` inside your own controls. `ZenProvider` still applies the saved preference and follows system changes.
+Remove imports of `ThemeButton`, `ThemeSwitcher` and their props types. Use `useTheme` inside your own controls. Use `useInitTheme()` or keep `ZenProvider` to restore saved preferences.
 
 ```tsx
 function ThemeToggle() {

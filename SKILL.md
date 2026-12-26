@@ -37,17 +37,23 @@ to Zen tokens. Tailwind only needs to scan your application code.
 
 ## Setup
 
-Wrap your app with `ZenProvider`:
+Use components directly after importing the stylesheet. No app provider is required.
 
-```tsx
-import { ZenProvider } from '@umami/react-zen';
+```jsx
+import { Button } from '@umami/react-zen';
 
-function App({ children }) {
-  return <ZenProvider palette="gray">{children}</ZenProvider>;
+export function App() {
+  return <Button>Save</Button>;
 }
 ```
 
-### Provider Options
+### Optional configuration
+
+- Call `useInitTheme()` once at the app root to restore the saved theme and palette and follow system changes in system mode.
+- Mount one `<Toaster duration={3000} />` to display notifications from `useToast()`.
+- Tooltips work by default. Use `TooltipProvider` to share `delay` and `closeDelay` across a subtree.
+
+Use `ZenProvider` to set up all three together. It already calls `useInitTheme()` and renders a toaster.
 
 | Prop | Values | Description |
 |------|--------|-------------|
@@ -56,8 +62,6 @@ function App({ children }) {
 | `palette` | `'gray'` \| `'slate'` \| `'mauve'` \| `'blush'` \| `'taupe'` \| `'sand'` \| `'olive'` \| `'sage'` \| `'mist'` | Color palette |
 | `toast` | `{ duration?: number, position?: ... }` | Toast defaults |
 | `tooltip` | `TooltipProvider` props (`delay`, `closeDelay`) | Shared tooltip settings |
-
-`ZenProvider` wraps children in `TooltipProvider` and `ToastProvider`.
 
 ## Theme
 
@@ -447,6 +451,9 @@ Or control it with `open` / `onOpenChange`. `variant` sets the confirm button (d
 
 ## Toast Notifications
 
+Mount a single `Toaster` unless you already use `ToastProvider` or `ZenProvider`. The standalone
+toaster defaults to persistent notifications. Use `duration={3000}` to match `ZenProvider`.
+
 ```tsx
 import { useToast } from '@umami/react-zen';
 
@@ -553,6 +560,9 @@ const { state, open, setOpen, isMobile, toggleSidebar } = useSidebar();
 
 ## Theming Hooks
 
+`useTheme()` reads and updates the store. To initialize it from saved preferences, call
+`useInitTheme()` once in a root component or use `ZenProvider`.
+
 ```tsx
 import { PALETTES, useTheme } from '@umami/react-zen';
 
@@ -637,4 +647,4 @@ type TextColor = TextProps['color'];
 | Overlays | Dialog, AlertDialog, ConfirmationDialog, Drawer, Popover, HoverCard, Tooltip, FloatingTooltip, Menu, Menubar, TriggerMenu |
 | Data | Table, DataTable, DataCard, Card, Chart, Item, ItemGroup, ItemSeparator, Breadcrumb, Pagination, Carousel, Calendar, Accordion, Collapsible, Tabs, Stepper, Timeline, Waterfall |
 | Media | Image, ImageCropper, Icon, Avatar |
-| Theme | ZenProvider, useTheme |
+| Theme | useInitTheme, useTheme, ZenProvider |

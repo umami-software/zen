@@ -27,11 +27,7 @@ async function fixture(children, extra = '') {
         import * as React from 'react';
         import {createRoot} from 'react-dom/client';
         ${extra}
-        function App(){
-          const {toast, dismiss} = Z.useToast();
-          return <>${children}</>
-        }
-        createRoot(document.querySelector('main')).render(<Z.ZenProvider><App/></Z.ZenProvider>);
+        createRoot(document.querySelector('main')).render(<>${children}</>);
       `,
       resolveDir: process.cwd(),
       loader: 'tsx',
@@ -56,6 +52,16 @@ try {
   await page.route('https://zen.test/', route =>
     route.fulfill({ body: '<!doctype html><main></main>', contentType: 'text/html' }),
   );
+  // Basic usage needs only the stylesheet and leaves the host's theme alone.
+  await fixture(
+    '<Z.Button>Save</Z.Button>',
+    `document.documentElement.classList.add('dark');
+     document.documentElement.dataset.palette = 'slate';`,
+  );
+  await page.getByRole('button', { name: 'Save' }).waitFor();
+  assert.equal(await page.locator('html.dark[data-palette="slate"]').count(), 1);
+  assert.equal(await page.locator('[data-slot=toaster]').count(), 0);
+
   // Exercise the standalone sheet with application CSS and no utility compiler.
   await fixture(`
     <style>{'.custom { padding-left: 23px }'}</style>
@@ -302,19 +308,35 @@ try {
   assert.equal(await page.getByRole('option').count(), 1);
   await key('Escape');
 
-  await fixture(`<Z.Button onClick={()=>{
-    const { theme, setTheme } = Z.useTheme.getState();
-    setTheme(theme === 'dark' ? 'light' : 'dark');
-  }}>Toggle theme</Z.Button><Z.Button onClick={()=>{
-    window.closedActions=[];
-    const onClose = action => window.closedActions.push(action || 'auto');
-    toast('Fast',{duration:80,onClose});
-    toast('Stay',{duration:0,onClose});
-    toast('Action',{duration:0,actions:['Undo'],onClose});
-  }}>Notify</Z.Button>`);
+  await fixture(
+    '<ThemeToggle/>',
+    `localStorage.setItem('theme', 'dark');
+    localStorage.setItem('zen.palette', 'mist');
+    function ThemeToggle() {
+      Z.useInitTheme();
+      const { theme, setTheme } = Z.useTheme();
+      return <Z.Button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>Toggle theme</Z.Button>;
+    }`,
+  );
+  await page.locator('html.dark[data-palette="mist"]').waitFor();
+  assert.equal(await page.locator('[data-slot=toaster]').count(), 0);
   for (let i = 0; i < 5; i++) await click('Toggle theme');
-  assert.equal(await page.locator('html.dark').count(), 1);
-  assert.equal(await page.evaluate(() => localStorage.getItem('theme')), 'dark');
+  assert.equal(await page.locator('html.dark').count(), 0);
+  assert.equal(await page.evaluate(() => localStorage.getItem('theme')), 'light');
+
+  await fixture(
+    '<Notify/><Z.Toaster duration={80}/>',
+    `function Notify() {
+      const { toast } = Z.useToast();
+      return <Z.Button onClick={()=>{
+        window.closedActions=[];
+        const onClose = action => window.closedActions.push(action || 'auto');
+        toast('Fast',{onClose});
+        toast('Stay',{duration:0,onClose});
+        toast('Action',{duration:0,actions:['Undo'],onClose});
+      }}>Notify</Z.Button>;
+    }`,
+  );
   await click('Notify');
   await page.getByText('Fast').waitFor({ state: 'detached' });
   await click('Undo');
@@ -359,14 +381,21 @@ try {
   await page.getByRole('dialog').waitFor({ state: 'hidden' });
   await page.waitForSelector('button:focus');
   assert.equal(await page.locator('button:focus').innerText(), 'Open');
-  await fixture(`<Z.Dialog><Z.DialogTrigger render={<Z.Button/>}>Edit</Z.DialogTrigger>
+  await fixture(
+    `<Z.Toaster duration={3000}/>
+    <Z.Dialog><Z.DialogTrigger render={<Z.Button/>}>Edit</Z.DialogTrigger>
   <Z.DialogContent><Z.DialogTitle>Edit</Z.DialogTitle>
     <Z.Menu><Z.MenuTrigger render={<Z.Button/>}>Actions</Z.MenuTrigger>
-      <Z.MenuContent><Z.MenuItem onClick={()=>toast('Saved',{actions:['Undo'],duration:0})}>Save</Z.MenuItem></Z.MenuContent>
+      <Z.MenuContent><SaveItem/></Z.MenuContent>
     </Z.Menu>
   </Z.DialogContent></Z.Dialog>
   <Z.ConfirmationDialog title="Really?" value="yes" trigger={<Z.Button>Delete</Z.Button>}
-    onConfirm={async()=>{if(!window.attempts){window.attempts=1;throw Error('Retry')}}}/>`);
+    onConfirm={async()=>{if(!window.attempts){window.attempts=1;throw Error('Retry')}}}/>`,
+    `function SaveItem() {
+      const { toast } = Z.useToast();
+      return <Z.MenuItem onClick={()=>toast('Saved',{actions:['Undo'],duration:0})}>Save</Z.MenuItem>;
+    }`,
+  );
   await click('Edit');
   await click('Actions');
   await page.getByRole('menuitem', { name: 'Save' }).click();
@@ -532,6 +561,20 @@ try {
   await page.waitForSelector('button:focus');
   assert.equal(await page.locator('button:focus').innerText(), 'Slide');
 
+  // Existing apps can still opt into theme and toast setup together.
+  await fixture(
+    `<Z.ZenProvider theme="dark" palette="slate" toast={{position:'top-left'}}>
+      <ToastExample/>
+    </Z.ZenProvider>`,
+    `import { ToastExample } from '../../apps/docs/app/examples/ToastExample.tsx';`,
+  );
+  await page.locator('html.dark[data-palette="slate"]').waitFor();
+  await click('Show toast');
+  await page
+    .locator('[data-slot=toaster][data-position=top-left]')
+    .getByText('Your message has been sent.')
+    .waitFor();
+
   const example = async (name, file = name) =>
     fixture(
       '<Demo/>',
@@ -578,7 +621,6 @@ try {
     ['SearchSelect'],
     ['ConfirmationDialog'],
     ['DataTableSorting', 'DataTable'],
-    ['Toast'],
     ['OTPInput'],
     ['CarouselApi', 'Carousel'],
     ['Calendar'],
@@ -586,7 +628,6 @@ try {
     ['Playground'],
   ]) {
     await example(name, file);
-    await page.locator('main > :not([data-slot=toaster])').first().waitFor({ state: 'attached' });
   }
   await fixture(`
    <Z.Tabs orientation="vertical" defaultValue="1" activation="manual"><Z.TabsList variant="line">
