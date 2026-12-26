@@ -16,8 +16,7 @@ before upgrading.
 - Zen maintains the interactive controls and their public parts
 - Layout and typography primitives with style props (Box, Row, Column, Grid, Text, Heading)
 - Fields, react-hook-form forms, DataTable, toasts and other Zen components
-- Semantic surface, text and border colors with light and dark modes and nine palettes
-  (gray, slate, mauve, blush, taupe, sand, olive, sage, mist)
+- Semantic surface, text and border colors with light and dark modes, nine base palettes and 17 accent colors
 
 ## Installation
 
@@ -63,7 +62,10 @@ restore saved preferences, mount a [`Toaster`](https://zen.umami.is/docs/compone
 notifications, or use [`TooltipProvider`](https://zen.umami.is/docs/components/tooltip) to share
 tooltip delays. [`ZenProvider`](https://zen.umami.is/docs/install#optional-configuration) combines all three.
 
-Use `.dark` for dark mode. Color props supply the role, so
+Use `.dark` for dark mode. Set `data-base-palette="slate"` for neutrals and
+`data-accent-palette="blue"` for actions and selections. The accent follows the base palette by default.
+
+Color props supply the role, so
 `<Box backgroundColor="accent" color="on-accent" />` uses `--surface-accent` and
 `--text-on-accent`. Use `hover` for highlights and `selected` for selection.
 Override the [semantic tokens](./packages/react-zen/src/styles/tokens.css) on `:root` and `.dark`.

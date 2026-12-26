@@ -12,8 +12,8 @@ const TOKENS = [
   'text-default',
 ] as const;
 
-/** The current palette's neutral tokens. Updates live when the palette or theme changes. */
-export function PaletteSwatchesExample() {
+/** Shows how the base palette and theme affect semantic colors. */
+export function BasePaletteSwatchesExample() {
   return (
     <Row gap="3" wrap="wrap" justifyContent="center">
       {TOKENS.map(token => (

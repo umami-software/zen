@@ -175,24 +175,71 @@ describe('theme preference store', () => {
     assert.equal(env.listeners.size, 0);
   });
 
-  it('syncs theme and palette changes initiated externally on the DOM', () => {
+  it('syncs theme and base palette changes initiated externally on the DOM', () => {
     const env = createFakeEnv({ systemDark: false });
     env.store.getState().initTheme('light');
 
     env.classes.add('dark');
-    env.attrs.set('data-palette', 'olive');
+    env.attrs.set('data-base-palette', 'olive');
+    env.attrs.set('data-accent-palette', 'violet');
     env.store.getState().syncTheme();
 
     assert.equal(env.store.getState().theme, 'dark');
     assert.equal(env.store.getState().mode, 'dark');
-    assert.equal(env.store.getState().palette, 'olive');
+    assert.equal(env.store.getState().basePalette, 'olive');
+    assert.equal(env.store.getState().accentPalette, 'violet');
+    env.attrs.delete('data-accent-palette');
+    env.store.getState().syncTheme();
+    assert.equal(env.store.getState().accentPalette, 'base');
   });
 
-  it('defaults to gray when a saved palette is no longer available', () => {
-    const env = createFakeEnv({ stored: { 'zen.palette': 'stone' } });
-    assert.equal(env.store.getState().palette, 'gray');
-    env.store.getState().initPalette();
-    assert.equal(env.attrs.get('data-palette'), 'gray');
+  it('restores a saved accent, allows an initial override and persists explicit changes', () => {
+    const env = createFakeEnv({ stored: { 'zen.accentPalette': 'blue' } });
+    const { initAccentPalette, setAccentPalette, setBasePalette, setTheme } = env.store.getState();
+    initAccentPalette('emerald');
+    assert.equal(env.store.getState().accentPalette, 'emerald');
+    assert.equal(env.data.get('zen.accentPalette'), 'blue');
+    initAccentPalette();
+    assert.equal(env.attrs.get('data-accent-palette'), 'blue');
+    setAccentPalette('rose');
+    setBasePalette('mist');
+    setTheme('dark');
+    assert.equal(env.store.getState().accentPalette, 'rose');
+    assert.equal(env.attrs.get('data-accent-palette'), 'rose');
+    assert.equal(env.data.get('zen.accentPalette'), 'rose');
+    setAccentPalette('base');
+    assert.equal(env.data.get('zen.accentPalette'), 'base');
+    assert.equal(env.store.getState().basePalette, 'mist');
+  });
+
+  it('follows the base palette by default and ignores invalid saved accents', () => {
+    const env = createFakeEnv({ stored: { 'zen.accentPalette': 'unknown' } });
+    assert.equal(env.store.getState().accentPalette, 'base');
+    env.store.getState().initAccentPalette();
+    assert.equal(env.attrs.get('data-accent-palette'), 'base');
+  });
+
+  it('applies and persists the base palette independently of the theme', () => {
+    const env = createFakeEnv({ stored: { theme: 'dark', 'zen.basePalette': 'mist' } });
+    const { initBasePalette, setBasePalette } = env.store.getState();
+    initBasePalette();
+    assert.equal(env.store.getState().basePalette, 'mist');
+    assert.equal(env.attrs.get('data-base-palette'), 'mist');
+    setBasePalette('sage');
+    assert.equal(env.store.getState().basePalette, 'sage');
+    assert.equal(env.attrs.get('data-base-palette'), 'sage');
+    assert.equal(env.data.get('zen.basePalette'), 'sage');
+    assert.equal(env.data.get('theme'), 'dark');
+    initBasePalette('slate');
+    assert.equal(env.attrs.get('data-base-palette'), 'slate');
+    assert.equal(env.data.get('zen.basePalette'), 'sage');
+  });
+
+  it('defaults to gray when a saved base palette is no longer available', () => {
+    const env = createFakeEnv({ stored: { 'zen.basePalette': 'stone' } });
+    assert.equal(env.store.getState().basePalette, 'gray');
+    env.store.getState().initBasePalette();
+    assert.equal(env.attrs.get('data-base-palette'), 'gray');
   });
 
   it('degrades gracefully when storage throws', () => {
@@ -200,9 +247,11 @@ describe('theme preference store', () => {
     assert.doesNotThrow(() => {
       env.store.getState().initTheme();
       env.store.getState().setTheme('light');
-      env.store.getState().setPalette('slate');
+      env.store.getState().setBasePalette('slate');
+      env.store.getState().setAccentPalette('blue');
     });
     assert.equal(env.store.getState().theme, 'light');
-    assert.equal(env.store.getState().palette, 'slate');
+    assert.equal(env.store.getState().basePalette, 'slate');
+    assert.equal(env.store.getState().accentPalette, 'blue');
   });
 });

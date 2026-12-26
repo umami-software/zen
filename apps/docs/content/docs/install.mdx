@@ -91,7 +91,8 @@ export default function App({ children }) {
 |------|------|---------|-------------|
 | `theme` | `'light' \| 'dark'` | | Initial theme. Takes precedence over the saved preference and `colorScheme`. |
 | `colorScheme` | `'light' \| 'dark' \| 'system'` | `'system'` | Initial color scheme when no theme is stored |
-| `palette` | `'gray' \| 'slate' \| 'mauve' \| 'blush' \| 'taupe' \| 'sand' \| 'olive' \| 'sage' \| 'mist'` | Saved palette or `'gray'` | Initial color palette. See [Themes](/docs/design/themes). |
+| `basePalette` | `'gray' \| 'slate' \| 'mauve' \| 'blush' \| 'taupe' \| 'sand' \| 'olive' \| 'sage' \| 'mist'` | Saved base palette or `'gray'` | Initial [base palette](/docs/design/themes#base-palettes). |
+| `accentPalette` | `AccentPalette` | Saved accent or `'base'` | Initial [accent palette](/docs/design/themes#accent-palettes). Use `'base'` to match the base palette. |
 | `toast` | `ToasterProps` | `{ duration: 3000 }` | Toast notification settings |
 | `tooltip` | `TooltipProvider` props | Both delays are 0 ms | Shared tooltip settings (`delay`, `closeDelay`) |
 

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
-import { PALETTES } from '../components/hooks/useTheme';
+import { ACCENT_PALETTES, BASE_PALETTES } from '../components/hooks/useTheme';
 import { responsiveCSS } from '../styles/responsive';
 import { borderRoles, surfaceRoles, textRoles } from './colorTokens';
 import { palette } from './palette';
@@ -173,7 +173,18 @@ describe('resolveStyleProps', () => {
   it('provides CSS variables for the public palette and keeps the optional adapter in sync', () => {
     const read = (name: string) =>
       readFileSync(new URL(`../styles/${name}.css`, import.meta.url), 'utf8');
-    const css = read('tokens') + read('palette');
+    const tokens = read('tokens');
+    const css = tokens + read('palette');
+    for (const name of ACCENT_PALETTES) {
+      if (name === 'base') continue;
+      const block = tokens.split(`[data-accent-palette="${name}"] {`)[1].split('}')[0];
+      for (const mode of ['light', 'dark']) {
+        const shade = block.match(
+          new RegExp(`--accent-${mode}: var\\(--color-${name}-(\\d+)\\)`),
+        )?.[1];
+        assert.ok(shade && tokens.includes(`--color-${name}-${shade}:`), `${name} ${mode}`);
+      }
+    }
     for (const [color, shades] of Object.entries(palette)) {
       for (const shade of Object.keys(shades)) {
         const token = `--color-${color}-${shade}`;
@@ -183,8 +194,8 @@ describe('resolveStyleProps', () => {
         });
       }
     }
-    for (const name of PALETTES) {
-      const block = css.split(`[data-palette="${name}"] {`)[1].split('}')[0];
+    for (const name of BASE_PALETTES) {
+      const block = css.split(`[data-base-palette="${name}"] {`)[1].split('}')[0];
       for (const shade of Object.keys(palette[name])) {
         assert.ok(block.includes(`--color-base-${shade}: var(--color-${name}-${shade});`));
       }

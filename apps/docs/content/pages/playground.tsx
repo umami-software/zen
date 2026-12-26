@@ -1,6 +1,7 @@
 import { Box, Button, Column, Heading, Row, Text, useTheme } from '@umami/react-zen';
 import { Moon, Sun } from 'lucide-react';
-import { PaletteSwitcher } from '../../app/components/PaletteSwitcher';
+import { AccentPaletteSwitcher } from '../../app/components/AccentPaletteSwitcher';
+import { BasePaletteSwitcher } from '../../app/components/BasePaletteSwitcher';
 import { PlaygroundExample } from '../../app/examples';
 
 export const frontmatter = {
@@ -23,12 +24,12 @@ export default function PlaygroundPage() {
             are applied in real-time to the preview panel.
           </Text>
         </Column>
-        <Row justifyContent="flex-end" alignItems="center" gap="4">
+        <Row justifyContent="flex-end" alignItems="center" gap="4" wrap="wrap">
           <Row alignItems="center" gap="2">
             <Text size="sm" color="muted">
-              Palette
+              Base palette
             </Text>
-            <PaletteSwitcher />
+            <BasePaletteSwitcher />
           </Row>
           <Row alignItems="center" gap="2">
             <Text size="sm" color="muted">
@@ -43,6 +44,12 @@ export default function PlaygroundPage() {
               {theme === 'dark' ? <Moon /> : <Sun />}
             </Button>
           </Row>
+        </Row>
+        <Row justifyContent="flex-end" alignItems="center" gap="2" wrap="wrap">
+          <Text size="sm" color="muted">
+            Accent palette
+          </Text>
+          <AccentPaletteSwitcher />
         </Row>
         <PlaygroundExample />
       </Column>

@@ -8,7 +8,7 @@ import { ThemeTokensExample } from '../../../app/examples/ThemeTokensExample';
 
 Zen organizes colors by role for surfaces, text and borders rather than raw color values.
 Theme tokens map each role to a CSS variable that adapts automatically to light mode,
-dark mode and the active palette. When a color should stay the same across themes,
+dark mode and the active [base and accent palettes](/docs/design/themes). When a color should stay the same across themes,
 Zen also provides a fixed palette of named colors and shades.
 
 ## Theme tokens
@@ -89,7 +89,7 @@ Use a name like `blush` for shade 500 or specify a shade like `blush-75`.
   ```
 </Example>
 
-Palette colors don't adapt to dark mode. Prefer a theme token wherever one fits.
+Fixed colors stay the same across palettes and light and dark modes. Prefer a theme token wherever one fits.
 
 ## Icon colors
 

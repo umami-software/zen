@@ -46,7 +46,7 @@ export function App() {
 
 ### Optional configuration
 
-- Call `useInitTheme()` once at the app root to restore the saved theme and palette and follow system changes in system mode.
+- Call `useInitTheme()` once at the app root to restore the saved theme and both palettes and follow system changes in system mode.
 - Mount one `<Toaster duration={3000} />` to display notifications from `useToast()`.
 - Tooltips work by default. Use `TooltipProvider` to share `delay` and `closeDelay` across a subtree.
 
@@ -56,7 +56,8 @@ Use `ZenProvider` to set up all three together. It already calls `useInitTheme()
 |------|--------|-------------|
 | `theme` | `'light'` \| `'dark'` | Force a theme |
 | `colorScheme` | `'light'` \| `'dark'` \| `'system'` | Initial scheme when nothing is stored |
-| `palette` | `'gray'` \| `'slate'` \| `'mauve'` \| `'blush'` \| `'taupe'` \| `'sand'` \| `'olive'` \| `'sage'` \| `'mist'` | Color palette |
+| `basePalette` | `'gray'` \| `'slate'` \| `'mauve'` \| `'blush'` \| `'taupe'` \| `'sand'` \| `'olive'` \| `'sage'` \| `'mist'` | Base palette |
+| `accentPalette` | `AccentPalette` | Brand and selection colors. Defaults to `'base'` |
 | `toast` | `{ duration?: number, position?: ... }` | Toast defaults |
 | `tooltip` | `TooltipProvider` props (`delay`, `closeDelay`) | Shared tooltip settings |
 
@@ -66,7 +67,8 @@ Use `ZenProvider` to set up all three together. It already calls `useInitTheme()
   Pair `--surface-accent` with `--text-on-accent`. Use `--surface-hover` for
   highlights and `--surface-selected` for selection. Keep raw palette values out of components.
 - **Dark mode** is the `.dark` class (on `<html>`, or any ancestor). `data-theme` is not used.
-- **Palettes** are selected with `<html data-palette="slate">` (or `ZenProvider palette`).
+- **Base palettes** are selected with `<html data-base-palette="slate">` (or `ZenProvider basePalette`).
+- **Accent palettes** control brand and selection colors. Use `data-accent-palette="blue"`, `<ZenProvider accentPalette="blue">` or `useTheme().setAccentPalette('blue')`. Use `'base'` to follow the base palette. `ACCENT_PALETTES` lists all choices.
 - **Fonts**: Zen ships none. Components inherit the app font; set `--font-sans` / `--font-mono`
   on `:root` after importing Zen.
 - Override the semantic variables on `:root` and `.dark` after importing Zen's stylesheet.
@@ -561,22 +563,22 @@ const { state, open, setOpen, isMobile, toggleSidebar } = useSidebar();
 `useInitTheme()` once in a root component or use `ZenProvider`.
 
 ```tsx
-import { PALETTES, useTheme } from '@umami/react-zen';
+import { BASE_PALETTES, useTheme } from '@umami/react-zen';
 
 function ThemeControls() {
-  const { theme, palette, setTheme, setPalette } = useTheme();
+  const { theme, basePalette, setTheme, setBasePalette } = useTheme();
 
   return (
     <Row gap="2">
       <Button variant="outline" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}>
         Toggle theme
       </Button>
-      <Select value={palette} onValueChange={setPalette}>
+      <Select value={basePalette} onValueChange={setBasePalette}>
         <SelectTrigger>
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
-          {PALETTES.map(p => (
+          {BASE_PALETTES.map(p => (
             <SelectItem key={p} value={p}>{p}</SelectItem>
           ))}
         </SelectContent>
@@ -608,11 +610,11 @@ link:
 
 ## TypeScript
 
-Component prop types are exported (`BoxProps`, `TextProps`, `FormFieldProps`, …), as are `Theme`
-and `Palette`. Derive prop value types from them:
+Component prop types are exported (`BoxProps`, `TextProps`, `FormFieldProps`, …), as are `Theme`,
+`BasePalette` and `AccentPalette`. Derive prop value types from them:
 
 ```tsx
-import type { BoxProps, Palette, TextProps, Theme } from '@umami/react-zen';
+import type { AccentPalette, BasePalette, BoxProps, TextProps, Theme } from '@umami/react-zen';
 
 type BackgroundColor = BoxProps['backgroundColor'];
 type TextColor = TextProps['color'];
@@ -621,7 +623,7 @@ type TextColor = TextProps['color'];
 ## Best Practices
 
 1. **Use theme tokens** (`muted`, `default`) rather than palette colors so UI
-   follows dark mode and the palette.
+   follows dark mode and both palettes.
 2. **Prefer component props over raw `className`** on Zen layout components
    (`<Text color="muted">` rather than `<Text className="text-muted">`).
    Zen components are styled with `variant`, `size` and `className`.

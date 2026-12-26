@@ -58,6 +58,8 @@ useTheme.subscribe((state, prevState) => {
 // Shiso initializes data-theme before this bundle runs, while React Zen also
 // relies on the dark class and its own store. Keep both theme systems aligned.
 syncFromShiso(getDocumentTheme(), false);
+useTheme.getState().initBasePalette();
+useTheme.getState().initAccentPalette();
 
 const themeObserver = new MutationObserver(mutations => {
   const current = getDocumentTheme();

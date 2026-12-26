@@ -12,7 +12,8 @@ a single section of your app.
 
 ## Overriding variables
 
-Load overrides after Zen. Define a light value on `:root` and a dark value on `.dark`.
+For built-in colors, choose an [accent palette](/docs/design/themes#accent-palettes).
+For custom colors, load overrides after Zen. Define a light value on `:root` and a dark value on `.dark`.
 The brand fill, text on the fill and focus border can change independently.
 
 ```css
@@ -44,7 +45,7 @@ For a local override inside an existing theme, set each value the section needs.
 ```
 
 Zen's stylesheet includes the tokens. For standalone tokens without components,
-import `@umami/react-zen/tokens.css` and apply `.dark` and `data-palette` yourself.
+import `@umami/react-zen/tokens.css` and apply `.dark`, `data-base-palette` and `data-accent-palette` yourself.
 
 ## Radius
 
@@ -69,7 +70,7 @@ The default is `0.625rem`.
 | --- | --- |
 | `--icon-size` | Default size for unsized icons |
 | `--shadow-sm`, `--shadow-md`, `--shadow-lg` | Elevation values for custom CSS |
-| `--color-base-300`, `--color-base-500` | Palette shades for chart series |
+| `--color-base-300`, `--color-base-500` | Base palette shades for chart series |
 | `--surface-canvas`, `--text-default` | Sidebar panel and text |
 
 ### Fonts

@@ -208,7 +208,7 @@ const tailwindColors = [
   { label: 'pink-900', value: '#831843' },
 ];
 
-// Sentinel for "use the value from the active palette and color mode".
+// Sentinel for "use the value from the active palettes and color mode".
 const THEME_DEFAULT = 'theme';
 
 const colorOptions = [{ label: 'Theme default', value: THEME_DEFAULT }, ...tailwindColors];

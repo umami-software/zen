@@ -1,4 +1,4 @@
-export const PALETTES = [
+export const BASE_PALETTES = [
   'gray',
   'slate',
   'mauve',
@@ -10,8 +10,7 @@ export const PALETTES = [
   'mist',
 ] as const;
 
-export const ACCENT_COLORS = [
-  ...PALETTES,
+const HUES = [
   'red',
   'orange',
   'amber',
@@ -30,6 +29,9 @@ export const ACCENT_COLORS = [
   'pink',
   'rose',
 ] as const;
+
+export const ACCENT_PALETTES = ['base', ...HUES] as const;
+export const ACCENT_COLORS = [...BASE_PALETTES, ...HUES] as const;
 
 export const COLOR_SHADES = [
   '50',

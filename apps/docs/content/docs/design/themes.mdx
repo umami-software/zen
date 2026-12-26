@@ -1,20 +1,22 @@
 ---
 title: Themes
-description: "Light and dark mode, plus nine built-in color palettes."
+description: "Light and dark mode, nine base palettes and 17 accent colors."
 ---
 
-import { Example, PaletteSwatchesExample, PaletteSwitcher } from '../../../mdx-components';
+import { AccentPaletteSwitcher, BasePaletteSwatchesExample, BasePaletteSwitcher, Box, Button, Example, Row, Switch } from '../../../mdx-components';
 
-Zen separates brightness from color tone so light mode, dark mode and neutral palettes can
-change independently without modifying components. Dark mode adjusts contrast across every
-surface, text and border token, while a palette shifts the undertone of the entire neutral
-scale. Because both are driven by CSS variables, themes can apply globally or to an isolated
-section of the page.
+Light and dark modes control brightness. The **base palette** sets the undertone of neutral
+colors such as backgrounds, text and borders. The **accent palette** colors actions and
+selections. You can change each setting for the whole app or for a section of the page.
 
 ## Setup
 
-Zen defaults to light mode and the gray palette. If your app manages its own appearance, set
-`class="dark"` and `data-palette` on `<html>` as needed. No provider or hook is required.
+Zen defaults to light mode with a gray base and a matching accent. If your app manages its
+own appearance, set the class and palette attributes on `<html>`. No provider or hook is required.
+
+```html
+<html class="dark" data-base-palette="slate" data-accent-palette="blue">
+```
 
 To have Zen manage preferences, call `useInitTheme()` once in a component at the root of your app.
 
@@ -27,7 +29,7 @@ export function App({ children }) {
 }
 ```
 
-The hook restores the saved theme and palette, applies them to `<html>` and keeps `useTheme()`
+The hook restores the saved theme and both palettes, applies them to `<html>` and keeps `useTheme()`
 in sync. In system mode it also follows changes to the operating system's appearance.
 [`ZenProvider`](/docs/install#optional-configuration) already calls this hook, so use either approach.
 
@@ -40,7 +42,7 @@ element uses the dark values of every token.
 <html class="dark">
 ```
 
-With `useInitTheme(theme, colorScheme, palette)`, the first argument sets an explicit initial
+With `useInitTheme(theme, colorScheme, basePalette, accentPalette)`, the first argument sets an explicit initial
 theme (`'light'` or `'dark'`). Otherwise Zen uses the saved preference, then `colorScheme`, which
 defaults to `'system'`. For example, `useInitTheme(undefined, 'light')` starts in light mode
 when there is no saved preference. The same options are available as props on `ZenProvider`.
@@ -67,7 +69,7 @@ function Preview() {
 
 ## useTheme hook
 
-Use `useTheme()` to read and change the theme and palette. On its own, this hook does not
+Use `useTheme()` to read and change the theme and palettes. On its own, this hook does not
 restore saved preferences. For that, initialize the store as shown in [Setup](#setup).
 
 ```jsx
@@ -110,17 +112,18 @@ function Appearance() {
 }
 ```
 
-## Color palettes
+## Base palettes
 
-The palette sets the tint of every neutral color: backgrounds, text, borders, secondary surfaces and the
-default accent color. There are nine palettes.
+Choose one of nine base palettes to see how it affects the theme tokens below.
+By default, the accent follows the base palette. Choose an [accent palette](#accent-palettes)
+to set a separate brand color.
 
 <Example>
-  <PaletteSwitcher />
-  <PaletteSwatchesExample />
+  <BasePaletteSwitcher />
+  <BasePaletteSwatchesExample />
 </Example>
 
-| Palette | Description |
+| Base palette | Description |
 | --- | --- |
 | gray | Pure gray with no tint (default) |
 | slate | Gray with a blue undertone |
@@ -132,29 +135,76 @@ default accent color. There are nine palettes.
 | sage | Gray with a green undertone |
 | mist | Gray with a blue-teal undertone |
 
-### Setting the palette
+### Setting the base palette
 
-Set the palette directly on the document or a section of the page.
+Set the base palette directly on the document or a section of the page.
 
 ```html
-<html data-palette="taupe" class="dark">
+<html data-base-palette="taupe" class="dark">
 ```
 
-When Zen manages preferences, `useInitTheme()` restores the saved palette or falls back to
-`gray`. To specify an initial palette, use `useInitTheme(undefined, undefined, 'slate')` or
-`<ZenProvider palette="slate">`.
+When Zen manages preferences, `useInitTheme()` restores the saved base palette or falls back to
+`gray`. To specify an initial base palette, use `useInitTheme(undefined, undefined, 'slate')` or
+`<ZenProvider basePalette="slate">`.
 
 ```jsx
-function PaletteButton() {
-  const { setPalette } = useTheme();
-  return <Button onClick={() => setPalette('mauve')}>Use mauve</Button>;
+function BasePaletteButton() {
+  const { setBasePalette } = useTheme();
+  return <Button onClick={() => setBasePalette('mauve')}>Use mauve</Button>;
 }
 ```
 
-`setPalette` saves the selection to `localStorage` under the key `zen.palette`.
-The exported `PALETTES` constant lists every value.
+`setBasePalette` saves the selection to `localStorage` under the key `zen.basePalette`.
+The exported `BASE_PALETTES` constant lists every value.
+
+## Accent palettes
+
+Choose a color for buttons, checked controls, accent text and selected items. The first swatch,
+**Match base**, restores the neutral accent. Try switching between light and dark mode to see
+how Zen adjusts the shade.
+
+<Example gap="6">
+  <AccentPaletteSwitcher />
+  <Row gap="4" alignItems="center" wrap="wrap" justifyContent="center">
+    <Button>Save changes</Button>
+    <Switch aria-label="Notifications" defaultChecked />
+    <Box backgroundColor="selected" color="on-selected" paddingX="3" paddingY="2" borderRadius="md">Selected</Box>
+  </Row>
+</Example>
+
+Set `data-accent-palette` on any section to scope the accent. Use `"base"` to follow the
+local base palette inside a section that inherits a named accent.
+
+```jsx
+<Box data-accent-palette="violet">
+  <Button>Save changes</Button>
+</Box>
+```
+
+For an initial app-wide choice, pass `useInitTheme(undefined, 'system', 'slate', 'blue')`
+or use `<ZenProvider basePalette="slate" accentPalette="blue">`. An explicit initial value
+takes precedence over a saved choice.
+
+```jsx
+import { ACCENT_PALETTES, useTheme } from '@umami/react-zen';
+
+function AccentPicker() {
+  const { accentPalette, setAccentPalette } = useTheme();
+  return ACCENT_PALETTES.map(color => (
+    <button key={color} type="button" aria-pressed={accentPalette === color}
+      onClick={() => setAccentPalette(color)}>
+      {color}
+    </button>
+  ));
+}
+```
+
+`setAccentPalette` saves the selection to `zen.accentPalette` in `localStorage`.
+The `AccentPalette` type includes `base`, `red`, `orange`, `amber`, `yellow`, `lime`, `green`,
+`emerald`, `teal`, `cyan`, `sky`, `blue`, `indigo`, `violet`, `purple`, `fuchsia`, `pink` and `rose`.
+For a custom brand color, [override the accent tokens](/docs/design/customization#overriding-variables).
 
 ## Tokens
 
-Themes and palettes only change the values of the theme tokens. See [Colors](/docs/design/colors)
+Themes and palettes change the values of the theme tokens. See [Colors](/docs/design/colors)
 for the full list and [Customization](/docs/design/customization) to supply your own values.

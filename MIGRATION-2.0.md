@@ -47,10 +47,25 @@ You can use Zen components directly after importing the stylesheet. If you remov
 keep the features your app uses.
 
 - Call `useInitTheme()` once at the app root to restore saved preferences and follow system changes.
-  Pass any existing provider settings as `useInitTheme(theme, colorScheme, palette)`.
+  Pass any existing provider settings as `useInitTheme(theme, colorScheme, basePalette, accentPalette)`.
 - Mount one `<Toaster duration={3000} />` for notifications. Copy any custom `duration` and
   `position` from the provider's `toast` prop. A standalone `Toaster` defaults to persistent toasts.
 - Tooltips work without setup. Move custom `delay` and `closeDelay` settings to `TooltipProvider`.
+
+## Base palette
+
+Rename the `ZenProvider` prop and `useTheme()` state field from `palette` to `basePalette`.
+Use `setBasePalette`, `initBasePalette`, `BasePalette` and `BASE_PALETTES` in place of
+`setPalette`, `initPalette`, `Palette` and `PALETTES`. Update HTML and CSS selectors from
+`data-palette` to `data-base-palette`. Zen saves the selection under `zen.basePalette`
+and ignores the old `zen.palette` key.
+
+## Accent palette
+
+The default `accentPalette="base"` follows the base palette. Select a separate brand color
+with `data-accent-palette="blue"`, the `ZenProvider` prop `accentPalette` or
+`useTheme().setAccentPalette('blue')`. For custom brand overrides use `--surface-accent` in
+`:root` and `.dark` in place of `--color-brand-900` and `--color-brand-200`.
 
 ## Theme colors
 

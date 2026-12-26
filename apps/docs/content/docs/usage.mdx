@@ -339,7 +339,7 @@ function ThemeToggle() {
 ### Theme Colors
 
 Color props take a [theme token](/docs/design/colors) name. Tokens adapt to dark mode and to the
-[palette](/docs/design/themes#color-palettes):
+[base palette](/docs/design/themes#base-palettes) and [accent palette](/docs/design/themes#accent-palettes):
 
 ```jsx
 <Box backgroundColor="secondary" />
@@ -459,5 +459,5 @@ For a ready-made empty state, see the Zen `Empty` component. With layout primiti
 2. **Use gap over margin** - Cleaner and more maintainable for spacing between siblings
 3. **Wrap for positioning** - Use Box to position interactive components
 4. **Think responsive** - Use responsive objects for props that should adapt
-5. **Use theme tokens** - Color props take token names, which follow dark mode and the palette
+5. **Use theme tokens** - Color props take token names, which follow dark mode and both palettes
 6. **Keep it simple** - Compose simple components rather than configuring complex ones

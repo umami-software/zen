@@ -1,16 +1,26 @@
 import { useEffect, useLayoutEffect } from 'react';
 import { create } from 'zustand';
-import { PALETTES } from '../../lib/constants';
+import { ACCENT_PALETTES, BASE_PALETTES } from '../../lib/constants';
 
 export type Theme = 'light' | 'dark';
 export type ThemeMode = 'light' | 'dark' | 'system';
-export { PALETTES };
-export type Palette = (typeof PALETTES)[number];
+export { ACCENT_PALETTES, BASE_PALETTES };
+export type AccentPalette = (typeof ACCENT_PALETTES)[number];
+export type BasePalette = (typeof BASE_PALETTES)[number];
 
 const VALID_MODES = new Set<ThemeMode>(['light', 'dark', 'system']);
 
 const THEME_STORAGE_KEY = 'theme';
-const PALETTE_STORAGE_KEY = 'zen.palette';
+const BASE_PALETTE_STORAGE_KEY = 'zen.basePalette';
+const ACCENT_PALETTE_STORAGE_KEY = 'zen.accentPalette';
+
+function readPalette<T extends string>(
+  value: string | null,
+  options: readonly T[],
+  fallback: T,
+): T {
+  return options.find(option => option === value) ?? fallback;
+}
 
 export interface ThemeStorageLike {
   getItem: (key: string) => string | null;
@@ -43,17 +53,20 @@ export interface ThemeState {
   theme: Theme;
   /** User/app preference (`'light'`, `'dark'`, or `'system'`). */
   mode: ThemeMode;
-  palette: Palette;
+  basePalette: BasePalette;
+  accentPalette: AccentPalette;
   /** Sets an explicit light/dark theme (also updates `mode` and persists). */
   setTheme: (theme: Theme) => void;
   /** Sets the preference (`'light'`, `'dark'`, or `'system'`), resolves `theme`, persists, and manages OS listener. */
   setMode: (mode: ThemeMode) => void;
-  setPalette: (palette: Palette) => void;
+  setBasePalette: (basePalette: BasePalette) => void;
+  setAccentPalette: (accentPalette: AccentPalette) => void;
   /** Syncs store state from the DOM and shared storage (e.g. when next-themes or Shiso updates theme). */
   syncTheme: () => void;
   /** Resolves initial theme with precedence: explicit `preferred` > stored preference > `colorScheme` > `'system'`. */
   initTheme: (preferred?: Theme, colorScheme?: ThemeMode) => void;
-  initPalette: (preferred?: Palette) => void;
+  initBasePalette: (preferred?: BasePalette) => void;
+  initAccentPalette: (preferred?: AccentPalette) => void;
 }
 
 const defaultEnvironment: Required<ThemeEnvironment> = {
@@ -118,26 +131,16 @@ export function createThemeStore(env: ThemeEnvironment = {}) {
     return undefined;
   };
 
-  const getStoredPalette = (): Palette => {
-    const stored = readStorage(PALETTE_STORAGE_KEY) as Palette | null;
-    return stored && PALETTES.includes(stored) ? stored : 'gray';
-  };
-
-  const getThemeFromDOM = (): Theme => {
-    return getRootElement()?.classList.contains('dark') ? 'dark' : 'light';
-  };
-
-  const getPaletteFromDOM = (): Palette => {
-    const palette = getRootElement()?.getAttribute('data-palette') as Palette | null;
-    return palette && PALETTES.includes(palette) ? palette : 'gray';
-  };
-
   const applyTheme = (theme: Theme) => {
     getRootElement()?.classList.toggle('dark', theme === 'dark');
   };
 
-  const applyPalette = (palette: Palette) => {
-    getRootElement()?.setAttribute('data-palette', palette);
+  const applyBasePalette = (basePalette: BasePalette) => {
+    getRootElement()?.setAttribute('data-base-palette', basePalette);
+  };
+
+  const applyAccentPalette = (accentPalette: AccentPalette) => {
+    getRootElement()?.setAttribute('data-accent-palette', accentPalette);
   };
 
   const stopSystemListener = () => {
@@ -179,22 +182,38 @@ export function createThemeStore(env: ThemeEnvironment = {}) {
     return {
       theme: 'light',
       mode: 'system',
-      palette: 'gray',
+      basePalette: 'gray',
+      accentPalette: 'base',
       setTheme: theme => {
         applyMode(theme, true);
       },
       setMode: mode => {
         applyMode(mode, true);
       },
-      setPalette: palette => {
-        set({ palette });
-        writeStorage(PALETTE_STORAGE_KEY, palette);
-        applyPalette(palette);
+      setBasePalette: basePalette => {
+        set({ basePalette });
+        writeStorage(BASE_PALETTE_STORAGE_KEY, basePalette);
+        applyBasePalette(basePalette);
+      },
+      setAccentPalette: accentPalette => {
+        set({ accentPalette });
+        writeStorage(ACCENT_PALETTE_STORAGE_KEY, accentPalette);
+        applyAccentPalette(accentPalette);
       },
       syncTheme: () => {
-        if (!getRootElement()) return;
-        const domTheme = getThemeFromDOM();
-        const domPalette = getPaletteFromDOM();
+        const root = getRootElement();
+        if (!root) return;
+        const domTheme = root.classList.contains('dark') ? 'dark' : 'light';
+        const domBasePalette = readPalette(
+          root.getAttribute('data-base-palette'),
+          BASE_PALETTES,
+          'gray',
+        );
+        const domAccentPalette = readPalette(
+          root.getAttribute('data-accent-palette'),
+          ACCENT_PALETTES,
+          'base',
+        );
         const storedMode = getStoredMode();
         const state = get();
         const updates: Partial<ThemeState> = {};
@@ -215,8 +234,11 @@ export function createThemeStore(env: ThemeEnvironment = {}) {
           updates.mode = nextMode;
           syncSystemListener(nextMode);
         }
-        if (domPalette !== state.palette) {
-          updates.palette = domPalette;
+        if (domBasePalette !== state.basePalette) {
+          updates.basePalette = domBasePalette;
+        }
+        if (domAccentPalette !== state.accentPalette) {
+          updates.accentPalette = domAccentPalette;
         }
         if (Object.keys(updates).length > 0) {
           set(updates);
@@ -229,11 +251,20 @@ export function createThemeStore(env: ThemeEnvironment = {}) {
         const initialMode: ThemeMode = preferred ?? getStoredMode() ?? colorScheme;
         applyMode(initialMode, false);
       },
-      initPalette: (preferred?: Palette) => {
+      initBasePalette: (preferred?: BasePalette) => {
         if (!getRootElement() && !getStorage()) return;
-        const initial = preferred || getStoredPalette();
-        set({ palette: initial });
-        applyPalette(initial);
+        const initial =
+          preferred ?? readPalette(readStorage(BASE_PALETTE_STORAGE_KEY), BASE_PALETTES, 'gray');
+        set({ basePalette: initial });
+        applyBasePalette(initial);
+      },
+      initAccentPalette: (preferred?: AccentPalette) => {
+        if (!getRootElement() && !getStorage()) return;
+        const initial =
+          preferred ??
+          readPalette(readStorage(ACCENT_PALETTE_STORAGE_KEY), ACCENT_PALETTES, 'base');
+        set({ accentPalette: initial });
+        applyAccentPalette(initial);
       },
     };
   });
@@ -258,32 +289,36 @@ const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffec
 export function useInitTheme(
   preferred?: Theme,
   colorScheme?: ThemeMode,
-  preferredPalette?: Palette,
+  preferredBasePalette?: BasePalette,
+  preferredAccentPalette?: AccentPalette,
 ) {
   const initTheme = useTheme(s => s.initTheme);
-  const initPalette = useTheme(s => s.initPalette);
+  const initBasePalette = useTheme(s => s.initBasePalette);
+  const initAccentPalette = useTheme(s => s.initAccentPalette);
   const syncTheme = useTheme(s => s.syncTheme);
 
   useIsomorphicLayoutEffect(() => {
     const release = useTheme.retain();
     initTheme(preferred, colorScheme);
-    initPalette(preferredPalette);
     return release;
-  }, [preferred, colorScheme, preferredPalette, initTheme, initPalette]);
+  }, [preferred, colorScheme, initTheme]);
+
+  useIsomorphicLayoutEffect(() => {
+    initBasePalette(preferredBasePalette);
+  }, [preferredBasePalette, initBasePalette]);
+
+  useIsomorphicLayoutEffect(() => {
+    initAccentPalette(preferredAccentPalette);
+  }, [preferredAccentPalette, initAccentPalette]);
 
   // Watch for DOM changes from external hosts (e.g. next-themes, Shiso)
   useEffect(() => {
     if (typeof window === 'undefined' || typeof MutationObserver === 'undefined') return;
 
-    const observer = new MutationObserver(mutations => {
-      for (const mutation of mutations) {
-        if (mutation.attributeName === 'class' || mutation.attributeName === 'data-palette') {
-          syncTheme();
-        }
-      }
+    const observer = new MutationObserver(syncTheme);
+    observer.observe(document.documentElement, {
+      attributeFilter: ['class', 'data-base-palette', 'data-accent-palette'],
     });
-
-    observer.observe(document.documentElement, { attributes: true });
 
     return () => observer.disconnect();
   }, [syncTheme]);

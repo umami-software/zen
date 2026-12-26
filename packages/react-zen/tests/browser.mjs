@@ -56,10 +56,10 @@ try {
   await fixture(
     '<Z.Button>Save</Z.Button>',
     `document.documentElement.classList.add('dark');
-     document.documentElement.dataset.palette = 'slate';`,
+     document.documentElement.dataset.basePalette = 'slate';`,
   );
   await page.getByRole('button', { name: 'Save' }).waitFor();
-  assert.equal(await page.locator('html.dark[data-palette="slate"]').count(), 1);
+  assert.equal(await page.locator('html.dark[data-base-palette="slate"]').count(), 1);
   assert.equal(await page.locator('[data-slot=toaster]').count(), 0);
   // Zen must leave the host's unprefixed theme variables alone.
   assert.doesNotMatch(
@@ -119,6 +119,29 @@ try {
   assert.equal(await opacity(), '0.2');
   await page.mouse.up();
   await page.setViewportSize({ width: 1280, height: 720 });
+
+  // A nested base or theme change should retain an explicitly selected accent.
+  await fixture(`
+    <Z.Box id="neutral" data-base-palette="slate">
+      <Z.Box id="brand" data-accent-palette="blue">
+        <Z.Box id="nested" data-base-palette="sage">
+          <Z.Box id="dark" theme="dark">
+            <Z.Box id="reset" data-accent-palette="base" />
+          </Z.Box>
+        </Z.Box>
+      </Z.Box>
+    </Z.Box>
+  `);
+  const token = (id, name) =>
+    page
+      .locator(`#${id}`)
+      .evaluate((el, key) => getComputedStyle(el).getPropertyValue(`--${key}`).trim(), name);
+  assert.equal(await token('neutral', 'surface-accent'), await token('neutral', 'color-slate-900'));
+  assert.equal(await token('brand', 'text-default'), await token('neutral', 'text-default'));
+  assert.equal(await token('brand', 'surface-accent'), await token('brand', 'color-blue-700'));
+  assert.equal(await token('nested', 'border-accent'), await token('brand', 'surface-accent'));
+  assert.equal(await token('dark', 'text-on-selected'), await token('dark', 'color-blue-300'));
+  assert.equal(await token('reset', 'surface-accent'), await token('reset', 'color-sage-200'));
 
   // A highlighted option must never pick up the solid brand fill.
   await fixture(`
@@ -316,14 +339,15 @@ try {
   await fixture(
     '<ThemeToggle/>',
     `localStorage.setItem('theme', 'dark');
-    localStorage.setItem('zen.palette', 'mist');
+    localStorage.setItem('zen.basePalette', 'mist');
+    localStorage.setItem('zen.accentPalette', 'blue');
     function ThemeToggle() {
       Z.useInitTheme();
       const { theme, setTheme } = Z.useTheme();
       return <Z.Button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>Toggle theme</Z.Button>;
     }`,
   );
-  await page.locator('html.dark[data-palette="mist"]').waitFor();
+  await page.locator('html.dark[data-base-palette="mist"][data-accent-palette="blue"]').waitFor();
   assert.equal(await page.locator('[data-slot=toaster]').count(), 0);
   for (let i = 0; i < 5; i++) await click('Toggle theme');
   assert.equal(await page.locator('html.dark').count(), 0);
@@ -568,12 +592,14 @@ try {
 
   // Existing apps can still opt into theme and toast setup together.
   await fixture(
-    `<Z.ZenProvider theme="dark" palette="slate" toast={{position:'top-left'}}>
+    `<Z.ZenProvider theme="dark" basePalette="slate" accentPalette="emerald" toast={{position:'top-left'}}>
       <ToastExample/>
     </Z.ZenProvider>`,
     `import { ToastExample } from '../../apps/docs/app/examples/ToastExample.tsx';`,
   );
-  await page.locator('html.dark[data-palette="slate"]').waitFor();
+  await page
+    .locator('html.dark[data-base-palette="slate"][data-accent-palette="emerald"]')
+    .waitFor();
   await click('Show toast');
   await page
     .locator('[data-slot=toaster][data-position=top-left]')

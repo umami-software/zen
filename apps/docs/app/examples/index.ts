@@ -2,6 +2,7 @@
 export { ExampleCode } from '../components/ExampleCode';
 export { AccentColorsExample } from './AccentColorsExample';
 export { AlertDialogExample } from './AlertDialogExample';
+export { BasePaletteSwatchesExample } from './BasePaletteSwatchesExample';
 export { BreakpointExample } from './BreakpointExample';
 export { CalendarExample } from './CalendarExample';
 export { CarouselApiExample, CarouselSizesExample } from './CarouselExample';
@@ -37,7 +38,6 @@ export { FormLoadingExample } from './FormLoadingExample';
 export { FormValidationExample } from './FormValidationExample';
 export { OTPInputExample } from './OTPInputExample';
 export { PaginationExample } from './PaginationExample';
-export { PaletteSwatchesExample } from './PaletteSwatchesExample';
 export { PlaygroundExample } from './PlaygroundExample';
 export { SearchDelayExample } from './SearchDelayExample';
 export {
