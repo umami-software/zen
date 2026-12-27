@@ -54,3 +54,24 @@ import { Example, Stepper, StepperIndicator, StepperItem, StepperList, StepperNe
 Pair each `StepperItem` with a `StepperPanel` using the same `value`. Put a `StepperSeparator` after every step except the last.
 
 Use `value` and `onValueChange` on `Stepper` to keep track of the active step. Use `orientation="vertical"` for a stacked layout.
+
+## Component props
+
+<PropertiesTable>
+  <PropertiesTable.Row name="value" type="string | null">Controlled active step value</PropertiesTable.Row>
+  <PropertiesTable.Row name="defaultValue" type="string | null">Initial active step value when uncontrolled</PropertiesTable.Row>
+  <PropertiesTable.Row name="onValueChange" type="(value: string | null, details) => void">Called when the active step changes</PropertiesTable.Row>
+  <PropertiesTable.Row name="orientation" type="'horizontal' | 'vertical'">Layout direction of the step list (default: "horizontal")</PropertiesTable.Row>
+  <PropertiesTable.Row name="linear" type="boolean">Requires completing steps in order before jumping ahead</PropertiesTable.Row>
+  <PropertiesTable.Row name="loop" type="boolean">Wraps keyboard focus from the last step back to the first</PropertiesTable.Row>
+</PropertiesTable>
+
+## Parts
+
+- `StepperList` — ordered list wrapping the step items
+- `StepperItem` — one step (takes `value`, optional `completed`, `disabled`)
+- `StepperTrigger`, `StepperIndicator` — button and step number/icon marker
+- `StepperTitle`, `StepperDescription` — label and description for a step
+- `StepperSeparator` — connector line between adjacent steps
+- `StepperPanel` — content rendered when its matching `value` is active
+- `StepperPrevious`, `StepperNext` — buttons that move to the previous or next step

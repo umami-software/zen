@@ -18,3 +18,29 @@ import { Example, ColorPicker } from '../../../mdx-components';
 `value` accepts a CSS color string. Use `onValueChange` for live previews and `format` to choose the output syntax.
 
 The default picker includes a saturation and brightness area, hue slider, swatch and text field. Supply children to build a custom layout with parts such as `ColorPickerSwatches` and `ColorPickerChannelInput`.
+
+## Component props
+
+<PropertiesTable>
+  <PropertiesTable.Row name="value" type="string">Controlled CSS color value (e.g. `"#2563eb"`, `"oklch(0.62 0.19 259)"`)</PropertiesTable.Row>
+  <PropertiesTable.Row name="defaultValue" type="string">Initial CSS color value when uncontrolled</PropertiesTable.Row>
+  <PropertiesTable.Row name="onValueChange" type="(value: string, details) => void">Called continuously while editing the color</PropertiesTable.Row>
+  <PropertiesTable.Row name="onValueCommit" type="(value: string, details) => void">Called when a color change finishes (e.g. pointer release or Enter)</PropertiesTable.Row>
+  <PropertiesTable.Row name="format" type="ColorFormat">Output color syntax (e.g. `"hex"`, `"rgb"`, `"hsl"`, `"oklch"`)</PropertiesTable.Row>
+  <PropertiesTable.Row name="space" type="ColorPickerSpace">Color space used by the area and sliders</PropertiesTable.Row>
+  <PropertiesTable.Row name="gamut" type="ColorGamut | false">Target color gamut for clamping or `false` to disable</PropertiesTable.Row>
+  <PropertiesTable.Row name="disabled" type="boolean">Disables the picker</PropertiesTable.Row>
+  <PropertiesTable.Row name="readOnly" type="boolean">Prevents changing the color</PropertiesTable.Row>
+  <PropertiesTable.Row name="required" type="boolean">Marks the input as required for form submission</PropertiesTable.Row>
+  <PropertiesTable.Row name="name" type="string">Form field name</PropertiesTable.Row>
+</PropertiesTable>
+
+## Parts
+
+- `ColorPickerArea`, `ColorPickerAreaThumb`, `ColorPickerAreaCanvas` — 2D channel selection area
+- `ColorPickerSlider`, `ColorPickerSliderThumb` — single-channel slider (pass `channel`, e.g. `"hue"` or `"alpha"`)
+- `ColorPickerInput` — text field accepting any CSS color
+- `ColorPickerChannelInput` — numeric input for one channel (pass `channel`)
+- `ColorPickerSwatch` — preview swatch for the current color
+- `ColorPickerSwatches`, `ColorPickerSwatchItem` — list of preset color swatches
+- `ColorPickerEyeDropper` — screen eyedropper button (disabled when unsupported)

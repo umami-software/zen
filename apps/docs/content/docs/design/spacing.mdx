@@ -5,7 +5,7 @@ description: "A consistent spacing scale for margins, padding, and gaps across l
 
 import { Box, Column, Example, ExampleBox, Label, Row, Text } from '../../../mdx-components';
 
-Zen builds its spacing scale from a single base unit so layout spacing and control dimensions step
+Zen builds its spacing scale from a single base unit so layout spacing and component dimensions step
 up in uniform increments. All layout primitives share this scale and accept responsive values to
 adjust density across screen sizes.
 
@@ -54,9 +54,9 @@ adjust density across screen sizes.
     <Column gap="2">
       <Label>Gap</Label>
       <Row gap="4">
-        <ExampleBox />
-        <ExampleBox />
-        <ExampleBox />
+        <Box border padding="4" borderRadius />
+        <Box border padding="4" borderRadius />
+        <Box border padding="4" borderRadius />
       </Row>
     </Column>
   </Column>

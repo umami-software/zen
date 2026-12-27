@@ -18,3 +18,22 @@ import { Example, TimeInput } from '../../../mdx-components';
 `hourCycle` accepts `12` or `24`. Omit it to follow the locale. Use `granularity="second"` to include seconds.
 
 `onValueChange` returns a time string such as `"09:30"` or `null` while a segment is empty. Set `min` and `max` to limit valid times.
+
+## Component props
+
+<PropertiesTable>
+  <PropertiesTable.Row name="value" type="string | null">Controlled time string (e.g. `"09:30"`) or `null`</PropertiesTable.Row>
+  <PropertiesTable.Row name="defaultValue" type="string | null">Initial time string when uncontrolled</PropertiesTable.Row>
+  <PropertiesTable.Row name="onValueChange" type="(value: string | null, details) => void">Called when the time changes (`null` when incomplete)</PropertiesTable.Row>
+  <PropertiesTable.Row name="granularity" type="'hour' | 'minute' | 'second'">Smallest editable segment (default: "minute")</PropertiesTable.Row>
+  <PropertiesTable.Row name="hourCycle" type="12 | 24">12-hour or 24-hour clock (defaults to locale)</PropertiesTable.Row>
+  <PropertiesTable.Row name="min" type="string">Minimum allowed time string</PropertiesTable.Row>
+  <PropertiesTable.Row name="max" type="string">Maximum allowed time string</PropertiesTable.Row>
+  <PropertiesTable.Row name="locale" type="string">BCP 47 locale controlling formatting</PropertiesTable.Row>
+  <PropertiesTable.Row name="disabled" type="boolean">Disables the input</PropertiesTable.Row>
+  <PropertiesTable.Row name="readOnly" type="boolean">Prevents editing segments</PropertiesTable.Row>
+  <PropertiesTable.Row name="required" type="boolean">Marks the input as required for form submission</PropertiesTable.Row>
+  <PropertiesTable.Row name="name" type="string">Form field name</PropertiesTable.Row>
+</PropertiesTable>
+
+Use `TimeInputSegment` inside a children render function to customize individual segments.

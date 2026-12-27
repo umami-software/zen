@@ -34,3 +34,26 @@ import { Example, Waterfall } from '../../../mdx-components';
 Use the same unit for every `start` and `duration`. Each row needs a unique `value` and a readable `label`. Overlapping bars represent concurrent work.
 
 Pass `getBarLabel` to describe each interval to screen readers. Use `WaterfallAxis` and `WaterfallTick` for a custom scale.
+
+## Component props
+
+<PropertiesTable>
+  <PropertiesTable.Row name="items" type="WaterfallData">Spans to display, each with `value`, `label`, `start`, `duration` and optional `children` (required)</PropertiesTable.Row>
+  <PropertiesTable.Row name="range" type="[number, number]">Explicit `[min, max]` time scale range (defaults to the span extents)</PropertiesTable.Row>
+  <PropertiesTable.Row name="value" type="string | null">Controlled selected span value</PropertiesTable.Row>
+  <PropertiesTable.Row name="defaultValue" type="string | null">Initial selected span value when uncontrolled</PropertiesTable.Row>
+  <PropertiesTable.Row name="onValueChange" type="(value: string | null, details) => void">Called when the selected span changes</PropertiesTable.Row>
+  <PropertiesTable.Row name="expanded" type="string[]">Controlled list of expanded parent span values</PropertiesTable.Row>
+  <PropertiesTable.Row name="defaultExpanded" type="string[]">Initially expanded parent span values</PropertiesTable.Row>
+  <PropertiesTable.Row name="onExpandedChange" type="(expanded: string[], details) => void">Called when nested spans expand or collapse</PropertiesTable.Row>
+  <PropertiesTable.Row name="format" type="NumberFormat">Formatter for axis ticks and durations</PropertiesTable.Row>
+  <PropertiesTable.Row name="locale" type="string">BCP 47 locale for number formatting</PropertiesTable.Row>
+  <PropertiesTable.Row name="getBarLabel" type="(item: WaterfallDataItem, details) => string">Accessible label describing a span's start and duration</PropertiesTable.Row>
+</PropertiesTable>
+
+## Parts
+
+- `WaterfallHeaderRow`, `WaterfallColumnHeader` — table header row and column titles
+- `WaterfallAxis`, `WaterfallTick`, `WaterfallMark` — time ruler, tick labels and vertical reference markers
+- `WaterfallRow`, `WaterfallRowHeader`, `WaterfallIndicator` — span row, label cell and expand/collapse arrow
+- `WaterfallCell`, `WaterfallBar` — extra data cells and the positioned duration bar

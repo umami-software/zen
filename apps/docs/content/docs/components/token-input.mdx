@@ -22,3 +22,27 @@ import { Example, TokenInput, TokenInputEditor } from '../../../mdx-components';
 `TokenInputValue` is an array of strings and token objects. A token keeps a stable `value` and a human-readable `label`. Read the array with `onValueChange`.
 
 Place the accessible name and placeholder on `TokenInputEditor`. To insert tokens while typing, place a [Trigger Menu](/docs/components/trigger-menu) beside the editor inside `TokenInput` and omit `TriggerMenuInput`.
+
+## Component props
+
+<PropertiesTable>
+  <PropertiesTable.Row name="value" type="TokenInputValue">Controlled array of strings and `Token` objects</PropertiesTable.Row>
+  <PropertiesTable.Row name="defaultValue" type="TokenInputValue">Initial array of strings and `Token` objects when uncontrolled</PropertiesTable.Row>
+  <PropertiesTable.Row name="onValueChange" type="(value: TokenInputValue, details) => void">Called when text or tokens change</PropertiesTable.Row>
+  <PropertiesTable.Row name="onSubmit" type="(value: TokenInputValue, details) => void">Called when the submit shortcut is pressed</PropertiesTable.Row>
+  <PropertiesTable.Row name="submitShortcut" type="'enter' | 'mod+enter'">Keyboard shortcut that triggers `onSubmit`</PropertiesTable.Row>
+  <PropertiesTable.Row name="renderToken" type="(token: Token) => ReactNode">Custom renderer for each token (typically using `TokenInputToken`)</PropertiesTable.Row>
+  <PropertiesTable.Row name="tokenDeletion" type="TokenDeletion">Controls whether Backspace selects a token first or deletes it immediately</PropertiesTable.Row>
+  <PropertiesTable.Row name="copy" type="'codec' | 'label'">Format written to the clipboard when copying tokens</PropertiesTable.Row>
+  <PropertiesTable.Row name="codec" type="TokenCodec">Custom serializer/parser for converting between tokens and plain text</PropertiesTable.Row>
+  <PropertiesTable.Row name="disabled" type="boolean">Disables editing</PropertiesTable.Row>
+  <PropertiesTable.Row name="readOnly" type="boolean">Prevents editing while keeping text selectable</PropertiesTable.Row>
+  <PropertiesTable.Row name="required" type="boolean">Marks the input as required for form submission</PropertiesTable.Row>
+  <PropertiesTable.Row name="name" type="string">Form field name</PropertiesTable.Row>
+</PropertiesTable>
+
+## Parts
+
+- `TokenInputEditor` — editable input area (accepts `placeholder` and `aria-label`)
+- `TokenInputToken` — styled wrapper for a rendered token inside `renderToken`
+- `TokenInputTokenRemove` — button that removes its token when clicked

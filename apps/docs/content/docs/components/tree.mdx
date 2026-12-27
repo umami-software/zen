@@ -46,3 +46,35 @@ import { Example, Tree } from '../../../mdx-components';
 Give each node a unique `value` across the entire tree. Use the left and right arrow keys to collapse and expand branches.
 
 `expanded` and `onExpandedChange` control open branches independently of selection. Set `mode="multiple"` for an array of selected values or `mode="none"` for navigation only.
+
+## Component props
+
+<PropertiesTable>
+  <PropertiesTable.Row name="items" type="TreeItemData[]">Nested item data (`{ value, label, children?, disabled? }`) rendered automatically</PropertiesTable.Row>
+  <PropertiesTable.Row name="paths" type="readonly string[]">Flat slash-delimited paths converted into a tree automatically</PropertiesTable.Row>
+  <PropertiesTable.Row name="mode" type="'single' | 'multiple' | 'none'">Selection mode (default: "single")</PropertiesTable.Row>
+  <PropertiesTable.Row name="value" type="string | string[] | null">Controlled selected value(s)</PropertiesTable.Row>
+  <PropertiesTable.Row name="defaultValue" type="string | string[] | null">Initial selected value(s) when uncontrolled</PropertiesTable.Row>
+  <PropertiesTable.Row name="onValueChange" type="(value, details) => void">Called when selection changes</PropertiesTable.Row>
+  <PropertiesTable.Row name="expanded" type="string[]">Controlled list of expanded branch values</PropertiesTable.Row>
+  <PropertiesTable.Row name="defaultExpanded" type="string[]">Initially expanded branch values</PropertiesTable.Row>
+  <PropertiesTable.Row name="onExpandedChange" type="(expanded: string[], details) => void">Called when branches expand or collapse</PropertiesTable.Row>
+  <PropertiesTable.Row name="expandOnPress" type="boolean">Toggles branch expansion when clicking the row</PropertiesTable.Row>
+  <PropertiesTable.Row name="activation" type="'automatic' | 'manual'">Whether arrow keys select immediately or require Enter/Space</PropertiesTable.Row>
+  <PropertiesTable.Row name="checkable" type="boolean">Enables checkboxes on tree items</PropertiesTable.Row>
+  <PropertiesTable.Row name="checked" type="string[]">Controlled checked item values when `checkable` is enabled</PropertiesTable.Row>
+  <PropertiesTable.Row name="defaultChecked" type="string[]">Initially checked item values</PropertiesTable.Row>
+  <PropertiesTable.Row name="onCheckedChange" type="(checked: string[], details) => void">Called when checked items change</PropertiesTable.Row>
+  <PropertiesTable.Row name="onAction" type="(value: string, details) => void">Called when a leaf item is activated</PropertiesTable.Row>
+  <PropertiesTable.Row name="loadChildren" type="(value: string, details) => void | Promise<unknown>">Async loader called when expanding a lazy branch</PropertiesTable.Row>
+  <PropertiesTable.Row name="disabled" type="boolean">Disables the tree</PropertiesTable.Row>
+</PropertiesTable>
+
+## Parts
+
+- `TreeItem` — individual node (takes `value`, optional `branch`, `disabled`)
+- `TreeItemLabel` — node text or link
+- `TreeItemIndicator` — expand/collapse arrow for branches
+- `TreeItemCheckbox` — checkbox rendered when `checkable` is enabled
+- `TreeGroup` — container for a branch's nested items
+- `TreeItems` — renders a `TreeItemData[]` array in custom compositions

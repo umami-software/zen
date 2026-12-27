@@ -191,7 +191,7 @@ replaces the default "No results." message.
 
 ## Pagination
 
-Set `pageSize` to split the rows into pages, with Previous and Next controls below the table. Use
+Set `pageSize` to split the rows into pages, with Previous and Next buttons below the table. Use
 `defaultPageIndex`, or `pageIndex` and `onPageIndexChange`, for the current page (starting at 0).
 Sorting and filtering apply across all pages, and changing them returns to the first page.
 
@@ -435,7 +435,7 @@ Other Zen `Table` props are passed through.
   <PropertiesTable.Row name="defaultSorting" type="{ id: string, desc: boolean }[]">Initially sorted columns (uncontrolled)</PropertiesTable.Row>
   <PropertiesTable.Row name="onSortingChange" type="(sorting) => void">Called when the user changes the sorting</PropertiesTable.Row>
   <PropertiesTable.Row name="filter" type="string">Shows only rows where a filterable column contains this text (case-insensitive)</PropertiesTable.Row>
-  <PropertiesTable.Row name="pageSize" type="number">Splits rows into pages of this size and shows Previous and Next controls</PropertiesTable.Row>
+  <PropertiesTable.Row name="pageSize" type="number">Splits rows into pages of this size and shows Previous and Next buttons</PropertiesTable.Row>
   <PropertiesTable.Row name="pageIndex" type="number">Current page, starting at 0 (controlled)</PropertiesTable.Row>
   <PropertiesTable.Row name="defaultPageIndex" type="number">Initial page, starting at 0 (uncontrolled)</PropertiesTable.Row>
   <PropertiesTable.Row name="onPageIndexChange" type="(pageIndex: number) => void">Called when the page changes</PropertiesTable.Row>

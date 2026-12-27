@@ -5,8 +5,7 @@ description: "A meter represents a measured value within a known range, such as 
 
 import { Box, Example, Meter } from '../../../mdx-components';
 
-Zen builds on UI SDK's `Meter`. Use `min` and `max` to set the range and `showValue` to display
-the current reading.
+Use `min` and `max` to set the range and `showValue` to display the current reading.
 
 <Example>
   <Box width="300px"><Meter label="Storage used" value={60} showValue /></Box>
@@ -45,8 +44,6 @@ Values are formatted with `Intl.NumberFormat` using the `format` prop.
 
 ## Component props
 
-Other UI SDK `Meter.Root` props (`locale`, …) are passed through.
-
 <PropertiesTable>
   <PropertiesTable.Row name="value" type="number">Current value (required)</PropertiesTable.Row>
   <PropertiesTable.Row name="min" type="number">Minimum value (default: 0)</PropertiesTable.Row>
@@ -54,4 +51,5 @@ Other UI SDK `Meter.Root` props (`locale`, …) are passed through.
   <PropertiesTable.Row name="label" type="ReactNode">Label displayed above the meter</PropertiesTable.Row>
   <PropertiesTable.Row name="showValue" type="boolean">Shows the formatted value</PropertiesTable.Row>
   <PropertiesTable.Row name="format" type="Intl.NumberFormatOptions">Number format options for the displayed value</PropertiesTable.Row>
+  <PropertiesTable.Row name="locale" type="string">BCP 47 locale for formatting the value</PropertiesTable.Row>
 </PropertiesTable>

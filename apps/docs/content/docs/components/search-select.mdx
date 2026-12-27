@@ -1,6 +1,6 @@
 ---
 title: Search Select
-description: A select with a search field inside its popup.
+description: "A select with a search field inside its popup."
 ---
 
 import {
@@ -138,29 +138,32 @@ const { data, isLoading } = useRepositoriesQuery({ search });
 Items are `{ id: string; name: string; disabled?: boolean }`. The value is the `id` of the selected
 item, or with `multiple`, an array of ids.
 
-| Prop | Type | Purpose |
-| --- | --- | --- |
-| `items` | `readonly SearchSelectItem[]` | Options to display |
-| `multiple` | `boolean` | Lets several items be selected, shown as removable badges |
-| `value` / `defaultValue` | `string \| null`, or `string[]` with `multiple` | Controlled or initial selected id(s) |
-| `onValueChange` | `(id: string) => void`, or `(ids: string[]) => void` with `multiple` | Called with the chosen id, or all selected ids |
-| `onSearch` | `(search: string) => void` | Called on every keystroke, and with `''` when the search is cleared |
-| `filter` | `((item, search) => boolean) \| null` | Matches items to the search text (default: name contains the search text). `null` disables filtering |
-| `label` | `ReactNode` | Label shown above the trigger |
-| `placeholder` | `ReactNode` | Trigger content when nothing is selected |
-| `searchPlaceholder` | `string` | Search input placeholder (default: `"Search"`) |
-| `emptyMessage` | `ReactNode` | Content shown when no items match (default: `"No results found."`) |
-| `renderValue` | `ReactNode \| (item?) => ReactNode`, or `(items) => ReactNode` with `multiple` | Replaces the trigger content |
-| `removeLabel` | `(item) => string` | With `multiple`: accessible label of a badge's remove button (default: `Remove <name>`) |
-| `renderItem` | `(item) => ReactNode` | Replaces the content of each option |
-| `isLoading` | `boolean` | Shows a loading skeleton in place of the list |
-| `disabled` | `boolean` | Disables the trigger |
-| `open` / `defaultOpen` / `onOpenChange` | | Controls the popup |
-| `name` | `string` | Form field name for the selected id |
-| `className` | `string` | Applied to the field wrapper when `label` is set, otherwise to the trigger |
-| `maxHeight` | `CSSProperties['maxHeight']` | Maximum height of the option list |
-| `triggerProps` | `Button` props | Trigger button props, such as `variant`, `size`, and `className`. Badge removal buttons sit beside the trigger |
-| `contentProps` | `SelectContent` props | Popup props, such as `side`, `align`, `className`, and `style` |
+<PropertiesTable>
+  <PropertiesTable.Row name="items" type="readonly SearchSelectItem[]">Options to display</PropertiesTable.Row>
+  <PropertiesTable.Row name="multiple" type="boolean">Lets several items be selected, shown as removable badges</PropertiesTable.Row>
+  <PropertiesTable.Row name="value" type="string | null | string[]">Controlled selected id (or array of ids with `multiple`)</PropertiesTable.Row>
+  <PropertiesTable.Row name="defaultValue" type="string | null | string[]">Initial selected id (or array of ids with `multiple`)</PropertiesTable.Row>
+  <PropertiesTable.Row name="onValueChange" type="(value: string | string[]) => void">Called with the chosen id, or all selected ids with `multiple`</PropertiesTable.Row>
+  <PropertiesTable.Row name="onSearch" type="(search: string) => void">Called on every keystroke, and with `""` when the search is cleared</PropertiesTable.Row>
+  <PropertiesTable.Row name="filter" type="((item, search) => boolean) | null">Matches items to the search text (default: name contains the search text). `null` disables filtering</PropertiesTable.Row>
+  <PropertiesTable.Row name="label" type="ReactNode">Label shown above the trigger</PropertiesTable.Row>
+  <PropertiesTable.Row name="placeholder" type="ReactNode">Trigger content when nothing is selected</PropertiesTable.Row>
+  <PropertiesTable.Row name="searchPlaceholder" type="string">Search input placeholder (default: "Search")</PropertiesTable.Row>
+  <PropertiesTable.Row name="emptyMessage" type="ReactNode">Content shown when no items match (default: "No results found.")</PropertiesTable.Row>
+  <PropertiesTable.Row name="renderValue" type="ReactNode | ((item) => ReactNode)">Replaces the trigger content (receives selected items array with `multiple`)</PropertiesTable.Row>
+  <PropertiesTable.Row name="removeLabel" type="(item) => string">With `multiple`: accessible label of a badge's remove button (default: `Remove <name>`)</PropertiesTable.Row>
+  <PropertiesTable.Row name="renderItem" type="(item) => ReactNode">Replaces the content of each option</PropertiesTable.Row>
+  <PropertiesTable.Row name="isLoading" type="boolean">Shows a loading skeleton in place of the list</PropertiesTable.Row>
+  <PropertiesTable.Row name="disabled" type="boolean">Disables the trigger</PropertiesTable.Row>
+  <PropertiesTable.Row name="open" type="boolean">Controlled popup open state</PropertiesTable.Row>
+  <PropertiesTable.Row name="defaultOpen" type="boolean">Initial popup open state</PropertiesTable.Row>
+  <PropertiesTable.Row name="onOpenChange" type="(open: boolean, details) => void">Called when the popup opens or closes</PropertiesTable.Row>
+  <PropertiesTable.Row name="name" type="string">Form field name for the selected id</PropertiesTable.Row>
+  <PropertiesTable.Row name="className" type="string">Applied to the field wrapper when `label` is set, otherwise to the trigger</PropertiesTable.Row>
+  <PropertiesTable.Row name="maxHeight" type="CSSProperties['maxHeight']">Maximum height of the option list</PropertiesTable.Row>
+  <PropertiesTable.Row name="triggerProps" type="ButtonProps">Trigger button props, such as `variant`, `size`, and `className`. Badge removal buttons sit beside the trigger</PropertiesTable.Row>
+  <PropertiesTable.Row name="contentProps" type="SelectContentProps">Popup props, such as `side`, `align`, `className`, and `style`</PropertiesTable.Row>
+</PropertiesTable>
 
 The popup uses `select-content`, `select-input` and `select-item`. With `multiple`, each badge has the
 `search-select-badge` slot and its remove button the `search-select-badge-remove` slot. The loading

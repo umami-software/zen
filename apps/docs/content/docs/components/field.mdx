@@ -1,6 +1,6 @@
 ---
 title: Field
-description: "Combine labels, controls and help text to compose accessible form fields."
+description: "Combine labels, inputs and help text to compose accessible form fields."
 ---
 
 import {
@@ -21,7 +21,7 @@ import {
   Textarea,
 } from '../../../mdx-components';
 
-The field parts handle layout only, so connect a `FieldLabel` to its control with `htmlFor` and
+The field parts handle layout only, so connect a `FieldLabel` to its input with `htmlFor` and
 `id`. To bind fields to form state and validation, use `Form` and `FormField`.
 
 <Example>
@@ -44,7 +44,7 @@ The field parts handle layout only, so connect a `FieldLabel` to its control wit
 
 ## Error message
 
-Set `data-invalid` on `Field` to color the label, and `aria-invalid` on the control. `FieldError`
+Set `data-invalid` on `Field` to color the label, and `aria-invalid` on the input. `FieldError`
 renders with `role="alert"`. It also accepts an `errors` array, such as the errors from a form
 library.
 
@@ -89,7 +89,7 @@ library.
 ## Horizontal orientation
 
 Use `orientation="horizontal"` for checkboxes and switches, and `FieldContent` to stack a label and
-description next to the control.
+description next to the input.
 
 <Example>
   <Box width="400px" maxWidth="100%">
@@ -215,7 +215,7 @@ description next to the control.
 
 ## Parts
 
-- `Field` wraps one control with its label, description and error.
+- `Field` wraps one input with its label, description and error.
 - `FieldLabel` is a `label`. `FieldTitle` is a non-label heading for a field.
 - `FieldDescription` is help text. `FieldError` is a validation message.
 - `FieldContent` stacks a label and description, for horizontal fields.

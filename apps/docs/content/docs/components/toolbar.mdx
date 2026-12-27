@@ -1,12 +1,11 @@
 ---
 title: Toolbar
-description: "A toolbar groups a set of buttons and controls with keyboard navigation between them."
+description: "Groups a set of buttons and inputs with keyboard navigation between them."
 ---
 
 import { Example, Lucide, Toggle, Toolbar, ToolbarButton, ToolbarGroup, ToolbarInput, ToolbarSeparator } from '../../../mdx-components';
 
-Zen builds on UI SDK's `Toolbar`. `ToolbarButton` accepts the same variants and sizes as Zen's
-`Button`.
+`ToolbarButton` accepts the same variants and sizes as `Button`.
 
 <Example>
   <Toolbar>
@@ -74,7 +73,7 @@ Zen builds on UI SDK's `Toolbar`. `ToolbarButton` accepts the same variants and 
 
 ## Text input
 
-Arrow keys move the caret inside `ToolbarInput`. At the edge of the text they move to the adjacent toolbar control.
+Arrow keys move the caret inside `ToolbarInput`. At the edge of the text they move to the adjacent toolbar item.
 
 <Example>
   <Toolbar aria-label="Find in page">
@@ -222,20 +221,19 @@ Place independent [Toggle](/docs/components/toggle) buttons in a `ToolbarGroup` 
 
 ### Toolbar
 
-Other UI SDK `Toolbar.Root` props (`loop`, …) are passed through.
-
 <PropertiesTable>
   <PropertiesTable.Row name="orientation" type="string">"horizontal" | "vertical" (default: "horizontal")</PropertiesTable.Row>
   <PropertiesTable.Row name="disabled" type="boolean">Disables the entire toolbar</PropertiesTable.Row>
+  <PropertiesTable.Row name="loop" type="boolean">Loops keyboard focus from the last item back to the first</PropertiesTable.Row>
 </PropertiesTable>
 
 ### ToolbarButton
 
 <PropertiesTable>
-  <PropertiesTable.Row name="variant" type="string">Zen Button variant (default: "ghost")</PropertiesTable.Row>
-  <PropertiesTable.Row name="size" type="string">Zen Button size (default: "sm")</PropertiesTable.Row>
+  <PropertiesTable.Row name="variant" type="string">Button variant (default: "ghost")</PropertiesTable.Row>
+  <PropertiesTable.Row name="size" type="string">Button size (default: "sm")</PropertiesTable.Row>
   <PropertiesTable.Row name="disabled" type="boolean">Disables the button</PropertiesTable.Row>
   <PropertiesTable.Row name="onClick" type="(event) => void">Called when the button is clicked</PropertiesTable.Row>
 </PropertiesTable>
 
-`ToolbarGroup`, `ToolbarSeparator` and `ToolbarLink` wrap the matching UI SDK parts.
+`ToolbarGroup`, `ToolbarSeparator` and `ToolbarLink` are also exported for grouping items, adding dividers and rendering links.

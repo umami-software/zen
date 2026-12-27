@@ -36,3 +36,29 @@ import { Example, ImageCropper, ImageCropperHandle, ImageCropperImage, ImageCrop
 `aspectRatio` fixes the width-to-height ratio. Drag the selection to move it or a corner handle to resize it. Use `mode="frame"` to pan the image under a fixed selection.
 
 `onCropChange` reports the crop when the image loads and during edits. Store those coordinates to apply the crop when you save the image.
+
+## Component props
+
+<PropertiesTable>
+  <PropertiesTable.Row name="src" type="string">URL of the image to crop</PropertiesTable.Row>
+  <PropertiesTable.Row name="crop" type="ImageCrop">Controlled crop rectangle and transform</PropertiesTable.Row>
+  <PropertiesTable.Row name="defaultCrop" type="ImageCrop">Initial crop rectangle when uncontrolled</PropertiesTable.Row>
+  <PropertiesTable.Row name="onCropChange" type="(crop: Required<ImageCrop>, details) => void">Called when the image loads and continuously during crop edits</PropertiesTable.Row>
+  <PropertiesTable.Row name="onCropCommit" type="(crop: Required<ImageCrop>, details) => void">Called when a crop drag or resize finishes</PropertiesTable.Row>
+  <PropertiesTable.Row name="mode" type="ImageCropperMode">`"box"` to move/resize the selection or `"frame"` to pan/zoom the image under a fixed frame</PropertiesTable.Row>
+  <PropertiesTable.Row name="aspectRatio" type="number">Locks the selection to a fixed width-to-height ratio (e.g. `16 / 9`)</PropertiesTable.Row>
+  <PropertiesTable.Row name="shape" type="ImageCropperShape">Crop shape (e.g. `"rect"` or `"circle"`)</PropertiesTable.Row>
+  <PropertiesTable.Row name="minWidth" type="number">Minimum selection width</PropertiesTable.Row>
+  <PropertiesTable.Row name="minHeight" type="number">Minimum selection height</PropertiesTable.Row>
+  <PropertiesTable.Row name="maxZoom" type="number">Maximum zoom factor</PropertiesTable.Row>
+  <PropertiesTable.Row name="disabled" type="boolean">Disables dragging, resizing and zooming</PropertiesTable.Row>
+</PropertiesTable>
+
+## Parts
+
+- `ImageCropperViewport` — container displaying the image and selection overlay
+- `ImageCropperImage` — the image element (pass `alt`)
+- `ImageCropperSelection` — draggable crop region
+- `ImageCropperHandle` — edge or corner resize handle (pass `position`: `"n"`, `"s"`, `"e"`, `"w"`, `"nw"`, `"ne"`, `"sw"`, `"se"`)
+- `ImageCropperGrid` — rule-of-thirds overlay lines
+- `ImageCropperZoom`, `ImageCropperRotate`, `ImageCropperFlip` — zoom slider, 90° rotate button and mirror button

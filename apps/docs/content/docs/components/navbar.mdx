@@ -5,8 +5,7 @@ description: "A horizontal navigation bar for website headers."
 
 import { Example, Navbar, NavbarItem, NavbarLink } from '../../../mdx-components';
 
-`Navbar` builds on UI SDK's `NavigationMenu`. Links and dropdowns share an animated popup and
-support keyboard, hover and focus interactions.
+Links and dropdowns share an animated popup and support keyboard, hover and focus interactions.
 
 Give a `NavbarItem` a `label` to turn it into a dropdown trigger, and put `NavbarLink`s in its
 children. A `NavbarItem` without a label renders its children directly.
@@ -57,7 +56,7 @@ children. A `NavbarItem` without a label renders its children directly.
 
 ## Router links
 
-`NavbarLink` accepts UI SDK's `render` prop, so it can render your router's link component.
+`NavbarLink` accepts a `render` prop, so it can render your router's link component.
 
 ```jsx
 <NavbarItem>
@@ -82,7 +81,7 @@ children. A `NavbarItem` without a label renders its children directly.
 ### NavbarLink
 
 A semantic navigation link that renders an `<a>` element and participates in keyboard navigation.
-Inside a `NavbarItem` dropdown it renders as a menu row. It accepts UI SDK `NavigationMenu.Link` props.
+Inside a `NavbarItem` dropdown it renders as a menu row.
 
 <PropertiesTable>
   <PropertiesTable.Row name="href" type="string">The destination URL.</PropertiesTable.Row>

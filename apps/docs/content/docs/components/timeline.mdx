@@ -46,3 +46,21 @@ import { Example, Timeline, TimelineConnector, TimelineDescription, TimelineItem
 Render events in reading order. Use `TimelineConnector` to link a marker to the next event.
 
 `TimelineTime` accepts a machine-readable `dateTime` and a localized label. Set `orientation="horizontal"` to place events side by side.
+
+## Component props
+
+<PropertiesTable>
+  <PropertiesTable.Row name="orientation" type="'vertical' | 'horizontal'">Direction of the timeline (default: "vertical")</PropertiesTable.Row>
+  <PropertiesTable.Row name="loop" type="boolean">Wraps arrow-key focus from the last item back to the first</PropertiesTable.Row>
+  <PropertiesTable.Row name="feed" type="boolean">Marks the timeline as a dynamic feed of articles (`role="feed"`)</PropertiesTable.Row>
+  <PropertiesTable.Row name="busy" type="boolean">Sets `aria-busy` while loading more feed items</PropertiesTable.Row>
+</PropertiesTable>
+
+## Parts
+
+- `TimelineItem` — container for a single event
+- `TimelineMarker` — dot or icon on the timeline track
+- `TimelineConnector` — line linking one marker to the next
+- `TimelineTitle` — heading for the event
+- `TimelineTime` — `<time>` element accepting `dateTime`
+- `TimelineDescription` — supporting details for the event

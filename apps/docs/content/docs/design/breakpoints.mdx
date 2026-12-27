@@ -25,8 +25,8 @@ screen up.
 Certain properties of layout components accept a `Responsive` object, which specifies what value
 to apply at a given breakpoint. Use `'base'` for the mobile-first value that applies to all screen sizes.
 
-For example, the [Heading](/docs/typography/heading) component takes a `size` prop. If we pass in a
-`Responsive` object, we can specify which sizes to display at different breakpoints.
+For example, the [Heading](/docs/typography/heading) component takes a `size` prop. Pass a
+`Responsive` object to specify which sizes to display at different breakpoints.
 
 <Example>
   <Heading
@@ -40,23 +40,23 @@ For example, the [Heading](/docs/typography/heading) component takes a `size` pr
   >
     {`This text will shrink/grow as the screen resizes.`}
   </Heading>
+
+  ```jsx
+  <Heading
+    size={{
+      base: 'lg',    // Base size for all screens
+      sm: 'xl',      // 640px and up
+      md: '2xl',     // 768px and up
+      lg: '3xl',     // 1024px and up
+      xl: '4xl',     // 1280px and up
+    }}
+  >
+    This text will shrink/grow as the screen resizes.
+  </Heading>
+  ```
 </Example>
 
-```jsx
-<Heading
-  size={{
-    base: 'lg',    // Base size for all screens
-    sm: 'xl',      // 640px and up
-    md: '2xl',     // 768px and up
-    lg: '3xl',     // 1024px and up
-    xl: '4xl',     // 1280px and up
-  }}
->
-  This text will shrink/grow as the screen resizes.
-</Heading>
-```
-
-## useBreakpoint Hook
+## useBreakpoint hook
 
 The `useBreakpoint` hook returns the current breakpoint based on screen width.
 

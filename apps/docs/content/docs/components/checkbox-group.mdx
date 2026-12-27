@@ -5,7 +5,7 @@ description: "A checkbox group allows a user to select multiple items from a lis
 
 import { Checkbox, CheckboxGroup, CheckboxGroupExample, Example, Field, FieldLabel } from '../../../mdx-components';
 
-Zen wraps UI SDK's `CheckboxGroup` in a fieldset with an optional legend. Give each `Checkbox` a
+`CheckboxGroup` renders a fieldset with an optional legend. Give each `Checkbox` a
 `value` and its own label using `Field` and `FieldLabel`.
 
 <Example>
@@ -162,8 +162,6 @@ Zen wraps UI SDK's `CheckboxGroup` in a fieldset with an optional legend. Give e
 
 ## Component props
 
-Other UI SDK `CheckboxGroup` props (`name`) are passed through.
-
 <PropertiesTable>
   <PropertiesTable.Row name="label" type="ReactNode">Legend displayed above the group</PropertiesTable.Row>
   <PropertiesTable.Row name="description" type="ReactNode">Helper text displayed below the legend</PropertiesTable.Row>
@@ -172,5 +170,6 @@ Other UI SDK `CheckboxGroup` props (`name`) are passed through.
   <PropertiesTable.Row name="onValueChange" type="(value: string[], details) => void">Called when the selection changes</PropertiesTable.Row>
   <PropertiesTable.Row name="orientation" type="string">"vertical" | "horizontal" (default: "vertical")</PropertiesTable.Row>
   <PropertiesTable.Row name="disabled" type="boolean">Disables all checkboxes in the group</PropertiesTable.Row>
+  <PropertiesTable.Row name="name" type="string">Form field name</PropertiesTable.Row>
   <PropertiesTable.Row name="children" type="ReactNode">Checkboxes with `value` props, each with its own label</PropertiesTable.Row>
 </PropertiesTable>

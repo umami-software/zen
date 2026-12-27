@@ -17,4 +17,31 @@ import { Example, FileInput } from '../../../mdx-components';
 
 This example accepts up to three images. `onValueChange` receives a `File[]` even for a single file. Use `maxSize` to set a limit in bytes and `onReject` to explain rejected files.
 
-The default layout includes a drop zone, file chooser and removable file list. Supply children such as `FileInputTrigger` for a smaller control. Your application handles uploading.
+The default layout includes a drop zone, file chooser and removable file list. Supply children such as `FileInputTrigger` for a smaller layout. Your application handles uploading.
+
+## Component props
+
+<PropertiesTable>
+  <PropertiesTable.Row name="value" type="File[]">Controlled list of selected files</PropertiesTable.Row>
+  <PropertiesTable.Row name="defaultValue" type="File[]">Initial list of files when uncontrolled</PropertiesTable.Row>
+  <PropertiesTable.Row name="onValueChange" type="(files: File[], details) => void">Called when files are added or removed</PropertiesTable.Row>
+  <PropertiesTable.Row name="onReject" type="(rejected: FileRejection[], details) => void">Called when one or more files fail validation</PropertiesTable.Row>
+  <PropertiesTable.Row name="accept" type="string | readonly string[]">Allowed MIME types or file extensions (e.g. `"image/*"`, `[".png", ".jpg"]`)</PropertiesTable.Row>
+  <PropertiesTable.Row name="multiple" type="boolean">Allows selecting multiple files</PropertiesTable.Row>
+  <PropertiesTable.Row name="directory" type="boolean">Allows choosing a directory instead of individual files</PropertiesTable.Row>
+  <PropertiesTable.Row name="capture" type="boolean | 'user' | 'environment'">Requests camera or media capture on supported devices</PropertiesTable.Row>
+  <PropertiesTable.Row name="maxFiles" type="number">Maximum number of files allowed</PropertiesTable.Row>
+  <PropertiesTable.Row name="minSize" type="number">Minimum file size in bytes</PropertiesTable.Row>
+  <PropertiesTable.Row name="maxSize" type="number">Maximum file size in bytes</PropertiesTable.Row>
+  <PropertiesTable.Row name="validate" type="(file: File, batch) => string | null | undefined">Custom validator returning a rejection reason string, or null/undefined if valid</PropertiesTable.Row>
+  <PropertiesTable.Row name="disabled" type="boolean">Disables file selection and drop zone</PropertiesTable.Row>
+  <PropertiesTable.Row name="required" type="boolean">Requires at least one file for form submission</PropertiesTable.Row>
+  <PropertiesTable.Row name="name" type="string">Form field name</PropertiesTable.Row>
+</PropertiesTable>
+
+## Parts
+
+- `FileInputDropzone` — accepts dropped and pasted files
+- `FileInputTrigger` — button that opens the native file picker
+- `FileInputList` — renders its child once per selected file
+- `FileInputItem`, `FileInputItemRemove` — displays a file and its remove button

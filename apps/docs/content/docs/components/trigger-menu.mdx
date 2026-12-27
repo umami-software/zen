@@ -50,3 +50,28 @@ import { Example, TriggerMenu, TriggerMenuContent, TriggerMenuEmpty, TriggerMenu
 Type `@` to open the list. Narrow it by typing a name, use the arrow keys to highlight a suggestion and press Enter to insert it. Escape closes the menu.
 
 Each entry in `triggers` defines a character, type and source of suggestions. `TriggerMenuStatus` announces results to screen readers. Pair with [Token Input](/docs/components/token-input) for structured mentions.
+
+## Component props
+
+<PropertiesTable>
+  <PropertiesTable.Row name="triggers" type="TriggerDefinition<T>[]">List of trigger definitions (`char`, `type`, `items`, etc.) that open the menu (required)</PropertiesTable.Row>
+  <PropertiesTable.Row name="open" type="boolean">Controlled popup open state</PropertiesTable.Row>
+  <PropertiesTable.Row name="onOpenChange" type="(open: boolean, details) => void">Called when the menu opens or closes</PropertiesTable.Row>
+  <PropertiesTable.Row name="onQueryChange" type="(query: string, details) => void">Called as the user types after a trigger character</PropertiesTable.Row>
+  <PropertiesTable.Row name="onSelect" type="(value: T, details) => void | Promise">Called when a suggestion is chosen</PropertiesTable.Row>
+  <PropertiesTable.Row name="autoHighlight" type="boolean">Automatically highlights the first matching item</PropertiesTable.Row>
+  <PropertiesTable.Row name="loop" type="boolean">Wraps arrow-key navigation from the last item back to the first</PropertiesTable.Row>
+  <PropertiesTable.Row name="status" type="AsyncOptionsStatus">Loading or error state for asynchronous suggestions</PropertiesTable.Row>
+  <PropertiesTable.Row name="editor" type="TextEditorAdapter">Custom editor adapter when not using `TriggerMenuInput` or `TokenInput`</PropertiesTable.Row>
+</PropertiesTable>
+
+## Parts
+
+- `TriggerMenuInput` — text field the menu suggests into (`textarea`, or `<input>` via `render`)
+- `TriggerMenuContent` — floating popup anchored at the caret (`side`, `align`, `sideOffset`)
+- `TriggerMenuList` — list of matching suggestions (auto-renders trigger items when empty)
+- `TriggerMenuItem`, `TriggerMenuItemIcon` — individual suggestion and optional icon
+- `TriggerMenuGroup`, `TriggerMenuGroupLabel`, `TriggerMenuSeparator` — grouping and dividers
+- `TriggerMenuEmpty` — fallback shown when no suggestions match
+- `TriggerMenuStatus` — screen-reader live region announcing match counts
+- `TriggerMenuHint` — inline ghost text showing expected arguments

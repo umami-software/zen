@@ -18,3 +18,20 @@ import { Example, Rating } from '../../../mdx-components';
 `max` sets the number of stars. The example uses half-star steps. `onValueChange` receives a number or `null` when cleared.
 
 Use `readOnly` to display an existing score. To replace the stars, pass a `RatingItem` as the template for each position.
+
+## Component props
+
+<PropertiesTable>
+  <PropertiesTable.Row name="value" type="number | null">Controlled score, or `null` when unset</PropertiesTable.Row>
+  <PropertiesTable.Row name="defaultValue" type="number | null">Initial score when uncontrolled</PropertiesTable.Row>
+  <PropertiesTable.Row name="onValueChange" type="(value: number | null, details) => void">Called when the score changes</PropertiesTable.Row>
+  <PropertiesTable.Row name="max" type="number">Total number of stars (default: 5)</PropertiesTable.Row>
+  <PropertiesTable.Row name="step" type="number">Increment per step, e.g. `1` or `0.5` (default: 1)</PropertiesTable.Row>
+  <PropertiesTable.Row name="deselectable" type="boolean">Allows clicking the active score again to clear it</PropertiesTable.Row>
+  <PropertiesTable.Row name="previewOnHover" type="boolean">Highlights stars on pointer hover</PropertiesTable.Row>
+  <PropertiesTable.Row name="getValueLabel" type="(value: number, max: number) => string">Accessible label formatter for each score option</PropertiesTable.Row>
+  <PropertiesTable.Row name="disabled" type="boolean">Disables interaction</PropertiesTable.Row>
+  <PropertiesTable.Row name="readOnly" type="boolean">Displays a score without allowing edits</PropertiesTable.Row>
+  <PropertiesTable.Row name="required" type="boolean">Requires a score for form submission</PropertiesTable.Row>
+  <PropertiesTable.Row name="name" type="string">Form field name</PropertiesTable.Row>
+</PropertiesTable>

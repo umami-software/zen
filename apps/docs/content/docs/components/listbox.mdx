@@ -66,8 +66,8 @@ With `multiple`, `value` is an array. Arrow keys move focus and Space toggles th
 
 Use `value` and `onValueChange` for controlled selection. The callback receives the selected value and change details.
 
-```tsx
-const [fruit, setFruit] = useState<string | null>(null);
+```jsx
+const [fruit, setFruit] = useState(null);
 
 <Listbox aria-label="Fruit" value={fruit} onValueChange={setFruit} deselectable>
   <ListboxItem value="apple">Apple</ListboxItem>
@@ -80,3 +80,30 @@ const [fruit, setFruit] = useState<string | null>(null);
 Inside [FormField](/docs/forms/overview), set the field's default value to `null` for single selection or `[]` for multiple selection. The field supplies the accessible label, description and validation error.
 
 Use `ListboxItem` for custom rows. Give each item a distinct `value`. To replace the default checkmark, put your own icon inside `ListboxItemIndicator`. Use `ListboxGroup` and `ListboxGroupLabel` for sections, and `ListboxSeparator` for dividers.
+
+## Component props
+
+<PropertiesTable>
+  <PropertiesTable.Row name="items" type="ListData<T>">Data items to render automatically instead of `ListboxItem` children</PropertiesTable.Row>
+  <PropertiesTable.Row name="multiple" type="boolean">Allows selecting multiple options (default: false)</PropertiesTable.Row>
+  <PropertiesTable.Row name="value" type="T | T[] | null">Controlled selected value (or array with `multiple`)</PropertiesTable.Row>
+  <PropertiesTable.Row name="defaultValue" type="T | T[] | null">Initial selected value when uncontrolled</PropertiesTable.Row>
+  <PropertiesTable.Row name="onValueChange" type="(value, details) => void">Called when the selection changes</PropertiesTable.Row>
+  <PropertiesTable.Row name="activation" type="'automatic' | 'manual'">Whether focus movement selects automatically or requires Enter/Space (default: "automatic", or "manual" with `multiple`)</PropertiesTable.Row>
+  <PropertiesTable.Row name="deselectable" type="boolean">Allows pressing the selected item in single mode to clear it (default: false)</PropertiesTable.Row>
+  <PropertiesTable.Row name="orientation" type="'vertical' | 'horizontal'">Arrow key navigation axis (default: "vertical")</PropertiesTable.Row>
+  <PropertiesTable.Row name="loop" type="boolean">Wraps focus from the last item back to the first (default: true)</PropertiesTable.Row>
+  <PropertiesTable.Row name="disabled" type="boolean">Disables the listbox</PropertiesTable.Row>
+  <PropertiesTable.Row name="readOnly" type="boolean">Prevents changing the selection</PropertiesTable.Row>
+  <PropertiesTable.Row name="required" type="boolean">Requires a selection for form submission</PropertiesTable.Row>
+  <PropertiesTable.Row name="name" type="string">Form field name</PropertiesTable.Row>
+</PropertiesTable>
+
+## Parts
+
+- `ListboxItem` — selectable option (takes `value` and `disabled`)
+- `ListboxItemIndicator` — selection checkmark inside an item
+- `ListboxItemIcon` — decorative icon inside an item
+- `ListboxGroup`, `ListboxGroupLabel` — labeled group of options
+- `ListboxSeparator` — divider between items or groups
+- `ListboxItems` — renders a `ListData` array inside a custom layout

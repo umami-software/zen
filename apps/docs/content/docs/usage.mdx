@@ -5,11 +5,11 @@ description: "Core layout primitives, interactive components, styling props, and
 
 import { Box, Button, Card, CardDescription, CardFooter, CardHeader, CardTitle, Column, Example, Grid, Heading, Icon, Lucide, Row, Text, TextInput } from '../../mdx-components';
 
-## Component Categories
+## Component categories
 
-Zen maintains layout primitives and interactive controls. Import both from the same package.
+Zen provides layout primitives and interactive components. Import both from the same package.
 
-### Layout Components
+### Layout components
 
 Layout components handle **positioning, spacing, and structure**. They accept a full set of styling props.
 
@@ -31,15 +31,15 @@ Layout components handle **positioning, spacing, and structure**. They accept a 
 </Column>
 ```
 
-### Interactive Components
+### Interactive components
 
 Interactive components handle **user interaction and display**. They focus on their core functionality
 and delegate layout concerns to their parent.
 
-Examples: `Button`, `TextInput`, `Select`, `Checkbox`, `Tabs`, etc. The Zen components take
+Examples: `Button`, `TextInput`, `Select`, `Checkbox`, `Tabs`, etc. They take
 props such as `variant` and `size`, `disabled`, `onClick`, and `className` for anything else.
 
-## The Composition Pattern
+## The composition pattern
 
 A key principle in Zen is **separation of concerns**: interactive components handle behavior,
 layout components handle positioning.
@@ -89,16 +89,16 @@ When you need to position or add spacing to an interactive component, wrap it in
   ```
 </Example>
 
-### Why This Pattern?
+### Why this pattern?
 
 1. **Focused APIs** - Button handles button concerns, Box handles layout concerns
 2. **Flexibility** - Any component can be positioned any way without special props
 3. **Predictability** - Layout is always handled by layout components
 4. **Smaller bundle** - Interactive components don't carry unused layout prop logic
 
-## Building Layouts
+## Building layouts
 
-### Use Semantic Layout Components
+### Use semantic layout components
 
 Prefer `Row` and `Column` over `Box` with flex classes:
 
@@ -120,7 +120,7 @@ Prefer `Row` and `Column` over `Box` with flex classes:
 </Box>
 ```
 
-### Spacing with Gap
+### Spacing with gap
 
 Use `gap` for consistent spacing between children instead of individual margins:
 
@@ -140,7 +140,7 @@ Use `gap` for consistent spacing between children instead of individual margins:
 </Column>
 ```
 
-### Container for Page Content
+### Container for page content
 
 Use `Container` to center and constrain page content. Its max width steps up at each breakpoint;
 pass `fluid` to fill the width instead.
@@ -154,9 +154,9 @@ pass `fluid` to fill the width instead.
 </Container>
 ```
 
-## Responsive Design
+## Responsive design
 
-### Responsive Props
+### Responsive props
 
 Most style props accept responsive objects. Use `base` for mobile-first styles:
 
@@ -213,9 +213,9 @@ Most style props accept responsive objects. Use `base` for mobile-first styles:
 | `xl` | 1280px | Desktops |
 | `2xl` | 1536px | Large desktops |
 
-## Styling Props
+## Styling props
 
-### Common Props by Category
+### Common props by category
 
 **Spacing:**
 ```jsx
@@ -254,7 +254,7 @@ prop layers. Inline `style` takes precedence over both.
 
 ## Forms
 
-### Basic Form Layout
+### Basic form layout
 
 Use `Column` with consistent `gap` for form fields:
 
@@ -292,13 +292,10 @@ Zen provides form integration components. See [Forms](/docs/forms/overview) for 
 
 ```jsx
 import { Column, Form, FormField, FormSubmitButton, TextInput } from '@umami/react-zen';
-import { useForm } from 'react-hook-form';
 
 function MyForm() {
-  const form = useForm({ defaultValues: { email: '' } });
-
   return (
-    <Form form={form} onSubmit={data => console.log(data)}>
+    <Form defaultValues={{ email: '' }} onSubmit={data => console.log(data)}>
       <Column gap="4">
         <FormField name="email" label="Email" rules={{ required: 'Required' }}>
           <TextInput placeholder="you@example.com" />
@@ -312,7 +309,7 @@ function MyForm() {
 
 ## Theming
 
-### Light and Dark Mode
+### Light and dark mode
 
 Set the `.dark` class on `<html>` to use dark mode. To restore saved preferences and follow
 the system theme, call [`useInitTheme()`](/docs/design/themes#setup) once at the app root.
@@ -334,7 +331,7 @@ function ThemeToggle() {
 }
 ```
 
-### Theme Colors
+### Theme colors
 
 Color props take a [theme token](/docs/design/colors) name. Tokens adapt to dark mode and to the
 [base palette](/docs/design/themes#base-palettes) and [accent palette](/docs/design/themes#accent-palettes):
@@ -348,20 +345,20 @@ Color props take a [theme token](/docs/design/colors) name. Tokens adapt to dark
 | Token | Purpose |
 |-------|---------|
 | `canvas` / `default` | Page background and default text |
-| `base`, `card`, `elevated` | Controls, cards and floating surfaces |
+| `base`, `card`, `elevated` | Inputs, cards and floating surfaces |
 | `secondary` / `on-secondary` | Secondary surfaces and their text |
 | `muted` | Lower-emphasis text and borders |
 | `accent` / `on-accent` | Brand fill and its text |
-| `default`, `input`, `focus` | Borders for surfaces, controls and focus indicators |
+| `default`, `input`, `focus` | Borders for surfaces, inputs and focus indicators |
 | `danger`, `success`, `warning`, `info` | Status colors |
 
 Fixed palette colors such as `blue-500` work too, but don't change with the theme.
 
-## Composition Examples
+## Composition examples
 
 ### Cards
 
-Use the Zen `Card` parts for cards:
+Use the `Card` parts for cards:
 
 <Example>
   <Card className="w-full max-w-xs">
@@ -389,7 +386,7 @@ Use the Zen `Card` parts for cards:
   ```
 </Example>
 
-### Page Header
+### Page header
 
 <Example>
   <Row justifyContent="space-between" alignItems="center" gap="4" width="100%">
@@ -417,9 +414,9 @@ Use the Zen `Card` parts for cards:
   ```
 </Example>
 
-### Empty State
+### Empty state
 
-For a ready-made empty state, see the Zen `Empty` component. With layout primitives:
+For a ready-made empty state, see the `Empty` component. With layout primitives:
 
 <Example>
   <Column alignItems="center" gap="4" padding="12">

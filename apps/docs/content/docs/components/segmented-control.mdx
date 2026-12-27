@@ -103,8 +103,8 @@ Give each icon-only option an accessible label.
 
 Use a single value with `onValueChange`. Pass `null` to start without a selection. Pressing the selected option keeps it checked.
 
-```tsx
-const [view, setView] = useState<string | null>('list');
+```jsx
+const [view, setView] = useState('list');
 
 <SegmentedControl aria-label="View" value={view} onValueChange={setView}>
   <SegmentedControlItem value="list">List</SegmentedControlItem>
@@ -113,3 +113,27 @@ const [view, setView] = useState<string | null>('list');
 ```
 
 Use `disabled` on the group or an item to prevent selection. To customize the sliding indicator, add a `SegmentedControlIndicator` as the first child. It replaces the default indicator.
+
+## Component props
+
+### SegmentedControl
+
+<PropertiesTable>
+  <PropertiesTable.Row name="value" type="string | null">Controlled selected value</PropertiesTable.Row>
+  <PropertiesTable.Row name="defaultValue" type="string | null">Initial selected value when uncontrolled</PropertiesTable.Row>
+  <PropertiesTable.Row name="onValueChange" type="(value: string | null, details) => void">Called when the selected option changes</PropertiesTable.Row>
+  <PropertiesTable.Row name="size" type="string">"sm" | "default" | "lg" (default: "default")</PropertiesTable.Row>
+  <PropertiesTable.Row name="orientation" type="'horizontal' | 'vertical'">Layout and arrow-key direction (default: "horizontal")</PropertiesTable.Row>
+  <PropertiesTable.Row name="loop" type="boolean">Wraps focus from the last item back to the first</PropertiesTable.Row>
+  <PropertiesTable.Row name="disabled" type="boolean">Disables all options in the group</PropertiesTable.Row>
+  <PropertiesTable.Row name="readOnly" type="boolean">Prevents changing the selection</PropertiesTable.Row>
+  <PropertiesTable.Row name="required" type="boolean">Requires a selection for form submission</PropertiesTable.Row>
+  <PropertiesTable.Row name="name" type="string">Form field name</PropertiesTable.Row>
+</PropertiesTable>
+
+### SegmentedControlItem
+
+<PropertiesTable>
+  <PropertiesTable.Row name="value" type="string">Unique value for the option (required)</PropertiesTable.Row>
+  <PropertiesTable.Row name="disabled" type="boolean">Disables this option</PropertiesTable.Row>
+</PropertiesTable>

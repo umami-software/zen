@@ -5,7 +5,7 @@ description: "A circular progress indicator that visually represents completion 
 
 import { Example, ProgressCircle } from '../../../mdx-components';
 
-`ProgressCircle` uses UI SDK's `Progress` and fits in compact spaces such as dashboard cards. Set
+`ProgressCircle` fits in compact spaces such as dashboard cards. Set
 `showPercentage` to display the value inside the circle.
 
 <Example>
@@ -50,11 +50,11 @@ Pass `value={null}` when progress is unknown.
 
 ## Component props
 
-Other UI SDK `Progress.Root` props (`format`, `locale`, …) are passed through.
-
 <PropertiesTable>
   <PropertiesTable.Row name="value" type="number | null">Current progress value. `null` is indeterminate</PropertiesTable.Row>
   <PropertiesTable.Row name="min" type="number">Minimum value (default: 0)</PropertiesTable.Row>
   <PropertiesTable.Row name="max" type="number">Maximum value (default: 100)</PropertiesTable.Row>
   <PropertiesTable.Row name="showPercentage" type="boolean">Shows the formatted value in the center</PropertiesTable.Row>
+  <PropertiesTable.Row name="format" type="Intl.NumberFormatOptions">Number format options for the displayed value</PropertiesTable.Row>
+  <PropertiesTable.Row name="locale" type="string">BCP 47 locale for formatting</PropertiesTable.Row>
 </PropertiesTable>

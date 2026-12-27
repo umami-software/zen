@@ -59,8 +59,6 @@ const [value, setValue] = useState(1);
 
 ## Component props
 
-Other UI SDK `NumberInput` props (`name`, `locale`, `largeStep`, `smallStep`, â€¦) are passed through.
-
 <PropertiesTable>
   <PropertiesTable.Row name="label" type="ReactNode">Label displayed above the field</PropertiesTable.Row>
   <PropertiesTable.Row name="placeholder" type="string">Placeholder text</PropertiesTable.Row>
@@ -70,7 +68,11 @@ Other UI SDK `NumberInput` props (`name`, `locale`, `largeStep`, `smallStep`, â€
   <PropertiesTable.Row name="min" type="number">Minimum value</PropertiesTable.Row>
   <PropertiesTable.Row name="max" type="number">Maximum value</PropertiesTable.Row>
   <PropertiesTable.Row name="step" type="number">Amount to increment or decrement (default: 1)</PropertiesTable.Row>
+  <PropertiesTable.Row name="smallStep" type="number">Fine-grained step increment (with Alt/Option)</PropertiesTable.Row>
+  <PropertiesTable.Row name="largeStep" type="number">Coarse step increment (with Shift)</PropertiesTable.Row>
   <PropertiesTable.Row name="format" type="Intl.NumberFormatOptions">Number format options</PropertiesTable.Row>
+  <PropertiesTable.Row name="locale" type="string">BCP 47 locale for formatting</PropertiesTable.Row>
+  <PropertiesTable.Row name="name" type="string">Form field name</PropertiesTable.Row>
   <PropertiesTable.Row name="disabled" type="boolean">Disables the field</PropertiesTable.Row>
   <PropertiesTable.Row name="readOnly" type="boolean">Prevents changing the value</PropertiesTable.Row>
   <PropertiesTable.Row name="required" type="boolean">Marks the field as required</PropertiesTable.Row>

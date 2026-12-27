@@ -22,15 +22,15 @@ Set `columns` to the number of cards per row and `gap` to the space between them
 
   ```jsx
   <Grid gap="3" columns="3">
-    <ExampleBox />
-    <ExampleBox />
-    <ExampleBox />
-    <ExampleBox />
-    <ExampleBox />
-    <ExampleBox />
-    <ExampleBox />
-    <ExampleBox />
-    <ExampleBox />
+    <Box padding="4" border borderRadius />
+    <Box padding="4" border borderRadius />
+    <Box padding="4" border borderRadius />
+    <Box padding="4" border borderRadius />
+    <Box padding="4" border borderRadius />
+    <Box padding="4" border borderRadius />
+    <Box padding="4" border borderRadius />
+    <Box padding="4" border borderRadius />
+    <Box padding="4" border borderRadius />
   </Grid>
   ```
 </Example>
@@ -53,14 +53,14 @@ Use responsive objects to change the grid layout at different breakpoints.
 
   ```jsx
   <Grid gap="3" columns={{ base: '1', sm: '2', lg: '4' }}>
-    <ExampleBox />
-    <ExampleBox />
-    <ExampleBox />
-    <ExampleBox />
-    <ExampleBox />
-    <ExampleBox />
-    <ExampleBox />
-    <ExampleBox />
+    <Box padding="4" border borderRadius />
+    <Box padding="4" border borderRadius />
+    <Box padding="4" border borderRadius />
+    <Box padding="4" border borderRadius />
+    <Box padding="4" border borderRadius />
+    <Box padding="4" border borderRadius />
+    <Box padding="4" border borderRadius />
+    <Box padding="4" border borderRadius />
   </Grid>
   ```
 </Example>
@@ -81,12 +81,12 @@ For complex layouts, pass a custom CSS grid-template string.
 
   ```jsx
   <Grid gap="3" columns="200px 1fr 1fr">
-    <ExampleBox />
-    <ExampleBox />
-    <ExampleBox />
-    <ExampleBox />
-    <ExampleBox />
-    <ExampleBox />
+    <Box padding="4" border borderRadius />
+    <Box padding="4" border borderRadius />
+    <Box padding="4" border borderRadius />
+    <Box padding="4" border borderRadius />
+    <Box padding="4" border borderRadius />
+    <Box padding="4" border borderRadius />
   </Grid>
   ```
 </Example>
@@ -103,8 +103,8 @@ Custom CSS templates can also be responsive by passing an object with breakpoint
 
   ```jsx
   <Grid gap="3" columns={{ base: '1fr', lg: 'auto 1fr' }}>
-    <ExampleBox />
-    <ExampleBox />
+    <Box padding="4" border borderRadius />
+    <Box padding="4" border borderRadius />
   </Grid>
   ```
 </Example>
@@ -120,9 +120,9 @@ Custom CSS templates can also be responsive by passing an object with breakpoint
 
   ```jsx
   <Grid gap="3" columns="3" rows="3">
-    <ExampleBox width="auto" gridRow="1 / 2" gridColumn="1 / 3" />
-    <ExampleBox width="auto" height="auto" gridRow="2 / 4" gridColumn="1 / 3" />
-    <ExampleBox height="auto" gridRow="1 / 4" gridColumn="3 / 4" />
+    <Box padding="4" border borderRadius gridRow="1 / 2" gridColumn="1 / 3" />
+    <Box padding="4" border borderRadius gridRow="2 / 4" gridColumn="1 / 3" />
+    <Box padding="4" border borderRadius gridRow="1 / 4" gridColumn="3 / 4" />
   </Grid>
   ```
 </Example>

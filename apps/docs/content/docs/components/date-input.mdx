@@ -18,3 +18,23 @@ import { Example, DateInput } from '../../../mdx-components';
 Use the arrow keys to adjust a segment. `locale` sets the display order. The value stays in ISO format, and `onValueChange` receives `null` for an incomplete date.
 
 Set `min` and `max` with ISO strings. Use [Date Picker](/docs/components/date-picker) for a pop-up calendar.
+
+## Component props
+
+<PropertiesTable>
+  <PropertiesTable.Row name="value" type="string | null">Controlled ISO date string (e.g. `"2026-03-24"`) or `null`</PropertiesTable.Row>
+  <PropertiesTable.Row name="defaultValue" type="string | null">Initial ISO date string when uncontrolled</PropertiesTable.Row>
+  <PropertiesTable.Row name="onValueChange" type="(value: string | null, details) => void">Called when the date changes (`null` when incomplete)</PropertiesTable.Row>
+  <PropertiesTable.Row name="granularity" type="DateInputGranularity">Smallest editable unit (e.g. `"day"`, `"minute"`, `"second"`)</PropertiesTable.Row>
+  <PropertiesTable.Row name="hourCycle" type="12 | 24">12-hour or 24-hour clock when showing time segments</PropertiesTable.Row>
+  <PropertiesTable.Row name="min" type="string">Minimum allowed ISO date</PropertiesTable.Row>
+  <PropertiesTable.Row name="max" type="string">Maximum allowed ISO date</PropertiesTable.Row>
+  <PropertiesTable.Row name="unavailable" type="DateMatchers">Dates that cannot be entered</PropertiesTable.Row>
+  <PropertiesTable.Row name="locale" type="string">BCP 47 locale controlling segment order and formatting</PropertiesTable.Row>
+  <PropertiesTable.Row name="disabled" type="boolean">Disables the input</PropertiesTable.Row>
+  <PropertiesTable.Row name="readOnly" type="boolean">Prevents editing segments</PropertiesTable.Row>
+  <PropertiesTable.Row name="required" type="boolean">Marks the input as required for form submission</PropertiesTable.Row>
+  <PropertiesTable.Row name="name" type="string">Form field name</PropertiesTable.Row>
+</PropertiesTable>
+
+Use `DateInputSegment` inside a children render function to customize individual segments.

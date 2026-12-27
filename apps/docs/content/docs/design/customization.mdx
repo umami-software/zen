@@ -1,10 +1,10 @@
 ---
 title: Customization
-description: "Customize Zen by overriding semantic CSS variables."
+description: "Customize Zen by overriding CSS variables."
 ---
 
 Apply overrides globally or scope them to one section of your app. Components read
-[semantic tokens](/docs/design/colors) for colors, radii, typography and shadows.
+[theme tokens](/docs/design/colors) for colors, radii, typography and shadows.
 Derived values such as corner radii and interactive states update automatically.
 
 ## Overriding variables
@@ -46,7 +46,7 @@ import `@umami/react-zen/tokens.css` and apply `.dark`, `data-base-palette` and 
 
 ## Radius
 
-Set `--radius` on `:root` or a container to change the corners of Zen components inside it.
+Set `--radius` on `:root` or a container to change the corners of components inside it.
 For example, `--radius: 0rem` gives buttons, inputs and cards square corners.
 Circles and `borderRadius="full"` stay round.
 
