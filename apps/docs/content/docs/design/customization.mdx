@@ -46,11 +46,13 @@ import `@umami/react-zen/tokens.css` and apply `.dark`, `data-base-palette` and 
 
 ## Radius
 
-`--radius` is the base corner radius. Zen's radius scale is derived from it, so one variable
-rounds every component.
+Set `--radius` on `:root` or a container to change the corners of Zen components inside it.
+For example, `--radius: 0rem` gives buttons, inputs and cards square corners.
+Circles and `borderRadius="full"` stay round.
 
 | Token | Value |
 | --- | --- |
+| `--radius-xs` | `calc(var(--radius) * 0.2)` |
 | `--radius-sm` | `calc(var(--radius) * 0.6)` |
 | `--radius-md` | `calc(var(--radius) * 0.8)` |
 | `--radius-lg` | `var(--radius)` |
@@ -59,7 +61,8 @@ rounds every component.
 | `--radius-3xl` | `calc(var(--radius) * 2.2)` |
 | `--radius-4xl` | `calc(var(--radius) * 2.6)` |
 
-The default is `0.625rem`.
+The default `--radius` is `0.625rem`. Buttons and inputs use `--radius-md`, which gives
+them a radius of `0.5rem` by default.
 
 ## Other variables
 

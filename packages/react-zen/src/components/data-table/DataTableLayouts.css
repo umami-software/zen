@@ -129,7 +129,7 @@
 .zen-data-table-skeleton {
   width: var(--space-4);
   height: var(--space-4);
-  border-radius: 4px;
+  border-radius: calc(var(--radius) * 0.4);
 }
 
 .zen-data-table-cell--skeleton {
@@ -173,7 +173,7 @@
 .zen-data-table-card-layout-skeleton {
   width: var(--space-4);
   height: var(--space-4);
-  border-radius: 4px;
+  border-radius: calc(var(--radius) * 0.4);
 }
 
 .zen-data-table-card-layout-skeleton-value {

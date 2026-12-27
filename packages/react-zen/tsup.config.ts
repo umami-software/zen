@@ -1,7 +1,7 @@
 // tsup.config.ts
 import { defineConfig } from 'tsup';
 
-export default defineConfig({
+export default defineConfig(({ watch }) => ({
   // Separate entry chunks let consumers discard unrelated widget dependencies.
   entry: {
     index: 'src/components/index.ts',
@@ -29,7 +29,8 @@ export default defineConfig({
   dts: { entry: ['src/components/index.ts'] },
   splitting: true,
   sourcemap: true,
-  clean: true,
+  // Keep the built files available while the docs server starts and reloads.
+  clean: !watch,
   treeshake: true,
   skipNodeModulesBundle: true,
   external: [
@@ -71,4 +72,4 @@ ${content}`;
     options.sourcesContent = true;
   },
   outDir: 'dist',
-});
+}));

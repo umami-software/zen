@@ -2,52 +2,28 @@
 
 A modern UI foundation for React.
 
-Zen brings together semantic theming, layout primitives, interactive controls and composed
-interface patterns in one cohesive package.
+[Documentation](https://zen.umami.is/) · [Playground](https://zen.umami.is/playground)
 
-Zen 2.0 uses React 19, [UI SDK](https://ui-sdk.dev/docs/react/components) and native CSS. Read the [2.0 migration guide](./MIGRATION-2.0.md)
-before upgrading.
+- **Complete component set** — Buttons, inputs, forms, dialogs, menus, tables, charts, calendars, toasts, and more.
+- **Built-in theming** — Light and dark mode, 9 neutral palettes, and 17 accent colors out of the box.
+- **Layout & typography** — Simple, composable primitives for spacing, grids, and text.
+- **Drop-in styling** — Import one stylesheet and start building. Works standalone or alongside Tailwind CSS.
 
-[Documentation](https://zen.umami.is/) ·
-[Component source](./packages/react-zen/src/components)
+## Quick start
 
-## Contents
-
-- Zen maintains the interactive controls and their public parts
-- Layout and typography primitives with style props (Box, Row, Column, Grid, Text, Heading)
-- Fields, react-hook-form forms, DataTable, toasts and other Zen components
-- Semantic surface, text and border colors with light and dark modes, nine base palettes and 17 accent colors
-
-## Installation
+Requires React 19.
 
 ```shell
 pnpm add @umami/react-zen
 ```
 
-Import the standalone stylesheet once in your application entry point.
+Import the stylesheet once in your app entry point:
 
 ```js
 import '@umami/react-zen/styles.css';
 ```
 
-It includes the UI SDK layer, theme tokens, components and responsive style props.
-
-### Optional Tailwind CSS v4 integration
-
-If your app uses Tailwind utilities, use this import order in your main stylesheet.
-The adapter maps utilities such as `bg-accent`, `text-on-accent` and `border-focus`
-to Zen tokens. Tailwind only needs to scan your application code.
-
-```css
-@import "@umami/react-zen/layer.css";
-@import "tailwindcss";
-@import "@umami/react-zen/styles.css";
-@import "@umami/react-zen/tailwind.css";
-```
-
-## Usage
-
-After importing the stylesheet, use components directly. No app provider is required.
+Use components directly — no provider required:
 
 ```jsx
 import { Button } from '@umami/react-zen';
@@ -57,76 +33,24 @@ export function App() {
 }
 ```
 
-For optional features, call [`useInitTheme()`](https://zen.umami.is/docs/design/themes) once to
-restore saved preferences, mount a [`Toaster`](https://zen.umami.is/docs/components/toast) for
-notifications, or use [`TooltipProvider`](https://zen.umami.is/docs/components/tooltip) to share
-tooltip delays. [`ZenProvider`](https://zen.umami.is/docs/install#optional-configuration) combines all three.
-
-Use `.dark` for dark mode. Set `data-base-palette="slate"` for neutrals and
-`data-accent-palette="blue"` for actions and selections. The accent follows the base palette by default.
-
-Color props supply the role, so
-`<Box backgroundColor="accent" color="on-accent" />` uses `--surface-accent` and
-`--text-on-accent`. Use `hover` for highlights and `selected` for selection.
-Override the [semantic tokens](./packages/react-zen/src/styles/tokens.css) on `:root` and `.dark`.
-For variables alone, import `@umami/react-zen/tokens.css`.
-Zen uses your app's `--font-sans`.
-
-See the [documentation](https://zen.umami.is/docs) for component APIs, the theme, and patterns.
+See the [documentation](https://zen.umami.is/docs) for theming, Tailwind integration, layout guides, and component APIs.
 
 ## Development
 
-This repository is a pnpm and Turborepo monorepo:
-
-- `packages/react-zen` contains the component package
-- `apps/docs` contains the documentation site
-
-Install dependencies:
-
 ```shell
 pnpm install
-```
-
-Run the workspace in development:
-
-```shell
 pnpm dev
 ```
 
-Build all packages and apps:
+- `packages/react-zen` — Component library
+- `apps/docs` — Documentation site (`http://localhost:9001`)
 
 ```shell
 pnpm build
-```
-
-Lint the workspace:
-
-```shell
 pnpm lint
-```
-
-To run a command for one workspace:
-
-```shell
-pnpm --filter @umami/react-zen build
-pnpm --filter react-zen-docs dev
-```
-
-The documentation development server runs at `http://localhost:9001`.
-
-## Browser regression tests
-
-The suite bundles local fixtures and docs examples without a server.
-
-```shell
-pnpm --filter @umami/react-zen build
-pnpm --filter @umami/react-zen exec playwright install chromium firefox webkit
+pnpm --filter @umami/react-zen test
 pnpm --filter @umami/react-zen test:browser
-BROWSER=firefox pnpm --filter @umami/react-zen test:browser
-BROWSER=webkit pnpm --filter @umami/react-zen test:browser
 ```
-
-Set `SOURCE=1` to exercise source or `CHANNEL=chrome` to run with installed Chrome.
 
 ## License
 

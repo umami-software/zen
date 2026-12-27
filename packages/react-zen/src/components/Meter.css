@@ -31,7 +31,7 @@
   height: var(--space-1_5);
   width: 100%;
   overflow: hidden;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-sm);
   background-color: var(--surface-secondary);
 }
 

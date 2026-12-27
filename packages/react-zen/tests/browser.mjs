@@ -120,6 +120,65 @@ try {
   await page.mouse.up();
   await page.setViewportSize({ width: 1280, height: 720 });
 
+  // A scoped --radius should scale controls and style props without affecting siblings.
+  await fixture(`
+    <style>{'.preview { --radius: 0rem } .preview * { transition: none !important }'}</style>
+    <Z.Button id="outside">Outside</Z.Button>
+    <section className="preview">
+      <Z.Button id="button" size="xs">Inside</Z.Button>
+      <Z.Input id="input" aria-label="Name" />
+      <Z.Checkbox id="checkbox" aria-label="Subscribe" />
+      <Z.Progress aria-label="Upload" value={50} />
+      <Z.Meter aria-label="Storage" value={60} />
+      <Z.Box id="small" borderRadius="sm" />
+      <Z.Box id="base" borderRadius />
+      <Z.Box id="large" borderRadius={{ base: 'md', md: 'xl' }} />
+      <Z.Box id="pill" borderRadius="full" />
+    </section>
+  `);
+  const radii = () =>
+    page.evaluate(() => {
+      const radius = id => getComputedStyle(document.getElementById(id)).borderTopLeftRadius;
+      return {
+        outside: radius('outside'),
+        button: radius('button'),
+        input: radius('input'),
+        checkbox: radius('checkbox'),
+        progress: getComputedStyle(document.querySelector('[data-slot="progress-track"]'))
+          .borderRadius,
+        meter: getComputedStyle(document.querySelector('[data-slot="meter-track"]')).borderRadius,
+        small: radius('small'),
+        base: radius('base'),
+        large: radius('large'),
+        pill: radius('pill'),
+      };
+    });
+  assert.deepEqual(await radii(), {
+    outside: '8px',
+    button: '0px',
+    input: '0px',
+    checkbox: '0px',
+    progress: '0px',
+    meter: '0px',
+    small: '0px',
+    base: '0px',
+    large: '0px',
+    pill: '9999px',
+  });
+  await page.locator('.preview').evaluate(el => el.style.setProperty('--radius', '15px'));
+  assert.deepEqual(await radii(), {
+    outside: '8px',
+    button: '12px',
+    input: '12px',
+    checkbox: '6px',
+    progress: '9px',
+    meter: '9px',
+    small: '9px',
+    base: '15px',
+    large: '21px',
+    pill: '9999px',
+  });
+
   // A nested base or theme change should retain an explicitly selected accent.
   await fixture(`
     <Z.Box id="neutral" data-base-palette="slate">

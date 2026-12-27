@@ -200,9 +200,6 @@
   height: var(--control-height-md);
   gap: var(--space-1_5);
   padding-inline: var(--space-2_5);
-  :where([data-slot="button-group"]) & {
-    border-radius: var(--radius-md);
-  }
   &:has([data-icon="inline-end"]) {
     padding-right: var(--space-2);
   }
@@ -214,13 +211,9 @@
 .zen-button--size-xs {
   height: var(--control-height-xs);
   gap: var(--space-1);
-  border-radius: min(var(--radius-md), 8px);
   padding-inline: var(--space-2);
   font-size: var(--font-size-xs);
   line-height: var(--font-leading-xs);
-  :where([data-slot="button-group"]) & {
-    border-radius: var(--radius-md);
-  }
   &:has([data-icon="inline-end"]) {
     padding-right: var(--space-1_5);
   }
@@ -236,11 +229,7 @@
 .zen-button--size-sm {
   height: var(--control-height-sm);
   gap: var(--space-1);
-  border-radius: min(var(--radius-md), 10px);
   padding-inline: var(--space-2_5);
-  :where([data-slot="button-group"]) & {
-    border-radius: var(--radius-md);
-  }
   &:has([data-icon="inline-end"]) {
     padding-right: var(--space-1_5);
   }
@@ -269,10 +258,6 @@
 .zen-button--size-icon-xs {
   width: var(--control-height-xs);
   height: var(--control-height-xs);
-  border-radius: min(var(--radius-md), 8px);
-  :where([data-slot="button-group"]) & {
-    border-radius: var(--radius-md);
-  }
   & svg:not([class*="size-"]) {
     width: var(--space-3);
     height: var(--space-3);
@@ -282,10 +267,6 @@
 .zen-button--size-icon-sm {
   width: var(--control-height-sm);
   height: var(--control-height-sm);
-  border-radius: min(var(--radius-md), 10px);
-  :where([data-slot="button-group"]) & {
-    border-radius: var(--radius-md);
-  }
 }
 
 .zen-button--size-icon-lg {

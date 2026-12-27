@@ -100,7 +100,7 @@
 
 .zen-chart-tooltip-marker {
   flex-shrink: 0;
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
   border-color: var(--border-default);
   background-color: var(--color-bg);
 }
@@ -177,5 +177,5 @@
   height: var(--space-2);
   width: var(--space-2);
   flex-shrink: 0;
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
 }

@@ -31,7 +31,7 @@
   --zen-translate-y: calc(-50% - 2px);
   translate: var(--zen-translate-x) var(--zen-translate-y);
   rotate: 45deg;
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
   background-color: var(--surface-inverse);
   fill: var(--text-default);
   &[data-side="bottom"] {

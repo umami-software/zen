@@ -3,7 +3,6 @@
 This guide covers how to use the zen component library in your React applications.
 
 Zen uses React 19, UI SDK and native CSS. Import controls and their parts from Zen.
-See [MIGRATION-2.0.md](./MIGRATION-2.0.md) for changes to timing, slots, events and portals.
 
 ## Installation
 

@@ -11,7 +11,7 @@
   width: 100%;
   align-items: center;
   overflow-x: hidden;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-sm);
   background-color: var(--surface-secondary);
 }
 
