@@ -6,7 +6,7 @@
 	"favicon": "/favicon.ico",
 	"search": { "provider": "pagefind" },
 	"appearance": { "default": "system" },
-	"colors": { "primary": "var(--surface-accent)", "light": "var(--surface-accent)" },
+	"colors": { "primary": "var(--shiso-foreground)" },
 	"pages": [{
 		"path": "/",
 		"page": "home"

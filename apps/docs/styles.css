@@ -7,44 +7,6 @@
 @source "./content";
 @source "./mdx-components.ts";
 
-/* Shiso ships its own Tailwind build, which loads before ours. Any plain utility
-   ours also emits (e.g. `.hidden`) would then override shiso's responsive
-   variants (`lg:flex`) by document order and force the mobile layout at every
-   width. Scanning shiso's components regenerates those variants in our build,
-   in the correct order. */
-@source "./node_modules/@umami/shiso/dist";
-
-/* Use hover colors for Shiso highlights outside live demos. */
-.hover\:bg-accent:hover:not(.not-prose *),
-.max-lg\:hover\:bg-accent:hover:not(.not-prose *),
-.focus\:bg-accent:focus:not(.not-prose *) {
-  background-color: var(--surface-hover);
-  color: var(--text-on-hover);
-}
-
-.focus\:\*\*\:text-accent-foreground:focus:not(.not-prose *) * {
-  color: var(--text-on-hover);
-}
-
-/* Two Tailwind builds share this page (shiso's and ours). Ours loads last, so
-   its plain `.hidden` outranks shiso's earlier `dark:block`/`dark:hidden`
-   variants by document order, hiding both theme toggle icons in dark mode.
-   Recreate shiso's dark display variants at higher precedence. */
-html[data-theme='dark'] .dark\:block {
-  display: block;
-}
-
-html[data-theme='dark'] .dark\:hidden {
-  display: none;
-}
-
-/* Same collision: our build's `.border-transparent` (all-sides shorthand)
-   loads after shiso's side-specific `.border-b-primary`, erasing the active
-   tab underline in the top nav. Restore it. */
-.border-b-primary {
-  border-bottom-color: var(--border-accent);
-}
-
 /* Zen ships no font. The docs use shiso's --font-sans / --font-mono. */
 :root {
   --font-serif: "Unna", Georgia, "Times New Roman", ui-serif, serif;
@@ -59,15 +21,6 @@ kbd,
 samp,
 pre {
   font-family: var(--font-mono), ui-monospace, monospace;
-}
-
-/* Shiso and Zen both generate bg-card. Keep the docs examples distinct from the page. */
-[data-slot="code-block"]:not(.not-prose *) {
-  background-color: var(--color-base-50);
-}
-
-.dark [data-slot="code-block"]:not(.not-prose *) {
-  background-color: var(--surface-card);
 }
 
 /* Remove border radius from code blocks inside Example */
