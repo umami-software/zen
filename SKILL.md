@@ -1,4 +1,4 @@
-# SKILL.md - Using @umami/react-zen 2.0
+# SKILL.md - Using @umami/react-zen
 
 This guide covers how to use the zen component library in your React applications.
 
@@ -16,7 +16,8 @@ Import the standalone stylesheet once in your application entry point.
 import '@umami/react-zen/styles.css';
 ```
 
-It includes the UI SDK layer, theme tokens, components and responsive style props.
+It includes the UI SDK layer, theme tokens, components and responsive style props. For standalone
+theme tokens without components, import `@umami/react-zen/tokens.css`.
 
 ### Optional Tailwind CSS v4 integration
 
@@ -53,7 +54,7 @@ Use `ZenProvider` to set up all three together. It already calls `useInitTheme()
 
 | Prop | Values | Description |
 |------|--------|-------------|
-| `theme` | `'light'` \| `'dark'` | Force a theme |
+| `theme` | `'light'` \| `'dark'` | Initial theme; takes precedence over saved preference and `colorScheme` |
 | `colorScheme` | `'light'` \| `'dark'` \| `'system'` | Initial scheme when nothing is stored |
 | `basePalette` | `'gray'` \| `'slate'` \| `'mauve'` \| `'blush'` \| `'taupe'` \| `'sand'` \| `'olive'` \| `'sage'` \| `'mist'` | Base palette |
 | `accentPalette` | `AccentPalette` | Brand and selection colors. Defaults to `'base'` |
@@ -143,7 +144,7 @@ Most style props take a responsive object. Breakpoints: `base`, `sm`, `md`, `lg`
 
 `color`, `backgroundColor`, `borderColor` (and their `hover`/`focus`/`active` versions),
 `decorationColor`, and Icon `strokeColor`/`fillColor` take **a theme token name or a Tailwind palette
-color**. Use the role suffix, for example `color="muted"` gives `text-muted`.
+color**. Use the role suffix, for example `color="muted"` resolves to `var(--text-muted)`.
 
 - Text includes `default`, `muted`, `disabled`, `on-secondary`, `on-hover`, `on-selected` and `on-inverse`.
 - Background includes `canvas`, `base`, `card`, `elevated`, `secondary`, `hover`, `selected` and `inverse`.
@@ -192,12 +193,12 @@ Zen Button. Variants: `default` (primary, the default), `secondary`, `outline`, 
 
 Icons come from `lucide-react` (`import { Settings } from 'lucide-react'`). Wrap them in `Icon` for
 size and color props: `<Icon size="lg" color="muted"><Check /></Icon>`. Icon sizes match the text sizes of
-the same name (`xs` 12px … `xl` 20px); use a `size-*` class for larger icons.
+the same name (`xs` 12px … `xl` 20px); use `className` or `style` for larger icons.
 
 ## Forms
 
 The form system is built on react-hook-form. `Form` takes `useForm` options (`defaultValues`,
-`mode`, …) or a `form` instance.
+`values`, `mode`, `resolver`, …).
 
 ```tsx
 import {
@@ -237,11 +238,12 @@ function LoginForm() {
 ```
 
 `FormField` binds its child by type: `checked`/`onCheckedChange` (Checkbox, Switch),
-`pressed`/`onPressedChange` (Toggle), native `value`/`onChange` (Input, Textarea, native elements),
-and `value`/`onValueChange` for everything else (TextInput, Select, RadioGroup, NumberInput, …).
-A render-function child gets `{ field, fieldState, context, controlProps }` and wires the control
-itself. `FormSubmitButton` takes `loading`, `disabled` and Button variants; `FormButtons` is a plain
-`flex justify-end gap-3` div.
+`pressed`/`onPressedChange` (Toggle), native `value`/`onChange` (Input, Textarea, InputGroupInput,
+InputGroupTextarea, native elements), and `value`/`onValueChange` for everything else (TextInput,
+Select, RadioGroup, NumberInput, …). A render-function child gets
+`{ field, fieldState, context, controlProps }` and wires the control itself. `FormSubmitButton` takes
+`loading`, `disabled`, `requireValid` and Button variants; `FormButtons` is a right-aligned flex
+container (`display: flex; align-items: center; justify-content: flex-end; gap: var(--space-3)`).
 
 ### Fields
 
@@ -254,7 +256,8 @@ itself. `FormSubmitButton` takes `loading`, `disabled` and Button variants; `For
 <DatePicker label="Date" value={date} onValueChange={setDate} />
 ```
 
-`onChange` on these fields is the native input event; use `onValueChange` for the value.
+Use `onValueChange` for the value on all of these fields. On text inputs (`TextInput`,
+`PasswordInput`, `SearchInput`), `onChange` is the native input event.
 
 ### Zen controls
 
@@ -284,7 +287,7 @@ Checkbox and Switch take no label children. Pair them with `Field` + `FieldLabel
 </Toolbar>
 
 <Select value={country} onValueChange={setCountry}>
-  <SelectTrigger className="w-48">
+  <SelectTrigger style={{ width: '12rem' }}>
     <SelectValue placeholder="Country" />
   </SelectTrigger>
   <SelectContent>
@@ -439,9 +442,10 @@ Or control it with `open` / `onOpenChange`. `variant` sets the confirm button (d
 
 <Loading />
 <Spinner />
+<Dots />
 <Progress value={75} />
 <ProgressCircle value={50} />
-<Skeleton className="h-4 w-32" />
+<Skeleton style={{ height: '1rem', width: '8rem' }} />
 
 <StatusLight variant="success">Active</StatusLight>      // success | warning | destructive | info | muted
 <StatusLight variant="destructive">Failed</StatusLight>
@@ -592,9 +596,10 @@ For a light, dark and system selector, bind `SegmentedControl` to `useTheme().mo
 ## Utility Hooks
 
 ```tsx
-const breakpoint = useBreakpoint();         // 'base' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'
+const breakpoint = useBreakpoint();         // 'base' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | null
 const debouncedQuery = useDebounce(query, 300);
 const isMobile = useIsMobile();
+const lines = useHighlightedCode(code, 'tsx');
 ```
 
 ## Render Prop
@@ -635,14 +640,14 @@ type TextColor = TextProps['color'];
 
 | Category | Components |
 |----------|------------|
-| Layout | Box, Flexbox, Row, Column, Grid, Container, Navbar, Sidebar, Separator, ScrollArea, Resizable, AspectRatio |
+| Layout | Box, Flexbox, Row, Column, Grid, Container, Navbar, Sidebar, Separator, ScrollArea, ResizablePanelGroup, ResizablePanel, ResizableHandle, AspectRatio |
 | Buttons | Button, ButtonGroup, CopyButton, Toggle, Toolbar |
-| Typography | Text, Heading, Code, Blockquote, Label, Kbd |
+| Typography | Text, Heading, Code, CodeBlock, Blockquote, Label, Kbd |
 | Forms | Form, FormField, FormFieldArray, FormController, FormButtons, FormSubmitButton, FormResetButton, Field |
 | Inputs | TextInput, PasswordInput, SearchInput, NumberInput, DatePicker, DateInput, TimeInput, ColorPicker, FileInput, Rating, TokenInput, Input, InputGroup, Textarea, OTPInput, Checkbox, CheckboxGroup, RadioGroup, Radio, Switch, Slider |
 | Selection | Select, SearchSelect, Combobox, Autocomplete, Command, Listbox, SegmentedControl, Tree, TagGroup |
-| Feedback | Alert, Badge, Empty, Toast, Loading, Spinner, Skeleton, Progress, ProgressCircle, Meter, StatusLight |
+| Feedback | Alert, Badge, Empty, Toast, Toaster, ToastProvider, Loading, Spinner, Dots, Skeleton, Progress, ProgressCircle, Meter, StatusLight |
 | Overlays | Dialog, AlertDialog, ConfirmationDialog, Drawer, Popover, HoverCard, Tooltip, FloatingTooltip, Menu, Menubar, TriggerMenu |
-| Data | Table, DataTable, DataCard, Card, Chart, Item, ItemGroup, ItemSeparator, Breadcrumb, Pagination, Carousel, Calendar, Accordion, Collapsible, Tabs, Stepper, Timeline, Waterfall |
+| Data | Table, DataTable, DataCard, Card, ChartContainer, Item, ItemGroup, ItemSeparator, Breadcrumb, Pagination, Carousel, Calendar, Accordion, Collapsible, Tabs, Stepper, Timeline, Waterfall |
 | Media | Image, ImageCropper, Icon, Avatar |
 | Theme | useInitTheme, useTheme, ZenProvider |
