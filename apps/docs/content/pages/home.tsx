@@ -16,7 +16,6 @@ export default function HomePage() {
         alignItems="center"
         justifyContent="center"
         gap="6"
-        paddingY="12"
         paddingX="6"
         maxWidth="720px"
         marginX="auto"
@@ -33,7 +32,7 @@ export default function HomePage() {
           A modern UI foundation for React.
         </Text>
         <Button render={<Link to="/docs" />}>
-          Read the docs
+          Get started
         </Button>
       </Column>
     </div>

@@ -110,12 +110,7 @@ pre {
 }
 
 /* Home page: centered hero and animated ink brush-stroke backdrop */
-.grow:has(> .zen-home) {
-  display: flex;
-  flex-direction: column;
-}
-
-.flex:has(> .grow > .zen-home) > footer {
+[data-slot="standalone-content"]:has(> .zen-home) + footer {
   position: relative;
   z-index: 1;
   margin-top: 0;
@@ -128,8 +123,8 @@ pre {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  font-family: var(--shiso-font-sans, "Inter Variable", system-ui, sans-serif);
   width: 100%;
-  min-height: calc(100dvh - var(--header-height, 3rem) - 6.5rem);
 }
 
 .zen-home-content {
