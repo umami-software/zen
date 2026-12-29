@@ -75,6 +75,7 @@
 				"design/shadows",
 				"design/breakpoints",
 				"design/themes",
+				"design/tokens",
 				"design/customization"
 			]
 		},

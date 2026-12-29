@@ -1,0 +1,115 @@
+---
+title: Tokens
+description: "How Zen turns palette shades and shared scales into component styles."
+---
+
+import { Example } from '../../../mdx-components';
+import { TokenRolesExample } from '../../../app/examples/TokenRolesExample';
+
+A **design token** is a named value shared across components. Zen exposes tokens as CSS
+variables. For example, a button and a checked switch both use `--surface-accent` for their
+fill. Changing the accent palette updates both controls.
+
+## From palette to component
+
+Start with **Blue**, then choose **Violet**. The action and selection follow the accent,
+while the fixed shade stays blue. Choose **Base** to see the neutral accent. These controls
+only affect this example.
+
+<Example minHeight="0">
+  <TokenRolesExample />
+</Example>
+
+- **Primitives** name a value. `--color-blue-500` always refers to the same shade of blue.
+  Use a fixed shade when the color itself matters, such as a swatch in a color picker.
+- **Semantic tokens** name a purpose. `--surface-accent` supplies the fill for primary actions.
+  With the blue accent, it resolves to `--color-blue-500`.
+- **Derived values** reuse other tokens. Zen mixes 10% of the accent with transparency to
+  create `--surface-accent-tint`. The selection background, `--surface-selected`, uses that tint.
+
+The base palette works similarly. With the slate palette, `--color-base-950` points to
+`--color-slate-950`. The default text color uses `--color-base-950` in light mode and
+`--color-base-50` in dark mode. A component can use `--text-default` in both.
+
+## Choosing a color role
+
+Choose the role that describes what the element does. A hovered row and a secondary button
+can share a shade today and still need different colors in a custom theme.
+
+<div className="overflow-x-auto">
+
+| Element | Surface | Text and icons |
+| --- | --- | --- |
+| Page | `--surface-canvas` | `--text-default` |
+| Secondary button | `--surface-secondary` | `--text-on-secondary` |
+| Hovered row | `--surface-hover` | `--text-on-hover` |
+| Selected row | `--surface-selected` | `--text-on-selected` |
+| Primary button | `--surface-accent` | `--text-on-accent` |
+
+</div>
+
+The word `on` identifies text meant to sit on a particular background. Use `--text-accent`
+for accent text on the page and `--text-on-accent` for text on a solid accent fill.
+See [Colors](/docs/design/colors) for border roles, status colors and more pairings.
+
+## Using tokens in React and CSS
+
+Zen's style props supply the token prefix. For a selected item, `backgroundColor` looks up
+a surface, `color` looks up a text color and `borderColor` looks up a border color.
+
+```jsx
+<Box
+  backgroundColor="selected"
+  color="on-selected"
+  border
+  borderColor="accent"
+  borderRadius="md"
+  padding="3"
+>
+  Monthly report
+</Box>
+```
+
+Use the same tokens in a custom stylesheet.
+
+```css
+.selected-report {
+  background-color: var(--surface-selected);
+  color: var(--text-on-selected);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+}
+```
+
+## Shared scales
+
+Spacing, type, corners and shadows use named steps. Each scale gives a step its meaning.
+For example, `md` means a corner size on `borderRadius` and an elevation on `shadow`.
+
+- [Spacing](/docs/design/spacing) starts with a `--spacing` unit of 0.25rem. The prop
+  `padding="3"` uses `--space-3`, three times that unit (0.75rem).
+- [Typography](/docs/design/fonts) pairs font sizes with line heights.
+  `<Text size="sm">` uses `--font-size-sm` (0.875rem) and `--font-leading-sm`.
+- [Corner radii](/docs/design/borders) scale with `--radius`. The prop `borderRadius="md"`
+  uses `--radius-md`, 80% of that radius (0.5rem by default).
+- [Shadows](/docs/design/shadows) can adapt to the theme. The prop `shadow="md"`
+  uses `--shadow-md`, which has higher opacity in dark mode.
+
+## Customizing tokens
+
+The main `@umami/react-zen/styles.css` import includes the tokens. If you only need the
+variables, import `@umami/react-zen/tokens.css` instead.
+
+Use [Themes](/docs/design/themes) to change the mode or palette for the whole app or one
+section. To change a single role, override its CSS variable after importing Zen. For example,
+this gives selected reports a stronger background while keeping the current accent.
+
+```css
+.reports {
+  --surface-selected: color-mix(in oklab, var(--surface-accent) 18%, transparent);
+}
+```
+
+Check the result with `--text-on-selected` in both modes. See [Customization](/docs/design/customization)
+for global overrides and custom brand colors.
