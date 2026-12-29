@@ -29,6 +29,7 @@ async function build(fresh = false) {
   const sdk = await read(new URL(import.meta.resolve('@ui-sdk/core/layer.css')));
   const files = (await fs.readdir('src/components', { recursive: true }))
     .filter(file => file.endsWith('.css'))
+    .map(file => file.replaceAll('\\', '/'))
     .sort();
   const groups = { shared: [], controls: [], groups: [], parts: [], widgets: [] };
   for (const file of files) groups[componentLayer(file)].push(read(`src/components/${file}`));
