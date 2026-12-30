@@ -7,20 +7,22 @@
 @source "./content";
 @source "./mdx-components.ts";
 
-/* Zen ships no font. The docs use shiso's --font-sans / --font-mono. */
+/* Zen ships no font. The docs use shiso's --shiso-font-sans / --shiso-font-mono. */
 :root {
+  --font-sans: var(--shiso-font-sans, "Inter Variable", ui-sans-serif, system-ui, sans-serif);
+  --font-mono: var(--shiso-font-mono, "JetBrains Mono", ui-monospace, monospace);
   --font-serif: "Unna", Georgia, "Times New Roman", ui-serif, serif;
 }
 
 body {
-  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-sans);
 }
 
 code,
 kbd,
 samp,
 pre {
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-mono);
 }
 
 /* Remove border radius from code blocks inside Example */
@@ -76,7 +78,6 @@ pre {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-family: var(--shiso-font-sans, "Inter Variable", system-ui, sans-serif);
   width: 100%;
 }
 
